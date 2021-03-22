@@ -1,0 +1,12 @@
+#import "./image.graphql"
+
+fragment UserProfileFields on UserProfile {
+  id
+  firstName
+  lastName
+  photoUrl
+
+  avatar {
+    ...ImageFields
+  }
+}

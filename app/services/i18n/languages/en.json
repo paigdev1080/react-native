@@ -1,0 +1,296 @@
+{
+  "common": {
+    "toastMessage": {
+      "error": {
+        "title": "Error",
+        "message": "Something went wrong"
+      },
+      "sessionExpired": {
+        "title": "Session expired",
+        "message": "Please sign in again to continue"
+      }
+    }
+  },
+  "data": {
+    "error": {
+      "generic": "Something went wrong {{info}}",
+      "auth": {
+        "userAlreadyExists": "There is already user with this email address",
+        "emailNotFound": "Email not found",
+        "emailNotVerified": "Please verify your email",
+        "incorrectEmailOrPassword": "Incorrect email or password",
+        "confirmationTokenInvalid": "Your confirmation token has expired"
+      }
+    }
+  },
+  "navigator": {
+    "tabs": {
+      "tab": {
+        "home": "Home",
+        "chat": "Chat"
+      }
+    }
+  },
+  "screen": {
+    "sideMenu": {
+      "item": {
+        "editProfile": "Edit profile",
+        "changeEmail": "Change email",
+        "changePassword": "Change password",
+        "rateApp": "Rate our app",
+        "privacyPolicy": "Privacy policy",
+        "termsOfUse": "Terms of use",
+        "logout": "Logout"
+      },
+      "phrase": {
+        "appearance": "Appearance",
+        "autoMode": "Auto",
+        "darkMode": "Dark",
+        "lightMode": "Light"
+      }
+    },
+    "welcome": {
+      "phrase": {
+        "slogan": "That’s our great slogan…",
+        "description": "It was a humorously perilous business for both of us. For, before we proceed further."
+      },
+      "button": {
+        "signIn": "Sign In",
+        "signUp": "Sign Up"
+      }
+    },
+    "signIn": {
+      "phrase": {
+        "dontHaveAccount": "Don’t have an account?",
+        "forgotPassword": "Forgot password?",
+        "or": "or"
+      },
+      "form": {
+        "label": {
+          "email": "Email",
+          "password": "Password"
+        },
+        "error": {
+          "emailRequired": "Email is required",
+          "emailInvalid": "Please enter valid email address",
+          "passwordRequired": "Password is required",
+          "passwordInvalid": "Password requirements are not met"
+        }
+      },
+      "button": {
+        "signUp": "Create new one",
+        "signIn": "Sign In",
+        "withApple": "Continue with Apple",
+        "withGoogle": "Continue with Google",
+        "withLinkedIn": "Continue with LinkedIn",
+        "resetPassword": "Reset"
+      }
+    },
+    "signUp": {
+      "phrase": {
+        "alreadyHaveAccount": "Already have an account?",
+        "or": "or"
+      },
+      "form": {
+        "label": {
+          "email": "Email"
+        },
+        "error": {
+          "emailRequired": "Email is required",
+          "emailInvalid": "Please enter valid email address"
+        }
+      },
+      "button": {
+        "signIn": "Sign In",
+        "signUp": "Sign Up",
+        "withApple": "Continue with Apple",
+        "withGoogle": "Continue with Google",
+        "withLinkedIn": "Continue with LinkedIn"
+      }
+    },
+    "signUpDone": {
+      "phrase": {
+        "thankYou": ["Thank you!", "One more step…"],
+        "sentLink": "We've sent the verification link to your email. Please check your email box to finish the registration."
+      },
+      "button": {
+        "openEmailApp": "Open email app"
+      }
+    },
+    "setupPassword": {
+      "phrase": {
+        "timeToCreatePassword": ["So, it’s time", "to create password…"],
+        "constraints": "Your password should include at least {{minLength}} characters, {{minNumberCount}} numbers, {{minUppercaseLetterCount}} uppercase letters, {{minCharacterCount}} special characters."
+      },
+      "form": {
+        "label": {
+          "password": "Password",
+          "confirmPassword": "Confirm password"
+        },
+        "error": {
+          "passwordRequired": "Password is required",
+          "passwordInvalid": "Password requirements are not met",
+          "confirmPasswordRequired": "Confirm password is required",
+          "confirmPasswordInvalid": "Confirm password requirements are not met",
+          "confirmPasswordDoesntMatch": "Confirm password should be equal to password"
+        }
+      },
+      "button": {
+        "createPassword": "Create password"
+      }
+    },
+    "setupNewPassword": {
+      "phrase": {
+        "timeToCreateNewPassword": ["So, it’s time", "to create", "new password…"],
+        "constraints": "Just reminder that password should include at least {{minLength}} characters, {{minNumberCount}} numbers, {{minUppercaseLetterCount}} uppercase letters, {{minCharacterCount}} special characters."
+      },
+      "form": {
+        "label": {
+          "password": "Password",
+          "confirmPassword": "Confirm password"
+        },
+        "error": {
+          "passwordRequired": "Password is required",
+          "passwordInvalid": "Password requirements are not met",
+          "confirmPasswordRequired": "Confirm password is required",
+          "confirmPasswordInvalid": "Confirm password requirements are not met",
+          "confirmPasswordDoesntMatch": "Confirm password should be equal to password"
+        }
+      },
+      "button": {
+        "changePassword": "Change password"
+      },
+      "toastMessage": {
+        "passwordChanged": {
+          "title": "Password has been updated",
+          "message": "Now you can use your new password on sign in"
+        }
+      }
+    },
+    "resetPassword": {
+      "phrase": {
+        "dontWorry": ["Don’t worry,", "let’s reset", "your password…"],
+        "enterYourEmail": "Enter your email address and click button below to change your password.",
+        "iRemember": "Oh, now I remember."
+      },
+      "form": {
+        "label": {
+          "email": "Email"
+        },
+        "error": {
+          "emailRequired": "Email is required",
+          "emailInvalid": "Please enter valid email address"
+        }
+      },
+      "button": {
+        "resetPassword": "Reset",
+        "signIn": "Sign In"
+      }
+    },
+    "resetPasswordDone": {
+      "phrase": {
+        "almostDone": ["We’re", "almost done…"],
+        "gotRequest": "We've got your forgot password request. Please check your email box to proceed."
+      },
+      "button": {
+        "openEmailApp": "Open email app"
+      }
+    },
+    "setupProfile": {
+      "phrase": {
+        "greatSlogan": "That’s our great slogan…",
+        "description": "It was a humorously perilous business for both of us. For, before we proceed further."
+      },
+      "form": {
+        "label": {
+          "firstName": "First name",
+          "lastName": "Last name"
+        },
+        "error": {
+          "firstNameRequired": "First name is required",
+          "lastNameRequired": "Last name is required"
+        }
+      },
+      "button": {
+        "next": "Next"
+      }
+    },
+    "home": {
+      "title": "Home"
+    },
+    "chat": {
+      "title": "Chat"
+    },
+    "editProfile": {
+      "title": "Profile",
+      "form": {
+        "label": {
+          "firstName": "First name",
+          "lastName": "Last name"
+        },
+        "error": {
+          "firstNameRequired": "First name is required",
+          "lastNameRequired": "Last name is required"
+        }
+      },
+      "button": {
+        "save": "Save"
+      },
+      "toastMessage": {
+        "profileChanged": {
+          "title": "Success",
+          "message": "Profile has been updated"
+        }
+      }
+    }
+  },
+  "block": {
+    "storybook": {
+      "phrase": {
+        "useCase": "Use Case"
+      }
+    },
+    "photoPicker": {
+      "phrase": {
+        "changePhoto": "Change photo",
+        "uploadPhoto": "Upload new photo"
+      },
+      "button": {
+        "changePhoto": "Change photo",
+        "uploadPhoto": "Upload new photo"
+      },
+      "action": {
+        "upload": "Upload from library",
+        "take": "Take a photo",
+        "delete": "Delete"
+      }
+    }
+  },
+  "header": {
+    "main": {
+      "button": {
+        "back": "Back"
+      }
+    }
+  },
+  "footer": {
+    "auth": {
+      "button": {
+        "privacyPolicy": "Privacy policy",
+        "termsOfUse": "Terms of use"
+      }
+    }
+  },
+  "coordinator": {
+    "logout": {
+      "phrase": {
+        "title": "Logout",
+        "message": "Are you sure you want to logout?"
+      },
+      "button": {
+        "cancel": "Cancel",
+        "ok": "Logout"
+      }
+    }
+  }
+}

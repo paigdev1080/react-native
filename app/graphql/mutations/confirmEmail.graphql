@@ -1,0 +1,7 @@
+#import "graphql/fragments/authToken.graphql"
+
+mutation ConfirmEmail($token: String!, $password: String!, $withRefresh: Boolean) {
+  confirmEmail(token: $token, password: $password, withRefresh: $withRefresh) {
+    ...AuthTokenFields
+  }
+}

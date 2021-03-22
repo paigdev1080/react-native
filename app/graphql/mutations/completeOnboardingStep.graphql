@@ -1,0 +1,7 @@
+#import "graphql/fragments/userProfile.graphql"
+
+mutation CompleteOnboardingStep($step: OnboardingStep!) {
+  completeOnboardingStep(step: $step) {
+    ...UserProfileFields
+  }
+}

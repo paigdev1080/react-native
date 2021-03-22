@@ -1,0 +1,35 @@
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
+import styled from 'styled-components/native'
+import { margin, MarginProps } from 'styled-system'
+
+import { userAvatarDarkIcon, userAvatarIcon } from 'assets/images'
+
+import { getColor } from 'services/theme'
+
+import { Icon, Image } from 'components/ui'
+
+export type ContainerProps = MarginProps
+
+export const Container = styled(TouchableWithoutFeedback)<MarginProps>`
+  align-items: center;
+  justify-content: center;
+
+  ${margin}
+`
+
+type FallbackIconProps = MarginProps & {
+  darkMode?: boolean
+}
+
+export const FallbackIcon = styled(Icon).attrs((props: FallbackIconProps) => ({
+  glyph: props.darkMode ? userAvatarDarkIcon : userAvatarIcon,
+  size: 188,
+}))<FallbackIconProps>``
+
+export const Photo = styled(Image).attrs({
+  resizeMode: 'cover',
+  size: 188,
+})`
+  border-radius: 94px;
+  background-color: ${getColor('backgroundPlate')};
+`

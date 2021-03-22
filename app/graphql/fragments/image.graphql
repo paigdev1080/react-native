@@ -1,0 +1,23 @@
+fragment ImageFields on Image {
+  url
+
+  xsmall {
+    url
+  }
+
+  small {
+    url
+  }
+
+  medium {
+    url
+  }
+
+  large {
+    url
+  }
+
+  xlarge {
+    url
+  }
+}
