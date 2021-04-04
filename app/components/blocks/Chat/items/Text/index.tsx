@@ -3,7 +3,7 @@ import { DateTime } from 'luxon'
 
 import Utils from 'utils'
 
-import { UserImage } from 'components/blocks'
+import UserImage from 'components/blocks/UserImage'
 import { Text } from 'components/ui'
 
 import { Container, Content, Message, USER_IMAGE_SIZE } from './styles'

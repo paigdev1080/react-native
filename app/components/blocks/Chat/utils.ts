@@ -7,8 +7,8 @@ import last from 'lodash/last'
 faker.seed(104)
 let date = DateTime.local().minus({ days: 16 })
 
-const USER_ID = faker.random.uuid()
-const OTHER_USER_ID = faker.random.uuid()
+const USER_ID = faker.datatype.uuid()
+const OTHER_USER_ID = faker.datatype.uuid()
 const PROFILES = {
   [USER_ID]: {
     firstName: faker.name.firstName(),
@@ -22,11 +22,11 @@ const PROFILES = {
 }
 
 function testMessage(wordsCount?: number) {
-  date = date.plus({ minutes: faker.random.number(10) * (faker.random.boolean() ? 1000 : 1) })
-  const userId = faker.random.boolean() ? USER_ID : OTHER_USER_ID
+  date = date.plus({ minutes: faker.datatype.number(10) * (faker.datatype.boolean() ? 1000 : 1) })
+  const userId = faker.datatype.boolean() ? USER_ID : OTHER_USER_ID
 
   return {
-    id: faker.random.uuid(),
+    id: faker.datatype.uuid(),
     userId,
     message: faker.lorem.sentence(wordsCount),
     insertedAt: date,
@@ -77,7 +77,7 @@ function processMessages(messages: any[]) {
 
     const lastSection = last(result)
     if (lastSection) {
-      console.log('messages diff', messageDate.diff(lastDate).as('seconds'))
+      // console.log('messages diff', messageDate.diff(lastDate).as('seconds'))
       lastSection.data.push({
         ...message,
         showDate: messageDate.diff(lastDate).as('seconds') > 600,
