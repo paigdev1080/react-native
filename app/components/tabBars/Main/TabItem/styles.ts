@@ -1,8 +1,7 @@
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
-import { styleFn } from 'styled-system'
+import { margin, styleFn } from 'styled-system'
 
-import { getColor, getSpace } from 'services/theme'
+import { getColor, mapToTheme, ThemeProps } from 'services/theme'
 
 import { Icon as IconUI, Text } from 'components/ui'
 
@@ -11,15 +10,21 @@ type ContainerProps = {
   onLongPress: () => void
 }
 
-export const Container = styled(TouchableWithoutFeedback).attrs({
-  containerStyle: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-})<ContainerProps>`
+export const Container = styled.Pressable<ContainerProps>`
+  flex: 1;
   align-items: center;
-  margin-horizontal: ${getSpace(3)}px;
-  margin-bottom: ${getSpace(2)}px;
+
+  ${margin}
+`
+
+export const IconWrapper = styled.View<ThemeProps>`
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: ${mapToTheme('components.tabBar.iconWrapper.backgroundColor')};
+  border-radius: 20px;
 `
 
 type IconProps = {
@@ -27,9 +32,7 @@ type IconProps = {
 }
 
 export const Icon = styled(IconUI).attrs((props: IconProps) => ({
-  tintColor: props.focused
-    ? getColor('genericPrimaryActive')(props)
-    : getColor('genericPrimary')(props),
+  tintColor: getColor(props.focused ? 'genericPrimaryActive' : 'genericPrimary')(props),
 }))<IconProps>``
 
 const labelFocusedCss: styleFn = ({ focused }) =>
@@ -49,4 +52,21 @@ export const Label = styled(Text).attrs({
   color: ${getColor('genericPrimary')};
 
   ${labelFocusedCss}
+`
+
+const focusMarkerVisibleCss: styleFn = ({ visible }) =>
+  visible &&
+  css`
+    background-color: ${getColor('background')};
+  `
+
+export const FocusMarker = styled.View<{ visible?: boolean }>`
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 31px;
+  top: -11px;
+  background-color: transparent;
+
+  ${focusMarkerVisibleCss}
 `

@@ -1,5 +1,5 @@
-import { ApolloProvider } from '@apollo/client'
 import React, { useEffect, useState } from 'react'
+import { ApolloProvider } from '@apollo/client'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
 import { StoreContext } from 'storeon/react'

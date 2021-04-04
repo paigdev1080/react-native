@@ -1,12 +1,11 @@
+import React, { useMemo, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import React, { useMemo, useState } from 'react'
 import { Field, Form, FormRenderProps } from 'react-final-form'
 import validate from 'validate.js'
 
 import confirmEmailMutation from 'graphql/mutations/confirmEmail.graphql'
 
-import { Routes } from 'constants/navigation'
 import {
   PASSWORD_MIN_CHARACTER_COUNT,
   PASSWORD_MIN_LENGTH,
@@ -26,7 +25,7 @@ import { useExtraScrollHeight } from 'hooks'
 import { EyeButton } from 'components/blocks'
 import { Button, Column, KeyboardAwareScrollView, Text, TextInput } from 'components/ui'
 
-type Props = StackScreenProps<AuthStackParamList, Routes.SetupPassword>
+type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 enum FormFields {
   Password = 'password',

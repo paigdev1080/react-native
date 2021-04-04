@@ -1,12 +1,10 @@
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import React, { useCallback, useMemo, useState } from 'react'
 import { Field, Form } from 'react-final-form'
 import validate from 'validate.js'
 
 import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
-
-import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
@@ -21,7 +19,7 @@ import { useExtraScrollHeight } from 'hooks'
 import { PhotoPicker } from 'components/blocks'
 import { Button, Column, KeyboardAwareScrollView, TextInput } from 'components/ui'
 
-type Props = StackScreenProps<EditProfileStackParamList, Routes.EditProfile>
+type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 enum FormFields {
   FirstName = 'firstName',

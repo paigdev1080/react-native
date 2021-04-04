@@ -1,4 +1,3 @@
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet'
 import React, {
   forwardRef,
   useCallback,
@@ -8,6 +7,7 @@ import React, {
   useState,
 } from 'react'
 import { Keyboard } from 'react-native'
+import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import delay from 'lodash/delay'
@@ -54,7 +54,7 @@ const ActionSheet = forwardRef<Ref, Props>(({ title, options }, ref) => {
   }, [hide])
 
   const handleOptionPress = useCallback(
-    (option: Option) => {
+    (option: Option) => () => {
       hide()
 
       if (option.onPress) {
@@ -85,7 +85,7 @@ const ActionSheet = forwardRef<Ref, Props>(({ title, options }, ref) => {
 
   const renderOption = useCallback(
     (optionItem, index) => (
-      <OptionItem key={index} option={optionItem} onPress={handleOptionPress} />
+      <OptionItem key={index} option={optionItem} onPress={handleOptionPress(optionItem)} />
     ),
     [handleOptionPress],
   )

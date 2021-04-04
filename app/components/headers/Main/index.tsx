@@ -1,6 +1,6 @@
+import React, { useCallback, useMemo } from 'react'
 import { DrawerActions, StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import React, { useCallback, useMemo } from 'react'
 import { useDebouncedCallback } from 'use-debounce'
 
 import { useApp } from 'services/app'
@@ -11,9 +11,11 @@ import { Column, Row, StatusBar, Text } from 'components/ui'
 
 import { ActionButton, ChevronIcon, Edge, Title } from './styles'
 
-type Props = StackHeaderProps
+type Props = StackHeaderProps & {
+  height?: number
+}
 
-function MainHeader({ navigation, scene, previous }: Props) {
+function MainHeader({ height, navigation, scene, previous }: Props) {
   const { darkMode } = useApp()
   const s = useScopedI18n('header.main')
   const { options } = scene.descriptor
@@ -71,7 +73,7 @@ function MainHeader({ navigation, scene, previous }: Props) {
       <StatusBar barStyle={darkMode ? 'light-content' : 'dark-content'} />
 
       <SafeAreaView top>
-        <Row height={50} px={6} alignCenter borderBottom>
+        <Row height={height} px={5} alignCenter>
           {leftEdgeEl}
           {titleEl}
           {rightEdgeEl}
@@ -79,6 +81,10 @@ function MainHeader({ navigation, scene, previous }: Props) {
       </SafeAreaView>
     </Column>
   )
+}
+
+MainHeader.defaultProps = {
+  height: 50,
 }
 
 export default MainHeader

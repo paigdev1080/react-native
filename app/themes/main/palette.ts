@@ -17,6 +17,21 @@ const palette = {
   shamrock: '#2cbe8c',
   sunglow: '#ffc936',
   redOrange: '#ff3636',
+
+  black100: '#171717',
+
+  gray100: '#e8e8e8',
+  gray90: '#e5e5e5',
+
+  deepBlue100: '#073657',
+  deepBlue80: '#0A4B77',
+
+  dodgerBlue: '#0073f7',
+  lima: '#48e82e',
+  pattensBlue: '#d6e9ff',
+  slateGray: '#747d8c',
+  whisper: '#eeeeee',
+  whiteSmoke: '#f3f3f3',
 }
 
 export type Palette = Record<keyof typeof palette, string>

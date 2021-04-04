@@ -2,17 +2,19 @@ import { forPlatform } from 'services/picking'
 
 const group = forPlatform({
   ios: {
-    primary: 'SFProDisplay',
+    primary: 'Inter',
+    secondary: 'SFProDisplay',
   },
   android: {
-    primary: 'SF-Pro-Display',
+    primary: 'Inter',
+    secondary: 'SF-Pro-Display',
   },
 })
 
 const style = {
   primary: {
     bold: 'Bold',
-    light: 'Light',
+    semiBold: 'SemiBold',
     regular: 'Regular',
   },
   secondary: {

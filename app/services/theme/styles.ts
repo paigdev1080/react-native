@@ -7,16 +7,18 @@ import join from 'lodash/join'
 import { getLineHeight } from './helpers'
 
 interface FontFamilyOptions {
+  secondary?: boolean
   bold?: boolean
   light?: boolean
-  secondary?: boolean
+  semiBold?: boolean
 }
 
-export const fontFamily: styleFn = ({ bold, light, secondary }: FontFamilyOptions = {}) => ({
-  theme,
-}: {
-  theme: DefaultTheme
-}) => {
+export const fontFamily: styleFn = ({
+  secondary,
+  bold,
+  light,
+  semiBold,
+}: FontFamilyOptions = {}) => ({ theme }: { theme: DefaultTheme }) => {
   let group: string
   let groupStyle: Record<string, string>
   let style: string | null
@@ -34,6 +36,8 @@ export const fontFamily: styleFn = ({ bold, light, secondary }: FontFamilyOption
 
   if (groupStyle?.bold && bold) {
     style = groupStyle.bold
+  } else if (groupStyle?.semiBold && semiBold) {
+    style = groupStyle.semiBold
   } else if (groupStyle?.light && light) {
     style = groupStyle.light
   } else if (groupStyle?.regular) {

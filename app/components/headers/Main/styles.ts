@@ -2,7 +2,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { styleFn } from 'styled-system'
 
-import { chevronLeftIcon } from 'assets/images'
+import { backArrowIcon } from 'assets/images'
 
 import { Icon, Text } from 'components/ui'
 
@@ -17,7 +17,7 @@ const titleHasEdgeCss = ({ hasEdge }) => css`
 `
 
 export const Title = styled(Text).attrs({
-  bold: true,
+  semiBold: true,
   numberOfLines: 1,
 })`
   flex-grow: 1;
@@ -56,13 +56,13 @@ export const Edge = styled.View<EdgeProps>`
   ${edgeRightCss}
 `
 
-export const ActionButton = styled(TouchableOpacity)`
+export const ActionButton = styled(TouchableOpacity)<{ onPress: () => void }>`
   flex-direction: row;
   align-items: center;
 `
 
 export const ChevronIcon = styled(Icon).attrs({
-  glyph: chevronLeftIcon,
+  glyph: backArrowIcon,
   tintColor: 'genericPrimaryActive',
 })`
   width: 8px;

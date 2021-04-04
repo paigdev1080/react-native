@@ -4,6 +4,7 @@ import Error from './error'
 import Files from './files'
 import Form from './form'
 import Presentational from './presentational'
+import Promise from './promise'
 import String from './string'
 import User from './user'
 
@@ -14,6 +15,7 @@ const Utils = {
   Files,
   Form,
   Presentational,
+  Promise,
   String,
   User,
 }

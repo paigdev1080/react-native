@@ -1,6 +1,6 @@
 import styled, { DefaultTheme } from 'styled-components/native'
 
-import { FontFamilyProps, mapToTheme, styles } from 'services/theme'
+import { FontFamilyProps, mapToTheme, styles, ThemeProps } from 'services/theme'
 
 export const getContainerAnimatedValues = (theme: DefaultTheme) => ({
   translateY: mapToTheme('components.textInput.labelContainer.translateY')({ theme }),
@@ -13,33 +13,36 @@ export const getContainerAnimatedValues = (theme: DefaultTheme) => ({
   }),
 })
 
-type ContainerProps = {
+type ContainerProps = ThemeProps & {
   active: boolean
   as: any
 }
 
 export const Container = styled.View<ContainerProps>`
   position: absolute;
-  top: 0;
+  top: ${mapToTheme('components.textInput.labelContainer.top')};
   left: -100%;
   width: 200%;
   padding-left: 50%;
   flex-direction: row;
 `
 
-type TextProps = FontFamilyProps & {
-  active: boolean
-}
+type TextProps = ThemeProps &
+  FontFamilyProps & {
+    active: boolean
+  }
 
 export const Text = styled.Text.attrs({
   numberOfLines: 1,
 })<TextProps>`
-  flex: 1;
   text-align: left;
   text-align-vertical: top;
   include-font-padding: false;
+  background-color: ${mapToTheme('components.textInput.label.backgroundColor')};
   color: ${mapToTheme('components.textInput.label.color')};
   font-size: ${mapToTheme('components.textInput.label.fontSize')};
+
+  padding: 0 2px;
 
   ${styles.fontFamily}
 `

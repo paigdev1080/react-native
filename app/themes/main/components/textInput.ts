@@ -10,7 +10,7 @@ export default {
     },
     border: {
       radius: {
-        default: '8px',
+        default: '4px',
       },
       width: {
         default: '1px',
@@ -22,7 +22,7 @@ export default {
   },
   stack: {
     marginTop: {
-      default: '6px',
+      default: '0px',
     },
     marginHorizontal: {
       default: '16px',
@@ -30,7 +30,7 @@ export default {
   },
   input: {
     selectionColor: {
-      default: palette.flamingo100,
+      default: palette.dodgerBlue,
     },
     height: {
       default: '30px',
@@ -43,6 +43,9 @@ export default {
     },
   },
   labelContainer: {
+    top: {
+      default: `5px`,
+    },
     scale: {
       default: 1,
     },
@@ -57,6 +60,9 @@ export default {
     fontSize: {
       default: '16px',
     },
+    backgroundColor: {
+      default: palette.white,
+    },
   },
   active: {
     labelContainer: {
@@ -64,7 +70,7 @@ export default {
         default: 0.8,
       },
       translateY: {
-        default: -3,
+        default: -15,
       },
     },
     label: {
@@ -77,7 +83,7 @@ export default {
     inner: {
       border: {
         color: {
-          default: palette.flamingo75,
+          default: palette.dodgerBlue,
         },
       },
     },

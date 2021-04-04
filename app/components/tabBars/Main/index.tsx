@@ -1,3 +1,4 @@
+import React, { useCallback } from 'react'
 import {
   BottomTabDescriptorMap,
   BottomTabNavigationEventMap,
@@ -8,7 +9,6 @@ import {
   ParamListBase,
   TabNavigationState,
 } from '@react-navigation/native'
-import React from 'react'
 
 import map from 'lodash/map'
 
@@ -25,27 +25,33 @@ type Props = {
 }
 
 function MainTabBar({ state, descriptors, navigation }: Props) {
-  const handleTabPress = (route) => {
-    const event = navigation.emit({
-      type: 'tabPress',
-      target: route.key,
-      canPreventDefault: true,
-    })
-
-    if (!event.defaultPrevented) {
-      navigation.dispatch({
-        ...CommonActions.navigate(route.name),
-        target: state.key,
+  const handleTabPress = useCallback(
+    (route) => () => {
+      const event = navigation.emit({
+        type: 'tabPress',
+        target: route.key,
+        canPreventDefault: true,
       })
-    }
-  }
 
-  const handleTabLongPress = (route) => {
-    navigation.emit({
-      type: 'tabLongPress',
-      target: route.key,
-    })
-  }
+      if (!event.defaultPrevented) {
+        navigation.dispatch({
+          ...CommonActions.navigate(route.name),
+          target: state.key,
+        })
+      }
+    },
+    [navigation, state],
+  )
+
+  const handleTabLongPress = useCallback(
+    (route) => () => {
+      navigation.emit({
+        type: 'tabLongPress',
+        target: route.key,
+      })
+    },
+    [navigation],
+  )
 
   const tabListEl = map(state.routes, (routeItem, index) => {
     const { options } = descriptors[routeItem.key]
@@ -57,9 +63,9 @@ function MainTabBar({ state, descriptors, navigation }: Props) {
         iconProps={options.tabBarIconProps}
         key={routeItem.key}
         label={options.tabBarLabel}
-        route={routeItem}
-        onLongPress={handleTabLongPress}
-        onPress={handleTabPress}
+        mx={3}
+        onLongPress={handleTabLongPress(routeItem)}
+        onPress={handleTabPress(routeItem)}
       />
     )
   })
@@ -67,9 +73,7 @@ function MainTabBar({ state, descriptors, navigation }: Props) {
   return (
     <Column backgroundColor="background">
       <SafeAreaView bottom>
-        <Row height="66px" borderTop>
-          {tabListEl}
-        </Row>
+        <Row height="77px">{tabListEl}</Row>
       </SafeAreaView>
     </Column>
   )
