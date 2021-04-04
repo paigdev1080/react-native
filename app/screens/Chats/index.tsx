@@ -16,7 +16,7 @@ function ChatsScreen({ onSelect }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      headerRightAccessory: () => (
+      headerRightAccessory: (
         <HeaderButton>
           <Icon glyph={searchIcon} size={17} />
         </HeaderButton>

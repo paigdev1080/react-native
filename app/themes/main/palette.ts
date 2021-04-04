@@ -30,6 +30,7 @@ const palette = {
   dolphin: '#685f7f',
   lima: '#48e82e',
   pattensBlue: '#d6e9ff',
+  silver: '#c4c4c4',
   silverChalice: '#b2b2b2',
   slateGray: '#747d8c',
   whisper: '#eeeeee',
