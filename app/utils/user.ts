@@ -10,7 +10,7 @@ const formatFullName = (user?: User, fallback = 'Incognito') => {
     return StringUtils.sanitize(`${firstName} ${lastName}`)
   }
 
-  return user?.primaryEmailCredential.email || fallback
+  return user?.primaryEmailCredential?.email || fallback
 }
 
 export default {

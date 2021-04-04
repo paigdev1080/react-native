@@ -1,27 +1,56 @@
+import React, { useMemo } from 'react'
 import { pick } from '@styled-system/props'
-import React from 'react'
+import { SpaceProps } from 'styled-system'
 
 import { useApp } from 'services/app'
 
-import { Container, FallbackIcon, Image } from './styles'
+import Utils from 'utils'
 
-type Props = {
+import { Text } from 'components/ui'
+
+import { Container, FallbackIcon, FallbackLabelWrapper, Image } from './styles'
+
+type Props = SpaceProps & {
   image?: string
+  label?: string
+  labelColorString?: string
   size?: number
 }
 
-function UserImage({ image, size, ...restProps }: Props) {
+function UserImage({ image, label, labelColorString, size, ...restProps }: Props) {
   const { darkMode } = useApp()
+
+  const content = useMemo(() => {
+    if (image) {
+      return <Image image={image} />
+    }
+
+    if (label) {
+      return (
+        <FallbackLabelWrapper
+          backgroundColor={Utils.String.stringToColor(labelColorString || label)}
+        >
+          <Text color="textContrast" fontSize={2} bold>
+            {Utils.String.makeAcronym(label)}
+          </Text>
+        </FallbackLabelWrapper>
+      )
+    }
+
+    return <FallbackIcon darkMode={darkMode} />
+  }, [darkMode, image, label, labelColorString])
 
   return (
     <Container {...pick(restProps)} noImage={!image} size={size}>
-      {image ? <Image image={image} /> : <FallbackIcon darkMode={darkMode} />}
+      {content}
     </Container>
   )
 }
 
 UserImage.defaultProps = {
   image: undefined,
+  label: undefined,
+  labelColorString: undefined,
   size: undefined,
 }
 

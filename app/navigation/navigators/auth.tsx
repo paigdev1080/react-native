@@ -1,10 +1,10 @@
+import React, { useCallback } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator, StackNavigationProp } from '@react-navigation/stack'
-import React, { useCallback } from 'react'
 
 import { Routes } from 'constants/navigation'
 
-import { getColor, useTheme } from 'services/theme'
+import { set } from 'services/store/session'
 
 import {
   ResetPasswordDoneScreen,
@@ -17,15 +17,13 @@ import {
   WelcomeScreen,
 } from 'screens'
 
-import { AuthFooter } from 'components/footers'
-import { BrandedHeader } from 'components/headers'
+import { GenericHeader } from 'components/headers'
 import { Column } from 'components/ui'
 
-const Stack = createStackNavigator<AuthStackParamList>()
+const Stack = createStackNavigator()
 
 function AuthNavigator() {
-  const theme = useTheme()
-  const navigation = useNavigation<StackNavigationProp<AuthStackParamList>>()
+  const navigation = useNavigation<StackNavigationProp<any>>()
 
   const handleWelcomeScreenSignUp = useCallback(() => {
     navigation.navigate(Routes.SignUp)
@@ -35,33 +33,34 @@ function AuthNavigator() {
     navigation.navigate(Routes.SignIn)
   }, [navigation])
 
-  const handleSignUpScreenSignIn = useCallback(
-    (email) => {
-      navigation.replace(Routes.SignIn, { email })
-    },
-    [navigation],
-  )
+  // const handleSignUpScreenSignIn = useCallback(
+  //   (email) => {
+  //     navigation.replace(Routes.SignIn, { email })
+  //   },
+  //   [navigation],
+  // )
 
-  const handleSignUpScreenFinish = useCallback(
-    (ok: boolean) => {
-      if (ok) navigation.navigate(Routes.SignUpDone)
-    },
-    [navigation],
-  )
+  const handleSignUpScreenFinish = useCallback((result) => {
+    set(result)
+  }, [])
 
-  const handleSignInScreenSignUp = useCallback(
-    (email) => {
-      navigation.replace(Routes.SignUp, { email })
-    },
-    [navigation],
-  )
+  const handleSignInScreenFinish = useCallback((result) => {
+    set(result)
+  }, [])
 
-  const handleSignInScreenResetPassword = useCallback(
-    (email) => {
-      navigation.navigate(Routes.ResetPassword, { email })
-    },
-    [navigation],
-  )
+  // const handleSignInScreenSignUp = useCallback(
+  //   (email) => {
+  //     navigation.replace(Routes.SignUp, { email })
+  //   },
+  //   [navigation],
+  // )
+  //
+  // const handleSignInScreenResetPassword = useCallback(
+  //   (email) => {
+  //     navigation.navigate(Routes.ResetPassword, { email })
+  //   },
+  //   [navigation],
+  // )
 
   const handleResetPasswordScreenFinish = useCallback(
     (ok: boolean) => {
@@ -86,10 +85,7 @@ function AuthNavigator() {
       <Stack.Navigator
         headerMode="screen"
         screenOptions={{
-          cardStyle: {
-            backgroundColor: getColor('background')({ theme }),
-          },
-          header: () => <BrandedHeader />,
+          header: (props) => <GenericHeader {...props} />,
         }}
       >
         <Stack.Screen name={Routes.Welcome} options={{ headerShown: false }}>
@@ -102,26 +98,40 @@ function AuthNavigator() {
           )}
         </Stack.Screen>
 
-        <Stack.Screen name={Routes.SignUp}>
-          {(props) => (
-            <SignUpScreen
-              {...props}
-              onFinish={handleSignUpScreenFinish}
-              onSignIn={handleSignUpScreenSignIn}
-            />
-          )}
+        <Stack.Screen
+          name={Routes.SignUp}
+          options={{
+            header: (props) => (
+              <GenericHeader
+                {...props}
+                colorless
+                onBack={() => {
+                  navigation.navigate(Routes.Welcome)
+                }}
+              />
+            ),
+          }}
+        >
+          {(props) => <SignUpScreen {...props} onFinish={handleSignUpScreenFinish} />}
         </Stack.Screen>
 
         <Stack.Screen name={Routes.SignUpDone}>{() => <SignUpDoneScreen />}</Stack.Screen>
 
-        <Stack.Screen name={Routes.SignIn}>
-          {(props) => (
-            <SignInScreen
-              {...props}
-              onResetPassword={handleSignInScreenResetPassword}
-              onSignUp={handleSignInScreenSignUp}
-            />
-          )}
+        <Stack.Screen
+          name={Routes.SignIn}
+          options={{
+            header: (props) => (
+              <GenericHeader
+                {...props}
+                colorless
+                onBack={() => {
+                  navigation.navigate(Routes.Welcome)
+                }}
+              />
+            ),
+          }}
+        >
+          {(props) => <SignInScreen {...props} onFinish={handleSignInScreenFinish} />}
         </Stack.Screen>
 
         <Stack.Screen name={Routes.SetupPassword}>
@@ -148,8 +158,6 @@ function AuthNavigator() {
           )}
         </Stack.Screen>
       </Stack.Navigator>
-
-      <AuthFooter />
     </Column>
   )
 }

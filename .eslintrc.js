@@ -58,6 +58,7 @@ module.exports = {
     '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/no-extra-semi': 'off',
     '@typescript-eslint/no-shadow': 'error',
+    '@typescript-eslint/no-unused-vars': 'warn',
     //-- React
     'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }],
     'react/jsx-props-no-spreading': 'off',
@@ -69,6 +70,7 @@ module.exports = {
       },
     ],
     'react/prop-types': ['off', {}],
+    'react-hooks/exhaustive-deps': 'warn',
     //-- JSX A11y
     'jsx-a11y/anchor-is-valid': 'off',
     //-- Import
@@ -95,8 +97,8 @@ module.exports = {
         groups: [
           // Side effect imports
           ['^\\u0000'],
-          // Packages
-          ['^@?[a-zA-Z0-9]'],
+          // React and Packages
+          ['^react$', '^react-native$', '^@?[a-zA-Z0-9]'],
           // "lodash" related packages
           ['^lodash'],
           // Internal packages

@@ -1,0 +1,34 @@
+import React from 'react'
+import { createStackNavigator } from '@react-navigation/stack'
+
+import { Routes } from 'constants/navigation'
+
+import t from 'services/i18n'
+
+import { SettingsScreen } from 'screens'
+
+import { MainHeader } from 'components/headers'
+
+const Stack = createStackNavigator()
+
+function SettingsNavigator() {
+  return (
+    <Stack.Navigator
+      headerMode="screen"
+      screenOptions={{
+        header: (props) => <MainHeader {...props} />,
+      }}
+    >
+      <Stack.Screen
+        name={Routes.Settings}
+        options={{
+          title: t('screen.settings.title'),
+        }}
+      >
+        {(props) => <SettingsScreen {...props} />}
+      </Stack.Screen>
+    </Stack.Navigator>
+  )
+}
+
+export default SettingsNavigator

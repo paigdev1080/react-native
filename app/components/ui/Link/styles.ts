@@ -50,11 +50,12 @@ const titleCenterCss: styleFn = ({ center }) =>
 const titleFontCss: styleFn = ({ bold, light, semiBold }) =>
   styles.fontFamily({ bold, light, semiBold })
 
-type TitleProps = FontFamilyProps & {
-  center?: boolean
-  disabled: boolean
-  pressed: boolean
-}
+type TitleProps = ThemeProps &
+  FontFamilyProps & {
+    center?: boolean
+    disabled: boolean
+    pressed: boolean
+  }
 
 export const Title = styled.Text<TitleProps>`
   color: ${mapToTheme('components.link.title.color')};

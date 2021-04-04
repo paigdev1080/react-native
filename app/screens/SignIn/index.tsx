@@ -1,20 +1,14 @@
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import { createForm } from 'final-form'
-import React, { useMemo, useState } from 'react'
 import { Field, Form, FormRenderProps } from 'react-final-form'
-import useConstant from 'use-constant'
 import validate from 'validate.js'
 
-import { companyAppleIcon, companyGoogleIcon, companyLinkedInIcon } from 'assets/images'
+import upperCase from 'lodash/upperCase'
 
-import signInByEmailMutation from 'graphql/mutations/signInByEmail.graphql'
-
-import { Routes } from 'constants/navigation'
-import { PASSWORD_PATTERN } from 'constants/values'
+import signInMutation from 'graphql/mutations/signIn.graphql'
 
 import t, { useScopedI18n } from 'services/i18n'
-import { set } from 'services/store/session'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
@@ -26,161 +20,132 @@ import {
   Button,
   Column,
   FieldBottom,
-  HorizontalSeparator,
-  Icon,
   KeyboardAwareScrollView,
-  Link,
-  Row,
-  SocialButton,
   Text,
   TextInput,
 } from 'components/ui'
 
-type Props = StackScreenProps<AuthStackParamList, Routes.SignIn> & {
-  onResetPassword: (email: string) => void
-  onSignUp: (email: string) => void
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onFinish?: (tokens?: { accessToken: string; refreshToken: string }) => void
 }
 
 enum FormFields {
-  Email = 'email',
-  Password = 'password',
+  Login = 'login',
+  PIN = 'PIN',
 }
 
 interface FormValues {
-  [FormFields.Email]: string
-  [FormFields.Password]: string
+  [FormFields.Login]: string
+  [FormFields.PIN]: string
 }
 
-function SignInScreen({ route, onResetPassword, onSignUp }: Props) {
+// TODO: temp screen
+function SignInScreen({ onFinish }: Props) {
   const { extraScrollHeight, onLayout } = useExtraScrollHeight()
   const [securePassword, setSecurePassword] = useState(true)
-  const [signInByEmail] = useMutation(signInByEmailMutation)
+  const [signIn] = useMutation(signInMutation)
   const s = useScopedI18n('screen.signIn')
-
-  const initialValues = useMemo(
-    () => ({
-      [FormFields.Email]: route.params?.email || '',
-      [FormFields.Password]: '',
-    }),
-    [route],
-  )
 
   const constraints = useMemo(
     () => ({
-      [FormFields.Email]: {
+      [FormFields.Login]: {
         presence: {
           allowEmpty: false,
-          message: `^${s('form.error.emailRequired')}`,
-        },
-        email: {
-          email: true,
-          message: `^${s('form.error.emailInvalid')}`,
+          message: `^Login is required`,
         },
       },
-      [FormFields.Password]: {
+      [FormFields.PIN]: {
         presence: {
           allowEmpty: false,
-          message: `^${s('form.error.passwordRequired')}`,
-        },
-        format: {
-          pattern: PASSWORD_PATTERN,
-          message: `^${s('form.error.passwordInvalid')}`,
+          message: `^PIN is required`,
         },
       },
     }),
-    [s],
+    [],
   )
 
-  const onSubmit = async (values: FormValues) => {
-    try {
-      const response = await signInByEmail({
-        variables: {
-          email: values[FormFields.Email],
-          password: values[FormFields.Password],
-          withRefresh: true,
-        },
-      })
+  const handleFormSubmit = useCallback(
+    async (values: FormValues) => {
+      try {
+        const response = await signIn({
+          variables: {
+            login: values[FormFields.Login],
+            pin: values[FormFields.PIN],
+            withRefresh: true,
+          },
+        })
 
-      set({
-        accessToken: response.data.signInByEmail.accessToken,
-        refreshToken: response.data.signInByEmail.refreshToken,
-      })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }
-
-  const form = useConstant(() =>
-    createForm({
-      initialValues,
-      onSubmit,
-      validate: (values) => validate(values, constraints),
-    }),
+        onFinish?.(response?.data?.signIn)
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [signIn, onFinish],
   )
 
-  const handleEyePress = () => {
-    setSecurePassword((prevState) => !prevState)
-  }
+  const renderForm = useCallback(
+    ({ form, submitting, handleSubmit }: FormRenderProps<FormValues>) => {
+      const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
 
-  const handleSignUp = () => {
-    const email = form.getState().values[FormFields.Email]
-    onSignUp(email)
-  }
+      return (
+        <Column mt={7}>
+          <Field name={FormFields.Login}>
+            {({ input: { value, onChange } }) => (
+              <TextInput
+                autoCapitalize="none"
+                autoCorrect={false}
+                disabled={submitting}
+                error={errors[FormFields.Login]}
+                label={s('form.label.email')}
+                value={value}
+                errorHidden
+                onChange={onChange}
+              />
+            )}
+          </Field>
+          <FieldBottom error={errors[FormFields.Login]} mt={3} />
 
-  const handleResetPassword = () => {
-    const email = form.getState().values[FormFields.Email]
-    onResetPassword(email)
-  }
+          <Field name={FormFields.PIN}>
+            {({ input: { value, onChange } }) => (
+              <TextInput
+                autoCapitalize="none"
+                disabled={submitting}
+                error={errors[FormFields.PIN]}
+                keyboardType="decimal-pad"
+                label={s('form.label.password')}
+                mt={6}
+                returnKeyType="go"
+                rightAccessory={() => (
+                  <EyeButton
+                    active={!securePassword}
+                    onPress={() => {
+                      setSecurePassword((prevState) => !prevState)
+                    }}
+                  />
+                )}
+                secureTextEntry={securePassword}
+                value={value}
+                errorHidden
+                onChange={onChange}
+              />
+            )}
+          </Field>
+          <FieldBottom error={errors[FormFields.PIN]} mt={3} />
 
-  const renderForm = ({ submitting, handleSubmit }: FormRenderProps<FormValues>) => {
-    const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
-
-    return (
-      <Column>
-        <Field name={FormFields.Email}>
-          {({ input: { value, onChange } }) => (
-            <TextInput
-              autoCapitalize="none"
-              autoCorrect={false}
-              disabled={submitting}
-              error={errors[FormFields.Email]}
-              keyboardType="email-address"
-              label={s('form.label.email')}
-              value={value}
-              errorHidden
-              siblingBelow
-              onChange={onChange}
-            />
-          )}
-        </Field>
-
-        <Field name={FormFields.Password}>
-          {({ input: { value, onChange } }) => (
-            <TextInput
-              autoCapitalize="none"
-              disabled={submitting}
-              error={errors[FormFields.Password]}
-              label={s('form.label.password')}
-              returnKeyType="go"
-              rightAccessory={() => <EyeButton active={!securePassword} onPress={handleEyePress} />}
-              secureTextEntry={securePassword}
-              value={value}
-              errorHidden
-              siblingAbove
-              onChange={onChange}
-            />
-          )}
-        </Field>
-
-        <FieldBottom error={errors[FormFields.Email] || errors[FormFields.Password]} mt={3} />
-
-        <Button loading={submitting} mt={6} title={s('button.signIn')} onPress={handleSubmit} />
-      </Column>
-    )
-  }
+          <Button
+            loading={submitting}
+            mt={7}
+            title={upperCase(s('button.signIn'))}
+            onPress={handleSubmit}
+          />
+        </Column>
+      )
+    },
+    [s, securePassword],
+  )
 
   return (
     <KeyboardAwareScrollView
@@ -189,38 +154,24 @@ function SignInScreen({ route, onResetPassword, onSignUp }: Props) {
       py={6}
       onLayout={onLayout}
     >
-      <Row mb={6} alignCenter>
-        <Text>{s('phrase.dontHaveAccount')} </Text>
-        <Link title={s('button.signUp')} onPress={handleSignUp} />
-      </Row>
+      <Text color="textTitle" fontSize={6} bold>
+        Sign in
+      </Text>
+      <Text color="textSecondary" mt={3}>
+        Start discovering Sappchat!
+      </Text>
 
-      <Form form={form} render={renderForm} onSubmit={onSubmit} />
-
-      <Row mt={6} alignCenter justifyCenter>
-        <Text shrink>{s('phrase.forgotPassword')} </Text>
-        <Link title={s('button.resetPassword')} onPress={handleResetPassword} />
-      </Row>
-
-      <HorizontalSeparator my={7} title={s('phrase.or')} />
-
-      <SocialButton
-        icon={() => <Icon glyph={companyAppleIcon} height={26} width={21} />}
-        mb={5}
-        title={s('button.withApple')}
-      />
-
-      <SocialButton
-        icon={() => <Icon glyph={companyGoogleIcon} height={26} width={21} />}
-        mb={5}
-        title={s('button.withGoogle')}
-      />
-
-      <SocialButton
-        icon={() => <Icon glyph={companyLinkedInIcon} size={24} />}
-        title={s('button.withLinkedIn')}
+      <Form
+        render={renderForm}
+        validate={(values) => validate(values, constraints)}
+        onSubmit={handleFormSubmit}
       />
     </KeyboardAwareScrollView>
   )
+}
+
+SignInScreen.defaultProps = {
+  onFinish: undefined,
 }
 
 export default SignInScreen

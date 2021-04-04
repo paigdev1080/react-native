@@ -1,22 +1,22 @@
-import { createStackNavigator } from '@react-navigation/stack'
 import React, { useMemo } from 'react'
+import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
-import { useApp } from 'services/app'
+// import { useApp } from 'services/app'
 import { useSession } from 'services/store/session'
 import { getColor, useTheme } from 'services/theme'
 
 import AuthNavigator from './auth'
 import EditProfileNavigator from './editProfile'
 import MainNavigator from './main'
-import OnboardingNavigator from './onboarding'
+// import OnboardingNavigator from './onboarding'
 
 const Stack = createStackNavigator<RootStackParamList>()
 
 function RootNavigator() {
   const { authenticated } = useSession()
-  const { viewer } = useApp()
+  // const { viewer } = useApp()
   const theme = useTheme()
 
   const routes = useMemo(() => {
@@ -24,12 +24,12 @@ function RootNavigator() {
       return <Stack.Screen component={AuthNavigator} name={Routes.AuthNavigator} />
     }
 
-    if (viewer?.onboardingCompleted === false) {
-      return <Stack.Screen component={OnboardingNavigator} name={Routes.OnboardingNavigator} />
-    }
+    // if (viewer?.onboardingCompleted === false) {
+    //   return <Stack.Screen component={OnboardingNavigator} name={Routes.OnboardingNavigator} />
+    // }
 
     return <Stack.Screen component={MainNavigator} name={Routes.MainNavigator} />
-  }, [viewer, authenticated])
+  }, [authenticated])
 
   return (
     <Stack.Navigator

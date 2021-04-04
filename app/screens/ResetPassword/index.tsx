@@ -1,12 +1,10 @@
+import React, { useMemo } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import React, { useMemo } from 'react'
 import { Field, Form, FormRenderProps } from 'react-final-form'
 import validate from 'validate.js'
 
 import requestChangeEmailPasswordMutation from 'graphql/mutations/requestChangeEmailPassword.graphql'
-
-import { Routes } from 'constants/navigation'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { showError } from 'services/toast'
@@ -17,7 +15,7 @@ import { useExtraScrollHeight } from 'hooks'
 
 import { Button, Column, KeyboardAwareScrollView, Link, Row, Text, TextInput } from 'components/ui'
 
-type Props = StackScreenProps<AuthStackParamList, Routes.ResetPassword> & {
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish: (ok: boolean) => void
   onSignIn: () => void
 }
@@ -37,7 +35,7 @@ function ResetPasswordScreen({ route, onFinish, onSignIn }: Props) {
 
   const initialValues = useMemo(
     () => ({
-      [FormFields.Email]: route.params.email || '',
+      [FormFields.Email]: route?.params?.email || '',
     }),
     [route],
   )

@@ -121,11 +121,11 @@ const Element = styled.View<Props>`
   ${stretchCss}
 `
 
-const Column = styled(Element)`
+const Column = styled(Element)<Props>`
   flex-direction: column;
 `
 
-const Row = styled(Element)`
+const Row = styled(Element)<Props>`
   flex-direction: row;
 `
 

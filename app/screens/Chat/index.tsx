@@ -1,19 +1,25 @@
 import React from 'react'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import { SafeAreaView } from 'services/safeArea'
 
-import { LogoutCoordinator } from 'coordinators'
+import { Chat } from 'components/blocks'
+import { Column } from 'components/ui'
 
-import { Button, Column } from 'components/ui'
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {}
 
-function ChatScreen() {
+function ChatScreen(props: Props) {
   return (
-    <SafeAreaView top>
-      <Column alignCenter justifyCenter stretch>
-        <Button title="Chat Log out" onPress={LogoutCoordinator.start} />
-      </Column>
-    </SafeAreaView>
+    <Column stretch>
+      <SafeAreaView bottom>
+        <Chat />
+      </SafeAreaView>
+    </Column>
   )
+}
+
+ChatScreen.defaultProps = {
+  onSelect: undefined,
 }
 
 export default ChatScreen

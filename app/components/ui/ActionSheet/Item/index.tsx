@@ -10,16 +10,12 @@ import { Option } from '../types'
 
 type Props = {
   option: Option
-  onPress: (option: Option) => void
+  onPress: () => void
 }
 
 function OptionItem({ option, onPress }: Props) {
   const [pressed, setPressed] = useState(false)
   const color = itemColor({ pressed, style: option.style })
-
-  const handlePress = useCallback(() => {
-    onPress(option)
-  }, [option, onPress])
 
   const handlePressIn = useCallback(() => {
     setPressed(true)
@@ -31,7 +27,7 @@ function OptionItem({ option, onPress }: Props) {
 
   return (
     <TouchableWithoutFeedback
-      onPress={handlePress}
+      onPress={onPress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
     >
