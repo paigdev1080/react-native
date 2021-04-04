@@ -7,7 +7,7 @@ import t from 'services/i18n'
 
 import { SettingsScreen } from 'screens'
 
-import { MainHeader } from 'components/headers'
+import { TitledHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
@@ -16,7 +16,7 @@ function SettingsNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <MainHeader {...props} />,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
       <Stack.Screen

@@ -16,6 +16,7 @@ import eyeCrossedIcon from './icons/eyeCrossed.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import plusIcon from './icons/plus.png'
+import searchIcon from './icons/search.png'
 import sideMenuChangeEmailIcon from './icons/sideMenu/changeEmail.png'
 import sideMenuChangePasswordIcon from './icons/sideMenu/changePassword.png'
 import sideMenuEditProfileIcon from './icons/sideMenu/editProfile.png'
@@ -52,6 +53,7 @@ export {
   lightAppearanceIcon,
   photoLibraryIcon,
   plusIcon,
+  searchIcon,
   sideMenuChangeEmailIcon,
   sideMenuChangePasswordIcon,
   sideMenuEditProfileIcon,

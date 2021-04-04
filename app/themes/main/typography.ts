@@ -15,6 +15,7 @@ const style = {
   primary: {
     bold: 'Bold',
     semiBold: 'SemiBold',
+    medium: 'Medium',
     regular: 'Regular',
   },
   secondary: {

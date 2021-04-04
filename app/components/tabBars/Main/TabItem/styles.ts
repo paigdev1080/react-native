@@ -27,31 +27,20 @@ export const IconWrapper = styled.View<ThemeProps>`
   border-radius: 20px;
 `
 
-type IconProps = {
-  focused: boolean
+interface Focusable {
+  focused?: boolean
 }
 
-export const Icon = styled(IconUI).attrs((props: IconProps) => ({
-  tintColor: getColor(props.focused ? 'genericPrimaryActive' : 'genericPrimary')(props),
-}))<IconProps>``
-
-const labelFocusedCss: styleFn = ({ focused }) =>
-  focused &&
-  css`
-    color: ${getColor('genericPrimaryActive')};
-  `
-
-type LabelProps = {
-  focused: boolean
-}
+export const Icon = styled(IconUI).attrs((props: Focusable & ThemeProps) => ({
+  tintColor: mapToTheme('components.tabBar.icon.tintColor')(props),
+}))<Focusable>``
 
 export const Label = styled(Text).attrs({
+  medium: true,
   numberOfLines: 1,
   fontSize: 0,
-})<LabelProps>`
-  color: ${getColor('genericPrimary')};
-
-  ${labelFocusedCss}
+})<Focusable & ThemeProps>`
+  color: ${mapToTheme('components.tabBar.label.color')};
 `
 
 const focusMarkerVisibleCss: styleFn = ({ visible }) =>

@@ -7,4 +7,16 @@ export default {
       focused: palette.deepBlue100,
     },
   },
+  icon: {
+    tintColor: {
+      default: palette.silverChalice,
+      focused: palette.white,
+    },
+  },
+  label: {
+    color: {
+      default: palette.dolphin,
+      focused: palette.deepBlue100,
+    },
+  },
 }
