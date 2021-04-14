@@ -1,4 +1,5 @@
 import { ApolloProvider } from '@apollo/client'
+import { CoinType } from '@trustwallet/wallet-core'
 import React, { useEffect, useState } from 'react'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
@@ -10,6 +11,7 @@ import { getLocale, isLocaleSupported, setup } from 'services/i18n'
 import Shared from 'services/shared'
 import createStore from 'services/store'
 import { selectLocale } from 'services/store/i18n'
+import Wallet from 'services/wallet'
 
 import Navigation from 'navigation'
 
@@ -19,6 +21,11 @@ Shared.setApi(createApi())
 
 function App() {
   const [rehydrated, setRehydrated] = useState(false)
+
+  useEffect(() => {
+    const wallet = new Wallet('sapps')
+    wallet.requestAccounts([CoinType.tron])
+  })
 
   useEffect(() => {
     ;(async () => {
