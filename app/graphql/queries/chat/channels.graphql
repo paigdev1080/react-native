@@ -1,0 +1,7 @@
+#import "graphql/fragments/chatChannel.graphql"
+
+query ChatChannels {
+  channels(kind: GROUP) {
+    ...ChatChannelFields
+  }
+}

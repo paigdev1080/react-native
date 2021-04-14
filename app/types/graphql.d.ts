@@ -37,6 +37,7 @@ export type EmailCredential = {
 }
 
 export type User = {
+  id: string
   profile: UserProfile
   primaryEmailCredential: EmailCredential
   onboardingSteps: string[]

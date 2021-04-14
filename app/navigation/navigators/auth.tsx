@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react'
+import { Platform } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator, StackNavigationProp } from '@react-navigation/stack'
 
@@ -45,6 +46,7 @@ function AuthNavigator() {
   }, [])
 
   const handleSignInScreenFinish = useCallback((result) => {
+    console.log('auth', Platform.OS, result.accessToken)
     set(result)
   }, [])
 

@@ -1,0 +1,13 @@
+#import "graphql/fragments/chatMessage.graphql"
+
+mutation ChatCreateMessage(
+  $channelId: UUID4!
+  $content: String!
+) {
+  createMessage(
+    channelId: $channelId
+    content: $content
+  ) {
+    ...ChatMessageFields
+  }
+}

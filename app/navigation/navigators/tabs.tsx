@@ -21,7 +21,7 @@ function TabsNavigator() {
 
   return (
     <Tab.Navigator
-      initialRouteName={Routes.ContactNavigator /* TEMP */}
+      initialRouteName={Routes.ChatNavigator}
       tabBar={(props) => <MainTabBar {...props} />}
     >
       <Tab.Screen

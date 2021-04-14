@@ -1,0 +1,7 @@
+fragment ChatMessageFields on ChatMessage {
+  id
+  userId
+  content
+  contentType
+  insertedAt
+}

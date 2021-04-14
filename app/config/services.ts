@@ -6,6 +6,8 @@ const wsProtocol = Secrets.API_SSL_ENABLED === 'true' ? 'wss' : 'ws'
 const api = {
   mainRequestUrl: `${httpProtocol}://${Secrets.API_MAIN_URL}`,
   mainSubscriptionUrl: `${wsProtocol}://${Secrets.API_MAIN_URL}`,
+  chatRequestUrl: `${httpProtocol}://${Secrets.API_CHAT_URL}`,
+  chatSubscriptionUrl: `${wsProtocol}://${Secrets.API_CHAT_URL}`,
 }
 
 const app = {

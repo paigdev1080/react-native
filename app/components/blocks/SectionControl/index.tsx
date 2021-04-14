@@ -25,6 +25,7 @@ type Props = {
   onChange?: (value: Value | undefined) => void
 }
 
+// TODO: animate section change ?
 function SectionControl({
   height,
   indicatorHeight,

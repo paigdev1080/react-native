@@ -15,9 +15,15 @@ const Stack = createStackNavigator()
 function ChatsNavigator() {
   const navigation = useNavigation()
 
-  const handleChatSelect = useCallback(() => {
-    navigation.navigate(Routes.ChatNavigator)
-  }, [navigation])
+  const handleChatSelect = useCallback(
+    (channel) => {
+      navigation.navigate(Routes.ChatNavigator, {
+        screen: Routes.Chat,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
 
   return (
     <Stack.Navigator

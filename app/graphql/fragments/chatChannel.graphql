@@ -1,0 +1,16 @@
+#import "./chatMessage.graphql"
+#import "./chatParticipant.graphql"
+
+fragment ChatChannelFields on ChatChannel {
+  id
+  creatorId
+  unreadCount
+
+  lastMessage {
+    ...ChatMessageFields
+  }
+
+  participants {
+    ...ChatParticipantFields
+  }
+}
