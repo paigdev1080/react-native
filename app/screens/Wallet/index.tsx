@@ -9,8 +9,26 @@ import { Button, ScreenShadowContainer, Text } from 'components/ui'
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 function WalletScreen(props: Props) {
+  const makeTransaction = async (signingInput: Record<string, any>, coin: any, send = false) => {
+    let installed
+
+    try {
+      installed = await Wallet.installed()
+    } catch (e) {} // eslint-disable-line no-empty
+
+    if (installed) {
+      const response = await Wallet.signTransaction(signingInput, coin, send)
+
+      if (response) {
+        Alert.alert('Transaction', response)
+      }
+    } else {
+      Alert.alert('Info', 'Trust Wallet is not installed')
+    }
+  }
+
   const sendBTC = useCallback(async () => {
-    const response = await Wallet.signTransaction(
+    makeTransaction(
       {
         toAddress: 'bc1q8mxale6e9aqtwu0adqd9rucds34w9llzmzsn3z',
         amount: 0.0000001,
@@ -19,14 +37,10 @@ function WalletScreen(props: Props) {
       Wallet.CoinType.bitcoin,
       false,
     )
-
-    if (response) {
-      Alert.alert('Transaction', response)
-    }
   }, [])
 
   const sendETH = useCallback(async () => {
-    const response = await Wallet.signTransaction(
+    makeTransaction(
       {
         toAddress: '0x7cBcfB28FD35DAD9C67a8f75eD9119f397b9CCeC',
         amount: 0.0000001,
@@ -35,14 +49,10 @@ function WalletScreen(props: Props) {
       Wallet.CoinType.ethereum,
       false,
     )
-
-    if (response) {
-      Alert.alert('Transaction', response)
-    }
   }, [])
 
-  const sendTRX = useCallback(async () => {
-    const response = await Wallet.signTransaction(
+  const sendTRX = useCallback(() => {
+    makeTransaction(
       {
         toAddress: 'TKf1cQ1byLmG7TcKeMFu3Swc56r3H5xZc8',
         amount: 1,
@@ -51,10 +61,6 @@ function WalletScreen(props: Props) {
       Wallet.CoinType.tron,
       true,
     )
-
-    if (response) {
-      Alert.alert('Transaction', response)
-    }
   }, [])
 
   return (
