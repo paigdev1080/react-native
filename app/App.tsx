@@ -1,5 +1,4 @@
 import { ApolloProvider } from '@apollo/client'
-import { CoinType } from '@trustwallet/wallet-core'
 import React, { useEffect, useState } from 'react'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
@@ -23,8 +22,7 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
-    const wallet = new Wallet('sapps')
-    wallet.requestAccounts([CoinType.tron])
+    Wallet.requestAccounts([Wallet.CoinType.tron])
   })
 
   useEffect(() => {
