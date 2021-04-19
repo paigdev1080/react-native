@@ -109,25 +109,6 @@ export function processQuery(query: QueryItem[]): string {
   return query.map((pair) => `${pair.k}=${pair.v}`).join('&')
 }
 
-export class DAppMetadata {
-  name: string
-
-  url: string
-
-  constructor(name: string, url: string) {
-    this.name = name
-    this.url = url
-  }
-
-  toQuery(): QueryItem[] {
-    return [
-      { k: 'meta.__name', v: 'dApp' },
-      { k: 'meta.name', v: this.name },
-      { k: 'meta.url', v: this.url },
-    ]
-  }
-}
-
 export class TransactionRequest implements Request {
   coin: string
 
