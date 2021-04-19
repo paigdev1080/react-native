@@ -1,27 +1,27 @@
 export enum WalletError {
-  None = 'none',
-  NotInstalled = 'app_not_installed',
+  none = 'none',
+  notInstalled = 'app_not_installed',
 
-  Unknown = 'unknown',
-  RejectedByUser = 'rejected_by_user',
-  InvalidResponse = 'invalid_response',
-  CoinNotSupported = 'coin_not_supported',
-  SignError = 'sign_error',
+  unknown = 'unknown',
+  rejectedByUser = 'rejected_by_user',
+  invalidResponse = 'invalid_response',
+  coinNotSupported = 'coin_not_supported',
+  signError = 'sign_error',
 }
 
 export function toString(error: WalletError | string): string {
   switch (error) {
-    case WalletError.Unknown:
+    case WalletError.unknown:
       return 'Unknown Error'
-    case WalletError.None:
+    case WalletError.none:
       return 'No Error'
-    case WalletError.RejectedByUser:
+    case WalletError.rejectedByUser:
       return 'User cancelled'
-    case WalletError.InvalidResponse:
+    case WalletError.invalidResponse:
       return 'Trust SDK response invalid'
-    case WalletError.CoinNotSupported:
+    case WalletError.coinNotSupported:
       return 'Coin is not supported'
-    case WalletError.NotInstalled:
+    case WalletError.notInstalled:
       return 'Trust Wallet is not installed'
     default:
       return ''

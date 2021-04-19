@@ -23,11 +23,16 @@ function App() {
 
   useEffect(() => {
     ;(async () => {
-      const response = await Wallet.requestAccounts([
-        Wallet.CoinType.tron,
+      const response = await Wallet.signTransaction(
+        {
+          toAddress: 'TADTWjAZoW7jPgjPnpUHe9Mhcm7EYgeajv',
+          amount: 1,
+          feeLimit: 1,
+        },
         Wallet.CoinType.bitcoin,
-        Wallet.CoinType.ethereum,
-      ])
+        true,
+      )
+
       console.log({ response })
     })()
   })

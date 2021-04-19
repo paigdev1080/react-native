@@ -6,7 +6,9 @@ import URL from 'url-parse'
 import { WalletError } from './errors'
 
 export enum WalletCommand {
-  RequestAccounts = 'sdk_get_accounts',
+  androidTransaction = 'sdk_transaction',
+  requestAccounts = 'sdk_get_accounts',
+  signTransaction = 'sdk_sign',
 }
 
 export interface Request {
@@ -31,7 +33,7 @@ class QueryItem {
 export class AccountsRequest implements Request {
   id: string
 
-  command: string = WalletCommand.RequestAccounts
+  command: string = WalletCommand.requestAccounts
 
   coins: CoinType[]
 
@@ -47,7 +49,7 @@ export class AccountsRequest implements Request {
   ) {
     this.coins = coins
     this.callbackScheme = callbackScheme || ''
-    this.callbackPath = callbackPath || WalletCommand.RequestAccounts
+    this.callbackPath = callbackPath || WalletCommand.requestAccounts
     this.id = callbackId
   }
 
@@ -66,7 +68,9 @@ export class AccountsRequest implements Request {
       array.push({ k: 'app', v: this.callbackScheme })
       array.push({ k: 'callback', v: this.callbackPath })
     }
+
     array.push({ k: 'id', v: this.id })
+
     return array
   }
 }
@@ -81,14 +85,14 @@ export function parseURL(urlString: string): { id: string; result: string; error
   const url = URL(urlString, '', true)
   const id = url.query.id || ''
 
-  let error = `${WalletError.InvalidResponse}`
+  let error = `${WalletError.invalidResponse}`
   let result = ''
 
   if (!id) {
     return { id, result, error }
   }
 
-  error = url.query.error || WalletError.None
+  error = url.query.error || WalletError.none
 
   if (id.startsWith('acc_')) {
     result = url.query.data || ''
@@ -103,4 +107,96 @@ export function parseURL(urlString: string): { id: string; result: string; error
 
 export function processQuery(query: QueryItem[]): string {
   return query.map((pair) => `${pair.k}=${pair.v}`).join('&')
+}
+
+export class DAppMetadata {
+  name: string
+
+  url: string
+
+  constructor(name: string, url: string) {
+    this.name = name
+    this.url = url
+  }
+
+  toQuery(): QueryItem[] {
+    return [
+      { k: 'meta.__name', v: 'dApp' },
+      { k: 'meta.name', v: this.name },
+      { k: 'meta.url', v: this.url },
+    ]
+  }
+}
+
+export class TransactionRequest implements Request {
+  coin: string
+
+  toAddress: string
+
+  feePrice?: string
+
+  feeLimit?: string
+
+  amount: string
+
+  meta?: string
+
+  id = '0'
+
+  command: string = WalletCommand.androidTransaction
+
+  callbackScheme: string
+
+  callbackPath: string
+
+  confirmType: string
+
+  constructor(
+    coin: string,
+    toAddress: string,
+    amount: string,
+    callbackScheme: string,
+    send: boolean,
+    callbackId: string,
+    feePrice?: string,
+    feeLimit?: string,
+    meta?: string,
+  ) {
+    this.coin = coin
+    this.toAddress = toAddress
+    this.feePrice = feePrice
+    this.feeLimit = feeLimit
+    this.amount = amount
+    this.meta = meta || ''
+    this.callbackScheme = callbackScheme
+    this.callbackPath = WalletCommand.signTransaction
+    this.id = callbackId
+    this.confirmType = send ? 'send' : 'sign'
+  }
+
+  toQuery(): QueryItem[] {
+    const array: QueryItem[] = []
+
+    array.push({ k: 'asset', v: `c${this.coin}` })
+    array.push({ k: 'to', v: this.toAddress })
+    array.push({ k: 'amount', v: this.amount })
+    array.push({ k: 'action', v: 'transfer' })
+    array.push({ k: 'confirm_type', v: this.confirmType })
+    array.push({ k: 'callback', v: `${this.callbackScheme}://${this.callbackPath}` })
+    array.push({ k: 'id', v: this.id })
+
+    if (this.feePrice) {
+      array.push({ k: 'fee_price', v: this.feePrice })
+    }
+
+    if (this.feeLimit) {
+      array.push({ k: 'fee_limit', v: this.feeLimit })
+    }
+
+    if (this.meta) {
+      array.push({ k: 'meta', v: this.meta })
+    }
+
+    return array
+  }
 }
