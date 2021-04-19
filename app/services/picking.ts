@@ -22,7 +22,7 @@ export function getPlatformGroup() {
   return 'notIPhoneX'
 }
 
-export function invokeLazily(fn: (...args: any[]) => () => unknown) {
+export function invokeLazily(fn: (...args: any[]) => () => any) {
   return (...args: any[]) => {
     const actionToInvoke = fn(...args)
 
