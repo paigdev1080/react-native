@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -20,7 +20,7 @@
     "linking:deep:production": "npx uri-scheme open bp://your-route",
     "ios:devices": "xcrun simctl list devices",
     "patch": "patch-package",
-    "postversion": "react-native-version",
+    "postversion": "react-native-version --legacy",
     "postinstall": "patch & npx jetify"
   },
   "dependencies": {
