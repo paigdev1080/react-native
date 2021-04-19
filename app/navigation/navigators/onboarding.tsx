@@ -1,6 +1,6 @@
+import React, { useCallback } from 'react'
 import { useMutation } from '@apollo/client'
 import { createStackNavigator } from '@react-navigation/stack'
-import React, { useCallback } from 'react'
 
 import completeOnboardingStepMutation from 'graphql/mutations/completeOnboardingStep.graphql'
 import meQuery from 'graphql/queries/me.graphql'
@@ -9,7 +9,6 @@ import { Routes } from 'constants/navigation'
 import { OnboardingStep } from 'constants/values'
 
 import t from 'services/i18n'
-import { getColor, useTheme } from 'services/theme'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
@@ -21,7 +20,6 @@ import { BrandedHeader } from 'components/headers'
 const Stack = createStackNavigator<OnboardingStackParamList>()
 
 function OnboardingNavigator() {
-  const theme = useTheme()
   const [completeOnboardingStep] = useMutation(completeOnboardingStepMutation, {
     refetchQueries: [{ query: meQuery }],
   })
@@ -44,9 +42,6 @@ function OnboardingNavigator() {
       <Stack.Navigator
         headerMode="screen"
         screenOptions={{
-          cardStyle: {
-            backgroundColor: getColor('background')({ theme }),
-          },
           header: () => <BrandedHeader />,
         }}
       >

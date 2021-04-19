@@ -1,5 +1,7 @@
 import arrowIcon from './icons/arrow.png'
+import arrowRightIcon from './icons/arrowRight.png'
 import autoAppearanceIcon from './icons/autoAppearance.png'
+import backArrowIcon from './icons/backArrow.png'
 import cameraIcon from './icons/camera.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import companyAppleIcon from './icons/company/apple.png'
@@ -22,22 +24,20 @@ import sideMenuPrivacyPolicyIcon from './icons/sideMenu/privacyPolicy.png'
 import sideMenuRateAppIcon from './icons/sideMenu/rateApp.png'
 import sideMenuTermsOfUseIcon from './icons/sideMenu/termsOfUse.png'
 import tabsChatIcon from './icons/tabs/chat.png'
-import tabsHomeIcon from './icons/tabs/home.png'
+import tabsContactIcon from './icons/tabs/contact.png'
+import tabsSettingsIcon from './icons/tabs/settings.png'
+import tabsWalletIcon from './icons/tabs/wallet.png'
 import trashIcon from './icons/trash.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
-import galleryItem1Image from './galleryItem1.png'
-import galleryItem2Image from './galleryItem2.png'
-import galleryItem3Image from './galleryItem3.png'
-import galleryItem4Image from './galleryItem4.png'
 import logoImage from './logo.png'
-import natureImage from './nature.jpg'
-import natureDarkImage from './natureDark.jpg'
-import startupcraftImage from './startupcraft.png'
+import logoTitledImage from './logoTitled.png'
 
 export {
   arrowIcon,
+  arrowRightIcon,
   autoAppearanceIcon,
+  backArrowIcon,
   cameraIcon,
   chevronLeftIcon,
   companyAppleIcon,
@@ -60,16 +60,12 @@ export {
   sideMenuRateAppIcon,
   sideMenuTermsOfUseIcon,
   tabsChatIcon,
-  tabsHomeIcon,
+  tabsContactIcon,
+  tabsSettingsIcon,
+  tabsWalletIcon,
   trashIcon,
   userAvatarIcon,
   userAvatarDarkIcon,
-  galleryItem1Image,
-  galleryItem2Image,
-  galleryItem3Image,
-  galleryItem4Image,
   logoImage,
-  natureImage,
-  natureDarkImage,
-  startupcraftImage,
+  logoTitledImage,
 }

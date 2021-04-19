@@ -26,8 +26,10 @@
   "navigator": {
     "tabs": {
       "tab": {
-        "home": "Home",
-        "chat": "Chat"
+        "chat": "Chat",
+        "contact": "Contact",
+        "wallet": "Wallet",
+        "settings": "Settings"
       }
     }
   },
@@ -55,8 +57,8 @@
         "description": "It was a humorously perilous business for both of us. For, before we proceed further."
       },
       "button": {
-        "signIn": "Sign In",
-        "signUp": "Sign Up"
+        "signIn": "Login",
+        "signUp": "Create Account"
       }
     },
     "signIn": {
@@ -93,11 +95,15 @@
       },
       "form": {
         "label": {
-          "email": "Email"
+          "login": "ID",
+          "pin": "PIN",
+          "confirmPIN": "Confirm PIN"
         },
         "error": {
-          "emailRequired": "Email is required",
-          "emailInvalid": "Please enter valid email address"
+          "loginRequired": "Login is required",
+          "pinRequired": "PIN is required",
+          "confirmPINRequired": "PIN confirmation is required",
+          "confirmPINNotEqual": "PINs are not equal"
         }
       },
       "button": {
@@ -218,8 +224,17 @@
     "home": {
       "title": "Home"
     },
-    "chat": {
+    "chats": {
       "title": "Chat"
+    },
+    "contacts": {
+      "title": "Contact"
+    },
+    "wallet": {
+      "title": "My Balance"
+    },
+    "settings": {
+      "title": "Settings"
     },
     "editProfile": {
       "title": "Profile",

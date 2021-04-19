@@ -2,10 +2,12 @@ import styled, { css } from 'styled-components/native'
 import {
   color,
   ColorProps,
+  fontSize,
+  opacity,
+  OpacityProps,
   space,
   SpaceProps,
   styleFn,
-  typography,
   TypographyProps,
 } from 'styled-system'
 
@@ -13,18 +15,27 @@ import { styles } from 'services/theme'
 
 export type Props = ColorProps &
   SpaceProps &
-  TypographyProps & {
+  TypographyProps &
+  OpacityProps & {
     alignCenter?: boolean
     bold?: boolean
     light?: boolean
     secondary?: boolean
+    semiBold?: boolean
     shrink?: boolean
+    stretch?: boolean
   }
 
 const textShrinkCss: styleFn = ({ shrink }: Props) =>
   shrink &&
   css`
     flex-shrink: 1;
+  `
+
+const textStretchCss: styleFn = ({ stretch }: Props) =>
+  stretch &&
+  css`
+    flex: 1;
   `
 
 const textAlignCenterCss: styleFn = ({ alignCenter }: Props) =>
@@ -36,10 +47,11 @@ const textAlignCenterCss: styleFn = ({ alignCenter }: Props) =>
 const Text = styled.Text<Props>`
   ${color}
   ${space}
-  ${typography}
+  ${fontSize}
   ${styles.fontFamily}
   ${styles.lineHeight}
   ${textShrinkCss}
+  ${textStretchCss}
   ${textAlignCenterCss}
 `
 

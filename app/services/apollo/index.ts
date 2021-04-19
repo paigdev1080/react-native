@@ -12,7 +12,13 @@ type ClientPayload = {
 }
 
 export default function createClient(): ClientPayload {
-  const cache = new InMemoryCache()
+  const cache = new InMemoryCache({
+    typePolicies: {
+      UserProfile: {
+        keyFields: ['userId'],
+      },
+    },
+  })
 
   const client = new ApolloClient({
     cache,

@@ -1,0 +1,14 @@
+mutation SignIn(
+  $login: String!
+  $pin: String!
+  $withRefresh: Boolean
+) {
+  signIn(
+    login: $login
+    pin: $pin
+    withRefresh: $withRefresh
+  ) {
+    accessToken
+    refreshToken
+  }
+}

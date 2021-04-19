@@ -1,5 +1,5 @@
+import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
 import { pick } from '@styled-system/props'
-import React, { useCallback, useMemo, useRef } from 'react'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker'
 
@@ -27,9 +27,10 @@ type Props = ContainerProps & {
 }
 
 function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: Props) {
+  const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
   const { darkMode } = useApp()
   const s = useScopedI18n('block.photoPicker')
-  const actionSheetRef = useRef(null)
+
   const hasPhoto = !!photo || !!previewPhoto
 
   const handleUploadPress = useCallback(() => {

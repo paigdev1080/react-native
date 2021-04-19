@@ -1,4 +1,4 @@
 export default {
   logBox: __DEV__,
-  logBoxIgnoreLogs: [],
+  logBoxIgnoreLogs: ['Please install Redux devtools extension'],
 }

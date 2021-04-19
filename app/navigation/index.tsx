@@ -1,7 +1,7 @@
+import React from 'react'
 import { useQuery } from '@apollo/client'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { NavigationContainer } from '@react-navigation/native'
-import React from 'react'
 import { ThemeProvider } from 'styled-components/native'
 
 import meQuery from 'graphql/queries/me.graphql'
@@ -32,7 +32,7 @@ function Navigation() {
     <ThemeProvider theme={theme}>
       <AppProvider darkMode={darkMode} viewer={viewer}>
         <BottomSheetModalProvider>
-          <NavigationContainer linking={LINKING}>
+          <NavigationContainer linking={LINKING} theme={theme}>
             {loading ? <ProgressScreen /> : <RootNavigator />}
           </NavigationContainer>
         </BottomSheetModalProvider>

@@ -1,9 +1,8 @@
 #import "./image.graphql"
 
 fragment UserProfileFields on UserProfile {
-  id
-  firstName
-  lastName
+  userId
+  nickname
   photoUrl
 
   avatar {

@@ -1,4 +1,3 @@
-import { pick } from '@styled-system/props'
 import React, {
   forwardRef,
   useCallback,
@@ -7,7 +6,8 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { StyleProp, ViewStyle } from 'react-native'
+import { KeyboardType, StyleProp, ViewStyle } from 'react-native'
+import { pick } from '@styled-system/props'
 
 import FieldBottom from 'components/ui/FieldBottom'
 import { Row } from 'components/ui/View'
@@ -30,7 +30,7 @@ type Props = ContainerProps & {
   disabled?: boolean
   error?: string
   errorHidden?: boolean
-  keyboardType?: string
+  keyboardType?: KeyboardType
   label?: string
   leftAccessory?: () => JSX.Element
   returnKeyType?: string
@@ -74,7 +74,7 @@ const TextInput = forwardRef<Ref, Props>(
   ) => {
     const [focused, setFocused] = useState(false)
     const [value, setValue] = useState(propValue)
-    const inputRef = useRef()
+    const inputRef = useRef<Ref>()
 
     const focus = useCallback(() => {
       if (!disabled) {
@@ -122,7 +122,7 @@ const TextInput = forwardRef<Ref, Props>(
           <Stack>
             {label ? <Label active={!!(value || focused)} label={label} /> : null}
 
-            <Row alignEnd stretch>
+            <Row alignCenter stretch>
               <Input
                 autoCapitalize={autoCapitalize}
                 autoCorrect={autoCorrect}

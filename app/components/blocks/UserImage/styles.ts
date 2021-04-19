@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components/native'
-import { styleFn } from 'styled-system'
+import { margin, styleFn } from 'styled-system'
 
 import { userAvatarDarkIcon, userAvatarIcon } from 'assets/images'
 
@@ -23,8 +23,10 @@ const containerSizeCss: styleFn = ({ size }) =>
   `
 
 export const Container = styled.View`
+  flex-shrink: 0;
   overflow: hidden;
 
+  ${margin}
   ${containerNoImageCss}
   ${containerSizeCss}
 `
@@ -50,4 +52,22 @@ export const FallbackIcon = styled(Icon).attrs((props: FallbackIconProps) => ({
   right: 0;
   bottom: 0;
   left: 0;
+`
+
+const fallbackLabelWrapperBackgroundColorCss: styleFn = ({ backgroundColor }) =>
+  backgroundColor &&
+  css`
+    background-color: ${backgroundColor};
+  `
+
+export const FallbackLabelWrapper = styled.View<{ backgroundColor: string }>`
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  ${fallbackLabelWrapperBackgroundColorCss};
 `

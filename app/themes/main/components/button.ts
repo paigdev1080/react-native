@@ -3,12 +3,12 @@ import palette from '../palette'
 export default {
   container: {
     backgroundColor: {
-      default: palette.flamingo75,
+      default: palette.deepBlue100,
     },
     border: {
       radius: {
         small: '16px',
-        default: '24px',
+        default: '4px',
       },
       width: {
         outline: '1px',
@@ -105,7 +105,7 @@ export default {
   pressed: {
     container: {
       backgroundColor: {
-        default: palette.flamingo100,
+        default: palette.deepBlue80,
       },
     },
     title: {

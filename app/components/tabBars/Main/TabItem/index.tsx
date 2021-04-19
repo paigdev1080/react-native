@@ -1,35 +1,34 @@
-import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types'
-import { Route } from '@react-navigation/native'
 import React from 'react'
+import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types'
+import { pick } from '@styled-system/props'
+import { SpaceProps } from 'styled-system'
 
-import { Container, Icon, Label } from './styles'
+import { Container, FocusMarker, Icon, IconWrapper, Label } from './styles'
 
-type Props = {
+type Props = SpaceProps & {
   iconGlyph: number
   iconProps: Record<string, unknown>
   focused: boolean
   label:
     | string
     | ((props: { focused: boolean; color: string; position: LabelPosition }) => React.ReactNode)
-  route: Route<string>
-  onPress: (route: any) => void
-  onLongPress: (route: any) => void
+    | undefined
+  onPress: () => void
+  onLongPress: () => void
 }
 
-function TabItem({ focused, iconGlyph, iconProps, label, route, onPress, onLongPress }: Props) {
+function TabItem({ focused, iconGlyph, iconProps, label, onPress, onLongPress, ...rest }: Props) {
   const handlePress = () => {
-    if (!focused) onPress(route)
-  }
-
-  const handleLongPress = () => {
-    onLongPress(route)
+    if (!focused) onPress()
   }
 
   return (
-    <Container onLongPress={handleLongPress} onPress={handlePress}>
-      <Icon {...iconProps} focused={focused} glyph={iconGlyph} />
-
-      <Label focused={focused} mt={3}>
+    <Container {...pick(rest)} onLongPress={onLongPress} onPress={handlePress}>
+      <FocusMarker visible={focused} />
+      <IconWrapper focused={focused}>
+        <Icon {...iconProps} focused={focused} glyph={iconGlyph} />
+      </IconWrapper>
+      <Label focused={focused} mt={44}>
         {label}
       </Label>
     </Container>

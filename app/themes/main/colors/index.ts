@@ -2,6 +2,7 @@ import merge from 'lodash/merge'
 
 import backgroundColors from './background'
 import borderColors from './border'
+import chatColors from './chat'
 import genericColors from './generic'
 import headerColors from './header'
 import indicatorColors from './indicator'
@@ -14,6 +15,7 @@ export default merge(
   {},
   borderColors,
   backgroundColors,
+  chatColors,
   genericColors,
   headerColors,
   indicatorColors,

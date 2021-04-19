@@ -1,5 +1,5 @@
-import { DrawerContentComponentProps } from '@react-navigation/drawer'
 import React, { useCallback } from 'react'
+import { DrawerContentComponentProps } from '@react-navigation/drawer'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import {
@@ -70,7 +70,7 @@ function SideMenuScreen({ navigation }: Props) {
             <Text numberOfLines={2}>{Utils.User.formatFullName(viewer)}</Text>
 
             <Text color="textNeutral" mt={3} numberOfLines={1}>
-              {viewer?.primaryEmailCredential.email}
+              {viewer?.primaryEmailCredential?.email}
             </Text>
           </Column>
         </Row>

@@ -1,34 +1,21 @@
 import styled from 'styled-components/native'
+import { margin, MarginProps, padding } from 'styled-system'
 
-import { arrowIcon, natureDarkImage, natureImage } from 'assets/images'
+import { getColor, getSpace } from 'services/theme'
 
-import { getColor, styles } from 'services/theme'
-
-import { Icon, Image } from 'components/ui'
-
-type BackgroundProps = {
-  darkMode?: boolean
-}
-
-export const Background = styled(Image).attrs((props: BackgroundProps) => ({
-  source: props.darkMode ? natureDarkImage : natureImage,
-  resizeMode: Image.resizeMode.cover,
-}))<BackgroundProps>`
-  height: 75%;
-
-  ${styles.absoluteFullSize()}
-`
-
-export const Body = styled.View`
+export const CreateAccountButton = styled.TouchableOpacity<MarginProps>`
+  justify-content: center;
+  height: 48px;
+  padding: 0 ${getSpace(8)}px;
   background-color: ${getColor('background')};
-  border-top-left-radius: 40px;
-  border-top-right-radius: 40px;
+  border-radius: 24px;
+
+  ${margin}
 `
 
-export const LogInIcon = styled(Icon).attrs({
-  glyph: arrowIcon,
-})`
-  width: 5px;
-  height: 10px;
-  transform: rotate(180deg);
+export const LoginButton = styled.TouchableOpacity<MarginProps>`
+  height: 44px;
+  padding: 0 ${getSpace(8)}px;
+
+  ${margin}
 `
