@@ -10,7 +10,6 @@ import { getLocale, isLocaleSupported, setup } from 'services/i18n'
 import Shared from 'services/shared'
 import createStore from 'services/store'
 import { selectLocale } from 'services/store/i18n'
-import Wallet from 'services/wallet'
 
 import Navigation from 'navigation'
 
@@ -20,22 +19,6 @@ Shared.setApi(createApi())
 
 function App() {
   const [rehydrated, setRehydrated] = useState(false)
-
-  useEffect(() => {
-    ;(async () => {
-      const response = await Wallet.signTransaction(
-        {
-          toAddress: 'TADTWjAZoW7jPgjPnpUHe9Mhcm7EYgeajv',
-          amount: 1,
-          feeLimit: 1,
-        },
-        Wallet.CoinType.bitcoin,
-        true,
-      )
-
-      console.log({ response })
-    })()
-  })
 
   useEffect(() => {
     ;(async () => {

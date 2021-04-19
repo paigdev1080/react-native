@@ -141,7 +141,7 @@ export class TransactionRequest implements Request {
 
   meta?: string
 
-  id = '0'
+  id: string
 
   command: string = WalletCommand.androidTransaction
 

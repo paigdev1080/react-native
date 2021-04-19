@@ -11,6 +11,7 @@
     "ios:run:production": "npx react-native run-ios --scheme \"Production\"",
     "lint": "eslint 'app/**/*.{js,ts,tsx}' --fix",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
+    "clean:android": "cd ./android && ./gradlew clean && ./gradlew cleanBuildCache",
     "assets:link": "npx react-native link",
     "android:devices": "$ANDROID_HOME/platform-tools/adb devices",
     "android:logcat": "$ANDROID_HOME/platform-tools/adb logcat *:S ReactNative:V ReactNativeJS:V",

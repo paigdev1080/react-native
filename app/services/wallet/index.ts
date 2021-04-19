@@ -1,5 +1,5 @@
-import { CoinType } from '@trustwallet/wallet-core'
 import { Linking } from 'react-native'
+import { CoinType } from '@trustwallet/wallet-core'
 
 import Utils from 'utils'
 
