@@ -79,6 +79,7 @@
     "styled-map": "^3.3.0",
     "styled-system": "^5.1.5",
     "subscriptions-transport-ws": "^0.9.18",
+    "url-parse": "^1.5.1",
     "use-constant": "^1.1.0",
     "use-debounce": "^5.2.1",
     "uuid": "^8.3.2",

@@ -1,6 +1,9 @@
 /* eslint max-classes-per-file: 0 */
 
 import { CoinType } from '@trustwallet/wallet-core'
+import URL from 'url-parse'
+
+import { WalletError } from './errors'
 
 export enum WalletCommand {
   RequestAccounts = 'sdk_get_accounts',
@@ -72,6 +75,30 @@ export function getURL(request: Request, scheme: string): string {
   const query = processQuery(request.toQuery())
 
   return `${scheme + request.command}?${query}`
+}
+
+export function parseURL(urlString: string): { id: string; result: string; error: string } {
+  const url = URL(urlString, '', true)
+  const id = url.query.id || ''
+
+  let error = `${WalletError.InvalidResponse}`
+  let result = ''
+
+  if (!id) {
+    return { id, result, error }
+  }
+
+  error = url.query.error || WalletError.None
+
+  if (id.startsWith('acc_')) {
+    result = url.query.data || ''
+  } else if (id.startsWith('msg_')) {
+    result = url.query.signature || ''
+  } else if (id.startsWith('tx_')) {
+    result = url.query.data || url.query.transaction_hash || url.query.transaction_sign || ''
+  }
+
+  return { id, result, error }
 }
 
 export function processQuery(query: QueryItem[]): string {

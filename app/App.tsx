@@ -22,7 +22,14 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
-    Wallet.requestAccounts([Wallet.CoinType.tron])
+    ;(async () => {
+      const response = await Wallet.requestAccounts([
+        Wallet.CoinType.tron,
+        Wallet.CoinType.bitcoin,
+        Wallet.CoinType.ethereum,
+      ])
+      console.log({ response })
+    })()
   })
 
   useEffect(() => {

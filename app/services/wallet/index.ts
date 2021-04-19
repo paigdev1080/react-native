@@ -3,7 +3,7 @@ import { Linking } from 'react-native'
 
 import Utils from 'utils'
 
-import { AccountsRequest, getURL, Request, WalletCommand } from './commands'
+import { AccountsRequest, getURL, parseURL, Request, WalletCommand } from './commands'
 import { toString as errorToString, WalletError } from './errors'
 
 class Wallet {
@@ -50,7 +50,25 @@ class Wallet {
   private uniqueId = (prefix?: string): string => (prefix || '') + Utils.String.uuidv4()
 
   private handleOpenURL = (event: { url: string }) => {
-    console.log({ event })
+    const response = parseURL(event.url)
+    const resolver = this.resolvers[response.id]
+    const rejector = this.rejectors[response.id]
+
+    if (!resolver || !rejector) {
+      return
+    }
+
+    if (response.error !== WalletError.None) {
+      rejector({
+        error: response.error,
+        message: errorToString(response.error),
+      })
+    } else {
+      resolver(response.result)
+    }
+
+    delete this.resolvers[response.id]
+    delete this.rejectors[response.id]
   }
 
   private sendRequest(request: Request): Promise<string> {
