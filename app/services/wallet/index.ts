@@ -42,13 +42,13 @@ class Wallet {
     return Linking.canOpenURL(testUrl)
   }
 
-  public async requestAccounts(coins: CoinType[]): Promise<string[] | null> {
+  public async requestAccounts(coins: CoinType[]): Promise<string[]> {
     const request = new AccountsRequest(coins, this.uniqueId('acc_'), this.scheme.app)
 
     try {
       return (await this.sendRequest(request)).split(',')
     } catch (e) {
-      return null
+      return []
     }
   }
 

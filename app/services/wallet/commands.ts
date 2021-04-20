@@ -3,10 +3,12 @@
 import { CoinType } from '@trustwallet/wallet-core'
 import URL from 'url-parse'
 
+import { forPlatform } from 'services/picking'
+
 import { WalletError } from './errors'
 
 export enum WalletCommand {
-  androidTransaction = 'sdk_transaction',
+  transaction = 'sdk_transaction',
   requestAccounts = 'sdk_get_accounts',
   signTransaction = 'sdk_sign',
 }
@@ -95,7 +97,10 @@ export function parseURL(urlString: string): { id: string; result: string; error
   error = url.query.error || WalletError.none
 
   if (id.startsWith('acc_')) {
-    result = url.query.data || ''
+    result = forPlatform({
+      ios: url.query.accounts || '',
+      android: url.query.data || '',
+    })
   } else if (id.startsWith('msg_')) {
     result = url.query.signature || ''
   } else if (id.startsWith('tx_')) {
@@ -124,7 +129,7 @@ export class TransactionRequest implements Request {
 
   id: string
 
-  command: string = WalletCommand.androidTransaction
+  command: string = WalletCommand.transaction
 
   callbackScheme: string
 
@@ -163,8 +168,8 @@ export class TransactionRequest implements Request {
     array.push({ k: 'amount', v: this.amount })
     array.push({ k: 'action', v: 'transfer' })
     array.push({ k: 'confirm_type', v: this.confirmType })
-    array.push({ k: 'callback', v: `${this.callbackScheme}://${this.callbackPath}` })
-    array.push({ k: 'id', v: this.id })
+    array.push({ k: 'app', v: this.callbackScheme })
+    array.push({ k: 'callback', v: this.callbackPath })
 
     if (this.feePrice) {
       array.push({ k: 'fee_price', v: this.feePrice })
@@ -174,9 +179,7 @@ export class TransactionRequest implements Request {
       array.push({ k: 'fee_limit', v: this.feeLimit })
     }
 
-    if (this.meta) {
-      array.push({ k: 'meta', v: this.meta })
-    }
+    array.push({ k: 'id', v: this.id })
 
     return array
   }

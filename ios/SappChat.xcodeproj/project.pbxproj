@@ -239,12 +239,12 @@
 				LastUpgradeCheck = 1130;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
-						DevelopmentTeam = RT7742E8S4;
+						DevelopmentTeam = PD8H45XX28;
 						LastSwiftMigration = 1120;
 						ProvisioningStyle = Automatic;
 					};
 					90EB853E25BB27A50000029D = {
-						DevelopmentTeam = RT7742E8S4;
+						DevelopmentTeam = PD8H45XX28;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -484,9 +484,9 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = RT7742E8S4;
+				DEVELOPMENT_TEAM = PD8H45XX28;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=*]" = arm64;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = "";
 				"INFOPLIST_FILE[sdk=*]" = SappChat/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -512,10 +512,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = SappChat/SappChat.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = RT7742E8S4;
+				DEVELOPMENT_TEAM = PD8H45XX28;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = "";
 				"INFOPLIST_FILE[sdk=*]" = SappChat/Info.plist;
@@ -528,7 +528,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.sappchat.staging;
 				PRODUCT_NAME = SappChat;
-				PROVISIONING_PROFILE_SPECIFIER = "SappChat Staging";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -659,7 +659,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = RT7742E8S4;
+				DEVELOPMENT_TEAM = PD8H45XX28;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = SappChat/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -686,9 +686,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = SappChat/SappChat.entitlements;
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = PD8H45XX28;
 				INFOPLIST_FILE = SappChat/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
