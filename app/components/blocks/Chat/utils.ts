@@ -55,21 +55,22 @@ const TEST_MESSAGES = [
 ]
 
 function processMessages(messages: any[]) {
-  if (messages.length === 0) {
+  if (!messages || messages.length === 0) {
     return []
   }
 
-  const [firstMessage, ...restMessages] = messages
+  const reversedMessages = Array.from(messages).reverse()
+  const [firstMessage, ...restMessages] = [...messages].reverse()
   const result = [
     {
-      date: firstMessage.insertedAt,
+      date: DateTime.fromISO(firstMessage.insertedAt),
       data: [firstMessage],
     },
   ]
 
-  let lastDate = firstMessage.insertedAt as DateTime
+  let lastDate = DateTime.fromISO(firstMessage.insertedAt) as DateTime
   forEach(restMessages, (message) => {
-    const messageDate = message.insertedAt as DateTime
+    const messageDate = DateTime.fromISO(message.insertedAt)
     const sameDay = messageDate.hasSame(lastDate, 'day')
     if (!sameDay) {
       result.push({ date: messageDate, data: [] })

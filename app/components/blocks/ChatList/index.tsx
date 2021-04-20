@@ -1,11 +1,15 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
+import { useQuery } from '@apollo/client'
 import { pick } from '@styled-system/props'
 import { SpaceProps } from 'styled-system'
+
+import chatChannelsQuery from 'graphql/queries/chat/channels.graphql'
 
 import Utils from 'utils'
 
 import { RefreshControl } from 'components/ui'
 
+import { channels } from './demoutils'
 import Item from './Item'
 import { ItemSeparator, List } from './styles'
 
@@ -13,114 +17,22 @@ type Props = SpaceProps & {
   onSelect?: (user) => void
 }
 
-const TEST_DATA = [
-  {
-    id: '72dc32c1-5670-43d9-bbcc-1e45d1bc75e0',
-    online: true,
-    profile: {
-      firstName: 'First',
-      lastName: 'Last',
-      avatar: { medium: 'https://placekitten.com/120/120' },
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310d9f632',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310d9f63',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310d9f6',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310d9f',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310d9',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310d',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c310',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c31',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c3',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1c',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c1',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-  {
-    id: '81c68ee4-9c87-452f-92da-c',
-    profile: {
-      firstName: 'Second',
-      lastName: 'User',
-    },
-  },
-]
-
 function ChatList({ onSelect, ...rest }: Props) {
   const [refreshing, setRefreshing] = useState(false)
 
+  const { data } = useQuery(chatChannelsQuery, { fetchPolicy: 'network-only' })
+
+  const listData = useMemo(() => channels(data), [data])
+
   const handleItemPress = useCallback(
-    (user) => () => {
-      onSelect?.(user)
+    (channel) => () => {
+      onSelect?.(channel)
     },
     [onSelect],
   )
 
   const renderItem = useCallback(
-    ({ item }) => <Item user={item} onPress={handleItemPress(item)} />,
+    ({ item }) => <Item channel={item} onPress={handleItemPress(item)} />,
     [handleItemPress],
   )
 
@@ -134,7 +46,7 @@ function ChatList({ onSelect, ...rest }: Props) {
     <List
       {...pick(rest)}
       ItemSeparatorComponent={ItemSeparator}
-      data={TEST_DATA}
+      data={listData}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       renderItem={renderItem}
     />

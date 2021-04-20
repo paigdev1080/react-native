@@ -29,13 +29,14 @@ function ChatTextItem({ incoming, message, showDate, showUserImage }: Props) {
       )}
       <Content incoming={incoming}>
         <Message incoming={incoming}>
-          <Text>{message?.message}</Text>
-          {/* TEMP */}
-          <Text>{message?.insertedAt?.toLocaleString(DateTime.DATETIME_MED_WITH_SECONDS)}</Text>
-          {/* -- */}
+          <Text>{message?.content}</Text>
         </Message>
         {showDate && (
-          <Text>{message?.insertedAt?.toLocaleString(DateTime.DATETIME_MED_WITH_SECONDS)}</Text>
+          <Text>
+            {DateTime.fromISO(message?.insertedAt)?.toLocaleString(
+              DateTime.DATETIME_MED_WITH_SECONDS,
+            )}
+          </Text>
         )}
       </Content>
     </Container>

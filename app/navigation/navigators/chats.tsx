@@ -8,22 +8,28 @@ import t from 'services/i18n'
 
 import { ChatsScreen } from 'screens'
 
-import { MainHeader } from 'components/headers'
+import { TitledHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
 function ChatsNavigator() {
   const navigation = useNavigation()
 
-  const handleChatSelect = useCallback(() => {
-    navigation.navigate(Routes.ChatNavigator)
-  }, [navigation])
+  const handleChatSelect = useCallback(
+    (channel) => {
+      navigation.navigate(Routes.ChatNavigator, {
+        screen: Routes.Chat,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
 
   return (
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <MainHeader {...props} />,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
       <Stack.Screen

@@ -1,0 +1,4 @@
+fragment ChatParticipantFields on ChatParticipant {
+  id
+  userId
+}

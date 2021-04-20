@@ -10,6 +10,7 @@ interface FontFamilyOptions {
   secondary?: boolean
   bold?: boolean
   light?: boolean
+  medium?: boolean
   semiBold?: boolean
 }
 
@@ -17,6 +18,7 @@ export const fontFamily: styleFn = ({
   secondary,
   bold,
   light,
+  medium,
   semiBold,
 }: FontFamilyOptions = {}) => ({ theme }: { theme: DefaultTheme }) => {
   let group: string
@@ -38,6 +40,8 @@ export const fontFamily: styleFn = ({
     style = groupStyle.bold
   } else if (groupStyle?.semiBold && semiBold) {
     style = groupStyle.semiBold
+  } else if (groupStyle?.medium && medium) {
+    style = groupStyle.medium
   } else if (groupStyle?.light && light) {
     style = groupStyle.light
   } else if (groupStyle?.regular) {

@@ -1,3 +1,4 @@
+import { TextInputProps } from 'react-native'
 import LinearGradient, { LinearGradientProps } from 'react-native-linear-gradient'
 import styled from 'styled-components/native'
 import { padding, PaddingProps } from 'styled-system'
@@ -19,7 +20,7 @@ export const Container = styled.View`
 
 export const TextInput = styled.TextInput.attrs({
   multiline: true,
-})`
+})<TextInputProps>`
   flex: 1;
   min-height: 33px;
   padding: ${getSpace(3)}px ${getSpace(5)}px;

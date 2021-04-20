@@ -3,8 +3,6 @@ import {
   color,
   ColorProps,
   fontSize,
-  opacity,
-  OpacityProps,
   space,
   SpaceProps,
   styleFn,
@@ -15,11 +13,11 @@ import { styles } from 'services/theme'
 
 export type Props = ColorProps &
   SpaceProps &
-  TypographyProps &
-  OpacityProps & {
+  TypographyProps & {
     alignCenter?: boolean
     bold?: boolean
     light?: boolean
+    medium?: boolean
     secondary?: boolean
     semiBold?: boolean
     shrink?: boolean

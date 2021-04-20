@@ -1,3 +1,7 @@
+import HeaderButton from './HeaderButton'
+
+export { HeaderButton }
+
 export { default as ActionSheet } from './ActionSheet'
 export { default as Button } from './Button'
 export { default as Dot } from './Dot'

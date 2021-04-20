@@ -3,7 +3,7 @@ import { StackHeaderProps } from '@react-navigation/stack'
 
 import { SafeAreaView } from 'services/safeArea'
 
-import { Column, Row, StatusBar, Text } from 'components/ui'
+import { Row, StatusBar } from 'components/ui'
 
 import { BackArrowIcon, BackButton, Container } from './styles'
 

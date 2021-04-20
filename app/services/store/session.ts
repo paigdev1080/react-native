@@ -6,6 +6,11 @@ import Shared from 'services/shared'
 
 export const SESSION_STATE_KEY = 'session'
 
+interface SessionSubState {
+  accessToken?: string | null
+  refreshToken?: string | null
+}
+
 export interface SessionState {
   [SESSION_STATE_KEY]: SessionSubState
 }
@@ -13,11 +18,6 @@ export interface SessionState {
 export interface SessionEvents {
   'session/set': { accessToken?: string; refreshToken?: string }
   'session/clear': undefined
-}
-
-interface SessionSubState {
-  accessToken?: string | null
-  refreshToken?: string | null
 }
 
 const INITIAL_STATE: SessionSubState = {
@@ -48,15 +48,15 @@ export function clear() {
 }
 
 export function selectState(): SessionSubState {
-  return Shared.getStore().get()[SESSION_STATE_KEY]
+  return Shared.getStore()?.get()?.[SESSION_STATE_KEY]
 }
 
 export function selectAccessToken() {
-  return selectState().accessToken
+  return selectState()?.accessToken
 }
 
 export function selectRefreshToken() {
-  return selectState().refreshToken
+  return selectState()?.refreshToken
 }
 
 export function selectAuthenticated() {

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ReactNode } from 'react'
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types'
 import { pick } from '@styled-system/props'
 import { SpaceProps } from 'styled-system'
@@ -11,7 +11,7 @@ type Props = SpaceProps & {
   focused: boolean
   label:
     | string
-    | ((props: { focused: boolean; color: string; position: LabelPosition }) => React.ReactNode)
+    | ((props: { focused: boolean; color: string; position: LabelPosition }) => ReactNode)
     | undefined
   onPress: () => void
   onLongPress: () => void

@@ -6,13 +6,13 @@ import { SafeAreaView } from 'services/safeArea'
 import { Chat } from 'components/blocks'
 import { Column } from 'components/ui'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string> & {}
+type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-function ChatScreen(props: Props) {
+function ChatScreen({ route }: Props) {
   return (
     <Column stretch>
       <SafeAreaView bottom>
-        <Chat />
+        <Chat channelId={route?.params?.channelId} />
       </SafeAreaView>
     </Column>
   )
