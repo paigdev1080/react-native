@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { SpaceProps } from 'styled-system'
+import { PaddingProps, SpaceProps } from 'styled-system'
 
 import { useGrid } from 'hooks'
 
@@ -9,13 +9,14 @@ import Item from './Item'
 import { List } from './styles'
 
 type Props = SpaceProps & {
+  p: number
   wallets?: App.Wallet[]
 }
 
-function WalletList({ wallets }: Props) {
+function WalletList({ wallets, p }: Props) {
   const { columnWidth, onLayout } = useGrid({
     gap: 3,
-    edge: 5,
+    edge: p,
     numColumns: 2,
   })
 
@@ -35,7 +36,7 @@ function WalletList({ wallets }: Props) {
       ItemSeparatorComponent={renderSeparator}
       data={wallets}
       keyExtractor={keyExtractor}
-      p={5}
+      p={p}
       renderItem={renderItem}
       onLayout={onLayout}
     />

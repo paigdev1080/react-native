@@ -38,7 +38,7 @@ function WalletListItem({ wallet, width }: Props) {
     const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
 
     return (
-      <Row mb={2} alignCenter>
+      <Row alignCenter>
         <Icon glyph={icon} size={16} />
 
         <Text color="textContrast" ml={3} numberOfLines={1} bold stretch>
@@ -49,7 +49,7 @@ function WalletListItem({ wallet, width }: Props) {
   }
 
   const renderCurrentBalance = () => {
-    const symbol = COIN_SYMBOL_HASH[wallet.coin] || '?' // TODO: localize
+    const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
 
     return (
       <Row alignCenter>
@@ -71,6 +71,10 @@ function WalletListItem({ wallet, width }: Props) {
 
       {renderCoinInfo()}
       {renderCurrentBalance()}
+
+      <Text color="textContrast" numberOfLines={1} medium>
+        {wallet.address}
+      </Text>
     </Container>
   )
 }

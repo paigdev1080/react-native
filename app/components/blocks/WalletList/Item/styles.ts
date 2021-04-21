@@ -9,9 +9,10 @@ export type ContainerProps = PaddingProps &
 
 export const Container = styled.View<ContainerProps>`
   background-color: ${mapToTheme('components.walletListItem.container.bg', 'coin')};
-  height: 78px;
+  height: 80px;
   border-radius: 4px;
   overflow: hidden;
+  justify-content: space-between;
 
   ${padding}
 `

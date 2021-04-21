@@ -1,15 +1,44 @@
-import React, { useMemo } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
+import { Alert } from 'react-native'
+
+import map from 'lodash/map'
+
+import { CoinType } from 'constants/wallet'
+
+import Wallet from 'services/wallet'
+
+import Utils from 'utils'
 
 import { SectionControl } from 'components/blocks'
 import WalletList from 'components/blocks/WalletList'
-import { Column } from 'components/ui'
+import { Button, Column } from 'components/ui'
+
+import { Footer } from './styles'
 
 enum Sections {
   wallet = 'wallet',
   transactions = 'transactions',
 }
 
+const WALLET_COINS = [Wallet.CoinType.bitcoin, Wallet.CoinType.ethereum, Wallet.CoinType.tron]
+const APP_COINS = [CoinType.bitcoin, CoinType.ethereum, CoinType.tron]
+
+const normalizeAccounts = (accounts: string[]): App.Wallet[] =>
+  map(accounts, (item, index) => ({
+    id: Utils.String.uuidv4(),
+    coin: APP_COINS[index],
+    address: item,
+  }))
+
+// [
+//   { id: '1', address: '21321321', coin: 'bitcoin' },
+//   { id: '2', address: '2132132dsda1', coin: 'ethereum' },
+//   { id: '3', address: '232132dsda1', coin: 'tron' },
+// ]
+
 function WalletScreen() {
+  const [wallets, setWallets] = useState<App.Wallet[]>([])
+
   // TODO: localize
   const sections = useMemo(
     () => [
@@ -22,19 +51,35 @@ function WalletScreen() {
     [],
   )
 
+  const handleImport = useCallback(async () => {
+    let installed: boolean
+
+    try {
+      installed = await Wallet.installed()
+
+      if (installed) {
+        const response = await Wallet.requestAccounts(WALLET_COINS)
+
+        if (response) {
+          setWallets(normalizeAccounts(response))
+        }
+      } else {
+        Alert.alert('Info', 'Trust Wallet is not installed') // TODO: localize
+      }
+    } catch (e) {} // eslint-disable-line no-empty
+  }, [])
+
   return (
     <Column stretch>
       <SectionControl items={sections} />
 
       <Column stretch>
-        <WalletList
-          wallets={[
-            { id: '1', address: '21321321', coin: 'bitcoin' },
-            { id: '2', address: '2132132dsda1', coin: 'ethereum' },
-            { id: '3', address: '232132dsda1', coin: 'tron' },
-          ]}
-        />
+        <WalletList p={5} wallets={wallets} />
       </Column>
+
+      <Footer p={5}>
+        <Button title="Import" onPress={handleImport} />
+      </Footer>
     </Column>
   )
 }
@@ -58,28 +103,6 @@ export default WalletScreen
 //     }
 //   } catch (e) {} // eslint-disable-line no-empty
 // }
-
-// const getAddresses = useCallback(async () => {
-//   let installed: boolean
-
-//   try {
-//     installed = await Wallet.installed()
-
-//     if (installed) {
-//       const response = await Wallet.requestAccounts([
-//         Wallet.CoinType.bitcoin,
-//         Wallet.CoinType.ethereum,
-//         Wallet.CoinType.tron,
-//       ])
-
-//       if (response) {
-//         Alert.alert('Wallets', JSON.stringify(response, null, 2))
-//       }
-//     } else {
-//       Alert.alert('Info', 'Trust Wallet is not installed')
-//     }
-//   } catch (e) {} // eslint-disable-line no-empty
-// }, [])
 
 // const sendBTC = useCallback(async () => {
 //   makeTransaction(
