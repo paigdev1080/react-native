@@ -1,6 +1,7 @@
+import FlatList from './FlatList'
 import HeaderButton from './HeaderButton'
 
-export { HeaderButton }
+export { FlatList, HeaderButton }
 
 export { default as ActionSheet } from './ActionSheet'
 export { default as Button } from './Button'

@@ -29,7 +29,8 @@ export const mapProps = (mapper: Mapper) => (func: (props: ThemeProps) => unknow
   props: ThemeProps,
 ) => func(mapper(props))
 
-export const mapToTheme = (key: Key) => (props: ThemeProps) => theme(String(key))(props)(props)
+export const mapToTheme = (key: Key, propName?: Key) => (props: ThemeProps) =>
+  propName ? theme(String(propName), String(key))(props)(props) : theme(String(key))(props)(props)
 
 export const getColor = (key: Key) => themeGet(`colors.${key}`)
 

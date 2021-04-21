@@ -53,7 +53,11 @@ const getListWithSeparators = (
   )
 }
 
+const getGridItemWidth = (availableWidth: number, numColumns: number, gap: number) =>
+  availableWidth / numColumns - (gap * (numColumns - 1)) / numColumns
+
 export default {
+  getGridItemWidth,
   getHitSlop,
   getListWithSeparators,
 }
