@@ -7,6 +7,7 @@ import socialButton from './socialButton'
 import tabBar from './tarBar'
 import textInput from './textInput'
 import toast from './toast'
+import walletListItem from './walletListItem'
 
 export default {
   button,
@@ -18,4 +19,5 @@ export default {
   tabBar,
   textInput,
   toast,
+  walletListItem,
 }

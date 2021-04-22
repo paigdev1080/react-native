@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -37,7 +37,6 @@
     "@storeon/localstorage": "^1.2.0",
     "@styled-system/props": "^5.1.5",
     "@styled-system/theme-get": "^5.1.2",
-    "@trustwallet/rn-sdk": "^0.2.3",
     "@trustwallet/wallet-core": "^2.6.0",
     "@types/url-parse": "^1.4.3",
     "apollo-link-error": "^1.1.13",
@@ -46,6 +45,7 @@
     "apollo3-cache-persist": "^0.9.1",
     "axios": "^0.21.1",
     "buffer": "^6.0.3",
+    "chroma-js": "^2.1.1",
     "ethers": "^5.1.2",
     "faker": "^5.5.2",
     "final-form": "^4.20.1",
@@ -55,6 +55,7 @@
     "jwt-decode": "^3.1.2",
     "lodash": "^4.17.20",
     "luxon": "^1.26.0",
+    "multicoin-address-validator": "^0.5.0",
     "phoenix": "^1.5.8",
     "qs": "^6.9.6",
     "react": "17.0.1",

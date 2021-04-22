@@ -2,6 +2,7 @@ import Chat from './Chat'
 import ChatControls from './ChatControls'
 import ChatList from './ChatList'
 import SectionControl from './SectionControl'
+import WalletList from './WalletList'
 
 export * from './storybook'
 

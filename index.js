@@ -1,4 +1,5 @@
 import 'react-native-gesture-handler'
+import 'config/global'
 
 import { AppRegistry } from 'react-native'
 

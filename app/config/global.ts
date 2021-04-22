@@ -16,4 +16,10 @@ const ignoreLogBox = () => {
   }
 }
 
+const addCryptoGlobals = () => {
+  const { Buffer } = require('buffer') // eslint-disable-line global-require, @typescript-eslint/no-var-requires
+  global.Buffer = Buffer
+}
+
 ignoreLogBox()
+addCryptoGlobals()

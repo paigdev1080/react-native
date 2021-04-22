@@ -26,13 +26,16 @@ const palette = {
   deepBlue100: '#073657',
   deepBlue80: '#0A4B77',
 
+  cornerFlowerBlue: '#718bec',
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',
   lima: '#48e82e',
+  orange: '#fd7028',
   pattensBlue: '#d6e9ff',
   silver: '#c4c4c4',
   silverChalice: '#b2b2b2',
   slateGray: '#747d8c',
+  tarawera: '#063552',
   whisper: '#eeeeee',
   whiteSmoke: '#f3f3f3',
 }
