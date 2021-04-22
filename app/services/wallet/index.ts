@@ -1,5 +1,4 @@
 import { Linking } from 'react-native'
-import { CoinType } from '@trustwallet/wallet-core'
 
 import Utils from 'utils'
 
@@ -27,8 +26,6 @@ class Wallet {
     this.start()
   }
 
-  public CoinType = CoinType
-
   public start() {
     Linking.addEventListener('url', this.handleOpenURL)
   }
@@ -42,7 +39,7 @@ class Wallet {
     return Linking.canOpenURL(testUrl)
   }
 
-  public async requestAccounts(coins: CoinType[]): Promise<string[]> {
+  public async requestAccounts(coins: App.TWCoin[]): Promise<string[]> {
     const request = new AccountsRequest(coins, this.uniqueId('acc_'), this.scheme.app)
 
     try {
@@ -100,7 +97,7 @@ class Wallet {
 
   public signTransaction(
     signingInput: Record<string, any>,
-    coin: CoinType,
+    coin: App.TWCoin,
     send = false,
   ): Promise<string> {
     const request = new TransactionRequest(

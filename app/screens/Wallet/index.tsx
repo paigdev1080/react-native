@@ -3,7 +3,7 @@ import { Alert } from 'react-native'
 
 import map from 'lodash/map'
 
-import { CoinType } from 'constants/wallet'
+import { COIN, TW_COIN } from 'constants/wallet'
 
 import Wallet from 'services/wallet'
 
@@ -20,13 +20,14 @@ enum Sections {
   transactions = 'transactions',
 }
 
-const WALLET_COINS = [Wallet.CoinType.bitcoin, Wallet.CoinType.ethereum, Wallet.CoinType.tron]
-const APP_COINS = [CoinType.bitcoin, CoinType.ethereum, CoinType.tron]
+const TW_COINS = [TW_COIN.bitcoin, TW_COIN.ethereum, TW_COIN.tron]
+const COINS = [COIN.bitcoin, COIN.ethereum, COIN.tron]
 
 const normalizeAccounts = (accounts: string[]): App.Wallet[] =>
   map(accounts, (item, index) => ({
     id: Utils.String.uuidv4(),
-    coin: APP_COINS[index],
+    twId: TW_COINS[index],
+    coin: COINS[index],
     address: item,
   }))
 
@@ -58,7 +59,7 @@ function WalletScreen() {
       installed = await Wallet.installed()
 
       if (installed) {
-        const response = await Wallet.requestAccounts(WALLET_COINS)
+        const response = await Wallet.requestAccounts(TW_COINS)
 
         if (response) {
           setWallets(normalizeAccounts(response))

@@ -3,7 +3,7 @@ import { WidthProps } from 'styled-system'
 
 import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
 
-import { CoinType } from 'constants/wallet'
+import { COIN } from 'constants/wallet'
 
 import { Icon, Row, Text } from 'components/ui'
 
@@ -14,22 +14,22 @@ type Props = WidthProps & {
 }
 
 const COIN_ICON_HASH = {
-  [CoinType.bitcoin]: walletBitcoinIcon,
-  [CoinType.ethereum]: walletEthereumIcon,
-  [CoinType.tron]: walletUnknownIcon,
+  [COIN.bitcoin]: walletBitcoinIcon,
+  [COIN.ethereum]: walletEthereumIcon,
+  [COIN.tron]: walletUnknownIcon,
 }
 
 // TODO: localize
 const COIN_NAME_HASH = {
-  [CoinType.bitcoin]: 'Bitcoin',
-  [CoinType.ethereum]: 'Ethereum',
-  [CoinType.tron]: 'Tron',
+  [COIN.bitcoin]: 'Bitcoin',
+  [COIN.ethereum]: 'Ethereum',
+  [COIN.tron]: 'Tron',
 }
 
 const COIN_SYMBOL_HASH = {
-  [CoinType.bitcoin]: 'BTC',
-  [CoinType.ethereum]: 'ETH',
-  [CoinType.tron]: 'TRX',
+  [COIN.bitcoin]: 'BTC',
+  [COIN.ethereum]: 'ETH',
+  [COIN.tron]: 'TRX',
 }
 
 function WalletListItem({ wallet, width }: Props) {

@@ -93,7 +93,8 @@
     "use-constant": "^1.1.0",
     "use-debounce": "^5.2.1",
     "uuid": "^8.3.2",
-    "validate.js": "^0.13.1"
+    "validate.js": "^0.13.1",
+    "wallet-address-validator": "^0.2.4"
   },
   "devDependencies": {
     "@bam.tech/react-native-graphql-transformer": "^0.1.5",

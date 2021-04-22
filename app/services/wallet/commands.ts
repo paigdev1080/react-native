@@ -1,6 +1,5 @@
 /* eslint max-classes-per-file: 0 */
 
-import { CoinType } from '@trustwallet/wallet-core'
 import URL from 'url-parse'
 
 import { forPlatform } from 'services/picking'
@@ -37,14 +36,14 @@ export class AccountsRequest implements Request {
 
   command: string = WalletCommand.requestAccounts
 
-  coins: CoinType[]
+  coins: App.TWCoin[]
 
   callbackScheme: string
 
   callbackPath: string
 
   constructor(
-    coins: CoinType[],
+    coins: App.TWCoin[],
     callbackId: string,
     callbackScheme?: string,
     callbackPath?: string,

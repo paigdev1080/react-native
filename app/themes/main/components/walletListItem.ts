@@ -1,15 +1,15 @@
 import chroma from 'chroma-js'
 
-import { CoinType } from 'constants/wallet'
+import { COIN } from 'constants/wallet'
 
 import palette from '../palette'
 
 export default {
   container: {
     bg: {
-      [CoinType.bitcoin]: palette.orange,
-      [CoinType.ethereum]: palette.cornerFlowerBlue,
-      [CoinType.tron]: palette.tarawera,
+      [COIN.bitcoin]: palette.orange,
+      [COIN.ethereum]: palette.cornerFlowerBlue,
+      [COIN.tron]: palette.tarawera,
       default: palette.tarawera,
     },
   },
