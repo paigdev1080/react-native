@@ -1,0 +1,7 @@
+#import "graphql/fragments/wallet.graphql"
+
+mutation AddWallets($wallets: [WalletInput!]!) {
+  addWallets(wallets: $wallets) {
+    ...WalletFields
+  }
+}

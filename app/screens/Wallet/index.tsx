@@ -1,10 +1,19 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { Alert } from 'react-native'
+import { useMutation, useQuery } from '@apollo/client'
+import { t } from 'i18n-js'
+import WAValidator from 'multicoin-address-validator'
 
-import map from 'lodash/map'
+import compact from 'lodash/compact'
+import find from 'lodash/find'
+import isEmpty from 'lodash/isEmpty'
+
+import addWalletsMutation from 'graphql/mutations/addWallets.graphql'
+import walletsQuery from 'graphql/queries/wallets.graphql'
 
 import { COIN, TW_COIN } from 'constants/wallet'
 
+import { showError } from 'services/toast'
 import Wallet from 'services/wallet'
 
 import Utils from 'utils'
@@ -21,24 +30,43 @@ enum Sections {
 }
 
 const TW_COINS = [TW_COIN.bitcoin, TW_COIN.ethereum, TW_COIN.tron]
-const COINS = [COIN.bitcoin, COIN.ethereum, COIN.tron]
 
-const normalizeAccounts = (accounts: string[]): App.Wallet[] =>
-  map(accounts, (item, index) => ({
-    id: Utils.String.uuidv4(),
-    twId: TW_COINS[index],
-    coin: COINS[index],
-    address: item,
-  }))
+type WalletPayload = {
+  twId: App.TWCoin
+  coin: App.Coin
+  address: string
+}
 
-// [
-//   { id: '1', address: '21321321', coin: 'bitcoin' },
-//   { id: '2', address: '2132132dsda1', coin: 'ethereum' },
-//   { id: '3', address: '232132dsda1', coin: 'tron' },
-// ]
+const createWalletsInput = (accounts: string[]): WalletPayload[] => {
+  const findWallet = (coin: string) =>
+    find(accounts, (account) => WAValidator.validate(account, coin)) as string | undefined
+
+  const btc = findWallet('btc')
+  const etc = findWallet('etc')
+  const trx = findWallet('trx')
+
+  return compact([
+    btc && {
+      twId: TW_COIN.bitcoin,
+      coin: COIN.bitcoin,
+      address: btc,
+    },
+    etc && {
+      twId: TW_COIN.ethereum,
+      coin: COIN.ethereum,
+      address: etc,
+    },
+    trx && {
+      twId: TW_COIN.tron,
+      coin: COIN.tron,
+      address: trx,
+    },
+  ])
+}
 
 function WalletScreen() {
-  const [wallets, setWallets] = useState<App.Wallet[]>([])
+  const [addWallets] = useMutation(addWalletsMutation)
+  const { data } = useQuery(walletsQuery)
 
   // TODO: localize
   const sections = useMemo(
@@ -58,24 +86,37 @@ function WalletScreen() {
     try {
       installed = await Wallet.installed()
 
-      if (installed) {
-        const response = await Wallet.requestAccounts(TW_COINS)
-
-        if (response) {
-          setWallets(normalizeAccounts(response))
-        }
-      } else {
+      if (!installed) {
         Alert.alert('Info', 'Trust Wallet is not installed') // TODO: localize
+        return
       }
     } catch (e) {} // eslint-disable-line no-empty
-  }, [])
+
+    const accounts = await Wallet.requestAccounts(TW_COINS)
+    const walletsInput = createWalletsInput(accounts)
+
+    if (isEmpty(walletsInput)) {
+      return
+    }
+
+    try {
+      const response = await addWallets({ variables: { wallets: walletsInput } })
+
+      console.log({ response })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [addWallets])
 
   return (
     <Column stretch>
       <SectionControl items={sections} />
 
       <Column stretch>
-        <WalletList p={5} wallets={wallets} />
+        <WalletList p={5} wallets={data?.wallets || []} />
       </Column>
 
       <Footer p={5}>

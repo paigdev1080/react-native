@@ -7,7 +7,7 @@ export const COIN = {
 } as const
 
 export const TW_COIN = {
-  bitcoin: TWCore.CoinType.bitcoin,
-  ethereum: TWCore.CoinType.ethereum,
-  tron: TWCore.CoinType.tron,
+  bitcoin: TWCore.CoinType.bitcoin.toString(),
+  ethereum: TWCore.CoinType.ethereum.toString(),
+  tron: TWCore.CoinType.tron.toString(),
 } as const
