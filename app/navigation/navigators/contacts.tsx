@@ -5,9 +5,9 @@ import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
 
-import { ContactsScreen } from 'screens'
+import { ContactsScreen, UserSearchScreen } from 'screens'
 
-import { TitledHeader } from 'components/headers'
+import { SearchHeader, TitledHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
@@ -26,6 +26,15 @@ function ContactsNavigator() {
         }}
       >
         {(props) => <ContactsScreen {...props} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.UserSearch}
+        options={{
+          header: (props) => <SearchHeader {...props} />,
+        }}
+      >
+        {(props) => <UserSearchScreen {...props} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

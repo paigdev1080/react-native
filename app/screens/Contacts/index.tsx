@@ -1,11 +1,15 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect, useMemo } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import { searchIcon } from 'assets/images'
 
+import { Routes } from 'constants/navigation'
+
 import { SectionControl } from 'components/blocks'
-import { Column, HeaderButton, Icon, ScreenShadowContainer, Text } from 'components/ui'
+import { Column, HeaderButton, Icon, ScreenShadowContainer } from 'components/ui'
+
+import MyContacts from './MyContacts'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
@@ -29,23 +33,26 @@ function ContactsScreen(props: Props) {
     [],
   )
 
+  const handleSearch = useCallback(() => {
+    navigation.navigate(Routes.UserSearch)
+  }, [navigation])
+
   useEffect(() => {
     navigation.setOptions({
       headerRightAccessory: (
-        <HeaderButton>
+        <HeaderButton onPress={handleSearch}>
           <Icon glyph={searchIcon} size={17} />
         </HeaderButton>
       ),
     })
-  }, [navigation])
+  }, [navigation, handleSearch])
 
   return (
     <Column stretch>
       <SectionControl items={sections} />
+
       <ScreenShadowContainer p={5}>
-        <Text fontSize={2} semiBold>
-          Contacts
-        </Text>
+        <MyContacts />
       </ScreenShadowContainer>
     </Column>
   )

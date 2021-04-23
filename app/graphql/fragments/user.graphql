@@ -1,0 +1,10 @@
+#import "./userProfile.graphql"
+
+fragment UserFields on User {
+  id
+  login
+
+  profile {
+    ...UserProfileFields
+  }
+}

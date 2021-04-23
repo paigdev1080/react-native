@@ -1,0 +1,5 @@
+fragment ContactFields on Contact {
+  id
+  nickname
+  phone
+}

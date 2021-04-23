@@ -30,6 +30,7 @@ const palette = {
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',
   lima: '#48e82e',
+  mirage: '#1c2939',
   orange: '#fd7028',
   pattensBlue: '#d6e9ff',
   silver: '#c4c4c4',

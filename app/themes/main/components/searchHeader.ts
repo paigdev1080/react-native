@@ -1,0 +1,41 @@
+import chroma from 'chroma-js'
+
+import palette from '../palette'
+
+export default {
+  container: {
+    bg: {
+      default: palette.deepBlue100,
+    },
+  },
+  input: {
+    bg: {
+      default: chroma(palette.white).alpha(0.3).css(),
+    },
+    color: {
+      default: palette.white,
+    },
+    selectionColor: {
+      default: palette.white,
+    },
+    fontSize: {
+      default: '14px',
+    },
+  },
+
+  __modes: {
+    dark: {
+      container: {
+        bg: {
+          default: palette.mirage,
+        },
+      },
+
+      input: {
+        bg: {
+          default: chroma(palette.white).alpha(0.12).css(),
+        },
+      },
+    },
+  },
+}
