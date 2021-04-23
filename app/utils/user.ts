@@ -1,8 +1,6 @@
-import { User } from 'types/graphql'
-
 import StringUtils from './string'
 
-const formatFullName = (user?: User, fallback = 'Incognito') => {
+const formatFullName = (user?: Api.User, fallback = 'Incognito') => {
   const firstName = user?.profile.firstName || ''
   const lastName = user?.profile.lastName || ''
 

@@ -9,16 +9,18 @@ import { Row, StatusBar } from 'components/ui'
 import { Container, Input } from './styles'
 
 type Props = StackHeaderProps & {
+  formatValue?: (value: string) => string
+
   scene: {
     descriptor: {
       options: {
-        onSearchChange: (value: string) => void
+        onSearchChange?: (value: string) => void
       }
     }
   }
 }
 
-function SearchHeader({ scene }: Props) {
+function SearchHeader({ scene, formatValue }: Props) {
   const [value, setValue] = useState('')
 
   const debouncedSearchChange = useDebouncedCallback((nextValue) => {
@@ -26,11 +28,12 @@ function SearchHeader({ scene }: Props) {
   }, 500)
 
   const handleChange = useCallback(
-    (nextValue: string) => {
+    (rawValue: string) => {
+      const nextValue = formatValue(rawValue)
       setValue(nextValue)
       debouncedSearchChange.callback(nextValue)
     },
-    [debouncedSearchChange],
+    [debouncedSearchChange, formatValue],
   )
 
   return (
@@ -44,6 +47,10 @@ function SearchHeader({ scene }: Props) {
       </SafeAreaView>
     </Container>
   )
+}
+
+SearchHeader.defaultProps = {
+  formatValue: (value) => value || '',
 }
 
 export default SearchHeader

@@ -5,6 +5,8 @@ import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
 
+import Utils from 'utils'
+
 import { ContactsScreen, UserSearchScreen } from 'screens'
 
 import { SearchHeader, TitledHeader } from 'components/headers'
@@ -31,7 +33,7 @@ function ContactsNavigator() {
       <Stack.Screen
         name={Routes.UserSearch}
         options={{
-          header: (props) => <SearchHeader {...props} />,
+          header: (props) => <SearchHeader {...props} formatValue={Utils.String.noSpaces} />,
         }}
       >
         {(props) => <UserSearchScreen {...props} />}

@@ -1,9 +1,8 @@
 import React, { createContext, useContext } from 'react'
-import { User } from 'types/graphql'
 
 type ContextProps = {
   darkMode?: boolean
-  viewer?: User
+  viewer?: Api.Viewer
 }
 
 const AppContext = createContext<ContextProps>({})

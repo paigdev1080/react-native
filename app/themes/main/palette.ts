@@ -22,6 +22,7 @@ const palette = {
 
   gray100: '#e8e8e8',
   gray90: '#e5e5e5',
+  gray80: '#7e7e7e',
 
   deepBlue100: '#073657',
   deepBlue80: '#0A4B77',

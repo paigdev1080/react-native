@@ -38,6 +38,8 @@ const stringToColor = (value: string) => {
   return color
 }
 
+const noSpaces = (value: string) => value.replace(/\s+/g, '')
+
 const singleSpaces = (value: string) => value.replace(/  +/g, ' ')
 
 const sanitize = (value: string) => trim(singleSpaces(value))
@@ -52,6 +54,7 @@ function uuidv4() {
 export default {
   formatPhoneNumber,
   makeAcronym,
+  noSpaces,
   replaceWithComponent,
   sanitize,
   singleSpaces,

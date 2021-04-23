@@ -8,9 +8,9 @@ import { Button, Column } from 'components/ui'
 import { Footer } from './styles'
 
 function MyContacts() {
-  const { data } = useQuery(contactsQuery)
+  // const { data } = useQuery(contactsQuery)
 
-  console.log({ contacts: data })
+  // console.log({ contacts: data })
 
   return (
     <Column stretch>
