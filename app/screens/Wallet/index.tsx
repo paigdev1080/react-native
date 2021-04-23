@@ -5,8 +5,10 @@ import { t } from 'i18n-js'
 import WAValidator from 'multicoin-address-validator'
 
 import compact from 'lodash/compact'
+import concat from 'lodash/concat'
 import find from 'lodash/find'
 import isEmpty from 'lodash/isEmpty'
+import uniqBy from 'lodash/uniqBy'
 
 import addWalletsMutation from 'graphql/mutations/addWallets.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
@@ -65,8 +67,24 @@ const createWalletsInput = (accounts: string[]): WalletPayload[] => {
 }
 
 function WalletScreen() {
-  const [addWallets] = useMutation(addWalletsMutation)
-  const { data } = useQuery(walletsQuery)
+  const [addWallets] = useMutation(addWalletsMutation, {
+    update: (cache, { data }) => {
+      const prevWallets = cache.readQuery({
+        query: walletsQuery,
+      })
+
+      cache.writeQuery({
+        query: walletsQuery,
+        data: {
+          wallets: uniqBy(concat(prevWallets.wallets, data.addWallets), 'coin'),
+        },
+      })
+    },
+  })
+
+  const { data } = useQuery(walletsQuery, {
+    fetchPolicy: 'cache-and-network',
+  })
 
   // TODO: localize
   const sections = useMemo(
@@ -100,9 +118,7 @@ function WalletScreen() {
     }
 
     try {
-      const response = await addWallets({ variables: { wallets: walletsInput } })
-
-      console.log({ response })
+      await addWallets({ variables: { wallets: walletsInput } })
     } catch (error) {
       showError({
         title: t('common.toastMessage.error.title'),

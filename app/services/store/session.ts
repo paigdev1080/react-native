@@ -25,7 +25,7 @@ const INITIAL_STATE: SessionSubState = {
   refreshToken: null,
 }
 
-const sessionModule: StoreonModule<SessionState, SessionEvents> = (store) => {
+const sessionModule: StoreonModule<SessionState, SessionEvents> = store => {
   store.on('@init', () => ({
     [SESSION_STATE_KEY]: INITIAL_STATE,
   }))

@@ -1,14 +1,15 @@
 import { Store as StoreType } from 'services/store'
 
-enum ServiceKeyEnum {
+enum ServiceEnum {
   Api,
+  Client,
   Store,
 }
 
-type ServiceKey = keyof typeof ServiceKeyEnum
+type Service = keyof typeof ServiceEnum
 
 class Shared {
-  private services: { [key in ServiceKey]?: unknown } = {}
+  private services: { [key in Service]?: unknown } = {}
 
   static instance: null | Shared = null
 
@@ -21,19 +22,27 @@ class Shared {
   }
 
   setApi(api: unknown) {
-    this.services[ServiceKeyEnum.Api] = api
+    this.services[ServiceEnum.Api] = api
   }
 
   getApi() {
-    return this.services[ServiceKeyEnum.Api]
+    return this.services[ServiceEnum.Api]
   }
 
   setStore(store: StoreType) {
-    this.services[ServiceKeyEnum.Store] = store
+    this.services[ServiceEnum.Store] = store
   }
 
   getStore() {
-    return this.services[ServiceKeyEnum.Store]
+    return this.services[ServiceEnum.Store]
+  }
+
+  setClient(client: any) {
+    this.services[ServiceEnum.Client] = client
+  }
+
+  getClient() {
+    return this.services[ServiceEnum.Client]
   }
 }
 

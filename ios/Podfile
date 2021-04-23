@@ -7,7 +7,10 @@ def pods()
   config = use_native_modules!
   permissions_path = '../node_modules/react-native-permissions/ios'
 
-  use_react_native!(:path => config["reactNativePath"])
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :hermes_enabled => true
+  )
 
   pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
   pod 'Permission-Microphone', :path => "#{permissions_path}/Microphone"
@@ -32,5 +35,5 @@ use_flipper!({
   'Flipper-Folly' => '2.3.0'
 })
 post_install do |installer|
-  flipper_post_install(installer)
+  react_native_post_install(installer)
 end

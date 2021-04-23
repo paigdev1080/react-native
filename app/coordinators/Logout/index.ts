@@ -5,6 +5,7 @@ import isFunction from 'lodash/isFunction'
 
 import EventBus from 'services/eventBus'
 import { useScopedI18n } from 'services/i18n'
+import Shared from 'services/shared'
 import { clear } from 'services/store/session'
 
 let INSTANCES_COUNT = 0
@@ -23,6 +24,7 @@ function LogoutCoordinator() {
 
   const logout = useCallback(() => {
     clear()
+    Shared.getClient().clearStore()
 
     if (isFunction(callbackRef.current)) {
       callbackRef.current?.()

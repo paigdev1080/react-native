@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { PaddingProps, SpaceProps } from 'styled-system'
+import { PaddingProps } from 'styled-system'
 
 import { useGrid } from 'hooks'
 
@@ -8,7 +8,7 @@ import { Column } from 'components/ui'
 import Item from './Item'
 import { List } from './styles'
 
-type Props = SpaceProps & {
+type Props = PaddingProps & {
   p: number
   wallets?: App.Wallet[]
 }

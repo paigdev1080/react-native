@@ -16,6 +16,7 @@ import Navigation from 'navigation'
 const store = createStore()
 const { client, persistor } = createClient()
 Shared.setApi(createApi())
+Shared.setClient(client)
 
 function App() {
   const [rehydrated, setRehydrated] = useState(false)
