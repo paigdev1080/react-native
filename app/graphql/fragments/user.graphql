@@ -1,3 +1,5 @@
+#import "./contact.graphql"
+#import "./invite.graphql"
 #import "./userProfile.graphql"
 
 fragment UserFields on User {
@@ -6,5 +8,13 @@ fragment UserFields on User {
 
   profile {
     ...UserProfileFields
+  }
+
+  contact {
+    ...ContactFields
+  }
+
+  invite {
+    ...InviteFields
   }
 }

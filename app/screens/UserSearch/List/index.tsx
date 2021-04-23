@@ -7,9 +7,10 @@ import UserItem from './UserItem'
 
 type Props = {
   users: Api.User[]
+  onUserInvite: (userId: string) => void
 }
 
-function UserList({ users }: Props) {
+function UserList({ users, onUserInvite }: Props) {
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
   const [layoutProvider] = useState(
     new LayoutProvider(
@@ -29,7 +30,9 @@ function UserList({ users }: Props) {
     return null
   }
 
-  const rowRenderer = (type, user) => <UserItem user={user} />
+  const rowRenderer = (type: any, user: Api.User) => (
+    <UserItem user={user} onInvite={onUserInvite} />
+  )
 
   return (
     <RecyclerListView

@@ -30,6 +30,7 @@ function SearchHeader({ scene, formatValue }: Props) {
   const handleChange = useCallback(
     (rawValue: string) => {
       const nextValue = formatValue(rawValue)
+
       setValue(nextValue)
       debouncedSearchChange.callback(nextValue)
     },
@@ -50,7 +51,7 @@ function SearchHeader({ scene, formatValue }: Props) {
 }
 
 SearchHeader.defaultProps = {
-  formatValue: (value) => value || '',
+  formatValue: (value: string) => value || '',
 }
 
 export default SearchHeader

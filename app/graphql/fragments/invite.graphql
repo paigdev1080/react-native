@@ -1,0 +1,5 @@
+fragment InviteFields on Invite {
+  id
+  createdAt
+  invitedUserId
+}

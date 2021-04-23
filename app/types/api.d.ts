@@ -9,6 +9,8 @@ declare namespace Api {
     id: string
     login: string
     profile: UserProfile
+    contact: Contact
+    invite: Invite
   }
 
   type UserProfile = {
@@ -28,5 +30,17 @@ declare namespace Api {
 
   type ImageSize = {
     url?: string
+  }
+
+  type Invite = {
+    id: string
+    createdAt: string
+    invitedUserId: string
+  }
+
+  type Contact = {
+    id: string
+    nickname: string
+    phone: string
   }
 }
