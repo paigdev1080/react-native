@@ -19,6 +19,7 @@ type InputProps = ThemeProps & PaddingProps & TextInputProps
 
 export const Input = styled.TextInput.attrs((props: InputProps) => ({
   selectionColor: mapToTheme('components.searchHeader.input.selectionColor')(props),
+  placeholderTextColor: mapToTheme('components.searchHeader.input.placeholderTextColor')(props),
   autoCorrect: false,
   autoFocus: true,
 }))<InputProps>`

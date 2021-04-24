@@ -10,8 +10,7 @@ import { Row, StatusBar } from 'components/ui'
 import { ActionButton, ChevronIcon, Container, Input } from './styles'
 
 type Props = StackHeaderProps & {
-  formatValue?: (value: string) => string
-
+  placeholder?: string
   scene: {
     descriptor: {
       options: {
@@ -19,9 +18,10 @@ type Props = StackHeaderProps & {
       }
     }
   }
+  formatValue?: (value: string) => string
 }
 
-function SearchHeader({ scene, previous, navigation, formatValue }: Props) {
+function SearchHeader({ scene, previous, navigation, placeholder, formatValue }: Props) {
   const [value, setValue] = useState('')
 
   const debouncedSearchChange = useDebouncedCallback((nextValue) => {
@@ -67,7 +67,14 @@ function SearchHeader({ scene, previous, navigation, formatValue }: Props) {
         <Row height="42px" pt={2} px={5} alignCenter>
           {renderBackButton()}
 
-          <Input px={5} py={0} returnKeyType="search" value={value} onChangeText={handleChange} />
+          <Input
+            placeholder={placeholder}
+            px={5}
+            py={0}
+            returnKeyType="search"
+            value={value}
+            onChangeText={handleChange}
+          />
         </Row>
       </SafeAreaView>
     </Container>

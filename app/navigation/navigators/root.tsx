@@ -54,7 +54,13 @@ function RootNavigator() {
       <Stack.Screen
         name={Routes.UserSearch}
         options={{
-          header: (props) => <SearchHeader {...props} formatValue={Utils.String.noSpaces} />,
+          header: (props) => (
+            <SearchHeader
+              {...props}
+              formatValue={Utils.String.noSpaces}
+              placeholder="Search by ID" // TODO: localize
+            />
+          ),
         }}
       >
         {(props) => <UserSearchScreen {...props} />}

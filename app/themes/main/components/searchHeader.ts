@@ -18,6 +18,9 @@ export default {
     selectionColor: {
       default: palette.white,
     },
+    placeholderTextColor: {
+      default: chroma(palette.white).alpha(0.5).css(),
+    },
     fontSize: {
       default: '14px',
     },
