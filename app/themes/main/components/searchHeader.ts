@@ -22,6 +22,11 @@ export default {
       default: '14px',
     },
   },
+  chevronIcon: {
+    tintColor: {
+      default: palette.white,
+    },
+  },
 
   __modes: {
     dark: {
