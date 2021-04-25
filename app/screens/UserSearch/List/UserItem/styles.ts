@@ -6,7 +6,7 @@ import { getColor } from 'services/theme'
 type ContainerProps = PaddingProps
 
 export const Container = styled.View<ContainerProps>`
-  height: 100%;
+  flex: 1;
   align-items: center;
   flex-direction: row;
 

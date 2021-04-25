@@ -1,0 +1,119 @@
+/* eslint no-param-reassign: 0 */
+
+import React, { useEffect, useMemo, useState } from 'react'
+import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
+
+import compact from 'lodash/compact'
+import concat from 'lodash/concat'
+import isEmpty from 'lodash/isEmpty'
+import map from 'lodash/map'
+
+import { Column } from 'components/ui'
+
+import ContactItem from './ContactItem'
+import InviteItem from './InviteItem'
+import SectionItem from './SectionItem'
+
+type Props = {
+  contacts: Api.Contact[]
+  invites: Api.Invite[]
+  onInviteAccept: (inviteId: string) => void
+  onInviteReject: (inviteId: string) => void
+}
+
+type Item = {
+  type: ItemType
+  data: any
+}
+
+enum ItemType {
+  Contact = 'Contact',
+  Invite = 'Invite',
+  Section = 'Section',
+}
+
+function ContactList({ contacts, invites, onInviteAccept, onInviteReject }: Props) {
+  const [width, setWidth] = useState(0)
+  const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
+  const layoutProvider = useMemo(
+    () =>
+      new LayoutProvider(
+        (index) => dataProvider.getDataForIndex(index)?.type || 1,
+        (type, dim) => {
+          switch (type) {
+            case ItemType.Section:
+              dim.width = width
+              dim.height = 30
+              break
+            case ItemType.Contact:
+            case ItemType.Invite:
+              dim.width = width
+              dim.height = 74
+              break
+            default:
+              break
+          }
+        },
+      ),
+    [dataProvider, width],
+  )
+
+  const handleLayout = (event: any) => {
+    setWidth(event.nativeEvent.layout.width)
+  }
+
+  useEffect(() => {
+    setDataProvider((prevState) => {
+      const cList = map(contacts, (item) => ({ type: ItemType.Contact, data: item }))
+      const iList = map(invites, (item) => ({ type: ItemType.Invite, data: item }))
+      const iSection = { type: ItemType.Section, data: 'Invitations' }
+      const cSection = { type: ItemType.Section, data: 'Contacts' }
+
+      const data = compact(
+        concat<Item | null>(
+          isEmpty(iList) ? null : iSection,
+          isEmpty(iList) ? null : iList,
+          isEmpty(iList) || isEmpty(cList) ? null : cSection,
+          cList,
+        ),
+      )
+
+      return prevState.cloneWithRows(data)
+    })
+  }, [invites, contacts])
+
+  if (isEmpty(dataProvider.getAllData())) {
+    return <Column stretch onLayout={handleLayout} />
+  }
+
+  const rowRenderer = (type: any, item: Item) => {
+    switch (type) {
+      case ItemType.Section:
+        return <SectionItem label={item.data} />
+      case ItemType.Invite:
+        return (
+          <InviteItem
+            invite={item.data}
+            onInviteAccept={onInviteAccept}
+            onInviteReject={onInviteReject}
+          />
+        )
+      case ItemType.Contact:
+        return <ContactItem contact={item.data} />
+      default:
+        return null
+    }
+  }
+
+  return (
+    <Column stretch onLayout={handleLayout}>
+      <RecyclerListView
+        dataProvider={dataProvider}
+        layoutProvider={layoutProvider}
+        rowRenderer={rowRenderer}
+      />
+    </Column>
+  )
+}
+
+export default ContactList

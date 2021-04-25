@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useApolloClient, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
-import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
 import map from 'lodash/map'
@@ -11,8 +10,6 @@ import usersQuery from 'graphql/queries/users.graphql'
 import Utils from 'utils'
 
 import List from './List'
-
-type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 const getUsersQuery = (value: string) => ({
   query: usersQuery,
@@ -26,14 +23,15 @@ const getUsersQuery = (value: string) => ({
   },
 })
 
-function UserSearch(props: Props) {
+function UserSearch() {
   const [value, setValue] = useState('')
   const client = useApolloClient()
   const navigation = useNavigation()
   const uQuery = useMemo(() => getUsersQuery(value), [value])
 
-  const { data } = useQuery(usersQuery, {
+  const { data } = useQuery(uQuery.query, {
     variables: uQuery.variables,
+    fetchPolicy: 'cache-and-network',
     skip: value === '',
   })
 

@@ -7,10 +7,12 @@ export default {
   textContrast: palette.white,
   textTitle: palette.black100,
   textDescription: palette.gray80,
+  textSection: palette.gray100,
 
   __modes: {
     dark: {
       textPrimary: palette.white,
+      textSection: palette.manatee,
     },
   },
 }

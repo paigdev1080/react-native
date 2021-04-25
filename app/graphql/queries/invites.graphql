@@ -1,0 +1,12 @@
+#import "graphql/fragments/invite.graphql"
+
+query Invites($page: Int, $limit: Int, $search: String, $sort: [SortInput!]) {
+  invites(page: $page, limit: $limit, search: $search, sort: $sort) {
+    count
+    pages
+
+    rows {
+      ...InviteFields
+    }
+  }
+}

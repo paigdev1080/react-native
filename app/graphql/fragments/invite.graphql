@@ -1,5 +1,15 @@
 fragment InviteFields on Invite {
   id
   createdAt
-  invitedUserId
+  inviteToken
+
+  invitedBy {
+    id
+    login
+
+    profile {
+      userId
+      statusMessage
+    }
+  }
 }

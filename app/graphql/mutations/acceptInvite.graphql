@@ -1,0 +1,5 @@
+mutation AcceptInvite($inviteToken: String!) {
+  acceptInvite(inviteToken: $inviteToken) {
+    ok
+  }
+}

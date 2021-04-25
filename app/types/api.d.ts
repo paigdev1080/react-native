@@ -35,7 +35,8 @@ declare namespace Api {
   type Invite = {
     id: string
     createdAt: string
-    invitedUserId: string
+    inviteToken: string
+    invitedBy: User
   }
 
   type Contact = {

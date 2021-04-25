@@ -51,9 +51,7 @@ function ContactsScreen(props: Props) {
     <Column stretch>
       <SectionControl items={sections} />
 
-      <ScreenShadowContainer p={5}>
-        <MyContacts />
-      </ScreenShadowContainer>
+      <MyContacts />
     </Column>
   )
 }
