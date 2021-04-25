@@ -1,6 +1,5 @@
 fragment InviteFields on Invite {
   id
-  createdAt
   inviteToken
 
   invitedBy {

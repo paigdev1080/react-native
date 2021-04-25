@@ -1,5 +1,13 @@
 fragment ContactFields on Contact {
   id
-  nickname
-  phone
+
+  user {
+    id
+    login
+
+    profile {
+      userId
+      statusMessage
+    }
+  }
 }

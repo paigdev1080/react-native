@@ -32,7 +32,7 @@ enum ItemType {
   Section = 'Section',
 }
 
-function ContactList({ contacts, invites, onInviteAccept, onInviteReject }: Props) {
+function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Props) {
   const [width, setWidth] = useState(0)
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
   const layoutProvider = useMemo(
@@ -80,7 +80,7 @@ function ContactList({ contacts, invites, onInviteAccept, onInviteReject }: Prop
 
       return prevState.cloneWithRows(data)
     })
-  }, [invites, contacts])
+  }, [invites])
 
   if (isEmpty(dataProvider.getAllData())) {
     return <Column stretch onLayout={handleLayout} />

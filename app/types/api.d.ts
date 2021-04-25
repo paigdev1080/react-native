@@ -43,5 +43,6 @@ declare namespace Api {
     id: string
     nickname: string
     phone: string
+    user: User
   }
 }

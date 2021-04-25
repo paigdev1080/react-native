@@ -6,7 +6,7 @@ export default {
   textNeutral: palette.night60,
   textContrast: palette.white,
   textTitle: palette.black100,
-  textDescription: palette.gray80,
+  textDescription: palette.gray90,
   textSection: palette.gray100,
 
   __modes: {
