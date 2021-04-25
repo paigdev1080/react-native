@@ -3,7 +3,7 @@
 fragment UserProfileFields on UserProfile {
   userId
   nickname
-  photoUrl
+  statusMessage
 
   avatar {
     ...ImageFields

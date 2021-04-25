@@ -1,0 +1,13 @@
+fragment ContactFields on Contact {
+  id
+
+  user {
+    id
+    login
+
+    profile {
+      userId
+      statusMessage
+    }
+  }
+}

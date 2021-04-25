@@ -20,8 +20,7 @@ import Wallet from 'services/wallet'
 
 import Utils from 'utils'
 
-import { SectionControl } from 'components/blocks'
-import WalletList from 'components/blocks/WalletList'
+import { SectionControl, WalletList } from 'components/blocks'
 import { Button, Column } from 'components/ui'
 
 import { Footer } from './styles'

@@ -1,0 +1,13 @@
+import styled from 'styled-components/native'
+import { padding, PaddingProps } from 'styled-system'
+
+type FooterProps = PaddingProps
+
+export const Footer = styled.View<FooterProps>`
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+
+  ${padding}
+`

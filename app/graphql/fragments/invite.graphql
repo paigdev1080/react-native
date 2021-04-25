@@ -1,0 +1,14 @@
+fragment InviteFields on Invite {
+  id
+  inviteToken
+
+  invitedBy {
+    id
+    login
+
+    profile {
+      userId
+      statusMessage
+    }
+  }
+}

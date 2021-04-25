@@ -1,0 +1,12 @@
+#import "graphql/fragments/user.graphql"
+
+query Users($page: Int, $limit: Int, $search: String, $sort: [SortInput!]) {
+  users(page: $page, limit: $limit, search: $search, sort: $sort) {
+    count
+    pages
+
+    rows {
+      ...UserFields
+    }
+  }
+}

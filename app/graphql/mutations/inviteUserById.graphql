@@ -1,0 +1,5 @@
+mutation InviteUserById($userId: ID!) {
+  inviteUserById(userId: $userId) {
+    ok
+  }
+}

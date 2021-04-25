@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { ViewStyle } from 'react-native'
 import * as RNSafeArea from 'react-native-safe-area-context'
 
 import compact from 'lodash/compact'
@@ -10,11 +11,12 @@ export function SafeAreaProvider(props) {
 }
 
 type SafeAreaViewProps = {
-  children: JSX.Element | JSX.Element[]
+  children?: JSX.Element | JSX.Element[]
   bottom?: boolean
   left?: boolean
   right?: boolean
   stretch?: boolean
+  style?: ViewStyle
   top?: boolean
 }
 
@@ -30,6 +32,7 @@ export function SafeAreaView({
   left,
   right,
   stretch,
+  style,
   ...restProps
 }: SafeAreaViewProps) {
   const edges = useMemo(
@@ -41,15 +44,17 @@ export function SafeAreaView({
     <RNSafeArea.SafeAreaView
       {...restProps}
       edges={edges}
-      style={{ ...safeAreaViewStretchStyle({ stretch }) }}
+      style={{ ...safeAreaViewStretchStyle({ stretch }), ...style }}
     />
   )
 }
 
 SafeAreaView.defaultProps = {
   bottom: undefined,
+  children: undefined,
   left: undefined,
   right: undefined,
   stretch: true,
+  style: undefined,
   top: undefined,
 }

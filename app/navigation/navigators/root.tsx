@@ -7,12 +7,18 @@ import { Routes } from 'constants/navigation'
 import { useSession } from 'services/store/session'
 import { getColor, useTheme } from 'services/theme'
 
+import Utils from 'utils'
+
+import { UserSearchScreen } from 'screens'
+
+// import OnboardingNavigator from './onboarding'
+import { SearchHeader } from 'components/headers'
+
 import AuthNavigator from './auth'
 import EditProfileNavigator from './editProfile'
 import MainNavigator from './main'
-// import OnboardingNavigator from './onboarding'
 
-const Stack = createStackNavigator<RootStackParamList>()
+const Stack = createStackNavigator()
 
 function RootNavigator() {
   const { authenticated } = useSession()
@@ -33,8 +39,9 @@ function RootNavigator() {
 
   return (
     <Stack.Navigator
-      headerMode="none"
+      headerMode="screen"
       screenOptions={{
+        header: () => null,
         cardStyle: {
           backgroundColor: getColor('background')({ theme }),
         },
@@ -43,6 +50,21 @@ function RootNavigator() {
       {routes}
 
       <Stack.Screen component={EditProfileNavigator} name={Routes.EditProfileNavigator} />
+
+      <Stack.Screen
+        name={Routes.UserSearch}
+        options={{
+          header: (props) => (
+            <SearchHeader
+              {...props}
+              formatValue={Utils.String.noSpaces}
+              placeholder="Search by ID" // TODO: localize
+            />
+          ),
+        }}
+      >
+        {(props) => <UserSearchScreen {...props} />}
+      </Stack.Screen>
     </Stack.Navigator>
   )
 }

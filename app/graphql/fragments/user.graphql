@@ -1,0 +1,30 @@
+#import "./contact.graphql"
+#import "./userProfile.graphql"
+
+fragment UserFields on User {
+  id
+  login
+
+  profile {
+    ...UserProfileFields
+  }
+
+  contact {
+    ...ContactFields
+  }
+
+  invite {
+    id
+    createdAt
+
+    invitedBy {
+      id
+      login
+
+      profile {
+        userId
+        statusMessage
+      }
+    }
+  }
+}

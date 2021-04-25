@@ -20,8 +20,11 @@ const palette = {
 
   black100: '#171717',
 
-  gray100: '#e8e8e8',
-  gray90: '#e5e5e5',
+  gray100: '#707070',
+  gray90: '#7e7e7e',
+  gray80: '#e8e8e8',
+  gray70: '#e5e5e5',
+  gray20: '#f2f2f2',
 
   deepBlue100: '#073657',
   deepBlue80: '#0A4B77',
@@ -30,6 +33,8 @@ const palette = {
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',
   lima: '#48e82e',
+  manatee: '#949ba6',
+  mirage: '#1c2939',
   orange: '#fd7028',
   pattensBlue: '#d6e9ff',
   silver: '#c4c4c4',

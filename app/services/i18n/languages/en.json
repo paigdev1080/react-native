@@ -20,6 +20,9 @@
         "emailNotVerified": "Please verify your email",
         "incorrectEmailOrPassword": "Incorrect email or password",
         "confirmationTokenInvalid": "Your confirmation token has expired"
+      },
+      "user": {
+        "alreadyInvited": "You have already sent invitation to this user"
       }
     }
   },
