@@ -18,11 +18,12 @@ export enum Routes {
 
   TabsNavigator = 'TabsNavigator',
 
-  ChatsNavigator = 'ChatsNavigator',
-  Chats = 'Chats',
-
   ChatNavigator = 'ChatNavigator',
   Chat = 'Chat',
+  CreateConversation = 'CreateConversation',
+
+  ConversationNavigator = 'ConversationNavigator',
+  Conversation = 'Conversation',
 
   ContactNavigator = 'ContactNavigator',
   Contacts = 'Contacts',

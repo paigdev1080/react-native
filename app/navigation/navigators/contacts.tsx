@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useCallback } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
@@ -12,6 +13,12 @@ import { TitledHeader } from 'components/headers'
 const Stack = createStackNavigator()
 
 function ContactsNavigator() {
+  const navigation = useNavigation()
+
+  const handleSearchUser = useCallback(() => {
+    navigation.navigate(Routes.UserSearch)
+  }, [navigation])
+
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -25,7 +32,7 @@ function ContactsNavigator() {
           title: t('screen.contacts.title'),
         }}
       >
-        {(props) => <ContactsScreen {...props} />}
+        {(props) => <ContactsScreen {...props} onSearchUser={handleSearchUser} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

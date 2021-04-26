@@ -17,8 +17,8 @@ import SectionItem from './SectionItem'
 type Props = {
   contacts: Api.Contact[]
   invites: Api.Invite[]
-  onInviteAccept: (inviteId: string) => void
-  onInviteReject: (inviteId: string) => void
+  onInviteAccept: (invite: Api.Invite) => void
+  onInviteReject: (invite: Api.Invite) => void
 }
 
 type Item = {
@@ -80,7 +80,7 @@ function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Prop
 
       return prevState.cloneWithRows(data)
     })
-  }, [invites])
+  }, [invites, contacts])
 
   if (isEmpty(dataProvider.getAllData())) {
     return <Column stretch onLayout={handleLayout} />

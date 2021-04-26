@@ -26,7 +26,13 @@ function ChatsScreen({ onSelect }: Props) {
 
   return (
     <ScreenShadowContainer>
-      <ChatList py={3} onSelect={onSelect} />
+      <Column stretch>
+        <WalletList p={5} wallets={data?.wallets || []} />
+      </Column>
+
+      <Footer p={5}>
+        <Button title="Import" onPress={handleImport} />
+      </Footer>
     </ScreenShadowContainer>
   )
 }

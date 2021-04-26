@@ -1,24 +1,24 @@
-import React, { useCallback, useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import { searchIcon } from 'assets/images'
 
-import { Routes } from 'constants/navigation'
-
 import { SectionControl } from 'components/blocks'
-import { Column, HeaderButton, Icon, ScreenShadowContainer } from 'components/ui'
+import { Column, HeaderButton, Icon } from 'components/ui'
 
 import MyContacts from './MyContacts'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onSearchUser: () => void
+}
 
 enum Sections {
   User = 'user',
   All = 'all',
 }
 
-function ContactsScreen(props: Props) {
+function ContactsScreen({ onSearchUser }: Props) {
   const navigation = useNavigation()
 
   // TODO: localize
@@ -33,19 +33,15 @@ function ContactsScreen(props: Props) {
     [],
   )
 
-  const handleSearch = useCallback(() => {
-    navigation.navigate(Routes.UserSearch)
-  }, [navigation])
-
   useEffect(() => {
     navigation.setOptions({
       headerRightAccessory: (
-        <HeaderButton onPress={handleSearch}>
+        <HeaderButton onPress={onSearchUser}>
           <Icon glyph={searchIcon} size={17} />
         </HeaderButton>
       ),
     })
-  }, [navigation, handleSearch])
+  }, [navigation, onSearchUser])
 
   return (
     <Column stretch>

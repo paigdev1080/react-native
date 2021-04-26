@@ -9,7 +9,7 @@ import { useScopedI18n } from 'services/i18n'
 
 import { MainTabBar } from 'components/tabBars'
 
-import ChatsNavigator from './chats'
+import ChatNavigator from './chat'
 import ContactsNavigator from './contacts'
 import SettingsNavigator from './settings'
 import WalletNavigator from './wallet'
@@ -25,8 +25,8 @@ function TabsNavigator() {
       tabBar={(props) => <MainTabBar {...props} />}
     >
       <Tab.Screen
-        component={ChatsNavigator}
-        name={Routes.ChatsNavigator}
+        component={ChatNavigator}
+        name={Routes.ChatNavigator}
         options={
           {
             tabBarLabel: s('chat'),

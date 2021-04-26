@@ -15,15 +15,15 @@ import { Avatar, Container, Details } from './styles'
 
 type Props = {
   invite: Api.Invite
-  onInviteAccept: (inviteId: string) => void
-  onInviteReject: (inviteId: string) => void
+  onInviteAccept: (invite: Api.Invite) => void
+  onInviteReject: (invite: Api.Invite) => void
 }
 
 function InviteItem({ invite, onInviteAccept, onInviteReject }: Props) {
   const [acceptInvite] = useMutation(acceptInviteMutation, {
     update: (cache, { data }) => {
       if (data.acceptInvite.ok) {
-        onInviteAccept(invite.id)
+        onInviteAccept(invite)
       }
     },
   })
@@ -31,7 +31,7 @@ function InviteItem({ invite, onInviteAccept, onInviteReject }: Props) {
   const [declineInvite] = useMutation(declineInviteMutation, {
     update: (cache, { data }) => {
       if (data.declineInvite.ok) {
-        onInviteReject(invite.id)
+        onInviteReject(invite)
       }
     },
   })

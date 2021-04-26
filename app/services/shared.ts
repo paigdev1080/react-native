@@ -1,3 +1,5 @@
+import { ApolloClient } from '@apollo/client'
+
 import { Store as StoreType } from 'services/store'
 
 enum ServiceEnum {
@@ -33,15 +35,15 @@ class Shared {
     this.services[ServiceEnum.Store] = store
   }
 
-  getStore() {
+  getStore(): StoreType {
     return this.services[ServiceEnum.Store]
   }
 
-  setClient(client: any) {
+  setClient(client: ApolloClient<any>) {
     this.services[ServiceEnum.Client] = client
   }
 
-  getClient() {
+  getClient(): ApolloClient<any> {
     return this.services[ServiceEnum.Client]
   }
 }

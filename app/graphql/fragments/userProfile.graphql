@@ -2,7 +2,6 @@
 
 fragment UserProfileFields on UserProfile {
   userId
-  nickname
   statusMessage
 
   avatar {

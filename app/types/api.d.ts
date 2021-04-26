@@ -6,18 +6,19 @@ declare namespace Api {
   }
 
   type User = {
+    __typename: 'User'
     id: string
     login: string
     profile: UserProfile
-    contact: Contact
-    invite: Invite
+    contact?: Contact
+    invite?: Invite
   }
 
   type UserProfile = {
+    userId: string
     statusMessage: string
-    nickname: string
 
-    avatar: {
+    avatar?: {
       url: string
 
       xsmall?: ImageSize
@@ -33,6 +34,7 @@ declare namespace Api {
   }
 
   type Invite = {
+    __typename: 'Invite'
     id: string
     createdAt: string
     inviteToken: string
@@ -40,9 +42,8 @@ declare namespace Api {
   }
 
   type Contact = {
+    __typename: 'Contact'
     id: string
-    nickname: string
-    phone: string
     user: User
   }
 }
