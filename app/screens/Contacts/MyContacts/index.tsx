@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from 'react'
 import { useQuery } from '@apollo/client'
 
 import concat from 'lodash/concat'
+import orderBy from 'lodash/orderBy'
 import reject from 'lodash/reject'
 
 import contactsQuery from 'graphql/queries/contacts.graphql'
@@ -31,6 +32,10 @@ const getContactsQuery = () => ({
   query: contactsQuery,
   variables: {
     limit: 10,
+    sort: {
+      column: 'login',
+      order: 'asc',
+    },
   },
 })
 
@@ -58,7 +63,7 @@ const addContact = (invite: Api.Invite, query: any) => {
     },
   }
 
-  const rows = concat(contact, data.contacts.rows)
+  const rows = orderBy(concat(contact, data.contacts.rows), 'user.login', 'asc')
   client.writeQuery({ ...query, data: { contacts: { ...data.contacts, rows } } })
 }
 

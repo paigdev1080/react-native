@@ -5,11 +5,6 @@ import palette from '../palette'
 export default {
   container: {
     bg: {
-      default: palette.deepBlue100,
-    },
-  },
-  input: {
-    bg: {
       default: chroma(palette.white).alpha(0.3).css(),
     },
     color: {
@@ -25,21 +20,10 @@ export default {
       default: '14px',
     },
   },
-  chevronIcon: {
-    tintColor: {
-      default: palette.white,
-    },
-  },
 
   __modes: {
     dark: {
       container: {
-        bg: {
-          default: palette.mirage,
-        },
-      },
-
-      input: {
         bg: {
           default: chroma(palette.white).alpha(0.12).css(),
         },

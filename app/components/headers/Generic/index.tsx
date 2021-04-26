@@ -20,6 +20,7 @@ function GenericHeader({ colorless, height, onBack }: Props) {
   return (
     <Container colorless={colorless}>
       <StatusBar barStyle={barStyle} />
+
       <SafeAreaView top>
         <Row height={height} px={5} alignCenter>
           <BackButton onPress={onBack}>

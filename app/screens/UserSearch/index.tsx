@@ -9,6 +9,8 @@ import usersQuery from 'graphql/queries/users.graphql'
 
 import Utils from 'utils'
 
+import { SearchInput } from 'components/blocks'
+
 import List from './List'
 
 const getUsersQuery = (value: string) => ({
@@ -23,7 +25,7 @@ const getUsersQuery = (value: string) => ({
   },
 })
 
-function UserSearch() {
+function UserSearchScreen() {
   const [value, setValue] = useState('')
   const client = useApolloClient()
   const navigation = useNavigation()
@@ -63,13 +65,20 @@ function UserSearch() {
 
   useEffect(() => {
     navigation.setOptions({
-      onSearchChange: (nextValue: string) => {
-        setValue(nextValue)
-      },
+      renderContent: () => (
+        <SearchInput
+          format={Utils.String.noSpaces}
+          placeholder="Search by ID" // TODO: localize
+          stretch
+          onChange={(nextValue: string) => {
+            setValue(nextValue)
+          }}
+        />
+      ),
     })
   }, [navigation])
 
   return <List users={data?.users?.rows || []} onUserInvite={handleUserInvite} />
 }
 
-export default UserSearch
+export default UserSearchScreen

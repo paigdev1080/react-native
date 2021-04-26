@@ -1,8 +1,8 @@
 import GenericHeader from './Generic'
-import SearchHeader from './Search'
 import TitledHeader from './Titled'
+import UtilityHeader from './Utility'
 
-export { GenericHeader, SearchHeader, TitledHeader }
+export { GenericHeader, TitledHeader, UtilityHeader }
 
 export { default as BrandedHeader } from './Branded'
 export { default as MainHeader } from './Main'

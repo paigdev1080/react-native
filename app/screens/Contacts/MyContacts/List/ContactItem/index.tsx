@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Text } from 'components/ui'
+import { Button, Text } from 'components/ui'
 
 import { Avatar, Container, Details } from './styles'
 
@@ -26,6 +26,8 @@ function ContactItem({ contact }: Props) {
           </Text>
         )}
       </Details>
+
+      <Button title="Chat" onPress={() => {}} />
     </Container>
   )
 }

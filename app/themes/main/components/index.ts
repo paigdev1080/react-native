@@ -2,12 +2,13 @@ import button from './button'
 import eyeButton from './eyeButton'
 import header from './header'
 import link from './link'
-import searchHeader from './searchHeader'
+import searchInput from './searchInput'
 import sectionControl from './sectionControl'
 import socialButton from './socialButton'
 import tabBar from './tarBar'
 import textInput from './textInput'
 import toast from './toast'
+import utilityHeader from './utilityHeader'
 import walletListItem from './walletListItem'
 
 export default {
@@ -15,11 +16,12 @@ export default {
   eyeButton,
   header,
   link,
-  searchHeader,
+  searchInput,
   sectionControl,
   socialButton,
   tabBar,
   textInput,
   toast,
+  utilityHeader,
   walletListItem,
 }

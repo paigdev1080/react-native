@@ -12,7 +12,7 @@ import Utils from 'utils'
 import { UserSearchScreen } from 'screens'
 
 // import OnboardingNavigator from './onboarding'
-import { SearchHeader } from 'components/headers'
+import { UtilityHeader } from 'components/headers'
 
 import AuthNavigator from './auth'
 import EditProfileNavigator from './editProfile'
@@ -54,13 +54,7 @@ function RootNavigator() {
       <Stack.Screen
         name={Routes.UserSearch}
         options={{
-          header: (props) => (
-            <SearchHeader
-              {...props}
-              formatValue={Utils.String.noSpaces}
-              placeholder="Search by ID" // TODO: localize
-            />
-          ),
+          header: (props) => <UtilityHeader {...props} />,
         }}
       >
         {(props) => <UserSearchScreen {...props} />}
