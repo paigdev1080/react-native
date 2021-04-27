@@ -44,8 +44,7 @@ export default new TokenRefreshLink({
 
   handleResponse: identity,
 
-  handleError: (e) => {
-    console.log('refresh error', e)
+  handleError: () => {
     // showInfo({
     //   title: t('common.toastMessage.sessionExpired.title'),
     //   message: t('common.toastMessage.sessionExpired.message'),
