@@ -22,12 +22,6 @@ type Props = StackHeaderProps & {
         channelId?: string
       }
     }
-
-    descriptor: {
-      options: {
-        // renderContent?: () => Element
-      }
-    }
   }
 }
 
@@ -69,13 +63,11 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
   const renderDetails = () => (
     <Details ml={4} online={online}>
       <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
-        {/* {contact.user.login} */}
         {name}
       </Text>
 
       {online && (
         <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
-          {/* {contact.user.profile.statusMessage} */}
           online
         </Text>
       )}
