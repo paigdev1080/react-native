@@ -2,6 +2,8 @@ import { useMemo } from 'react'
 import { StoreonModule } from 'storeon'
 import { useStoreon } from 'storeon/react'
 
+import pick from 'lodash/pick'
+
 import Shared from 'services/shared'
 
 export const SESSION_STATE_KEY = 'session'
@@ -16,7 +18,7 @@ export interface SessionState {
 }
 
 export interface SessionEvents {
-  'session/set': { accessToken?: string; refreshToken?: string }
+  'session/set': SessionSubState
   'session/clear': undefined
 }
 
@@ -25,13 +27,31 @@ const INITIAL_STATE: SessionSubState = {
   refreshToken: null,
 }
 
-const sessionModule: StoreonModule<SessionState, SessionEvents> = store => {
+export function notifyLinks(token) {
+  console.log('notifyLinks', token)
+  const webSocketLink = Shared.getWebSocketLink()
+  if (webSocketLink) webSocketLink.onTokenChanged(token)
+
+  const chatSubscriptionLink = Shared.getChatSubscriptionLink()
+  if (chatSubscriptionLink) chatSubscriptionLink.onTokenChanged(token)
+}
+
+const sessionModule: StoreonModule<SessionState, SessionEvents> = (store) => {
   store.on('@init', () => ({
     [SESSION_STATE_KEY]: INITIAL_STATE,
   }))
-  store.on('session/set', (state, payload) => ({
-    [SESSION_STATE_KEY]: { accessToken: payload.accessToken, refreshToken: payload.refreshToken },
-  }))
+  store.on('session/set', (state, payload) => {
+    const nextSession = pick(payload, ['accessToken', 'refreshToken'])
+    const prevSession = state[SESSION_STATE_KEY]
+
+    if (prevSession?.accessToken !== nextSession?.accessToken) {
+      notifyLinks(nextSession?.accessToken)
+    }
+
+    return {
+      [SESSION_STATE_KEY]: { ...prevSession, ...nextSession },
+    }
+  })
   store.on('session/clear', () => ({
     [SESSION_STATE_KEY]: INITIAL_STATE,
   }))
@@ -44,6 +64,7 @@ export function set(payload: SessionSubState) {
 }
 
 export function clear() {
+  notifyLinks(null)
   Shared.getStore()?.dispatch?.('session/clear')
 }
 

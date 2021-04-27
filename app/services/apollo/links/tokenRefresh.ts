@@ -6,10 +6,10 @@ import identity from 'lodash/identity'
 import Shared from 'services/shared'
 import { clear, selectAccessToken, selectRefreshToken, set } from 'services/store/session'
 
-const THRESHOLD = 90 // NOTE: Invalidate 90 seconds before expiration
+const THRESHOLD = 10 // NOTE: Invalidate 90 seconds before expiration
 
 export default new TokenRefreshLink({
-  accessTokenField: 'accessToken',
+  accessTokenField: 'refreshed',
 
   isTokenValidOrUndefined: () => {
     const token = selectAccessToken()
@@ -35,7 +35,7 @@ export default new TokenRefreshLink({
     const api = Shared.getApi()
     const refreshToken = selectRefreshToken()
 
-    return api.session.refresh({ refreshToken })
+    return api.auth.refreshToken({ refreshToken })
   },
 
   handleFetch: (accessToken) => {
@@ -44,7 +44,8 @@ export default new TokenRefreshLink({
 
   handleResponse: identity,
 
-  handleError: () => {
+  handleError: (e) => {
+    console.log('refresh error', e)
     // showInfo({
     //   title: t('common.toastMessage.sessionExpired.title'),
     //   message: t('common.toastMessage.sessionExpired.message'),
@@ -52,4 +53,4 @@ export default new TokenRefreshLink({
 
     clear()
   },
-})
+}) as any
