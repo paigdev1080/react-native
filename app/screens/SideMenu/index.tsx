@@ -67,7 +67,7 @@ function SideMenuScreen({ navigation }: Props) {
           </Column>
 
           <Column stretch>
-            <Text numberOfLines={2}>{Utils.User.formatFullName(viewer)}</Text>
+            <Text numberOfLines={2}>{Utils.User.getNickname(viewer)}</Text>
 
             <Text color="textNeutral" mt={3} numberOfLines={1}>
               {viewer?.primaryEmailCredential?.email}

@@ -1,13 +1,7 @@
-#import "graphql/fragments/chatMessage.graphql"
+#import "graphql/fragments/chat/message.graphql"
 
-query ChatMessages(
-  $channelId: UUID4!
-  $first: Int!
-) {
-  messages(
-    channelId: $channelId
-    first: $first
-  ) {
+query ChatMessages($channelId: UUID4!, $first: Int!) {
+  messages(channelId: $channelId, first: $first) {
     ...ChatMessageFields
   }
 }

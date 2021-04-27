@@ -1,16 +1,6 @@
-import StringUtils from './string'
-
-const formatFullName = (user?: Api.User, fallback = 'Incognito') => {
-  const firstName = user?.profile.firstName || ''
-  const lastName = user?.profile.lastName || ''
-
-  if (firstName && lastName) {
-    return StringUtils.sanitize(`${firstName} ${lastName}`)
-  }
-
-  return user?.primaryEmailCredential?.email || fallback
-}
+const getNickname = (user: Api.User | Api.ChatUser, fallback = 'Incognito') =>
+  user.profile.nickname || user.login || fallback
 
 export default {
-  formatFullName,
+  getNickname,
 }

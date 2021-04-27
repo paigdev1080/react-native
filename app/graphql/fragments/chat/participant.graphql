@@ -1,0 +1,15 @@
+fragment ChatParticipantFields on ChatParticipant {
+  id
+  admin
+
+  user {
+    id
+    login
+    online
+
+    profile {
+      nickname
+      photoUrl
+    }
+  }
+}

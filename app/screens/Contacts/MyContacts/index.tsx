@@ -79,7 +79,11 @@ const removeInvite = (invite: Api.Invite, query: any) => {
   client.writeQuery({ ...query, data: { invites: { ...data.invites, rows } } })
 }
 
-function MyContacts() {
+type Props = {
+  onConversationOpen: (channel: Api.ChatChannel) => void
+}
+
+function MyContacts({ onConversationOpen }: Props) {
   const iQuery = useMemo(() => getInvitesQuery(), [])
   const cQuery = useMemo(() => getContactsQuery(), [])
 
@@ -111,6 +115,7 @@ function MyContacts() {
       <List
         contacts={cData?.contacts?.rows || []}
         invites={iData?.invites?.rows || []}
+        onConversationOpen={onConversationOpen}
         onInviteAccept={handleInviteAccept}
         onInviteReject={handleInviteReject}
       />

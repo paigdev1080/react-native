@@ -43,7 +43,7 @@ function UserListItem({ user, onInvite }: Props) {
 
   const renderContactButton = () => {
     if (user.contact) {
-      return null
+      return <Button ml={4} title="Chat" />
     }
 
     if (user.invite) {

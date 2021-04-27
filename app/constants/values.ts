@@ -9,4 +9,9 @@ export enum OnboardingStep {
   Profile = 'profile',
 }
 
+export enum ChatKind {
+  Direct = 'DIRECT',
+  Group = 'GROUP',
+}
+
 export const ONBOARDING_STEP_LIST = [OnboardingStep.Profile]

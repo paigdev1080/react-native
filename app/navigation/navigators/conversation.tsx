@@ -8,7 +8,7 @@ import t from 'services/i18n'
 
 import { ConversationScreen } from 'screens'
 
-import { GenericHeader } from 'components/headers'
+import { ConversationHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
@@ -19,18 +19,11 @@ function ChatNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => (
-          <GenericHeader
-            {...props}
-            onBack={() => {
-              navigation.goBack()
-            }}
-          />
-        ),
+        header: (props) => <ConversationHeader {...props} />,
       }}
     >
       <Stack.Screen
-        name={Routes.Chat}
+        name={Routes.Conversation}
         options={{
           title: t('screen.conversation.title'),
         }}

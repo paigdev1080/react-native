@@ -1,6 +1,7 @@
 import button from './button'
 import eyeButton from './eyeButton'
 import header from './header'
+import headers from './headers'
 import link from './link'
 import searchInput from './searchInput'
 import sectionControl from './sectionControl'
@@ -15,6 +16,7 @@ export default {
   button,
   eyeButton,
   header,
+  headers,
   link,
   searchInput,
   sectionControl,

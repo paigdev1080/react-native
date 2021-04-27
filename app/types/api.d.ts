@@ -16,6 +16,7 @@ declare namespace Api {
 
   type UserProfile = {
     userId: string
+    nickname: string
     statusMessage: string
 
     avatar?: {
@@ -45,5 +46,35 @@ declare namespace Api {
     __typename: 'Contact'
     id: string
     user: User
+  }
+
+  type ChatChannel = {
+    __typename: 'ChatChannel'
+    id: string
+    name: string
+    kind: 'DIRECT' | 'GROUP'
+    insertedAt: string
+    hasUnreadMessages: boolean
+    unreadCount: number
+    participants: ChatParticipant[]
+  }
+
+  type ChatUser = {
+    __typename: 'ChatUser'
+    id: string
+    login: string
+    online: boolean
+
+    profile: {
+      nickname: string
+      photoUrl: string
+    }
+  }
+
+  type ChatParticipant = {
+    __typename: 'ChatParticipant'
+    id: string
+    admin: boolean
+    user: ChatUser
   }
 }

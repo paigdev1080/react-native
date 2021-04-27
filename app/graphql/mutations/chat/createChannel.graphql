@@ -1,0 +1,21 @@
+#import "graphql/fragments/chat/participant.graphql"
+
+mutation ChatCreateChannel(
+  $kind: ChannelKind!
+  $name: String
+  $participants: [ChatParticipantInput]
+  $visibility: ChannelVisibility
+) {
+  createChannel(kind: $kind, name: $name, participants: $participants, visibility: $visibility) {
+    id
+    name
+    kind
+    insertedAt
+    hasUnreadMessages
+    unreadCount
+
+    participants {
+      ...ChatParticipantFields
+    }
+  }
+}

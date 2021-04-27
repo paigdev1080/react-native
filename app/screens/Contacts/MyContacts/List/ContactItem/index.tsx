@@ -1,4 +1,14 @@
-import React from 'react'
+import React, { useCallback } from 'react'
+import { useMutation } from '@apollo/client'
+
+import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+
+import { ChatKind } from 'constants/values'
+
+import t from 'services/i18n'
+import { showError } from 'services/toast'
+
+import Utils from 'utils'
 
 import { Button, Text } from 'components/ui'
 
@@ -6,10 +16,34 @@ import { Avatar, Container, Details } from './styles'
 
 type Props = {
   contact: Api.Contact
+  onConversationOpen: (channel: Api.ChatChannel) => void
 }
 
-function ContactItem({ contact }: Props) {
+function ContactItem({ contact, onConversationOpen }: Props) {
+  const [createChannel] = useMutation(createChannelMutation, {
+    onCompleted: (data) => {
+      onConversationOpen(data.createChannel)
+    },
+  })
+
   const hasStatus = !!contact.user.profile.statusMessage
+
+  const handleOpenContact = useCallback(async () => {
+    try {
+      await createChannel({
+        variables: {
+          name: null,
+          participants: [{ userId: contact.user.id }],
+          kind: ChatKind.Direct,
+        },
+      })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [contact, createChannel])
 
   return (
     <Container px={5}>
@@ -27,7 +61,7 @@ function ContactItem({ contact }: Props) {
         )}
       </Details>
 
-      <Button title="Chat" onPress={() => {}} />
+      <Button title="Chat" onPress={handleOpenContact} />
     </Container>
   )
 }

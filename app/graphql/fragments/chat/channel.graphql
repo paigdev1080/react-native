@@ -1,5 +1,5 @@
-#import "./chatMessage.graphql"
-#import "./chatParticipant.graphql"
+#import "./message.graphql"
+#import "./participant.graphql"
 
 fragment ChatChannelFields on ChatChannel {
   id

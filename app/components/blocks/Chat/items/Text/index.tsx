@@ -21,7 +21,7 @@ function ChatTextItem({ incoming, message, showDate, showUserImage }: Props) {
     <Container incoming={incoming}>
       {incoming && showUserImage && (
         <UserImage
-          label={Utils.User.formatFullName(message?.user)}
+          label={Utils.User.getNickname(message?.user)}
           labelColorString={message?.userId}
           mr={3}
           size={USER_IMAGE_SIZE}

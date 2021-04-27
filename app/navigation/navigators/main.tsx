@@ -10,7 +10,7 @@ import { LogoutCoordinator } from 'coordinators'
 
 import { SideMenuScreen } from 'screens'
 
-import ChatNavigator from './chat'
+import ConversationNavigator from './conversation'
 import TabsNavigator from './tabs'
 
 const Drawer = createDrawerNavigator()
@@ -47,7 +47,7 @@ function MainNavigator() {
     <>
       <Stack.Navigator headerMode="none">
         <Stack.Screen component={DrawerNavigator} name={Routes.TabsNavigator} />
-        <Stack.Screen component={ChatNavigator} name={Routes.ChatNavigator} />
+        <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
       </Stack.Navigator>
       <LogoutCoordinator />
     </>
