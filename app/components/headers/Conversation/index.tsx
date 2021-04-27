@@ -40,7 +40,17 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     }
   }, 50)
 
-  if (!data || !viewer) return null
+  if (!data || !viewer) {
+    return (
+      <Container>
+        <StatusBar barStyle="light-content" />
+
+        <SafeAreaView top>
+          <Column height="56px" pt={2} px={5} />
+        </SafeAreaView>
+      </Container>
+    )
+  }
 
   const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
   const name = Utils.Chat.getParticipantsName(participants)

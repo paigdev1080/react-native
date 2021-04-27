@@ -12,7 +12,7 @@ import Utils from 'utils'
 import { Icon } from 'components/ui'
 
 export const Container = styled.View`
-  background-color: ${mapToTheme('components.headers.conversation.container.bg')};
+  background-color: ${mapToTheme('components.headerConversation.container.bg')};
 `
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
@@ -28,7 +28,7 @@ export const ActionButton = styled(TouchableOpacity).attrs({
 
 export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
   glyph: backArrowIcon,
-  tintColor: mapToTheme('components.utilityHeader.chevronIcon.tintColor')(props),
+  tintColor: mapToTheme('components.headerConversation.chevronIcon.tintColor')(props),
 }))`
   width: 8px;
   height: 14px;

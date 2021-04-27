@@ -35,6 +35,7 @@ const palette = {
   lima: '#48e82e',
   manatee: '#949ba6',
   mirage: '#1c2939',
+  mirageDark: '#16202b',
   orange: '#fd7028',
   pattensBlue: '#d6e9ff',
   silver: '#c4c4c4',

@@ -1,9 +1,14 @@
-import palette from '../../palette'
+import palette from '../palette'
 
 export default {
   container: {
     bg: {
       default: palette.deepBlue100,
+    },
+  },
+  chevronIcon: {
+    tintColor: {
+      default: palette.white,
     },
   },
 

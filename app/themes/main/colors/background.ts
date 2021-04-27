@@ -10,7 +10,7 @@ export default {
 
   __modes: {
     dark: {
-      background: palette.night100,
+      background: palette.mirageDark,
       backgroundPlate: palette.night60,
       backgroundSection: chroma(palette.mirage).alpha(0.6).css(),
     },

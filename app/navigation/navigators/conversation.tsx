@@ -1,5 +1,4 @@
 import React from 'react'
-import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
@@ -12,9 +11,7 @@ import { ConversationHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
-function ChatNavigator() {
-  const navigation = useNavigation()
-
+function ConversationNavigator() {
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -34,4 +31,4 @@ function ChatNavigator() {
   )
 }
 
-export default ChatNavigator
+export default ConversationNavigator
