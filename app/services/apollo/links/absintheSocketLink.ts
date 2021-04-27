@@ -8,6 +8,7 @@ export function compose(...fns) {
   return (x) => {
     let y = x
     for (let i = len; i > -1; i -= 1) {
+      // @ts-ignore
       y = fns[i].call(this, y)
     }
     return y
@@ -36,7 +37,7 @@ const getRequest = ({ query, variables }) => ({
  * Creates a terminating ApolloLink to request operations using given
  * AbsintheSocket instance
  */
-const createAbsintheSocketLink = (absintheSocket, onError, onStart) =>
+const createAbsintheSocketLink = (absintheSocket, onError = null, onStart = null) =>
   new ApolloLink(
     compose(
       notifierToObservable(absintheSocket, onError, onStart),

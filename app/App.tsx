@@ -10,10 +10,12 @@ import { getLocale, isLocaleSupported, setup } from 'services/i18n'
 import Shared from 'services/shared'
 import createStore from 'services/store'
 import { selectLocale } from 'services/store/i18n'
+import { notifyLinks, selectAccessToken } from 'services/store/session'
 
 import Navigation from 'navigation'
 
 const store = createStore()
+
 const { client, persistor } = createClient()
 Shared.setApi(createApi())
 Shared.setClient(client)
@@ -28,6 +30,9 @@ function App() {
       // NOTE: Stored locale may not be supported anymore. Reset it to default one
       const locale = selectLocale()
       const supportedLocale = getLocale()
+
+      // TODO: dirty hack, Apollo client should be initialized AFTER rehydration
+      notifyLinks(selectAccessToken())
 
       setup(locale && isLocaleSupported(locale) ? locale : supportedLocale)
       setRehydrated(true)

@@ -1,11 +1,15 @@
 import { ApolloClient } from '@apollo/client'
 
+import ChatSubscriptionLink from 'services/apollo/links/chatSubscription'
+import WebSocketLink from 'services/apollo/links/mainSubscription'
 import { Store as StoreType } from 'services/store'
 
 enum ServiceEnum {
   Api,
   Client,
   Store,
+  WebSocket,
+  ChatSubscription,
 }
 
 type Service = keyof typeof ServiceEnum
@@ -45,6 +49,22 @@ class Shared {
 
   getClient(): ApolloClient<any> {
     return this.services[ServiceEnum.Client]
+  }
+
+  setWebSocketLink(link: WebSocketLink) {
+    this.services[ServiceEnum.WebSocket] = link
+  }
+
+  getWebSocketLink(): WebSocketLink {
+    return this.services[ServiceEnum.WebSocket]
+  }
+
+  setChatSubscriptionLink(link: ChatSubscriptionLink) {
+    this.services[ServiceEnum.ChatSubscription] = link
+  }
+
+  getChatSubscriptionLink(): ChatSubscriptionLink {
+    return this.services[ServiceEnum.ChatSubscription]
   }
 }
 

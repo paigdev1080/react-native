@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/unreadCounter.graphql"
+
+subscription ChatUnreadCountersUpdated {
+  unreadCountersUpdated {
+    ...ChatUnreadCounterFields
+  }
+}

@@ -9,7 +9,7 @@ import { clear, selectAccessToken, selectRefreshToken, set } from 'services/stor
 const THRESHOLD = 90 // NOTE: Invalidate 90 seconds before expiration
 
 export default new TokenRefreshLink({
-  accessTokenField: 'accessToken',
+  accessTokenField: 'refreshed',
 
   isTokenValidOrUndefined: () => {
     const token = selectAccessToken()
@@ -35,7 +35,7 @@ export default new TokenRefreshLink({
     const api = Shared.getApi()
     const refreshToken = selectRefreshToken()
 
-    return api.session.refresh({ refreshToken })
+    return api.auth.refreshToken({ refreshToken })
   },
 
   handleFetch: (accessToken) => {
@@ -52,4 +52,4 @@ export default new TokenRefreshLink({
 
     clear()
   },
-})
+}) as any

@@ -1,6 +1,6 @@
-import authLink from './auth'
-import errorLink from './error'
-import requestLink from './request'
+import createAuthLink from './auth'
+import createErrorLink from './error'
+import createRequestLink from './request'
 import tokenRefreshLink from './tokenRefresh'
 
-export { authLink, errorLink, requestLink, tokenRefreshLink }
+export { createAuthLink, createErrorLink, createRequestLink, tokenRefreshLink }

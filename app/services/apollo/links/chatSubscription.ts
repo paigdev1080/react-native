@@ -1,4 +1,3 @@
-import { Platform } from 'react-native'
 import * as AbsintheSocket from '@absinthe/socket'
 import { ApolloLink } from '@apollo/client'
 import { Socket as PhoenixSocket } from 'phoenix'
@@ -7,18 +6,12 @@ import first from 'lodash/first'
 
 import ServicesConfig from 'config/services'
 
+import Shared from 'services/shared'
 import { selectAccessToken } from 'services/store/session'
 
 import createAbsintheSocketLink from './absintheSocketLink'
 
-const TEMP_TOKEN = Platform.select({
-  ios:
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkY2FlOWFkNC0zZjhlLTQwZTYtOWIwOC1hMGRiOTBmODhjNjkiLCJrZXkiOiJPeHNyeFE2MnV0ZTUiLCJpYXQiOjE2MTc2ODkwMjUsImV4cCI6MTYxODI5MzgyNX0.Piimo4vdJdo_wzt6KzXd4CpWfC89kKmcsmprvdkiEks',
-  android:
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3YmQyNTAzNi0xNjYyLTQ2ZGUtYjYzYi03Mjc3ZDZjMjdlZjMiLCJrZXkiOiJlY3JPX2dYQVYwdGgiLCJpYXQiOjE2MTc2ODk2NTgsImV4cCI6MTYxODI5NDQ1OH0.MTs3VjHNsPTgkc2HPeZv9JW3IJyrxyYbJE5eIkKsl0g',
-})
-
-class ChatSubscriptionLink extends ApolloLink {
+export default class ChatSubscriptionLink extends ApolloLink {
   socket
 
   token
@@ -28,16 +21,17 @@ class ChatSubscriptionLink extends ApolloLink {
   constructor() {
     super()
 
-    // this.token = selectAccessToken()
-    this.token = TEMP_TOKEN
+    this.token = selectAccessToken()
 
     if (this.token) {
       this.createSubscriptionClient()
     }
+
+    Shared.setChatSubscriptionLink(this)
   }
 
   request(operation, forward) {
-    return this.link.request(operation, forward)
+    return this.link?.request(operation, forward)
   }
 
   createSubscriptionClient() {
@@ -51,17 +45,14 @@ class ChatSubscriptionLink extends ApolloLink {
     this.link = createAbsintheSocketLink(this.socket)
   }
 
-  onTokenChanged() {
-    const newToken = selectAccessToken()
-    console.log('token changed', newToken)
-
-    if (newToken !== this.token) {
-      this.token = newToken
+  onTokenChanged(token) {
+    if (token !== this.token) {
+      this.token = token
 
       if (this.socket) {
         this.socket.phoenixSocket.disconnect()
 
-        const firstChannel = first(this.socket.phoenixSocket.channels)
+        const firstChannel: any = first(this.socket.phoenixSocket.channels)
         if (firstChannel) firstChannel.leave()
 
         if (this.token) {
@@ -75,5 +66,3 @@ class ChatSubscriptionLink extends ApolloLink {
     }
   }
 }
-
-export default ChatSubscriptionLink
