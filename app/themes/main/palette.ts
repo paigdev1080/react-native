@@ -29,6 +29,7 @@ const palette = {
   deepBlue100: '#073657',
   deepBlue80: '#0A4B77',
 
+  alto: '#d7d7d7',
   cornerFlowerBlue: '#718bec',
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',

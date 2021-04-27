@@ -1,14 +1,28 @@
 import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import { SafeAreaView } from 'services/safeArea'
+
+import { MessageInput } from 'components/blocks'
+import { Column, Row, Text } from 'components/ui'
+
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   // onConversationOpen: (channel: Api.ChatChannel) => void
   // onSearchUser: () => void
 }
 
 function ConversationScreen({ route }: Props) {
-  console.log(route?.params?.channelId)
-  return null
+  return (
+    <Column stretch>
+      <Column stretch />
+
+      <Row backgroundColor="backgroundAccent" pb={5} pt={4} px={6}>
+        <SafeAreaView bottom>
+          <MessageInput />
+        </SafeAreaView>
+      </Row>
+    </Column>
+  )
 }
 
 export default ConversationScreen

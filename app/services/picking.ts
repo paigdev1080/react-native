@@ -1,5 +1,6 @@
 import { Dimensions, Platform } from 'react-native'
 import { isIphoneX } from 'react-native-iphone-x-helper'
+import { FlattenSimpleInterpolation } from 'styled-components'
 
 import find from 'lodash/find'
 import isNil from 'lodash/isNil'
@@ -34,7 +35,13 @@ export function invokeLazily(fn: (...args: any[]) => () => any) {
   }
 }
 
-type Option = string | number | boolean | symbol | Record<string, unknown>
+type Option =
+  | string
+  | number
+  | boolean
+  | symbol
+  | FlattenSimpleInterpolation
+  | Record<string, unknown>
 
 interface PlatformOptions {
   ios?: Option

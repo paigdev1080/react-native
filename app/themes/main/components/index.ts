@@ -1,4 +1,5 @@
 import button from './button'
+import composer from './composer'
 import eyeButton from './eyeButton'
 import header from './header'
 import headerConversation from './headerConversation'
@@ -14,6 +15,7 @@ import walletListItem from './walletListItem'
 
 export default {
   button,
+  composer,
   eyeButton,
   header,
   headerConversation,

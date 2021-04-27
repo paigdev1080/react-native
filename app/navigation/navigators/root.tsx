@@ -5,7 +5,7 @@ import { Routes } from 'constants/navigation'
 
 // import { useApp } from 'services/app'
 import { useSession } from 'services/store/session'
-import { getColor, useTheme } from 'services/theme'
+import { useTheme } from 'services/theme'
 
 import Utils from 'utils'
 
@@ -42,9 +42,6 @@ function RootNavigator() {
       headerMode="screen"
       screenOptions={{
         header: () => null,
-        cardStyle: {
-          backgroundColor: getColor('background')({ theme }),
-        },
       }}
     >
       {routes}
