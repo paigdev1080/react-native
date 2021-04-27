@@ -8,7 +8,7 @@ import ServicesConfig from 'config/services'
 import Shared from 'services/shared'
 import { selectAccessToken } from 'services/store/session'
 
-class WebSocketLink extends ApolloLink {
+export default class WebSocketLink extends ApolloLink {
   client
 
   token
@@ -19,9 +19,8 @@ class WebSocketLink extends ApolloLink {
     super()
 
     this.token = selectAccessToken()
-
     this.client = createClient({
-      url: `${ServicesConfig.api.mainSubscriptionUrl}/subscriptions`,
+      url: `${ServicesConfig.api.mainSubscriptionUrl}/graphql`,
       on: {
         connected: (socket) => {
           this.socket = socket
@@ -65,5 +64,3 @@ class WebSocketLink extends ApolloLink {
     }
   }
 }
-
-export default WebSocketLink

@@ -28,7 +28,6 @@ const INITIAL_STATE: SessionSubState = {
 }
 
 export function notifyLinks(token) {
-  console.log('notifyLinks', token)
   const webSocketLink = Shared.getWebSocketLink()
   if (webSocketLink) webSocketLink.onTokenChanged(token)
 

@@ -11,7 +11,7 @@ import { selectAccessToken } from 'services/store/session'
 
 import createAbsintheSocketLink from './absintheSocketLink'
 
-class ChatSubscriptionLink extends ApolloLink {
+export default class ChatSubscriptionLink extends ApolloLink {
   socket
 
   token
@@ -22,7 +22,6 @@ class ChatSubscriptionLink extends ApolloLink {
     super()
 
     this.token = selectAccessToken()
-    // this.token = TEMP_TOKEN
 
     if (this.token) {
       this.createSubscriptionClient()
@@ -32,7 +31,7 @@ class ChatSubscriptionLink extends ApolloLink {
   }
 
   request(operation, forward) {
-    return this.link.request(operation, forward)
+    return this.link?.request(operation, forward)
   }
 
   createSubscriptionClient() {
@@ -47,8 +46,6 @@ class ChatSubscriptionLink extends ApolloLink {
   }
 
   onTokenChanged(token) {
-    console.log('token changed', token)
-
     if (token !== this.token) {
       this.token = token
 
@@ -69,5 +66,3 @@ class ChatSubscriptionLink extends ApolloLink {
     }
   }
 }
-
-export default ChatSubscriptionLink

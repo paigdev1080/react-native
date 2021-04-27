@@ -2,7 +2,7 @@ import { ApolloClient, ApolloLink, InMemoryCache, NormalizedCacheObject } from '
 import AsyncStorage from '@react-native-community/async-storage'
 import { AsyncStorageWrapper, CachePersistor } from 'apollo3-cache-persist'
 
-import { authLink, errorLink, requestLink, tokenRefreshLink } from './links'
+import { createAuthLink, createErrorLink, createRequestLink, tokenRefreshLink } from './links'
 
 export type Client = ApolloClient<NormalizedCacheObject>
 
@@ -22,7 +22,12 @@ export default function createClient(): ClientPayload {
 
   const client = new ApolloClient({
     cache,
-    link: ApolloLink.from([tokenRefreshLink, authLink, errorLink, requestLink]),
+    link: ApolloLink.from([
+      tokenRefreshLink,
+      createAuthLink(),
+      createErrorLink(),
+      createRequestLink(),
+    ]),
   })
 
   return {
