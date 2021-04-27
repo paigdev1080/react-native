@@ -1,10 +1,11 @@
 import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
+import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import { SafeAreaView } from 'services/safeArea'
 
 import { MessageInput } from 'components/blocks'
-import { Column, Row, Text } from 'components/ui'
+import { Column, Row } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   // onConversationOpen: (channel: Api.ChatChannel) => void
@@ -13,14 +14,14 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 function ConversationScreen({ route }: Props) {
   return (
-    <Column stretch>
-      <Column stretch />
-
+    <Column stretch justifyEnd>
       <Row backgroundColor="backgroundAccent" pb={5} pt={4} px={6}>
         <SafeAreaView bottom>
           <MessageInput />
         </SafeAreaView>
       </Row>
+
+      <KeyboardSpacer />
     </Column>
   )
 }
