@@ -6,7 +6,7 @@ import identity from 'lodash/identity'
 import Shared from 'services/shared'
 import { clear, selectAccessToken, selectRefreshToken, set } from 'services/store/session'
 
-const THRESHOLD = 10 // NOTE: Invalidate 90 seconds before expiration
+const THRESHOLD = 90 // NOTE: Invalidate 90 seconds before expiration
 
 export default new TokenRefreshLink({
   accessTokenField: 'refreshed',
