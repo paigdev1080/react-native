@@ -1,0 +1,11 @@
+#import "graphql/fragments/chat/message.graphql"
+
+query ChatMoreMessages($channelId: UUID4!, $first: Int, $after: UUID4) {
+  moreMessages(channelId: $channelId, first: $first, after: $after) {
+    lastCursor
+
+    messages {
+      ...ChatMessageFields
+    }
+  }
+}

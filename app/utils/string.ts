@@ -11,7 +11,7 @@ import split from 'lodash/split'
 import startsWith from 'lodash/startsWith'
 import trim from 'lodash/trim'
 
-function formatPhoneNumber(phoneNumber: string) {
+const formatPhoneNumber = (phoneNumber: string) => {
   const processedPhoneNumber = startsWith(phoneNumber, '+') ? phoneNumber : `+${phoneNumber}`
   return formatPhoneNumberIntl(processedPhoneNumber)
 }
@@ -47,11 +47,12 @@ const sanitize = (value: string) => trim(singleSpaces(value))
 const replaceWithComponent = (str, replacer, matcher = /\$\[(.+)\]/g) =>
   stringReplace(str, matcher, replacer)
 
-function uuidv4() {
-  return v4()
-}
+const uuidv4 = () => v4()
+
+const clean = (value: string) => trim(value.replace(/\n\s*\n/g, '\n\n'))
 
 export default {
+  clean,
   formatPhoneNumber,
   makeAcronym,
   noSpaces,

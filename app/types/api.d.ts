@@ -77,4 +77,13 @@ declare namespace Api {
     admin: boolean
     user: ChatUser
   }
+
+  type ChatMessage = {
+    __typename: 'ChatMessage'
+    id: string
+    userId: string
+    content: string
+    contentType: 'TEXT' | 'ATTACHMENT'
+    insertedAt: string
+  }
 }

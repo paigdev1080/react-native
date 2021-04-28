@@ -13,7 +13,7 @@ type Props = {
 function Composer({
   value,
   inputHeight,
-  placeholder = 'Type something',
+  placeholder = 'Type something', // TODO: localize
   onChangeValue,
   onInputHeightChanged,
 }: Props) {
