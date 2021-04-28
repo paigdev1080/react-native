@@ -49,7 +49,7 @@ function ConversationScreen({ route }: Props) {
 
   const [createMessage] = useMutation(createMessageMutation, {
     update: (cache, response: any) => {
-      addMessage(cache, response.createMessage, mQuery)
+      addMessage(cache, response.data.createMessage, mQuery)
     },
   })
 
