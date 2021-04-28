@@ -32,7 +32,7 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
     return
   }
 
-  const messages = concat(data.moreMessages.messages, message)
+  const messages = concat(message, data.moreMessages.messages)
   cache.writeQuery({ ...query, data: { moreMessages: { ...data.moreMessages, messages } } })
 }
 
