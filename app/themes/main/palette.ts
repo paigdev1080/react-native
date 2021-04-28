@@ -39,6 +39,7 @@ const palette = {
   mirageDark: '#16202b',
   orange: '#fd7028',
   pattensBlue: '#d6e9ff',
+  scienceBlue: '#005cc5',
   silver: '#c4c4c4',
   silverChalice: '#b2b2b2',
   slateGray: '#747d8c',

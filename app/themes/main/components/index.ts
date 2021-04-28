@@ -1,6 +1,7 @@
 import button from './button'
 import composer from './composer'
 import eyeButton from './eyeButton'
+import gradientButton from './gradientButton'
 import header from './header'
 import headerConversation from './headerConversation'
 import headerUtility from './headerUtility'
@@ -17,6 +18,7 @@ export default {
   button,
   composer,
   eyeButton,
+  gradientButton,
   header,
   headerConversation,
   headerUtility,

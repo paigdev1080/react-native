@@ -1,7 +1,8 @@
 import FlatList from './FlatList'
+import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
 
-export { FlatList, HeaderButton }
+export { FlatList, GradientButton, HeaderButton }
 
 export { default as ActionSheet } from './ActionSheet'
 export { default as Button } from './Button'

@@ -1,22 +1,25 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
-import { CHAT_COMPOSER_MAX_HEIGHT, CHAT_COMPOSER_MIN_HEIGHT } from 'constants/values'
+import { arrowForwardIcon } from 'assets/images'
 
-import { Row } from 'components/ui'
+import { CHAT_INPUT_MAX_HEIGHT, CHAT_INPUT_MIN_HEIGHT } from 'constants/values'
+
+import { GradientButton, Icon, Row } from 'components/ui'
 
 import Composer from './Composer'
 
 type Props = {
-  maxComposerHeight?: number
-  minComposerHeight?: number
+  maxHeight?: number
+  minHeight?: number
   value?: string
 }
 
 function MessageInput({
   value: propValue = '',
-  minComposerHeight = CHAT_COMPOSER_MIN_HEIGHT,
-  maxComposerHeight = CHAT_COMPOSER_MAX_HEIGHT,
+  minHeight = CHAT_INPUT_MIN_HEIGHT,
+  maxHeight = CHAT_INPUT_MAX_HEIGHT,
 }: Props) {
+  const [inputHeight, setInputHeight] = useState(minHeight)
   const [value, setValue] = useState(propValue)
 
   useEffect(() => {
@@ -27,13 +30,30 @@ function MessageInput({
     setValue(nextValue)
   }, [])
 
+  const handleInputHeightChanged = useCallback(
+    (height) => {
+      const nextInputHeight = Math.max(minHeight, Math.min(maxHeight, height))
+      setInputHeight(nextInputHeight)
+    },
+    [minHeight, maxHeight],
+  )
+
   return (
     <Row>
       <Composer
-        maxHeight={maxComposerHeight}
-        minHeight={minComposerHeight}
+        inputHeight={inputHeight}
+        inputLineHeight={minHeight}
         value={value}
         onChangeValue={handleComposerChangeValue}
+        onInputHeightChanged={handleInputHeightChanged}
+      />
+
+      <GradientButton
+        icon={({ tintColor }) => <Icon glyph={arrowForwardIcon} size={13} tintColor={tintColor} />}
+        ml={4}
+        secondary
+        small
+        square
       />
     </Row>
   )

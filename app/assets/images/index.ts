@@ -1,4 +1,5 @@
 import arrowIcon from './icons/arrow.png'
+import arrowForwardIcon from './icons/arrowForward.png'
 import arrowRightIcon from './icons/arrowRight.png'
 import autoAppearanceIcon from './icons/autoAppearance.png'
 import backArrowIcon from './icons/backArrow.png'
@@ -39,6 +40,7 @@ import logoTitledImage from './logoTitled.png'
 
 export {
   arrowIcon,
+  arrowForwardIcon,
   arrowRightIcon,
   autoAppearanceIcon,
   backArrowIcon,
