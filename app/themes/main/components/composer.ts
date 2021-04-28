@@ -13,7 +13,7 @@ export default {
 
   input: {
     color: {
-      default: palette.gray100,
+      default: palette.black,
     },
     selectionColor: {
       default: palette.gray90,
