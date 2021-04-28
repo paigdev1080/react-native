@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Keyboard } from 'react-native'
 
 import delay from 'lodash/delay'
 
@@ -46,7 +45,6 @@ function MessageInput({
   )
 
   const handleSendPress = useCallback(() => {
-    Keyboard.dismiss()
     onSendMessage(Utils.String.clean(value))
     delay(setValue, 50, '')
   }, [value, onSendMessage])

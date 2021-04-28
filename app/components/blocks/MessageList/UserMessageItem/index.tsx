@@ -25,7 +25,6 @@ function UserMessageItem({ message, prevMessage, nextMessage }: Props) {
       mx={5}
       pl={incoming ? 0 : 6}
       pr={incoming ? 6 : 0}
-      stretch
     >
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Bubble incoming={incoming} px={3} py={4}>

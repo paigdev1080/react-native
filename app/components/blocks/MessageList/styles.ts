@@ -10,11 +10,8 @@ export const List = styled(RecyclerListView).attrs((props) => ({
   contentContainerStyle: {
     ...padding(props),
   },
-}))<ListProps>`
-  transform: scaleY(-1);
-`
+}))<ListProps>``
 
 export const Item = styled.View`
   flex: 1;
-  transform: scaleY(-1);
 `
