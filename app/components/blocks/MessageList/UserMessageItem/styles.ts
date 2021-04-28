@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
 
-import { getColor, getFontSize, getLineHeight } from 'services/theme'
+import { getColor } from 'services/theme'
 
 import { Text } from 'components/ui'
 
@@ -31,12 +31,6 @@ export const Content = styled(Text)`
   color: ${getColor('chat.content.color')};
 `
 
-// export const Message = styled.View<MessageDirection>`
-//   min-height: 44px;
-//   min-width: 44px;
-//   padding: ${getSpace(4)}px ${getSpace(3)}px;
-//   border-radius: ${getSpace(3)}px;
-//   background-color: ${getColor('chat.item.text.messageBackground.default')};
-
-//   ${messageIncomingCss}
-// `
+export const Time = styled(Text)`
+  color: ${getColor('chat.time.color')};
+`

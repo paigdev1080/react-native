@@ -1,5 +1,3 @@
-/* eslint no-param-reassign: 0 */
-
 import React, { useCallback, useMemo } from 'react'
 
 import map from 'lodash/map'
@@ -19,7 +17,7 @@ type Item = {
 }
 
 enum ItemType {
-  DaySeparator = 'DaySeparator',
+  DateSeparator = 'DateSeparator',
   UserMessage = 'UserMessage',
 }
 
@@ -38,16 +36,14 @@ function MessageList({ messages }: Props) {
 
   const renderItem = useCallback(
     ({ item, index }) => {
-      const prevItem = data[index - 1] || {}
-      const nextItem = data[index + 1] || {}
+      const nextItem = data[index - 1] || null
 
       switch (item.type) {
         case ItemType.UserMessage:
           return (
             <UserMessageItem
               message={item.data}
-              nextMessage={nextItem.type === ItemType.UserMessage ? nextItem.data : null}
-              prevMessage={prevItem.type === ItemType.UserMessage ? prevItem.data : null}
+              nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
             />
           )
         default:
@@ -58,7 +54,14 @@ function MessageList({ messages }: Props) {
   )
 
   return (
-    <FlatList data={data} keyExtractor={keyExtractor} py={5} renderItem={renderItem} inverted />
+    <FlatList
+      data={data}
+      initialNumToRender={20}
+      keyExtractor={keyExtractor}
+      py={5}
+      renderItem={renderItem}
+      inverted
+    />
   )
 }
 

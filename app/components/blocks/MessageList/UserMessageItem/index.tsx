@@ -1,23 +1,36 @@
-import React from 'react'
+import React, { memo } from 'react'
+import { DateTime } from 'luxon'
 
 import { useApp } from 'services/app'
 
+import Utils from 'utils'
+
 import { Column, Row } from 'components/ui'
 
-import { Bubble, Content } from './styles'
+import { Bubble, Content, Time } from './styles'
 
 type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
-  prevMessage: Api.ChatMessage | null
 }
 
-function UserMessageItem({ message, prevMessage, nextMessage }: Props) {
+function UserMessageItem({ message, nextMessage }: Props) {
   const { viewer } = useApp()
 
-  const sameUser = true
-  const sameDate = true
+  const sameDate = Utils.Chat.isSameDate(message, nextMessage)
+  const sameTime = Utils.Chat.isSameTime(message, nextMessage)
+  const sameUser = Utils.Chat.isSameUser(message, nextMessage)
   const incoming = message.userId !== viewer?.id
+
+  const renderTime = () => {
+    if (sameUser && sameTime) return null
+
+    return (
+      <Time fontSize={0} mt={2}>
+        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+      </Time>
+    )
+  }
 
   return (
     <Row
@@ -32,9 +45,11 @@ function UserMessageItem({ message, prevMessage, nextMessage }: Props) {
             {message.content}
           </Content>
         </Bubble>
+
+        {renderTime()}
       </Column>
     </Row>
   )
 }
 
-export default UserMessageItem
+export default memo(UserMessageItem)

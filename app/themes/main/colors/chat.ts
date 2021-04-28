@@ -14,6 +14,9 @@ export default {
     content: {
       color: palette.black,
     },
+    time: {
+      color: palette.gray100,
+    },
   },
 
   __modes: {
