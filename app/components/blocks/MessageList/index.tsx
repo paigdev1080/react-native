@@ -8,6 +8,8 @@ import map from 'lodash/map'
 
 import { Column } from 'components/ui'
 
+import MessageItem from './MessageItem'
+
 type Props = {
   messages: Api.ChatMessage[]
 }
@@ -30,8 +32,7 @@ function MessageList({ messages }: Props) {
       new LayoutProvider(
         (index) => dataProvider.getDataForIndex(index)?.type || 1,
         (type, dim) => {
-          console.log({ type, dim })
-
+          // console.log({ type, dim })
           // switch (type) {
           //   case ItemType.Section:
           //     dim.width = width
@@ -57,30 +58,38 @@ function MessageList({ messages }: Props) {
     })
   }, [messages])
 
-  //   forceNonDeterministicRendering={true}
-  // canChangeSize={true}
-
   const handleLayout = (event: any) => {
     setWidth(event.nativeEvent.layout.width)
   }
 
-  const rowRenderer = (type: any, item: Item) => null
-  // switch (type) {
-  //   case ItemType.Section:
-  //     return <SectionItem label={item.data} />
-  //   case ItemType.Invite:
-  //     return (
-  //       <InviteItem
-  //         invite={item.data}
-  //         onInviteAccept={onInviteAccept}
-  //         onInviteReject={onInviteReject}
-  //       />
-  //     )
-  //   case ItemType.Contact:
-  //     return <ContactItem contact={item.data} onConversationOpen={onConversationOpen} />
-  //   default:
-  //     return null
-  // }
+  const rowRenderer = (type: any, item: Item, index) => {
+    const prevItem = dataProvider.getDataForIndex(index - 1) || {}
+    const nextItem = dataProvider.getDataForIndex(index + 1) || {}
+
+    switch (type) {
+      case ItemType.Message:
+        return (
+          <MessageItem
+            message={item.data}
+            nextMessage={nextItem.type === ItemType.Message ? nextItem.data : null}
+            prevMessage={prevItem.type === ItemType.Message ? prevItem.data : null}
+          />
+        )
+
+      //   case ItemType.Invite:
+      //     return (
+      //       <InviteItem
+      //         invite={item.data}
+      //         onInviteAccept={onInviteAccept}
+      //         onInviteReject={onInviteReject}
+      //       />
+      //     )
+      //   case ItemType.Contact:
+      //     return <ContactItem contact={item.data} onConversationOpen={onConversationOpen} />
+      default:
+        return null
+    }
+  }
 
   if (isEmpty(dataProvider.getAllData())) {
     return <Column stretch onLayout={handleLayout} />
@@ -92,6 +101,8 @@ function MessageList({ messages }: Props) {
         dataProvider={dataProvider}
         layoutProvider={layoutProvider}
         rowRenderer={rowRenderer}
+        // forceNonDeterministicRendering={true}
+        // canChangeSize={true}
       />
     </Column>
   )

@@ -28,6 +28,7 @@ function ConversationScreen({ route }: Props) {
   const { data, networkStatus, refetch, fetchMore } = useQuery(moreMessagesQuery, {
     variables: { channelId, first: 10 },
     notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'cache-and-network',
   })
 
   const [createMessage] = useMutation(createMessageMutation, {
