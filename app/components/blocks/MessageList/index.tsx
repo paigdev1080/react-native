@@ -1,184 +1,86 @@
-/* eslint no-param-reassign: 0 */
+import React, { useCallback, useMemo } from 'react'
 
-import React, { useEffect, useMemo, useState } from 'react'
-import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
-
-import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
 
-import { Column } from 'components/ui'
+import { Column, FlatList } from 'components/ui'
+
+import { Indicator } from './styles'
+import UserMessageItem from './UserMessageItem'
 
 type Props = {
+  loadingMore: boolean
   messages: Api.ChatMessage[]
+  onLoadMore: () => void
 }
 
 type Item = {
+  id: string
   type: ItemType
   data: any
 }
 
 enum ItemType {
-  DaySeparator = 'DaySeparator',
-  Message = 'Message',
+  DateSeparator = 'DateSeparator',
+  UserMessage = 'UserMessage',
 }
 
-function MessageList({ messages }: Props) {
-  const [width, setWidth] = useState(0)
-  const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
-  const layoutProvider = useMemo(
+function MessageList({ loadingMore, messages, onLoadMore }: Props) {
+  const data = useMemo(
     () =>
-      new LayoutProvider(
-        (index) => dataProvider.getDataForIndex(index)?.type || 1,
-        (type, dim) => {
-          console.log({ type, dim })
-
-          // switch (type) {
-          //   case ItemType.Section:
-          //     dim.width = width
-          //     dim.height = 30
-          //     break
-          //   case ItemType.Contact:
-          //   case ItemType.Invite:
-          //     dim.width = width
-          //     dim.height = 74
-          //     break
-          //   default:
-          //     break
-          // }
-        },
-      ),
-    [dataProvider],
+      map(messages, (item) => ({
+        id: `${ItemType.UserMessage}-${item.id}`,
+        type: ItemType.UserMessage,
+        data: item,
+      })),
+    [messages],
   )
 
-  useEffect(() => {
-    setDataProvider((prevState) => {
-      const data = map(messages, (item) => ({ type: ItemType.Message, data: item }))
-      return prevState.cloneWithRows(data)
-    })
-  }, [messages])
+  const keyExtractor = useCallback((item: Item) => item.id, [])
 
-  //   forceNonDeterministicRendering={true}
-  // canChangeSize={true}
+  const renderFooter = useCallback(() => {
+    if (loadingMore) {
+      return (
+        <Column mb={4} alignCenter>
+          <Indicator />
+        </Column>
+      )
+    }
 
-  const handleLayout = (event: any) => {
-    setWidth(event.nativeEvent.layout.width)
-  }
+    return null
+  }, [loadingMore])
 
-  const rowRenderer = (type: any, item: Item) => null
-  // switch (type) {
-  //   case ItemType.Section:
-  //     return <SectionItem label={item.data} />
-  //   case ItemType.Invite:
-  //     return (
-  //       <InviteItem
-  //         invite={item.data}
-  //         onInviteAccept={onInviteAccept}
-  //         onInviteReject={onInviteReject}
-  //       />
-  //     )
-  //   case ItemType.Contact:
-  //     return <ContactItem contact={item.data} onConversationOpen={onConversationOpen} />
-  //   default:
-  //     return null
-  // }
+  const renderItem = useCallback(
+    ({ item, index }) => {
+      const nextItem = data[index - 1] || null
 
-  if (isEmpty(dataProvider.getAllData())) {
-    return <Column stretch onLayout={handleLayout} />
-  }
+      switch (item.type) {
+        case ItemType.UserMessage:
+          return (
+            <UserMessageItem
+              message={item.data}
+              nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
+            />
+          )
+        default:
+          return null
+      }
+    },
+    [data],
+  )
 
   return (
-    <Column stretch onLayout={handleLayout}>
-      <RecyclerListView
-        dataProvider={dataProvider}
-        layoutProvider={layoutProvider}
-        rowRenderer={rowRenderer}
-      />
-    </Column>
+    <FlatList
+      ListFooterComponent={renderFooter}
+      data={data}
+      initialNumToRender={20}
+      keyExtractor={keyExtractor}
+      py={5}
+      renderItem={renderItem}
+      inverted
+      onEndReached={onLoadMore}
+      onEndReachedThreshold={0.2}
+    />
   )
 }
 
 export default MessageList
-
-// import React, { useEffect, useMemo, useState } from 'react'
-
-// import compact from 'lodash/compact'
-// import concat from 'lodash/concat'
-// import isEmpty from 'lodash/isEmpty'
-// import map from 'lodash/map'
-
-// import { Column } from 'components/ui'
-
-// import ContactItem from './ContactItem'
-// import InviteItem from './InviteItem'
-// import SectionItem from './SectionItem'
-
-// type Props = {
-//   contacts: Api.Contact[]
-//   invites: Api.Invite[]
-//   onConversationOpen: (channel: Api.ChatChannel) => void
-//   onInviteAccept: (invite: Api.Invite) => void
-//   onInviteReject: (invite: Api.Invite) => void
-// }
-
-// type Item = {
-//   type: ItemType
-//   data: any
-// }
-
-// enum ItemType {
-//   Contact = 'Contact',
-//   Invite = 'Invite',
-//   Section = 'Section',
-// }
-
-// function ContactList({
-//   invites,
-//   contacts,
-//   onConversationOpen,
-//   onInviteAccept,
-//   onInviteReject,
-// }: Props) {
-//   const layoutProvider = useMemo(
-//     () =>
-//       new LayoutProvider(
-//         (index) => dataProvider.getDataForIndex(index)?.type || 1,
-//         (type, dim) => {
-//           switch (type) {
-//             case ItemType.Section:
-//               dim.width = width
-//               dim.height = 30
-//               break
-//             case ItemType.Contact:
-//             case ItemType.Invite:
-//               dim.width = width
-//               dim.height = 74
-//               break
-//             default:
-//               break
-//           }
-//         },
-//       ),
-//     [dataProvider, width],
-//   )
-
-//   useEffect(() => {
-//     setDataProvider((prevState) => {
-//       const cList = map(contacts, (item) => ({ type: ItemType.Contact, data: item }))
-//       const iList = map(invites, (item) => ({ type: ItemType.Invite, data: item }))
-//       const iSection = { type: ItemType.Section, data: 'Invitations' }
-//       const cSection = { type: ItemType.Section, data: 'Contacts' }
-
-//       const data = compact(
-//         concat<Item | null>(
-//           isEmpty(iList) ? null : iSection,
-//           isEmpty(iList) ? null : iList,
-//           isEmpty(iList) || isEmpty(cList) ? null : cSection,
-//           cList,
-//         ),
-//       )
-
-//       return prevState.cloneWithRows(data)
-//     })
-//   }, [invites, contacts])
-
-// export default ContactList

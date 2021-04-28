@@ -1,7 +1,10 @@
-import React, { useCallback } from 'react'
-import { useMutation, useQuery } from '@apollo/client'
+import React, { useCallback, useMemo } from 'react'
+import { ApolloCache, NetworkStatus, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
+
+import concat from 'lodash/concat'
+import merge from 'lodash/merge'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import moreMessagesQuery from 'graphql/queries/chat/moreMessages.graphql'
@@ -16,26 +19,66 @@ import Utils from 'utils'
 import { MessageInput, MessageList } from 'components/blocks'
 import { Column, Row } from 'components/ui'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  // onConversationOpen: (channel: Api.ChatChannel) => void
-  // onSearchUser: () => void
+type Props = StackScreenProps<Record<string, any | undefined>, string>
+
+const getMessagesQuery = (channelId: string) => ({
+  query: moreMessagesQuery,
+  variables: { channelId, first: 20 },
+})
+
+const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const messages = concat(message, data.moreMessages.messages)
+  cache.writeQuery({ ...query, data: { moreMessages: { ...data.moreMessages, messages } } })
 }
 
 function ConversationScreen({ route }: Props) {
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
+  const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
 
-  const { data, networkStatus, refetch, fetchMore } = useQuery(moreMessagesQuery, {
-    variables: { channelId, first: 10 },
+  const { data, networkStatus, fetchMore } = useQuery(mQuery.query, {
+    variables: mQuery.variables,
     notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'cache-and-network',
   })
+
+  const cursor = data?.moreMessages?.lastCursor
+  const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const [createMessage] = useMutation(createMessageMutation, {
-    onCompleted: (response) => {
-      console.log({ response })
-      // onConversationOpen(data.createChannel)
+    update: (cache, response: any) => {
+      addMessage(cache, response.data.createMessage, mQuery)
     },
   })
+
+  const handleLoadMore = useCallback(() => {
+    if (!cursor || loadingMore) {
+      return
+    }
+
+    fetchMore({
+      variables: {
+        after: cursor,
+      },
+      // TODO: replace with "typePolicies"
+      updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        const { messages, lastCursor: nextCursor } = fetchMoreResult.moreMessages
+
+        return merge({}, prev, {
+          moreMessages: {
+            messages: concat(prev.moreMessages.messages, messages),
+            lastCursor: nextCursor,
+          },
+        })
+      },
+    })
+  }, [cursor, loadingMore, fetchMore])
 
   const renderSpacer = () =>
     invokeForPlatform({
@@ -58,7 +101,11 @@ function ConversationScreen({ route }: Props) {
 
   return (
     <Column justifyEnd stretch>
-      <MessageList messages={data?.moreMessages?.messages || []} />
+      <MessageList
+        loadingMore={loadingMore}
+        messages={data?.moreMessages?.messages || []}
+        onLoadMore={handleLoadMore}
+      />
 
       <Column backgroundColor="backgroundAccent">
         <Row pb={5} pt={4} px={6}>

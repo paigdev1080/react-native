@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { InteractionManager, Keyboard } from 'react-native'
+
+import delay from 'lodash/delay'
 
 import { arrowForwardIcon } from 'assets/images'
 
@@ -44,12 +45,12 @@ function MessageInput({
   )
 
   const handleSendPress = useCallback(() => {
-    Keyboard.dismiss()
-    onSendMessage(Utils.String.clean(value))
+    const message = Utils.String.clean(value)
 
-    InteractionManager.runAfterInteractions(() => {
-      setValue('')
-    })
+    if (message) {
+      onSendMessage(message)
+      delay(setValue, 50, '')
+    }
   }, [value, onSendMessage])
 
   return (

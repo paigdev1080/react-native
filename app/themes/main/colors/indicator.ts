@@ -1,5 +1,5 @@
 import palette from '../palette'
 
 export default {
-  indicatorColor: palette.flamingo100,
+  indicatorColor: palette.dodgerBlue,
 }

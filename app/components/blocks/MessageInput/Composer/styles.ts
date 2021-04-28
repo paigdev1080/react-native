@@ -1,14 +1,18 @@
-import { TextInputProps } from 'react-native'
+import { TextInputProps, TouchableWithoutFeedbackProps } from 'react-native'
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { height, HeightProps, lineHeight, padding, PaddingProps } from 'styled-system'
 
 import { forPlatform } from 'services/picking'
 import { mapToTheme, styles, ThemeProps } from 'services/theme'
 
-type InputContainerProps = ThemeProps & PaddingProps
+type InputContainerProps = ThemeProps & PaddingProps & TouchableWithoutFeedbackProps
 
-export const InputContainer = styled.View<InputContainerProps>`
-  flex: 1;
+export const InputContainer = styled(TouchableWithoutFeedback).attrs({
+  containerStyle: {
+    flex: 1,
+  },
+})<InputContainerProps>`
   background-color: ${mapToTheme('components.composer.inputContainer.bg')};
   border-radius: 8px;
 
