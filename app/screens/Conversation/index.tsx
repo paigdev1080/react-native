@@ -2,7 +2,7 @@ import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
-import { SafeAreaView } from 'services/safeArea'
+import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 
 import { MessageInput } from 'components/blocks'
 import { Column, Row } from 'components/ui'
@@ -13,15 +13,19 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 }
 
 function ConversationScreen({ route }: Props) {
-  return (
-    <Column stretch justifyEnd>
-      <Row backgroundColor="backgroundAccent" pb={5} pt={4} px={6}>
-        <SafeAreaView bottom>
-          <MessageInput />
-        </SafeAreaView>
-      </Row>
+  const { bottom } = useSafeAreaInsets()
 
-      <KeyboardSpacer />
+  return (
+    <Column justifyEnd stretch>
+      <Column backgroundColor="backgroundAccent">
+        <Row pb={5} pt={4} px={6}>
+          <SafeAreaView bottom>
+            <MessageInput />
+          </SafeAreaView>
+        </Row>
+
+        <KeyboardSpacer topSpacing={-bottom} />
+      </Column>
     </Column>
   )
 }
