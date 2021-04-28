@@ -4,7 +4,6 @@ import { Input, InputContainer } from './styles'
 
 type Props = {
   inputHeight: number
-  inputLineHeight: number
   placeholder?: string
   value: string
   onChangeValue: (value: string) => void
@@ -14,7 +13,6 @@ type Props = {
 function Composer({
   value,
   inputHeight,
-  inputLineHeight,
   placeholder = 'Type something',
   onChangeValue,
   onInputHeightChanged,
@@ -44,7 +42,6 @@ function Composer({
     <InputContainer p={3}>
       <Input
         height={inputHeight}
-        lineHeight={inputLineHeight}
         placeholder={placeholder}
         py={0}
         value={value}

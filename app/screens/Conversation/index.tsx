@@ -2,6 +2,7 @@ import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
+import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 
 import { MessageInput } from 'components/blocks'
@@ -15,6 +16,11 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 function ConversationScreen({ route }: Props) {
   const { bottom } = useSafeAreaInsets()
 
+  const renderSpacer = () =>
+    invokeForPlatform({
+      ios: () => <KeyboardSpacer topSpacing={-bottom} />,
+    })
+
   return (
     <Column justifyEnd stretch>
       <Column backgroundColor="backgroundAccent">
@@ -24,7 +30,7 @@ function ConversationScreen({ route }: Props) {
           </SafeAreaView>
         </Row>
 
-        <KeyboardSpacer topSpacing={-bottom} />
+        {renderSpacer()}
       </Column>
     </Column>
   )

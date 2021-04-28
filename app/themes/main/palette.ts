@@ -30,6 +30,8 @@ const palette = {
   deepBlue80: '#0A4B77',
 
   alto: '#d7d7d7',
+  azureRadiance: '#009fff',
+  blueRibbon: '#0057ff',
   cornerFlowerBlue: '#718bec',
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',
@@ -44,6 +46,7 @@ const palette = {
   silverChalice: '#b2b2b2',
   slateGray: '#747d8c',
   tarawera: '#063552',
+  veniceBlue: '#0a4d7a',
   whisper: '#eeeeee',
   whiteSmoke: '#f3f3f3',
 }

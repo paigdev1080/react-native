@@ -1,6 +1,6 @@
 import { TextInputProps } from 'react-native'
 import styled from 'styled-components/native'
-import { height, HeightProps, padding, PaddingProps } from 'styled-system'
+import { height, HeightProps, lineHeight, padding, PaddingProps } from 'styled-system'
 
 import { forPlatform } from 'services/picking'
 import { mapToTheme, styles, ThemeProps } from 'services/theme'
@@ -32,10 +32,11 @@ export const Input = styled.TextInput.attrs((props: InputProps) => ({
   }),
 }))`
   font-size: ${mapToTheme('components.composer.input.fontSize')};
-  line-height: 17px;
+  line-height: ${mapToTheme('components.composer.input.lineHeight')};
   color: ${mapToTheme('components.composer.input.color')};
 
   ${height}
   ${padding}
+  ${lineHeight}
   ${styles.fontFamily()}
 `

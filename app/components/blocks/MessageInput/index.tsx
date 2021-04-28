@@ -42,7 +42,6 @@ function MessageInput({
     <Row>
       <Composer
         inputHeight={inputHeight}
-        inputLineHeight={minHeight}
         value={value}
         onChangeValue={handleComposerChangeValue}
         onInputHeightChanged={handleInputHeightChanged}

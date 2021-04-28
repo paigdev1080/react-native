@@ -1,3 +1,5 @@
+import { forPlatform } from 'services/picking'
+
 import palette from '../palette'
 
 export default {
@@ -6,12 +8,12 @@ export default {
       default: '45px',
     },
     colors: {
-      secondary: ['#073453', '#0A4D7A'],
-      default: ['#0057FF', '#009FFF'],
+      secondary: [palette.tarawera, palette.veniceBlue],
+      default: [palette.blueRibbon, palette.azureRadiance],
     },
     borderRadius: {
       square: '12px',
-      default: '22.5px',
+      default: '9999px',
     },
   },
   icon: {
@@ -23,11 +25,13 @@ export default {
   small: {
     content: {
       width: {
-        default: '33px',
+        default: forPlatform({
+          ios: '33px',
+          android: '36.5px',
+        }),
       },
       borderRadius: {
         square: '8px',
-        default: '16.5px',
       },
     },
   },

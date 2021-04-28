@@ -16,7 +16,7 @@ declare namespace Api {
 
   type UserProfile = {
     userId: string
-    nickname: string
+    nickname: string | null
     statusMessage: string
 
     avatar?: {

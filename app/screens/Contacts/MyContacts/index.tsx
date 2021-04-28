@@ -58,6 +58,7 @@ const addContact = (invite: Api.Invite, query: any) => {
 
       profile: {
         userId: invite.invitedBy.profile.userId,
+        nickname: null,
         statusMessage: invite.invitedBy.profile.statusMessage,
       },
     },
@@ -89,10 +90,12 @@ function MyContacts({ onConversationOpen }: Props) {
 
   const { data: cData } = useQuery(cQuery.query, {
     variables: cQuery.variables,
+    fetchPolicy: 'cache-and-network',
   })
 
   const { data: iData } = useQuery(iQuery.query, {
     variables: iQuery.variables,
+    fetchPolicy: 'cache-and-network',
   })
 
   const handleInviteAccept = useCallback(
