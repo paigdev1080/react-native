@@ -1,14 +1,15 @@
 /* eslint no-param-reassign: 0 */
 
 import React, { useEffect, useMemo, useState } from 'react'
-import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
+import { DataProvider, LayoutProvider } from 'recyclerlistview'
 
 import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
 
 import { Column } from 'components/ui'
 
-import MessageItem from './MessageItem'
+import { Item, List } from './styles'
+import UserMessageItem from './UserMessageItem'
 
 type Props = {
   messages: Api.ChatMessage[]
@@ -21,7 +22,7 @@ type Item = {
 
 enum ItemType {
   DaySeparator = 'DaySeparator',
-  Message = 'Message',
+  UserMessage = 'UserMessage',
 }
 
 function MessageList({ messages }: Props) {
@@ -32,6 +33,8 @@ function MessageList({ messages }: Props) {
       new LayoutProvider(
         (index) => dataProvider.getDataForIndex(index)?.type || 1,
         (type, dim) => {
+          dim.width = width
+          dim.height = 44
           // console.log({ type, dim })
           // switch (type) {
           //   case ItemType.Section:
@@ -48,12 +51,12 @@ function MessageList({ messages }: Props) {
           // }
         },
       ),
-    [dataProvider],
+    [width, dataProvider],
   )
 
   useEffect(() => {
     setDataProvider((prevState) => {
-      const data = map(messages, (item) => ({ type: ItemType.Message, data: item }))
+      const data = map(messages, (item) => ({ type: ItemType.UserMessage, data: item }))
       return prevState.cloneWithRows(data)
     })
   }, [messages])
@@ -67,13 +70,15 @@ function MessageList({ messages }: Props) {
     const nextItem = dataProvider.getDataForIndex(index + 1) || {}
 
     switch (type) {
-      case ItemType.Message:
+      case ItemType.UserMessage:
         return (
-          <MessageItem
-            message={item.data}
-            nextMessage={nextItem.type === ItemType.Message ? nextItem.data : null}
-            prevMessage={prevItem.type === ItemType.Message ? prevItem.data : null}
-          />
+          <Item>
+            <UserMessageItem
+              message={item.data}
+              nextMessage={nextItem.type === ItemType.UserMessage ? nextItem.data : null}
+              prevMessage={prevItem.type === ItemType.UserMessage ? prevItem.data : null}
+            />
+          </Item>
         )
 
       //   case ItemType.Invite:
@@ -97,12 +102,11 @@ function MessageList({ messages }: Props) {
 
   return (
     <Column stretch onLayout={handleLayout}>
-      <RecyclerListView
+      <List
         dataProvider={dataProvider}
         layoutProvider={layoutProvider}
+        py={5}
         rowRenderer={rowRenderer}
-        // forceNonDeterministicRendering={true}
-        // canChangeSize={true}
       />
     </Column>
   )
