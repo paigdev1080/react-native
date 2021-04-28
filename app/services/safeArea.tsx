@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react'
-import { ViewStyle } from 'react-native'
+import React from 'react'
+import { View, ViewStyle } from 'react-native'
 import * as RNSafeArea from 'react-native-safe-area-context'
 
+import assign from 'lodash/assign'
 import compact from 'lodash/compact'
 
 export const { initialWindowMetrics, useSafeAreaInsets } = RNSafeArea
@@ -26,35 +27,30 @@ const safeAreaViewStretchStyle = ({ stretch }) =>
     flexShrink: 0,
   }
 
+// INFO: More details why we made our own SafeAreaView
+// https://github.com/th3rdwave/react-native-safe-area-context/issues/114#issuecomment-663928390
 export function SafeAreaView({
   top,
   bottom,
   left,
   right,
-  stretch,
+  stretch = true,
   style,
   ...restProps
 }: SafeAreaViewProps) {
-  const edges = useMemo(
-    () => compact([top && 'top', right && 'right', bottom && 'bottom', left && 'left']),
-    [top, right, bottom, left],
+  const insets = RNSafeArea.useSafeAreaInsets()
+  const insetStyle: Record<string, any> = assign(
+    {},
+    top && { paddingTop: insets.top },
+    bottom && { paddingBottom: insets.bottom },
+    left && { paddingLeft: insets.left },
+    right && { paddingRight: insets.right },
   )
 
   return (
-    <RNSafeArea.SafeAreaView
+    <View
       {...restProps}
-      edges={edges}
-      style={{ ...safeAreaViewStretchStyle({ stretch }), ...style }}
+      style={{ ...safeAreaViewStretchStyle({ stretch }), ...style, ...insetStyle }}
     />
   )
-}
-
-SafeAreaView.defaultProps = {
-  bottom: undefined,
-  children: undefined,
-  left: undefined,
-  right: undefined,
-  stretch: true,
-  style: undefined,
-  top: undefined,
 }

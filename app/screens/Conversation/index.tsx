@@ -1,9 +1,10 @@
 import React, { useCallback, useMemo } from 'react'
-import { ApolloCache, useMutation, useQuery } from '@apollo/client'
+import { ApolloCache, NetworkStatus, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import concat from 'lodash/concat'
+import merge from 'lodash/merge'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import moreMessagesQuery from 'graphql/queries/chat/moreMessages.graphql'
@@ -41,17 +42,43 @@ function ConversationScreen({ route }: Props) {
   const channelId = route.params?.channelId
   const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
 
-  const { data, networkStatus, refetch, fetchMore } = useQuery(mQuery.query, {
+  const { data, networkStatus, fetchMore } = useQuery(mQuery.query, {
     variables: mQuery.variables,
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'cache-and-network',
   })
+
+  const cursor = data?.moreMessages?.lastCursor
+  const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const [createMessage] = useMutation(createMessageMutation, {
     update: (cache, response: any) => {
       addMessage(cache, response.data.createMessage, mQuery)
     },
   })
+
+  const handleLoadMore = useCallback(() => {
+    if (!cursor || loadingMore) {
+      return
+    }
+
+    fetchMore({
+      variables: {
+        after: cursor,
+      },
+      // TODO: replace with "typePolicies"
+      updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        const { messages, lastCursor: nextCursor } = fetchMoreResult.moreMessages
+
+        return merge({}, prev, {
+          moreMessages: {
+            messages: concat(prev.moreMessages.messages, messages),
+            lastCursor: nextCursor,
+          },
+        })
+      },
+    })
+  }, [cursor, loadingMore, fetchMore])
 
   const renderSpacer = () =>
     invokeForPlatform({
@@ -74,7 +101,11 @@ function ConversationScreen({ route }: Props) {
 
   return (
     <Column justifyEnd stretch>
-      <MessageList messages={data?.moreMessages?.messages || []} />
+      <MessageList
+        loadingMore={loadingMore}
+        messages={data?.moreMessages?.messages || []}
+        onLoadMore={handleLoadMore}
+      />
 
       <Column backgroundColor="backgroundAccent">
         <Row pb={5} pt={4} px={6}>

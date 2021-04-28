@@ -2,12 +2,15 @@ import React, { useCallback, useMemo } from 'react'
 
 import map from 'lodash/map'
 
-import { FlatList } from 'components/ui'
+import { Column, FlatList } from 'components/ui'
 
+import { Indicator } from './styles'
 import UserMessageItem from './UserMessageItem'
 
 type Props = {
+  loadingMore: boolean
   messages: Api.ChatMessage[]
+  onLoadMore: () => void
 }
 
 type Item = {
@@ -21,7 +24,7 @@ enum ItemType {
   UserMessage = 'UserMessage',
 }
 
-function MessageList({ messages }: Props) {
+function MessageList({ loadingMore, messages, onLoadMore }: Props) {
   const data = useMemo(
     () =>
       map(messages, (item) => ({
@@ -33,6 +36,18 @@ function MessageList({ messages }: Props) {
   )
 
   const keyExtractor = useCallback((item: Item) => item.id, [])
+
+  const renderFooter = useCallback(() => {
+    if (loadingMore) {
+      return (
+        <Column mb={4} alignCenter>
+          <Indicator />
+        </Column>
+      )
+    }
+
+    return null
+  }, [loadingMore])
 
   const renderItem = useCallback(
     ({ item, index }) => {
@@ -55,12 +70,15 @@ function MessageList({ messages }: Props) {
 
   return (
     <FlatList
+      ListFooterComponent={renderFooter}
       data={data}
       initialNumToRender={20}
       keyExtractor={keyExtractor}
       py={5}
       renderItem={renderItem}
       inverted
+      onEndReached={onLoadMore}
+      onEndReachedThreshold={0.2}
     />
   )
 }

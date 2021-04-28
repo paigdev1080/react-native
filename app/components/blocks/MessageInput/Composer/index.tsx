@@ -10,6 +10,10 @@ type Props = {
   onInputHeightChanged: (height: number) => void
 }
 
+type InputRef = {
+  focus: () => void
+}
+
 function Composer({
   value,
   inputHeight,
@@ -18,6 +22,7 @@ function Composer({
   onInputHeightChanged,
 }: Props) {
   const heightRef = useRef(inputHeight)
+  const inputRef = useRef<InputRef>()
 
   const handleChangeText = useCallback(
     (nextValue) => {
@@ -25,6 +30,10 @@ function Composer({
     },
     [onChangeValue],
   )
+
+  const handlePress = useCallback(() => {
+    inputRef.current?.focus()
+  }, [])
 
   const handleContentSizeChange = useCallback(
     (event: any) => {
@@ -39,11 +48,12 @@ function Composer({
   )
 
   return (
-    <InputContainer p={3}>
+    <InputContainer p={3} onPress={handlePress}>
       <Input
         height={inputHeight}
         placeholder={placeholder}
         py={0}
+        ref={inputRef}
         value={value}
         onChangeText={handleChangeText}
         onContentSizeChange={handleContentSizeChange}

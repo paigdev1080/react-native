@@ -17,6 +17,9 @@ export default {
     time: {
       color: palette.gray100,
     },
+    indicator: {
+      color: palette.dodgerBlue,
+    },
   },
 
   __modes: {

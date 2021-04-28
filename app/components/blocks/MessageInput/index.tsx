@@ -45,8 +45,12 @@ function MessageInput({
   )
 
   const handleSendPress = useCallback(() => {
-    onSendMessage(Utils.String.clean(value))
-    delay(setValue, 50, '')
+    const message = Utils.String.clean(value)
+
+    if (message) {
+      onSendMessage(message)
+      delay(setValue, 50, '')
+    }
   }, [value, onSendMessage])
 
   return (
