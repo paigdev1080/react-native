@@ -1,13 +1,12 @@
 import styled from 'styled-components/native'
-import { padding, PaddingProps } from 'styled-system'
+import { margin, MarginProps } from 'styled-system'
 
-type FooterProps = PaddingProps
+type FABContainerProps = MarginProps
 
-export const Footer = styled.View<FooterProps>`
+export const FABContainer = styled.View<FABContainerProps>`
   position: absolute;
   bottom: 0;
   right: 0;
-  left: 0;
 
-  ${padding}
+  ${margin}
 `

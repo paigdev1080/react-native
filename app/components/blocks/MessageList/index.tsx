@@ -29,12 +29,8 @@ enum ItemType {
   UserMessage = 'UserMessage',
 }
 
-type ListRef = {
-  scrollToOffset: ({ offset, animated }: { offset: number; animated?: boolean }) => void
-}
-
 const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore }, ref) => {
-  const listRef = useRef<ListRef>()
+  const listRef = useRef<any>()
   const data = useMemo(
     () =>
       map(messages, (item) => ({
@@ -104,7 +100,7 @@ const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore 
       renderItem={renderItem}
       inverted
       onEndReached={onLoadMore}
-      onEndReachedThreshold={0.2}
+      onEndReachedThreshold={0.4}
     />
   )
 })

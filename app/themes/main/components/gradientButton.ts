@@ -27,11 +27,15 @@ export default {
       width: {
         default: forPlatform({
           ios: '33px',
-          android: '36.5px',
+          android: '36px',
         }),
       },
       borderRadius: {
         square: '8px',
+        default: forPlatform({
+          ios: '16.5px',
+          android: '18px',
+        }),
       },
     },
   },
@@ -45,7 +49,7 @@ export default {
       },
       icon: {
         tintColor: {
-          default: palette.scienceBlue,
+          secondary: palette.scienceBlue,
         },
       },
     },

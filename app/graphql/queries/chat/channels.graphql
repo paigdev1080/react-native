@@ -1,7 +1,7 @@
 #import "graphql/fragments/chat/channel.graphql"
 
-query ChatChannels {
-  channels(kind: GROUP) {
+query ChatChannels($first: Int, $after: UUID4) {
+  channels(first: $first, after: $after) {
     ...ChatChannelFields
   }
 }

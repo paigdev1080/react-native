@@ -103,7 +103,7 @@ function ConversationScreen({ route }: Props) {
   )
 
   return (
-    <Column justifyEnd stretch>
+    <Column stretch>
       <MessageList
         loadingMore={loadingMore}
         messages={data?.moreMessages?.messages || []}

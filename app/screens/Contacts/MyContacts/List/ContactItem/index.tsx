@@ -16,13 +16,13 @@ import { Avatar, Container, Details } from './styles'
 
 type Props = {
   contact: Api.Contact
-  onConversationOpen: (channel: Api.ChatChannel) => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-function ContactItem({ contact, onConversationOpen }: Props) {
+function ContactItem({ contact, onOpenConversation }: Props) {
   const [createChannel] = useMutation(createChannelMutation, {
     onCompleted: (data) => {
-      onConversationOpen(data.createChannel)
+      onOpenConversation(data.createChannel)
     },
   })
 

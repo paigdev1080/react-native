@@ -12,7 +12,7 @@ type BubbleProps = PaddingProps & {
 const bubbleIncomingCss: styleFn = ({ incoming }) =>
   incoming &&
   css`
-    background-color: ${getColor('chat.bubble.incoming.bg')};
+    background-color: ${getColor('chat.userMessageItem.bubble.incoming.bg')};
   `
 
 export const Bubble = styled.View<BubbleProps>`
@@ -21,16 +21,16 @@ export const Bubble = styled.View<BubbleProps>`
   min-width: 44px;
   min-height: 44px;
   border-radius: 8px;
-  background-color: ${getColor('chat.bubble.bg')};
+  background-color: ${getColor('chat.userMessageItem.bubble.bg')};
 
   ${padding}
   ${bubbleIncomingCss}
 `
 
 export const Content = styled(Text)`
-  color: ${getColor('chat.content.color')};
+  color: ${getColor('chat.userMessageItem.content.color')};
 `
 
 export const Time = styled(Text)`
-  color: ${getColor('chat.time.color')};
+  color: ${getColor('chat.userMessageItem.time.color')};
 `

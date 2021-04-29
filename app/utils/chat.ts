@@ -19,6 +19,19 @@ const getParticipantsName = (participants: Api.ChatParticipant[]) =>
 const getParticipantsOnline = (participants: Api.ChatParticipant[]) =>
   some(participants, 'user.online')
 
+const getRelativeTime = (message: Api.ChatMessage) => {
+  const lDT = DateTime.fromISO(message.insertedAt)
+  const rDT = DateTime.local()
+
+  const sameDate = lDT.hasSame(rDT, 'day')
+  const sameYear = lDT.hasSame(rDT, 'year')
+
+  if (sameDate) return lDT.toLocaleString(DateTime.TIME_SIMPLE)
+  if (sameYear) return lDT.toFormat('MM/dd')
+
+  return lDT.toLocaleString(DateTime.DATE_SHORT)
+}
+
 const isSameDate = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null) => {
   if (!messageB) return false
 
@@ -44,70 +57,8 @@ export default {
   getOtherParticipants,
   getParticipantsName,
   getParticipantsOnline,
+  getRelativeTime,
   isSameDate,
   isSameTime,
   isSameUser,
 }
-
-// import { DateTime } from 'luxon'
-
-// import { CHANNEL_KINDS } from 'constants/chat'
-
-// export const isDMChannel = channel =>
-//   get(channel, 'kind') === CHANNEL_KINDS.direct
-
-// export const isGroupChannel = channel =>
-//   get(channel, 'name') !== null && get(channel, 'stageId') === null
-
-// export const isTaskChannel = channel =>
-//   get(channel, 'kind') === CHANNEL_KINDS.task
-
-// export const isStageChannel = channel =>
-//   get(channel, 'name') === null && get(channel, 'stageId') !== null
-
-// export const isChannelChatKind = kind =>
-//   includes([CHANNEL_KINDS.stage, CHANNEL_KINDS.task], kind)
-
-// export const isSameDay = ({ timestamps }) => {
-//   if (!timestamps[1]) {
-//     return false
-//   }
-
-//   const lDT = DateTime.fromISO(timestamps[0])
-//   const rDT = DateTime.fromISO(timestamps[1])
-
-//   return lDT.hasSame(rDT, 'day')
-// }
-
-// export const isSameUser = ({ users }) =>
-//   get(users, '0.id') === get(users, '1.id')
-
-// export const shouldDisplaySender = ({ messages = [], isOwnMessage }) => {
-//   if (isOwnMessage) {
-//     return false
-//   }
-
-//   const uSame = isSameUser({
-//     users: [get(messages, '0.user'), get(messages, '1.user')],
-//   })
-//   const dSame = isSameDay({
-//     timestamps: [get(messages, '0.insertedAt'), get(messages, '1.insertedAt')],
-//   })
-
-//   return !(uSame && dSame)
-// }
-
-// export const formatMessageDay = ({ message }) => {
-//   const lDT = DateTime.fromISO(message.insertedAt)
-//   const rDT = DateTime.local()
-
-//   if (lDT.hasSame(rDT, 'day')) {
-//     return 'Today'
-//   }
-
-//   if (lDT.hasSame(rDT.minus({ day: 1 }), 'day')) {
-//     return 'Yesterday'
-//   }
-
-//   return lDT.toLocaleString(DateTime.DATE_MED)
-// }

@@ -81,10 +81,10 @@ const removeInvite = (invite: Api.Invite, query: any) => {
 }
 
 type Props = {
-  onConversationOpen: (channel: Api.ChatChannel) => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-function MyContacts({ onConversationOpen }: Props) {
+function MyContacts({ onOpenConversation }: Props) {
   const iQuery = useMemo(() => getInvitesQuery(), [])
   const cQuery = useMemo(() => getContactsQuery(), [])
 
@@ -118,9 +118,9 @@ function MyContacts({ onConversationOpen }: Props) {
       <List
         contacts={cData?.contacts?.rows || []}
         invites={iData?.invites?.rows || []}
-        onConversationOpen={onConversationOpen}
         onInviteAccept={handleInviteAccept}
         onInviteReject={handleInviteReject}
+        onOpenConversation={onOpenConversation}
       />
 
       <Footer p={5}>

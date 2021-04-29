@@ -17,9 +17,9 @@ import SectionItem from './SectionItem'
 type Props = {
   contacts: Api.Contact[]
   invites: Api.Invite[]
-  onConversationOpen: (channel: Api.ChatChannel) => void
   onInviteAccept: (invite: Api.Invite) => void
   onInviteReject: (invite: Api.Invite) => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
 type Item = {
@@ -36,8 +36,8 @@ enum ItemType {
 function ContactList({
   invites,
   contacts,
-  onConversationOpen,
   onInviteAccept,
+  onOpenConversation,
   onInviteReject,
 }: Props) {
   const [width, setWidth] = useState(0)
@@ -106,7 +106,7 @@ function ContactList({
           />
         )
       case ItemType.Contact:
-        return <ContactItem contact={item.data} onConversationOpen={onConversationOpen} />
+        return <ContactItem contact={item.data} onOpenConversation={onOpenConversation} />
       default:
         return null
     }

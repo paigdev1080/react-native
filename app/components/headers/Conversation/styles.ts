@@ -44,7 +44,7 @@ export const Avatar = styled.View`
 const detailsOnlineCss: styleFn = ({ online }) =>
   online
     ? css`
-        justify-content: space-between;
+        justify-content: space-around;
       `
     : css`
         justify-content: center;

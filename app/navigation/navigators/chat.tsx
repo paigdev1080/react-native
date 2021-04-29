@@ -15,14 +15,11 @@ const Stack = createStackNavigator()
 function ChatNavigator() {
   const navigation = useNavigation()
 
-  const handleConversationCreate = useCallback(() => {
-    navigation.navigate(Routes.CreateConversation, {
-      screen: Routes.Conversation,
-      params: { channelId: channel?.id },
-    })
+  const handleCreateConversation = useCallback(() => {
+    navigation.navigate(Routes.CreateConversation)
   }, [navigation])
 
-  const handleConversationSelect = useCallback(
+  const handleOpenConversation = useCallback(
     (channel) => {
       navigation.navigate(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
@@ -48,8 +45,8 @@ function ChatNavigator() {
         {(props) => (
           <ChatScreen
             {...props}
-            onConversationCreate={handleConversationCreate}
-            onConversationSelect={handleConversationSelect}
+            onCreateConversation={handleCreateConversation}
+            onOpenConversation={handleOpenConversation}
           />
         )}
       </Stack.Screen>

@@ -57,6 +57,7 @@ declare namespace Api {
     hasUnreadMessages: boolean
     unreadCount: number
     participants: ChatParticipant[]
+    lastMessage: ChatMessage | null
   }
 
   type ChatUser = {

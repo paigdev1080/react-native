@@ -4,19 +4,48 @@ import palette from '../palette'
 
 export default {
   chat: {
-    bubble: {
-      bg: palette.whiteSmoke,
+    userMessageItem: {
+      bubble: {
+        bg: palette.whiteSmoke,
 
-      incoming: {
-        bg: palette.pattensBlue,
+        incoming: {
+          bg: palette.pattensBlue,
+        },
+      },
+      content: {
+        color: palette.black,
+      },
+      time: {
+        color: palette.gray100,
       },
     },
-    content: {
-      color: palette.black,
+
+    conversationItem: {
+      separator: {
+        color: palette.gray80,
+      },
+      message: {
+        color: palette.gray100,
+
+        unread: {
+          color: palette.black,
+        },
+      },
+      time: {
+        color: palette.gray100,
+
+        unread: {
+          color: palette.dodgerBlue,
+        },
+      },
+      unreadCounterContainer: {
+        bg: palette.dodgerBlue,
+      },
+      unreadCounterValue: {
+        color: palette.white,
+      },
     },
-    time: {
-      color: palette.gray100,
-    },
+
     indicator: {
       color: palette.dodgerBlue,
     },
@@ -25,15 +54,37 @@ export default {
   __modes: {
     dark: {
       chat: {
-        bubble: {
-          bg: chroma(palette.alto).alpha(0.12).css(),
+        userMessageItem: {
+          bubble: {
+            bg: chroma(palette.alto).alpha(0.12).css(),
 
-          incoming: {
-            bg: palette.dodgerBlue,
+            incoming: {
+              bg: palette.dodgerBlue,
+            },
+          },
+          content: {
+            color: palette.white,
           },
         },
-        content: {
-          color: palette.white,
+
+        conversationItem: {
+          separator: {
+            color: chroma(palette.gray80).alpha(0.08).css(),
+          },
+          message: {
+            color: chroma(palette.white).alpha(0.6).css(),
+
+            unread: {
+              color: palette.white,
+            },
+          },
+          time: {
+            color: chroma(palette.white).alpha(0.6).css(),
+
+            unread: {
+              color: palette.white,
+            },
+          },
         },
       },
     },

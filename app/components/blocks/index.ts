@@ -1,3 +1,4 @@
+import ConversationList from './ConversationList'
 import EyeButton from './EyeButton'
 import MessageInput from './MessageInput'
 import MessageList from './MessageList'
@@ -10,6 +11,7 @@ import WalletList from './WalletList'
 export * from './storybook'
 
 export {
+  ConversationList,
   EyeButton,
   MessageInput,
   MessageList,

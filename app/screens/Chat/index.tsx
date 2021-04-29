@@ -1,46 +1,38 @@
-import React, { useCallback } from 'react'
+import React from 'react'
+import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { Button, ScreenShadowContainer } from 'components/ui'
+import { plusIcon } from 'assets/images'
 
-import { Footer } from './styles'
+import channelsQuery from 'graphql/queries/chat/channels.graphql'
+
+import { ConversationList } from 'components/blocks'
+import { Column, GradientButton, Icon } from 'components/ui'
+
+import { FABContainer } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onConversationCreate: () => void
-  onConversationSelect: (channelId: string) => void
+  onCreateConversation: () => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-function ChatScreen({ onConversationSelect, onConversationCreate }: Props) {
+function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
+  const { data } = useQuery(channelsQuery, {
+    fetchPolicy: 'cache-and-network',
+  })
+
   return (
-    <ScreenShadowContainer>
-      <Footer p={5}>
-        <Button title="Create conversation" onPress={onConversationCreate} />
-      </Footer>
-    </ScreenShadowContainer>
+    <Column stretch>
+      <ConversationList channels={data?.channels || []} onOpenConversation={onOpenConversation} />
+
+      <FABContainer mb={6} mr={5}>
+        <GradientButton
+          icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
+          onPress={onCreateConversation}
+        />
+      </FABContainer>
+    </Column>
   )
 }
 
 export default ChatScreen
-
-// import { SafeAreaView } from 'services/safeArea'
-
-// import { Chat } from 'components/blocks'
-// import { Column } from 'components/ui'
-
-// type Props = StackScreenProps<Record<string, any | undefined>, string>
-
-// function ChatScreen({ route }: Props) {
-//   return (
-//     <Column stretch>
-//       <SafeAreaView bottom>
-//         <Chat channelId={route?.params?.channelId} />
-//       </SafeAreaView>
-//     </Column>
-//   )
-// }
-
-// ChatScreen.defaultProps = {
-//   onSelect: undefined,
-// }
-
-// export default ChatScreen
