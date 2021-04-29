@@ -7,7 +7,7 @@ import concat from 'lodash/concat'
 import merge from 'lodash/merge'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
-import moreMessagesQuery from 'graphql/queries/chat/moreMessages.graphql'
+import messagesQuery from 'graphql/queries/chat/messages.graphql'
 
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
@@ -22,7 +22,7 @@ import { Column } from 'components/ui'
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 const getMessagesQuery = (channelId: string) => ({
-  query: moreMessagesQuery,
+  query: messagesQuery,
   variables: { channelId, first: 20 },
 })
 
@@ -33,8 +33,8 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
     return
   }
 
-  const messages = concat(message, data.moreMessages.messages)
-  cache.writeQuery({ ...query, data: { moreMessages: { ...data.moreMessages, messages } } })
+  const messages = concat(message, data.messages.messages)
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
 function ConversationScreen({ route }: Props) {
@@ -50,7 +50,7 @@ function ConversationScreen({ route }: Props) {
     fetchPolicy: 'cache-and-network',
   })
 
-  const cursor = data?.moreMessages?.lastCursor
+  const cursor = data?.messages?.lastCursor
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const [createMessage] = useMutation(createMessageMutation, {
@@ -70,12 +70,12 @@ function ConversationScreen({ route }: Props) {
       },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { messages, lastCursor: nextCursor } = fetchMoreResult.moreMessages
+        const { messages, lastCursor: nextCursor } = fetchMoreResult.messages
 
         return merge({}, prev, {
-          moreMessages: {
-            messages: concat(prev.moreMessages.messages, messages),
+          messages: {
             lastCursor: nextCursor,
+            messages: concat(prev.messages.messages, messages),
           },
         })
       },
@@ -106,7 +106,7 @@ function ConversationScreen({ route }: Props) {
     <Column stretch>
       <MessageList
         loadingMore={loadingMore}
-        messages={data?.moreMessages?.messages || []}
+        messages={data?.messages?.messages || []}
         ref={listRef}
         onLoadMore={handleLoadMore}
       />

@@ -11,9 +11,10 @@ import { SafeAreaView } from 'services/safeArea'
 
 import Utils from 'utils'
 
+import { UserImage } from 'components/blocks'
 import { Column, Row, StatusBar, Text } from 'components/ui'
 
-import { ActionButton, Avatar, ChevronIcon, Container, Details } from './styles'
+import { ActionButton, ChevronIcon, Container, Details } from './styles'
 
 type Props = StackHeaderProps & {
   scene: {
@@ -68,7 +69,7 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     return null
   }
 
-  const renderAvatar = () => <Avatar />
+  const renderAvatar = () => <UserImage label={name} labelColorString={name} size={35} />
 
   const renderDetails = () => (
     <Details ml={4} online={online}>

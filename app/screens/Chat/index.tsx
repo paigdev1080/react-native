@@ -1,6 +1,8 @@
-import React from 'react'
-import { useQuery } from '@apollo/client'
+import React, { useCallback } from 'react'
+import { NetworkStatus, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
+
+import { concat, merge } from 'lodash'
 
 import { plusIcon } from 'assets/images'
 
@@ -17,13 +19,46 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 }
 
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const { data } = useQuery(channelsQuery, {
+  const { data, networkStatus, fetchMore } = useQuery(channelsQuery, {
+    variables: { first: 20 },
+    notifyOnNetworkStatusChange: true,
     fetchPolicy: 'cache-and-network',
   })
 
+  const cursor = data?.channels?.lastCursor
+  const loadingMore = networkStatus === NetworkStatus.fetchMore
+
+  const handleLoadMore = useCallback(() => {
+    if (!cursor || loadingMore) {
+      return
+    }
+
+    fetchMore({
+      variables: {
+        after: cursor,
+      },
+      // TODO: replace with "typePolicies"
+      updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        const { channels, lastCursor: nextCursor } = fetchMoreResult.channels
+
+        return merge({}, prev, {
+          channels: {
+            lastCursor: nextCursor,
+            channels: concat(prev.channels.channels, channels),
+          },
+        })
+      },
+    })
+  }, [cursor, loadingMore, fetchMore])
+
   return (
     <Column stretch>
-      <ConversationList channels={data?.channels || []} onOpenConversation={onOpenConversation} />
+      <ConversationList
+        channels={data?.channels.channels || []}
+        loadingMore={loadingMore}
+        onLoadMore={handleLoadMore}
+        onOpenConversation={onOpenConversation}
+      />
 
       <FABContainer mb={6} mr={5}>
         <GradientButton

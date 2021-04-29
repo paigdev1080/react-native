@@ -5,7 +5,7 @@ import { margin, MarginProps, styleFn } from 'styled-system'
 
 import { backArrowIcon } from 'assets/images'
 
-import { getColor, mapToTheme, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 import Utils from 'utils'
 
@@ -32,13 +32,6 @@ export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
 }))`
   width: 8px;
   height: 14px;
-`
-
-export const Avatar = styled.View`
-  background-color: ${getColor('backgroundPlate')};
-  width: 35px;
-  aspect-ratio: 1;
-  border-radius: 17.5px;
 `
 
 const detailsOnlineCss: styleFn = ({ online }) =>
