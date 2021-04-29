@@ -3,21 +3,21 @@ import palette from '../palette'
 export default {
   title: {
     fontSize: {
-      default: '16px',
+      default: '14px',
     },
     lineHeight: {
       default: '19px',
     },
     color: {
       neutral: palette.night60,
-      default: palette.flamingo75,
+      default: palette.black,
     },
   },
   pressed: {
     title: {
       color: {
         neutral: palette.night80,
-        default: palette.flamingo100,
+        default: palette.gray90,
       },
     },
     icon: {

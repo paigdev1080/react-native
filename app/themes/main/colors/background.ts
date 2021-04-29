@@ -1,5 +1,3 @@
-import chroma from 'chroma-js'
-
 import palette from '../palette'
 
 export default {
@@ -8,13 +6,14 @@ export default {
   backgroundPlate: palette.night40,
   statusBarBackground: palette.clear,
   backgroundSection: palette.gray20,
+  backgroundControl: palette.gray20,
 
   __modes: {
     dark: {
       background: palette.mirageDark,
       backgroundAccent: palette.mirage,
       backgroundPlate: palette.night60,
-      backgroundSection: chroma(palette.mirage).alpha(0.6).css(),
+      backgroundSection: `${palette.mirage}99`,
     },
   },
 }

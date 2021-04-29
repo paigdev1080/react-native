@@ -33,6 +33,7 @@ type Props = ContainerProps & {
   keyboardType?: KeyboardType
   label?: string
   leftAccessory?: () => JSX.Element
+  renderInput?: (any) => JSX.Element // TODO: temp 'any'
   returnKeyType?: string
   rightAccessory?: () => JSX.Element
   secureTextEntry?: boolean
@@ -60,6 +61,7 @@ const TextInput = forwardRef<Ref, Props>(
       keyboardType,
       label,
       leftAccessory,
+      renderInput,
       returnKeyType,
       rightAccessory,
       secureTextEntry,
@@ -108,6 +110,37 @@ const TextInput = forwardRef<Ref, Props>(
       [onChange],
     )
 
+    // NOTE: quick and dirty
+    const input = () => {
+      if (renderInput) {
+        return renderInput({
+          value,
+          onBlur: handleBlur,
+          onChangeText: handleChange,
+          onFocus: handleFocus,
+        })
+      }
+
+      return (
+        <Input
+          autoCapitalize={autoCapitalize}
+          autoCorrect={autoCorrect}
+          blurOnSubmit={blurOnSubmit}
+          disabled={disabled}
+          error={!!error}
+          keyboardType={keyboardType}
+          ref={inputRef}
+          returnKeyType={returnKeyType}
+          secureTextEntry={secureTextEntry}
+          value={value}
+          onBlur={handleBlur}
+          onChangeText={handleChange}
+          onFocus={handleFocus}
+        />
+      )
+    }
+    // --
+
     return (
       <Container {...pick(restProps)} style={style} onPress={focus}>
         <Inner
@@ -121,23 +154,8 @@ const TextInput = forwardRef<Ref, Props>(
 
           <Stack>
             {label ? <Label active={!!(value || focused)} label={label} /> : null}
-
             <Row alignCenter stretch>
-              <Input
-                autoCapitalize={autoCapitalize}
-                autoCorrect={autoCorrect}
-                blurOnSubmit={blurOnSubmit}
-                disabled={disabled}
-                error={!!error}
-                keyboardType={keyboardType}
-                ref={inputRef}
-                returnKeyType={returnKeyType}
-                secureTextEntry={secureTextEntry}
-                value={value}
-                onBlur={handleBlur}
-                onChangeText={handleChange}
-                onFocus={handleFocus}
-              />
+              {input()}
             </Row>
           </Stack>
 
@@ -160,6 +178,7 @@ TextInput.defaultProps = {
   keyboardType: 'default',
   label: '',
   leftAccessory: undefined,
+  renderInput: undefined,
   returnKeyType: 'done',
   rightAccessory: undefined,
   secureTextEntry: undefined,

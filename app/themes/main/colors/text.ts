@@ -8,6 +8,7 @@ export default {
   textTitle: palette.black100,
   textDescription: palette.gray90,
   textSection: palette.gray100,
+  textPlaceholder: palette.gray100,
 
   __modes: {
     dark: {

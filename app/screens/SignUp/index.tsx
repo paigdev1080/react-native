@@ -6,6 +6,8 @@ import validate from 'validate.js'
 
 import upperCase from 'lodash/upperCase'
 
+import { checkmarkIcon, lockIcon, personIcon } from 'assets/images'
+
 import signUpMutation from 'graphql/mutations/signUp.graphql'
 
 import t, { useScopedI18n } from 'services/i18n'
@@ -15,17 +17,27 @@ import Utils from 'utils'
 
 import { useExtraScrollHeight } from 'hooks'
 
-import { Button, Column, KeyboardAwareScrollView, Text, TextInput } from 'components/ui'
+import {
+  Button,
+  Column,
+  Icon,
+  KeyboardAwareScrollView,
+  Link,
+  PinInput,
+  Row,
+  Text,
+  TextInput,
+} from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: (result?: { accessToken: string; refreshToken: string }) => void
-  // onSignIn: (email: string) => void
+  onSignIn?: () => void
 }
 
 enum FormFields {
   Login = 'login',
   PIN = 'pin',
-  ConfirmPIN = 'repeatPIN',
+  ConfirmPIN = 'confirmPIN',
 }
 
 interface FormValues {
@@ -34,8 +46,7 @@ interface FormValues {
   [FormFields.ConfirmPIN]: string
 }
 
-// TODO: localize
-function SignUpScreen({ onFinish, /* onSignIn */ route }: Props) {
+function SignUpScreen({ onFinish, onSignIn, route }: Props) {
   const { extraScrollHeight, onLayout } = useExtraScrollHeight()
   const [signUp] = useMutation(signUpMutation)
   const s = useScopedI18n('screen.signUp')
@@ -97,86 +108,85 @@ function SignUpScreen({ onFinish, /* onSignIn */ route }: Props) {
     [signUp, onFinish],
   )
 
-  // const handleSignIn = () => {
-  //   // onSignIn()
-  // }
-
   const renderForm = useCallback(
     ({ form, submitting, handleSubmit }: FormRenderProps<FormValues>) => {
       const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
 
       return (
-        <Column mt={7}>
-          <Field name={FormFields.Login}>
-            {({ input: { value, onChange } }) => (
-              <TextInput
-                autoCapitalize="none"
-                autoCorrect={false}
-                disabled={submitting}
-                error={errors[FormFields.Login]}
-                label={s('form.label.login')}
-                value={value}
-                onChange={onChange}
-              />
-            )}
-          </Field>
-          <Field name={FormFields.PIN}>
-            {({ input: { value, onChange } }) => (
-              <TextInput
-                autoCapitalize="none"
-                autoCorrect={false}
-                disabled={submitting}
-                error={errors[FormFields.PIN]}
-                keyboardType="number-pad"
-                label={s('form.label.pin')}
-                mt={6}
-                value={value}
-                secureTextEntry
-                onChange={onChange}
-              />
-            )}
-          </Field>
-          <Field name={FormFields.ConfirmPIN}>
-            {({ input: { value, onChange } }) => (
-              <TextInput
-                autoCapitalize="none"
-                autoCorrect={false}
-                disabled={submitting}
-                error={errors[FormFields.ConfirmPIN]}
-                keyboardType="number-pad"
-                label={s('form.label.confirmPIN')}
-                mt={6}
-                value={value}
-                secureTextEntry
-                onChange={onChange}
-              />
-            )}
-          </Field>
+        <Column pt={7} justifyBetween stretch>
+          <Column>
+            <Field name={FormFields.Login}>
+              {({ input: { value, onChange } }) => (
+                <TextInput
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  disabled={submitting}
+                  error={errors[FormFields.Login]}
+                  label={s('form.label.login')}
+                  leftAccessory={() => <Icon glyph={personIcon} size={24} />}
+                  value={value}
+                  onChange={onChange}
+                />
+              )}
+            </Field>
+            <Field name={FormFields.PIN}>
+              {({ input: { value, onChange } }) => (
+                <PinInput
+                  disabled={submitting}
+                  error={errors[FormFields.PIN]}
+                  label={s('form.label.pin')}
+                  leftAccessory={() => <Icon glyph={lockIcon} size={24} />}
+                  mt={6}
+                  value={value}
+                  onChange={onChange}
+                />
+              )}
+            </Field>
+            <Field name={FormFields.ConfirmPIN}>
+              {({ input: { value, onChange } }) => (
+                <PinInput
+                  disabled={submitting}
+                  error={errors[FormFields.ConfirmPIN]}
+                  label={s('form.label.confirmPIN')}
+                  leftAccessory={() => <Icon glyph={lockIcon} size={24} />}
+                  mt={6}
+                  value={value}
+                  onChange={onChange}
+                />
+              )}
+            </Field>
+          </Column>
 
-          <Button
-            loading={submitting}
-            mt={7}
-            title={upperCase(s('button.signUp'))}
-            onPress={handleSubmit}
-          />
+          <Column>
+            <Button
+              loading={submitting}
+              title={upperCase(s('button.signUp'))}
+              onPress={handleSubmit}
+            />
+            <Row mt={6} justifyCenter>
+              <Text numberOfLines={1}>{s('phrase.alreadyHaveAccount')}</Text>
+              <Link ml={1} title={s('button.signIn')} bold onPress={onSignIn} />
+            </Row>
+          </Column>
         </Column>
       )
     },
-    [],
+    [s, onSignIn],
   )
 
   return (
     <KeyboardAwareScrollView
+      contentContainerStyle={{ flex: 1 }}
       extraScrollHeight={extraScrollHeight}
       px={5}
       py={6}
       onLayout={onLayout}
     >
       <Text color="textTitle" fontSize={6} bold>
-        Sign up
+        {s('phrase.signUp')}
       </Text>
       <Text color="textSecondary" mt={3}>
-        Get an account and discover Sappchat!
+        {s('phrase.getAnAccount')}
       </Text>
 
       <Form

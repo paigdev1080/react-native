@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
-import { logoutIcon } from 'assets/images'
+import { sideMenuLogoutIcon } from 'assets/images'
 
 import { LogoutCoordinator } from 'coordinators'
 
@@ -15,7 +15,7 @@ function LogoutButton() {
   return (
     <TouchableOpacity onPress={handlePress}>
       <Row alignCenter>
-        <Icon glyph={logoutIcon} height={18} tintColor="statusNegative" width={16} />
+        <Icon glyph={sideMenuLogoutIcon} height={18} tintColor="statusNegative" width={16} />
         <Text color="statusNegative">Logout</Text>
       </Row>
     </TouchableOpacity>
