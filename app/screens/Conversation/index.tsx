@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
@@ -17,7 +17,7 @@ import { showError } from 'services/toast'
 import Utils from 'utils'
 
 import { MessageInput, MessageList } from 'components/blocks'
-import { Column, Row } from 'components/ui'
+import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
@@ -39,6 +39,8 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
 
 function ConversationScreen({ route }: Props) {
   const { bottom } = useSafeAreaInsets()
+  const listRef = useRef<ElementRef<typeof MessageList>>(null)
+
   const channelId = route.params?.channelId
   const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
 
@@ -89,6 +91,7 @@ function ConversationScreen({ route }: Props) {
     async (content) => {
       try {
         await createMessage({ variables: { channelId, content } })
+        listRef.current?.scrollToBottom()
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -104,15 +107,16 @@ function ConversationScreen({ route }: Props) {
       <MessageList
         loadingMore={loadingMore}
         messages={data?.moreMessages?.messages || []}
+        ref={listRef}
         onLoadMore={handleLoadMore}
       />
 
       <Column backgroundColor="backgroundAccent">
-        <Row pb={5} pt={4} px={6}>
-          <SafeAreaView bottom>
+        <SafeAreaView style={{ width: '100%' }} bottom>
+          <Column pb={5} pt={4} px={6}>
             <MessageInput onSendMessage={handleSendMessage} />
-          </SafeAreaView>
-        </Row>
+          </Column>
+        </SafeAreaView>
 
         {renderSpacer()}
       </Column>

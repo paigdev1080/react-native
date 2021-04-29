@@ -3,7 +3,6 @@ import { View, ViewStyle } from 'react-native'
 import * as RNSafeArea from 'react-native-safe-area-context'
 
 import assign from 'lodash/assign'
-import compact from 'lodash/compact'
 
 export const { initialWindowMetrics, useSafeAreaInsets } = RNSafeArea
 

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 
 import map from 'lodash/map'
 
@@ -13,6 +13,11 @@ type Props = {
   onLoadMore: () => void
 }
 
+type Ref = {
+  scrollTo: ({ offset, animated }: { offset: number; animated?: boolean }) => void
+  scrollToBottom: (animated?: boolean) => void
+}
+
 type Item = {
   id: string
   type: ItemType
@@ -24,7 +29,12 @@ enum ItemType {
   UserMessage = 'UserMessage',
 }
 
-function MessageList({ loadingMore, messages, onLoadMore }: Props) {
+type ListRef = {
+  scrollToOffset: ({ offset, animated }: { offset: number; animated?: boolean }) => void
+}
+
+const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore }, ref) => {
+  const listRef = useRef<ListRef>()
   const data = useMemo(
     () =>
       map(messages, (item) => ({
@@ -36,6 +46,21 @@ function MessageList({ loadingMore, messages, onLoadMore }: Props) {
   )
 
   const keyExtractor = useCallback((item: Item) => item.id, [])
+
+  const scrollTo = useCallback((options: { animated?: boolean; offset: number }) => {
+    if (listRef.current && options) {
+      listRef.current.scrollToOffset(options)
+    }
+  }, [])
+
+  const scrollToBottom = useCallback(
+    (animated = true) => {
+      scrollTo({ offset: 0, animated })
+    },
+    [scrollTo],
+  )
+
+  useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
 
   const renderFooter = useCallback(() => {
     if (loadingMore) {
@@ -75,12 +100,13 @@ function MessageList({ loadingMore, messages, onLoadMore }: Props) {
       initialNumToRender={20}
       keyExtractor={keyExtractor}
       py={5}
+      ref={listRef}
       renderItem={renderItem}
       inverted
       onEndReached={onLoadMore}
       onEndReachedThreshold={0.2}
     />
   )
-}
+})
 
 export default MessageList
