@@ -5,7 +5,7 @@ import { mapToTheme, ThemeProps } from 'services/theme'
 import { Text } from 'components/ui'
 
 export const Container = styled.TouchableOpacity.attrs({
-  activeOpacity: 0.65,
+  activeOpacity: 0.7,
 })`
   flex: 1;
   align-items: center;

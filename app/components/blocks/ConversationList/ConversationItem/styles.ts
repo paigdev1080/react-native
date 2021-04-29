@@ -20,7 +20,7 @@ const containerFirstCss: styleFn = ({ first }) =>
   `
 
 export const Container = styled(TouchableOpacity).attrs({
-  activeOpacity: 0.9,
+  activeOpacity: 0.7,
   containerStyle: {
     flex: 1,
   },

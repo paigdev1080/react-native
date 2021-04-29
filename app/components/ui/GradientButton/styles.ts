@@ -7,10 +7,10 @@ import { margin, styleFn } from 'styled-system'
 import { ThemeProps } from 'services/theme'
 
 export const Container = styled(TouchableOpacity).attrs((props) => ({
+  activeOpacity: 0.7,
   containerStyle: {
     ...margin(props),
   },
-  activeOpacity: 0.8,
 }))``
 
 type ContentProps = LinearGradientProps & {
