@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react'
+import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
@@ -39,7 +39,7 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
 
 function ConversationScreen({ route }: Props) {
   const { bottom } = useSafeAreaInsets()
-  const listRef = useRef<any>()
+  const listRef = useRef<ElementRef<typeof MessageList>>(null)
 
   const channelId = route.params?.channelId
   const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
