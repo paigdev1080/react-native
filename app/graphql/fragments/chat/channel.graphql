@@ -6,6 +6,7 @@ fragment ChatChannelFields on ChatChannel {
   creatorId
   unreadCount
   hasUnreadMessages
+  lastReadAt
 
   lastMessage {
     ...ChatMessageFields

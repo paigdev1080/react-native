@@ -1,14 +1,17 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef } from 'react'
-import { ApolloCache, NetworkStatus, useMutation, useQuery } from '@apollo/client'
+import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import concat from 'lodash/concat'
 import merge from 'lodash/merge'
+import some from 'lodash/some'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
+import channelQuery from 'graphql/queries/chat/channel.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
+import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
 
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
@@ -45,28 +48,48 @@ function ConversationScreen({ route }: Props) {
   const channelId = route.params?.channelId
   const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
 
-  const { data, networkStatus, fetchMore } = useQuery(mQuery.query, {
+  const { data: cData } = useQuery(channelQuery, {
+    variables: { id: channelId },
+  })
+
+  const { data: mData, networkStatus, fetchMore } = useQuery(mQuery.query, {
     variables: mQuery.variables,
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'cache-and-network',
   })
 
-  const cursor = data?.messages?.lastCursor
+  const cursor = mData?.messages?.lastCursor
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
+  const hasUnreadMessages = useMemo(() => {
+    const channel = cData?.channel
+    const messages = mData?.messages?.messages
+
+    if (!channel || !messages) return false
+
+    return some(messages, (message) => Utils.Chat.isUnread(channel, message))
+  }, [cData, mData])
+
   const [createMessage] = useMutation(createMessageMutation, {
-    update: (cache, response: any) => {
-      addMessage(cache, response.data.createMessage, mQuery)
-    },
+    // update: (cache, response: any) => {
+    //   addMessage(cache, response.data.createMessage, mQuery)
+    // },
   })
 
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
   })
 
+  useSubscription(messageCreatedChannelSubscription, {
+    variables: { channelId },
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
+    },
+  })
+
   useEffect(() => {
     readMessages()
-  }, [readMessages])
+  }, [hasUnreadMessages, readMessages])
 
   const handleLoadMore = useCallback(() => {
     if (!cursor || loadingMore) {
@@ -115,7 +138,7 @@ function ConversationScreen({ route }: Props) {
     <Column stretch>
       <MessageList
         loadingMore={loadingMore}
-        messages={data?.messages?.messages || []}
+        messages={mData?.messages?.messages || []}
         ref={listRef}
         onLoadMore={handleLoadMore}
       />
