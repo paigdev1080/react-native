@@ -36,7 +36,7 @@ export const Container = styled(TouchableOpacity).attrs({
 const detailsHasMessageCss: styleFn = ({ hasMessage }) =>
   hasMessage
     ? css`
-        justify-content: space-around;
+        justify-content: space-between;
       `
     : css`
         justify-content: center;

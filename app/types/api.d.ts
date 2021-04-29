@@ -88,4 +88,11 @@ declare namespace Api {
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
   }
+
+  type ChatUnreadCounter = {
+    __typename: 'ChatUnreadCounter'
+    channelId: string
+    hasUnreadMessages: boolean
+    unreadCount: number
+  }
 }

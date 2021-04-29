@@ -1,4 +1,4 @@
-import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
+import React, { ElementRef, useCallback, useEffect, useMemo, useRef } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
@@ -7,6 +7,7 @@ import concat from 'lodash/concat'
 import merge from 'lodash/merge'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
+import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
 
 import t from 'services/i18n'
@@ -58,6 +59,14 @@ function ConversationScreen({ route }: Props) {
       addMessage(cache, response.data.createMessage, mQuery)
     },
   })
+
+  const [readMessages] = useMutation(readMessagesMutation, {
+    variables: { channelId },
+  })
+
+  useEffect(() => {
+    readMessages()
+  }, [readMessages])
 
   const handleLoadMore = useCallback(() => {
     if (!cursor || loadingMore) {

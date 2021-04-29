@@ -10,6 +10,7 @@ import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
+import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
@@ -37,7 +38,39 @@ const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, qu
     channel.id === message.channelId ? { ...channel, lastMessage: message } : channel,
   )
 
-  cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
+  cache.writeQuery({
+    ...query,
+    data: { channels: { ...data.channels, channels } },
+  })
+}
+
+const updateUnreadCounter = (
+  cache: ApolloCache<any>,
+  unreadCounter: Api.ChatUnreadCounter,
+  query: any,
+) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const channels = map(data.channels.channels, (channel: Api.ChatChannel) => {
+    if (channel.id !== unreadCounter.channelId) {
+      return channel
+    }
+
+    return {
+      ...channel,
+      unreadCount: unreadCounter.unreadCount || 0,
+      hasUnreadMessages: unreadCounter.hasUnreadMessages || false,
+    }
+  })
+
+  cache.writeQuery({
+    ...query,
+    data: { channels: { ...data.channels, channels } },
+  })
 }
 
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
@@ -55,6 +88,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   useSubscription(messageCreatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateLastMessage(client.cache, subscriptionData.data?.messageCreated, cQuery)
+    },
+  })
+
+  useSubscription(unreadCountersUpdatedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated, cQuery)
     },
   })
 
