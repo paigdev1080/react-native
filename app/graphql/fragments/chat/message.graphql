@@ -1,6 +1,7 @@
 fragment ChatMessageFields on ChatMessage {
   id
   userId
+  channelId
   content
   contentType
   insertedAt

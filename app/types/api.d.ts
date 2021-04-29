@@ -82,6 +82,7 @@ declare namespace Api {
   type ChatMessage = {
     __typename: 'ChatMessage'
     id: string
+    channelId: string
     userId: string
     content: string
     contentType: 'TEXT' | 'ATTACHMENT'

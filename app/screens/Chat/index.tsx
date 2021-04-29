@@ -1,12 +1,15 @@
-import React, { useCallback } from 'react'
-import { NetworkStatus, useQuery } from '@apollo/client'
+import React, { useCallback, useMemo } from 'react'
+import { ApolloCache, NetworkStatus, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { concat, merge } from 'lodash'
+import concat from 'lodash/concat'
+import map from 'lodash/map'
+import merge from 'lodash/merge'
 
 import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
+import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
@@ -18,15 +21,42 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
+const getChannelsQuery = () => ({
+  query: channelsQuery,
+  variables: { first: 20 },
+})
+
+const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const channels = map(data.channels.channels, (channel: Api.ChatChannel) =>
+    channel.id === message.channelId ? { ...channel, lastMessage: message } : channel,
+  )
+
+  cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
+}
+
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const { data, networkStatus, fetchMore } = useQuery(channelsQuery, {
-    variables: { first: 20 },
+  const cQuery = useMemo(() => getChannelsQuery(), [])
+
+  const { data, networkStatus, fetchMore } = useQuery(cQuery.query, {
+    variables: cQuery.variables,
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'cache-and-network',
   })
 
   const cursor = data?.channels?.lastCursor
   const loadingMore = networkStatus === NetworkStatus.fetchMore
+
+  useSubscription(messageCreatedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateLastMessage(client.cache, subscriptionData.data?.messageCreated, cQuery)
+    },
+  })
 
   const handleLoadMore = useCallback(() => {
     if (!cursor || loadingMore) {
