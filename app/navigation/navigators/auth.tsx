@@ -1,10 +1,10 @@
 import React, { useCallback } from 'react'
-import { Platform } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator, StackNavigationProp } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
+import { SafeAreaView } from 'services/safeArea'
 import { set } from 'services/store/session'
 
 import {
@@ -23,6 +23,7 @@ import { Column } from 'components/ui'
 
 const Stack = createStackNavigator()
 
+// TODO: clean this shit
 function AuthNavigator() {
   const navigation = useNavigation<StackNavigationProp<any>>()
 
@@ -30,39 +31,17 @@ function AuthNavigator() {
     navigation.navigate(Routes.SignUp)
   }, [navigation])
 
-  const handleWelcomeScreenSignIn = useCallback(() => {
-    navigation.navigate(Routes.SignIn)
+  const handleSignUpScreenSignIn = useCallback(() => {
+    navigation.replace(Routes.Welcome)
   }, [navigation])
-
-  // const handleSignUpScreenSignIn = useCallback(
-  //   (email) => {
-  //     navigation.replace(Routes.SignIn, { email })
-  //   },
-  //   [navigation],
-  // )
 
   const handleSignUpScreenFinish = useCallback((result) => {
     set(result)
   }, [])
 
   const handleSignInScreenFinish = useCallback((result) => {
-    console.log('auth', Platform.OS, result.accessToken)
     set(result)
   }, [])
-
-  // const handleSignInScreenSignUp = useCallback(
-  //   (email) => {
-  //     navigation.replace(Routes.SignUp, { email })
-  //   },
-  //   [navigation],
-  // )
-  //
-  // const handleSignInScreenResetPassword = useCallback(
-  //   (email) => {
-  //     navigation.navigate(Routes.ResetPassword, { email })
-  //   },
-  //   [navigation],
-  // )
 
   const handleResetPasswordScreenFinish = useCallback(
     (ok: boolean) => {
@@ -92,11 +71,7 @@ function AuthNavigator() {
       >
         <Stack.Screen name={Routes.Welcome} options={{ headerShown: false }}>
           {(props) => (
-            <WelcomeScreen
-              {...props}
-              onSignIn={handleWelcomeScreenSignIn}
-              onSignUp={handleWelcomeScreenSignUp}
-            />
+            <WelcomeScreen {...props} onSignInFinish={set} onSignUp={handleWelcomeScreenSignUp} />
           )}
         </Stack.Screen>
 
@@ -114,7 +89,15 @@ function AuthNavigator() {
             ),
           }}
         >
-          {(props) => <SignUpScreen {...props} onFinish={handleSignUpScreenFinish} />}
+          {(props) => (
+            <SafeAreaView bottom>
+              <SignUpScreen
+                {...props}
+                onFinish={handleSignUpScreenFinish}
+                onSignIn={handleSignUpScreenSignIn}
+              />
+            </SafeAreaView>
+          )}
         </Stack.Screen>
 
         <Stack.Screen name={Routes.SignUpDone}>{() => <SignUpDoneScreen />}</Stack.Screen>

@@ -59,6 +59,15 @@
         "slogan": "That’s our great slogan…",
         "description": "It was a humorously perilous business for both of us. For, before we proceed further."
       },
+      "form": {
+        "label": {
+          "login": "ID"
+        },
+        "error": {
+          "loginRequired": "Login is required",
+          "pinRequired": "PIN is required"
+        }
+      },
       "button": {
         "signIn": "Login",
         "signUp": "Create Account"
@@ -93,6 +102,8 @@
     },
     "signUp": {
       "phrase": {
+        "signUp": "Sign up",
+        "getAnAccount": "Get an account and discover Sappchat!",
         "alreadyHaveAccount": "Already have an account?",
         "or": "or"
       },
@@ -110,7 +121,7 @@
         }
       },
       "button": {
-        "signIn": "Sign In",
+        "signIn": "Login",
         "signUp": "Sign Up",
         "withApple": "Continue with Apple",
         "withGoogle": "Continue with Google",

@@ -1,12 +1,15 @@
+import BottomSheet from './BottomSheet'
+import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
+import PinInput from './PinInput'
 
-export { FlatList, GradientButton, HeaderButton }
+export { BottomSheet, Dot, FlatList, GradientButton, HeaderButton, PinInput }
 
 export { default as ActionSheet } from './ActionSheet'
 export { default as Button } from './Button'
-export { default as Dot } from './Dot'
+
 export { default as FieldBottom } from './FieldBottom'
 export { default as FieldError } from './FieldError'
 export { default as HorizontalSeparator } from './HorizontalSeparator'

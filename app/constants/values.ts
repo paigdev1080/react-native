@@ -5,6 +5,8 @@ export const PASSWORD_MIN_NUMBER_COUNT = 1
 export const PASSWORD_MIN_CHARACTER_COUNT = 1
 export const PASSWORD_MIN_UPPERCASE_LETTER_COUNT = 1
 
+export const PIN_LENGTH = 6
+
 export const CHAT_INPUT_MIN_HEIGHT = forPlatform({ ios: 17, android: 20.5 })
 export const CHAT_INPUT_MAX_HEIGHT = forPlatform({ ios: 85, android: 104 })
 
