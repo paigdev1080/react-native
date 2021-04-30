@@ -27,7 +27,9 @@ const palette = {
   gray20: '#f2f2f2',
 
   deepBlue100: '#073657',
-  deepBlue80: '#0A4B77',
+  deepBlue80: '#073657',
+  deepBlue60: '#0A4B77',
+  deepBlue40: '#68727F',
 
   alto: '#d7d7d7',
   azureRadiance: '#009fff',

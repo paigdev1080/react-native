@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components/native'
 import { margin, styleFn } from 'styled-system'
 
-import { getColor, mapToTheme, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 import { Icon as IconUI, Text } from 'components/ui'
 
@@ -13,8 +13,6 @@ type ContainerProps = {
 export const Container = styled.Pressable<ContainerProps>`
   flex: 1;
   align-items: center;
-
-  ${margin}
 `
 
 export const IconWrapper = styled.View<ThemeProps>`
@@ -23,7 +21,7 @@ export const IconWrapper = styled.View<ThemeProps>`
   justify-content: center;
   width: 40px;
   height: 40px;
-  background-color: ${mapToTheme('components.tabBar.iconWrapper.backgroundColor')};
+  background-color: ${mapToTheme('components.tabBar.iconWrapper.bg')};
   border-radius: 20px;
 `
 
@@ -38,7 +36,6 @@ export const Icon = styled(IconUI).attrs((props: Focusable & ThemeProps) => ({
 export const Label = styled(Text).attrs({
   medium: true,
   numberOfLines: 1,
-  fontSize: 0,
 })<Focusable & ThemeProps>`
   color: ${mapToTheme('components.tabBar.label.color')};
 `
@@ -46,7 +43,7 @@ export const Label = styled(Text).attrs({
 const focusMarkerVisibleCss: styleFn = ({ visible }) =>
   visible &&
   css`
-    background-color: ${getColor('background')};
+    background-color: ${mapToTheme('components.tabBar.focusMarker.bg')};
   `
 
 export const FocusMarker = styled.View<{ visible?: boolean }>`
