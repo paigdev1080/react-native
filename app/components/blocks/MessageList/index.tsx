@@ -1,9 +1,13 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import { DateTime } from 'luxon'
 
-import map from 'lodash/map'
+import transform from 'lodash/transform'
+
+import Utils from 'utils'
 
 import { Column, FlatList } from 'components/ui'
 
+import DateSeparatorItem from './DateSeparatorItem'
 import { Indicator } from './styles'
 import UserMessageItem from './UserMessageItem'
 
@@ -31,13 +35,31 @@ enum ItemType {
 
 const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore }, ref) => {
   const listRef = useRef<any>()
+
   const data = useMemo(
     () =>
-      map(messages, (item) => ({
-        id: `${ItemType.UserMessage}-${item.id}`,
-        type: ItemType.UserMessage,
-        data: item,
-      })),
+      transform(
+        messages,
+        (acc: Item[], message, index) => {
+          const nextMessage = messages[index + 1] || null
+          const sameDate = Utils.Chat.isSameDate(message, nextMessage)
+
+          acc.push({
+            id: `${ItemType.UserMessage}-${message.id}`,
+            type: ItemType.UserMessage,
+            data: message,
+          })
+
+          if (!sameDate) {
+            acc.push({
+              id: `${ItemType.DateSeparator}-${index}`,
+              type: ItemType.DateSeparator,
+              data: DateTime.fromISO(message.insertedAt).toISODate(),
+            })
+          }
+        },
+        [],
+      ),
     [messages],
   )
 
@@ -82,6 +104,8 @@ const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore 
               nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
             />
           )
+        case ItemType.DateSeparator:
+          return <DateSeparatorItem date={item.data} />
         default:
           return null
       }

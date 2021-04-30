@@ -42,6 +42,7 @@ const palette = {
   mirage: '#1c2939',
   mirageDark: '#16202b',
   orange: '#fd7028',
+  outerSpace: '#2d3640',
   pattensBlue: '#d6e9ff',
   scienceBlue: '#005cc5',
   silver: '#c4c4c4',

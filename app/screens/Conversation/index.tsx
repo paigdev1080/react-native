@@ -25,11 +25,6 @@ import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-const getMessagesQuery = (channelId: string) => ({
-  query: messagesQuery,
-  variables: { channelId, first: 20 },
-})
-
 const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
   const data: any = cache.readQuery(query)
 
@@ -46,7 +41,14 @@ function ConversationScreen({ route }: Props) {
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
 
   const channelId = route.params?.channelId
-  const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
+
+  const mQuery = useMemo(
+    () => ({
+      query: messagesQuery,
+      variables: { channelId, first: 20 },
+    }),
+    [channelId],
+  )
 
   const { data: cData } = useQuery(channelQuery, {
     variables: { id: channelId },
