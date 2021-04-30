@@ -5,11 +5,8 @@ import { Routes } from 'constants/navigation'
 
 // import { useApp } from 'services/app'
 import { useSession } from 'services/store/session'
-import { useTheme } from 'services/theme'
 
-import Utils from 'utils'
-
-import { UserSearchScreen } from 'screens'
+import { CreateConversationScreen, UserSearchScreen } from 'screens'
 
 // import OnboardingNavigator from './onboarding'
 import { UtilityHeader } from 'components/headers'
@@ -23,7 +20,6 @@ const Stack = createStackNavigator()
 function RootNavigator() {
   const { authenticated } = useSession()
   // const { viewer } = useApp()
-  const theme = useTheme()
 
   const routes = useMemo(() => {
     if (!authenticated) {
@@ -54,7 +50,16 @@ function RootNavigator() {
           header: (props) => <UtilityHeader {...props} />,
         }}
       >
-        {(props) => <UserSearchScreen {...props} />}
+        {() => <UserSearchScreen />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.CreateConversation}
+        options={{
+          header: (props) => <UtilityHeader {...props} />,
+        }}
+      >
+        {(props) => <CreateConversationScreen {...props} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

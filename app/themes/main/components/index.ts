@@ -1,4 +1,5 @@
 import button from './button'
+import checkbox from './checkbox'
 import composer from './composer'
 import eyeButton from './eyeButton'
 import gradientButton from './gradientButton'
@@ -16,6 +17,7 @@ import walletListItem from './walletListItem'
 
 export default {
   button,
+  checkbox,
   composer,
   eyeButton,
   gradientButton,

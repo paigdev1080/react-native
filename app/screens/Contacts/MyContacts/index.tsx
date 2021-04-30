@@ -17,7 +17,7 @@ import { Button, Column } from 'components/ui'
 import List from './List'
 import { Footer } from './styles'
 
-const getInvitesQuery = () => ({
+const iQuery = {
   query: invitesQuery,
   variables: {
     limit: 100,
@@ -26,9 +26,9 @@ const getInvitesQuery = () => ({
       order: 'desc',
     },
   },
-})
+}
 
-const getContactsQuery = () => ({
+const cQuery = {
   query: contactsQuery,
   variables: {
     limit: 10,
@@ -37,7 +37,7 @@ const getContactsQuery = () => ({
       order: 'asc',
     },
   },
-})
+}
 
 const addContact = (invite: Api.Invite, query: any) => {
   const client = Shared.getClient()
@@ -85,9 +85,6 @@ type Props = {
 }
 
 function MyContacts({ onOpenConversation }: Props) {
-  const iQuery = useMemo(() => getInvitesQuery(), [])
-  const cQuery = useMemo(() => getContactsQuery(), [])
-
   const { data: cData } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'cache-and-network',
@@ -98,20 +95,14 @@ function MyContacts({ onOpenConversation }: Props) {
     fetchPolicy: 'cache-and-network',
   })
 
-  const handleInviteAccept = useCallback(
-    (invite: Api.Invite) => {
-      removeInvite(invite, iQuery)
-      addContact(invite, cQuery)
-    },
-    [iQuery, cQuery],
-  )
+  const handleInviteAccept = useCallback((invite: Api.Invite) => {
+    removeInvite(invite, iQuery)
+    addContact(invite, cQuery)
+  }, [])
 
-  const handleInviteReject = useCallback(
-    (invite: Api.Invite) => {
-      removeInvite(invite, iQuery)
-    },
-    [iQuery],
-  )
+  const handleInviteReject = useCallback((invite: Api.Invite) => {
+    removeInvite(invite, iQuery)
+  }, [])
 
   return (
     <Column stretch>
