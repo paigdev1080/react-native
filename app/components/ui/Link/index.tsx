@@ -1,6 +1,6 @@
-import { pick } from '@styled-system/props'
 import React, { useCallback, useState } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
+import { pick } from '@styled-system/props'
 
 import { useTheme } from 'services/theme'
 

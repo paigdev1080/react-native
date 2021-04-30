@@ -1,6 +1,5 @@
 fragment ChatUnreadCounterFields on ChatUnreadCounter {
   channelId
   hasUnreadMessages
-  kind
   unreadCount
 }

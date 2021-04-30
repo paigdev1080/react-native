@@ -411,9 +411,9 @@ PODS:
     - Yoga
   - RNScreens (2.17.1):
     - React-Core
-  - SDWebImage (5.11.0):
-    - SDWebImage/Core (= 5.11.0)
-  - SDWebImage/Core (5.11.0)
+  - SDWebImage (5.11.1):
+    - SDWebImage/Core (= 5.11.1)
+  - SDWebImage/Core (5.11.1)
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
@@ -667,11 +667,11 @@ SPEC CHECKSUMS:
   RNPermissions: 58c1eb5638504e3afda963a8b0f43b6752132b05
   RNReanimated: b8c8004b43446e3c2709fe64b2b41072f87428ad
   RNScreens: b6c9607e6fe47c1b6e2f1910d2acd46dd7ecea3a
-  SDWebImage: 7acbb57630ac7db4a495547fb73916ff3e432f6b
+  SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Yoga: 8c8436d4171c87504c648ae23b1d81242bdf3bbf
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: b26b1132ee66066d9c001fd8c3fac43b6b019f90
+PODFILE CHECKSUM: 1f4a139ac9c16761f1265c40ea4e02bc303a6b46
 
 COCOAPODS: 1.10.1

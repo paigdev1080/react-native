@@ -20,7 +20,7 @@ const containerFirstCss: styleFn = ({ first }) =>
   `
 
 export const Container = styled(TouchableOpacity).attrs({
-  activeOpacity: 0.9,
+  activeOpacity: 0.7,
   containerStyle: {
     flex: 1,
   },
@@ -36,7 +36,7 @@ export const Container = styled(TouchableOpacity).attrs({
 const detailsHasMessageCss: styleFn = ({ hasMessage }) =>
   hasMessage
     ? css`
-        justify-content: space-around;
+        justify-content: space-between;
       `
     : css`
         justify-content: center;

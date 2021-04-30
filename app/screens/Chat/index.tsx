@@ -1,10 +1,16 @@
-import React from 'react'
-import { useQuery } from '@apollo/client'
+import React, { useCallback, useMemo } from 'react'
+import { ApolloCache, NetworkStatus, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
+
+import concat from 'lodash/concat'
+import map from 'lodash/map'
+import merge from 'lodash/merge'
 
 import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
+import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
+import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
@@ -16,14 +22,112 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
+const getChannelsQuery = () => ({
+  query: channelsQuery,
+  variables: { first: 20 },
+})
+
+const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const channels = map(data.channels.channels, (channel: Api.ChatChannel) =>
+    channel.id === message.channelId ? { ...channel, lastMessage: message } : channel,
+  )
+
+  cache.writeQuery({
+    ...query,
+    data: { channels: { ...data.channels, channels } },
+  })
+}
+
+const updateUnreadCounter = (
+  cache: ApolloCache<any>,
+  unreadCounter: Api.ChatUnreadCounter,
+  query: any,
+) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const channels = map(data.channels.channels, (channel: Api.ChatChannel) => {
+    if (channel.id !== unreadCounter.channelId) {
+      return channel
+    }
+
+    return {
+      ...channel,
+      unreadCount: unreadCounter.unreadCount || 0,
+      hasUnreadMessages: unreadCounter.hasUnreadMessages || false,
+    }
+  })
+
+  cache.writeQuery({
+    ...query,
+    data: { channels: { ...data.channels, channels } },
+  })
+}
+
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const { data } = useQuery(channelsQuery, {
+  const cQuery = useMemo(() => getChannelsQuery(), [])
+
+  const { data, networkStatus, fetchMore } = useQuery(cQuery.query, {
+    variables: cQuery.variables,
+    notifyOnNetworkStatusChange: true,
     fetchPolicy: 'cache-and-network',
   })
 
+  const cursor = data?.channels?.lastCursor
+  const loadingMore = networkStatus === NetworkStatus.fetchMore
+
+  useSubscription(messageCreatedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateLastMessage(client.cache, subscriptionData.data?.messageCreated, cQuery)
+    },
+  })
+
+  useSubscription(unreadCountersUpdatedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated, cQuery)
+    },
+  })
+
+  const handleLoadMore = useCallback(() => {
+    if (!cursor || loadingMore) {
+      return
+    }
+
+    fetchMore({
+      variables: {
+        after: cursor,
+      },
+      // TODO: replace with "typePolicies"
+      updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        const { channels, lastCursor: nextCursor } = fetchMoreResult.channels
+
+        return merge({}, prev, {
+          channels: {
+            lastCursor: nextCursor,
+            channels: concat(prev.channels.channels, channels),
+          },
+        })
+      },
+    })
+  }, [cursor, loadingMore, fetchMore])
+
   return (
     <Column stretch>
-      <ConversationList channels={data?.channels || []} onOpenConversation={onOpenConversation} />
+      <ConversationList
+        channels={data?.channels.channels || []}
+        loadingMore={loadingMore}
+        onLoadMore={handleLoadMore}
+        onOpenConversation={onOpenConversation}
+      />
 
       <FABContainer mb={6} mr={5}>
         <GradientButton

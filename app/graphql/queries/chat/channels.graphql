@@ -2,6 +2,10 @@
 
 query ChatChannels($first: Int, $after: UUID4) {
   channels(first: $first, after: $after) {
-    ...ChatChannelFields
+    lastCursor
+
+    channels {
+      ...ChatChannelFields
+    }
   }
 }

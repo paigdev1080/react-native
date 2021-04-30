@@ -58,6 +58,7 @@ declare namespace Api {
     unreadCount: number
     participants: ChatParticipant[]
     lastMessage: ChatMessage | null
+    lastReadAt: string
   }
 
   type ChatUser = {
@@ -82,9 +83,17 @@ declare namespace Api {
   type ChatMessage = {
     __typename: 'ChatMessage'
     id: string
+    channelId: string
     userId: string
     content: string
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
+  }
+
+  type ChatUnreadCounter = {
+    __typename: 'ChatUnreadCounter'
+    channelId: string
+    hasUnreadMessages: boolean
+    unreadCount: number
   }
 }

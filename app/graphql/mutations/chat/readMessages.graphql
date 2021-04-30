@@ -1,0 +1,5 @@
+mutation ChatReadMessages($channelId: UUID4!) {
+  readMessages(channelId: $channelId) {
+    ok
+  }
+}

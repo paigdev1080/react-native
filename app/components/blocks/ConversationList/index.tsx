@@ -7,14 +7,17 @@ import isEmpty from 'lodash/isEmpty'
 import { Column } from 'components/ui'
 
 import ConversationItem from './ConversationItem'
+import { Indicator } from './styles'
 
 type Props = {
   channels: Api.ChatChannel[]
+  loadingMore: boolean
   onOpenConversation: (channel: Api.ChatChannel) => void
+  onLoadMore: () => void
 }
 
-function ConversationList({ channels, onOpenConversation }: Props) {
-  const [width, setWidth] = useState(0)
+function ConversationList({ channels, loadingMore, onOpenConversation, onLoadMore }: Props) {
+  const [layout, setLayout] = useState({ width: 0, height: 0 })
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
 
   const layoutProvider = useMemo(
@@ -22,15 +25,15 @@ function ConversationList({ channels, onOpenConversation }: Props) {
       new LayoutProvider(
         () => 1,
         (type, dim) => {
-          dim.width = width
+          dim.width = layout.width
           dim.height = 74
         },
       ),
-    [width],
+    [layout],
   )
 
   const handleLayout = (event: any) => {
-    setWidth(event.nativeEvent.layout.width)
+    setLayout(event.nativeEvent.layout)
   }
 
   useEffect(() => {
@@ -39,6 +42,18 @@ function ConversationList({ channels, onOpenConversation }: Props) {
 
   if (isEmpty(dataProvider.getAllData())) {
     return <Column stretch onLayout={handleLayout} />
+  }
+
+  const renderFooter = () => {
+    if (loadingMore) {
+      return (
+        <Column mt={4} alignCenter>
+          <Indicator />
+        </Column>
+      )
+    }
+
+    return null
   }
 
   const rowRenderer = (type: any, item: Api.ChatChannel, index: number) => (
@@ -50,7 +65,10 @@ function ConversationList({ channels, onOpenConversation }: Props) {
       <RecyclerListView
         dataProvider={dataProvider}
         layoutProvider={layoutProvider}
+        renderFooter={renderFooter}
         rowRenderer={rowRenderer}
+        onEndReached={onLoadMore}
+        onEndReachedThreshold={layout.height / 1.5}
       />
     </Column>
   )

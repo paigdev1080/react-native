@@ -4,6 +4,7 @@ import arrowRightIcon from './icons/arrowRight.png'
 import autoAppearanceIcon from './icons/autoAppearance.png'
 import backArrowIcon from './icons/backArrow.png'
 import cameraIcon from './icons/camera.png'
+import checkmarkIcon from './icons/checkmark.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import companyAppleIcon from './icons/company/apple.png'
 import companyFacebookIcon from './icons/company/facebook.png'
@@ -14,7 +15,11 @@ import crossCircledIcon from './icons/crossCircled.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
+import eyeFilledIcon from './icons/eyeFilled.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
+import lockIcon from './icons/lock.png'
+import lockFilledIcon from './icons/lockFilled.png'
+import personIcon from './icons/person.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
@@ -25,6 +30,7 @@ import sideMenuLogoutIcon from './icons/sideMenu/logout.png'
 import sideMenuPrivacyPolicyIcon from './icons/sideMenu/privacyPolicy.png'
 import sideMenuRateAppIcon from './icons/sideMenu/rateApp.png'
 import sideMenuTermsOfUseIcon from './icons/sideMenu/termsOfUse.png'
+import smartphoneIcon from './icons/smartphone.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
@@ -45,6 +51,7 @@ export {
   autoAppearanceIcon,
   backArrowIcon,
   cameraIcon,
+  checkmarkIcon,
   chevronLeftIcon,
   companyAppleIcon,
   companyFacebookIcon,
@@ -53,9 +60,13 @@ export {
   darkAppearanceIcon,
   crossIcon,
   crossCircledIcon,
-  eyeCrossedIcon,
   eyeIcon,
+  eyeCrossedIcon,
+  eyeFilledIcon,
   lightAppearanceIcon,
+  lockIcon,
+  lockFilledIcon,
+  personIcon,
   photoLibraryIcon,
   plusIcon,
   searchIcon,
@@ -66,6 +77,7 @@ export {
   sideMenuPrivacyPolicyIcon,
   sideMenuRateAppIcon,
   sideMenuTermsOfUseIcon,
+  smartphoneIcon,
   tabsChatIcon,
   tabsContactIcon,
   tabsSettingsIcon,

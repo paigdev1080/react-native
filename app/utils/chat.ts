@@ -53,6 +53,9 @@ const isSameTime = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null)
 const isSameUser = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null) =>
   messageA?.userId === messageB?.userId
 
+const isUnread = (channel: Api.ChatChannel, message: Api.ChatMessage) =>
+  !channel.lastReadAt || message.insertedAt > channel.lastReadAt
+
 export default {
   getOtherParticipants,
   getParticipantsName,
@@ -61,4 +64,5 @@ export default {
   isSameDate,
   isSameTime,
   isSameUser,
+  isUnread,
 }
