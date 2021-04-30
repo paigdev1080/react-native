@@ -2,19 +2,19 @@ import palette from '../palette'
 
 export default {
   container: {
-    backgroundColor: {
+    bg: {
       default: palette.white,
     },
   },
-  FocusMarker: {
-    backgroundColor: {
+  focusMarker: {
+    bg: {
       default: palette.white,
     },
   },
   iconWrapper: {
-    backgroundColor: {
+    bg: {
       default: palette.white,
-      focused: palette.deepBlue100,
+      focused: palette.tarawera,
     },
   },
   icon: {
@@ -25,24 +25,25 @@ export default {
   },
   label: {
     color: {
-      default: palette.silverChalice,
-      focused: palette.deepBlue100,
+      default: palette.deepBlue40,
+      focused: palette.tarawera,
     },
   },
+
   __modes: {
     dark: {
       container: {
-        backgroundColor: {
+        bg: {
           default: palette.deepBlue100,
         },
       },
-      FocusMarker: {
-        backgroundColor: {
+      focusMarker: {
+        bg: {
           default: palette.deepBlue100,
         },
       },
       iconWrapper: {
-        backgroundColor: {
+        bg: {
           default: palette.deepBlue100,
           focused: palette.mirageDark,
         },
