@@ -7,8 +7,6 @@ import t from 'services/i18n'
 
 import { EditProfileScreen } from 'screens'
 
-import { MainHeader } from 'components/headers'
-
 const Stack = createStackNavigator()
 
 function EditProfileNavigator() {
@@ -16,7 +14,7 @@ function EditProfileNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <MainHeader {...props} />,
+        header: () => null,
       }}
     >
       <Stack.Screen

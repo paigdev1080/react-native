@@ -1,13 +1,32 @@
 import palette from '../palette'
 
 export default {
-  headerLogoIcon: palette.flamingo75,
-  headerLogoName: palette.flamingo75,
+  header: {
+    container: {
+      bg: palette.deepBlue100,
+    },
+    chevronIcon: {
+      tintColor: palette.white,
+    },
+    text: {
+      color: palette.white,
+    },
+    accessoryIcon: {
+      tintColor: palette.white,
+
+      active: {
+        tintColor: palette.dodgerBlue,
+      },
+    },
+  },
 
   __modes: {
     dark: {
-      headerLogoIcon: palette.white,
-      headerLogoName: palette.white,
+      header: {
+        container: {
+          bg: palette.mirage,
+        },
+      },
     },
   },
 }

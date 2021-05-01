@@ -15,8 +15,6 @@ import Utils from 'utils'
 
 import { SetupProfileScreen } from 'screens'
 
-import { BrandedHeader } from 'components/headers'
-
 const Stack = createStackNavigator<OnboardingStackParamList>()
 
 function OnboardingNavigator() {
@@ -42,7 +40,7 @@ function OnboardingNavigator() {
       <Stack.Navigator
         headerMode="screen"
         screenOptions={{
-          header: () => <BrandedHeader />,
+          header: () => null,
         }}
       >
         <Stack.Screen name={Routes.SetupProfile}>

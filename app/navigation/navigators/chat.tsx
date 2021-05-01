@@ -16,8 +16,8 @@ function ChatNavigator() {
   const navigation = useNavigation()
 
   const handleCreateConversation = useCallback(() => {
-    // navigation.navigate(Routes.CreateConversation)
-  }, [])
+    navigation.navigate(Routes.CreateConversation)
+  }, [navigation])
 
   const handleOpenConversation = useCallback(
     (channel) => {

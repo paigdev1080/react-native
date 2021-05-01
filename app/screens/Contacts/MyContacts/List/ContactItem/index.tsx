@@ -3,7 +3,7 @@ import { useMutation } from '@apollo/client'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 
-import { ChatKind } from 'constants/values'
+import { ChatChannelKind } from 'constants/values'
 
 import t from 'services/i18n'
 import { showError } from 'services/toast'
@@ -34,7 +34,7 @@ function ContactItem({ contact, onOpenConversation }: Props) {
         variables: {
           name: null,
           participants: [{ userId: contact.user.id }],
-          kind: ChatKind.Direct,
+          kind: ChatChannelKind.Direct,
         },
       })
     } catch (error) {

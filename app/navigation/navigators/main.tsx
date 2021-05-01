@@ -1,54 +1,56 @@
-import React from 'react'
-import { createDrawerNavigator } from '@react-navigation/drawer'
+import React, { useCallback } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
-import { forPlatform } from 'services/picking'
-
 import { LogoutCoordinator } from 'coordinators'
 
-import { SideMenuScreen } from 'screens'
+import { CreateConversationScreen } from 'screens'
+
+import { RichTextHeader } from 'components/headers'
 
 import ConversationNavigator from './conversation'
 import TabsNavigator from './tabs'
 
-const Drawer = createDrawerNavigator()
 const Stack = createStackNavigator()
 
-const SWIPE_DISTANCE_MINIMUM = forPlatform({
-  ios: 10,
-  android: 5,
-})
-
-function DrawerNavigator() {
-  return (
-    <Drawer.Navigator
-      backBehavior="initialRoute"
-      drawerContent={(props) => <SideMenuScreen {...props} />}
-      drawerPosition="right"
-      drawerStyle={{
-        width: '90%',
-      }}
-      edgeWidth={40}
-      gestureHandlerProps={{
-        activeOffsetX: [-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM],
-      }}
-      initialRouteName={Routes.TabsNavigator}
-      detachInactiveScreens
-    >
-      <Drawer.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
-    </Drawer.Navigator>
-  )
-}
-
 function MainNavigator() {
+  const navigation = useNavigation<any>()
+
+  const handleOpenConversation = useCallback(
+    (channel?: Api.ChatChannel) => {
+      navigation.replace(Routes.ConversationNavigator, {
+        screen: Routes.Conversation,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
+
   return (
     <>
-      <Stack.Navigator headerMode="none">
-        <Stack.Screen component={DrawerNavigator} name={Routes.TabsNavigator} />
+      <Stack.Navigator
+        headerMode="screen"
+        screenOptions={{
+          header: () => null,
+        }}
+      >
+        <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
+
+        <Stack.Screen
+          name={Routes.CreateConversation}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => (
+            <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation} />
+          )}
+        </Stack.Screen>
       </Stack.Navigator>
+
       <LogoutCoordinator />
     </>
   )
