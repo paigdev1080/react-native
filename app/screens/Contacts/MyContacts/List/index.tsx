@@ -28,7 +28,7 @@ type Props = {
 type Item = {
   type: ItemType
   data: any
-  letter?: string
+  letter?: string | null
   firstInSection?: boolean
 }
 

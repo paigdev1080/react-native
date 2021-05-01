@@ -26,6 +26,7 @@ export const Content = styled.View<ContentProps>`
   flex-direction: row;
   align-items: center;
 
+  ${padding}
   ${contentFirstCss}
 `
 

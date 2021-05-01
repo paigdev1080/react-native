@@ -10,7 +10,7 @@ import { Container, Content, Description, Details, Letter, Title } from './style
 type Props = {
   contact: Api.Contact
   first: boolean
-  letter?: string
+  letter?: string | null
 }
 
 function ContactItem({ contact, letter, first }: Props) {
@@ -23,12 +23,12 @@ function ContactItem({ contact, letter, first }: Props) {
         {letter ? <Letter semiBold>{letter}</Letter> : null}
       </Column>
 
-      <Content first={first}>
+      <Content first={first} pr={6}>
         <UserImage label={nickname} labelColorString={nickname} size={50} />
 
         <Details hasStatus={hasStatus} ml={4}>
           <Title fontSize={2} numberOfLines={1} bold>
-            {contact.user.login}
+            {nickname}
           </Title>
 
           {hasStatus && (
