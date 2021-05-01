@@ -10,6 +10,7 @@ import socialButtonColors from './socialButton'
 import statusColors from './status'
 import storybookColors from './storybook'
 import textColors from './text'
+import titledHeaderColors from './titledHeader'
 
 export default merge(
   {},
@@ -23,4 +24,5 @@ export default merge(
   statusColors,
   storybookColors,
   textColors,
+  titledHeaderColors,
 )

@@ -53,7 +53,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   }
 
   return (
-    <Container first={first} px={5} py={4} onPress={handlePress}>
+    <Container first={first} px={6} py={4} onPress={handlePress}>
       <UserImage label={name} labelColorString={name} size={50} />
 
       <Details hasMessage={hasMessage} ml={4}>

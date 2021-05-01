@@ -97,7 +97,7 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
       title: selectable ? s('phrase.newGroup') : s('phrase.newMessage'),
       description: selectable ? s('phrase.contact', { count: selectedIds.length }) : '',
 
-      renderRightAccessory: ({ tintColor, activeTintColor }) => {
+      renderAccessory: ({ tintColor, activeTintColor }) => {
         const color = selectable ? activeTintColor : tintColor
 
         return (

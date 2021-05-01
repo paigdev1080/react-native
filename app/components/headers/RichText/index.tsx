@@ -17,7 +17,7 @@ type Props = StackHeaderProps & {
       options: {
         title?: string
         description?: string
-        renderRightAccessory?: ({
+        renderAccessory?: ({
           tintColor,
           activeTintColor,
         }: {
@@ -75,8 +75,8 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
     return null
   }
 
-  const renderRightAccessory = () =>
-    scene?.descriptor?.options?.renderRightAccessory?.({
+  const renderAccessory = () =>
+    scene?.descriptor?.options?.renderAccessory?.({
       tintColor: getColor('header.accessoryIcon.tintColor')({ theme }),
       activeTintColor: getColor('header.accessoryIcon.active.tintColor')({ theme }),
     })
@@ -89,7 +89,7 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
         <Row height="56px" px={5} alignCenter>
           {renderBackButton()}
           {renderContent()}
-          {renderRightAccessory()}
+          {renderAccessory()}
         </Row>
       </SafeAreaView>
     </Container>
