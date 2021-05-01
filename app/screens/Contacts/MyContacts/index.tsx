@@ -79,11 +79,7 @@ const removeInvite = (invite: Api.Invite, query: any) => {
   client.writeQuery({ ...query, data: { invites: { ...data.invites, rows } } })
 }
 
-type Props = {
-  onOpenConversation: (channel: Api.ChatChannel) => void
-}
-
-function MyContacts({ onOpenConversation }: Props) {
+function MyContacts() {
   const { data: cData } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'cache-and-network',
@@ -110,7 +106,6 @@ function MyContacts({ onOpenConversation }: Props) {
         invites={iData?.invites?.rows || []}
         onInviteAccept={handleInviteAccept}
         onInviteReject={handleInviteReject}
-        onOpenConversation={onOpenConversation}
       />
     </Column>
   )

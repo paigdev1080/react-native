@@ -3,7 +3,18 @@ import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-syst
 
 import { getColor } from 'services/theme'
 
-type ContainerProps = PaddingProps
+import { Text } from 'components/ui'
+
+type ContainerProps = PaddingProps & {
+  first: boolean
+}
+
+const containerFirstCss: styleFn = ({ first }) =>
+  !first &&
+  css`
+    border-top-width: 1px;
+    border-top-color: ${getColor('list.separator.bg')};
+  `
 
 export const Container = styled.View<ContainerProps>`
   flex: 1;
@@ -11,13 +22,7 @@ export const Container = styled.View<ContainerProps>`
   flex-direction: row;
 
   ${padding};
-`
-
-export const Avatar = styled.View`
-  background-color: ${getColor('backgroundPlate')};
-  width: 50px;
-  aspect-ratio: 1;
-  border-radius: 25px;
+  ${containerFirstCss}
 `
 
 type DetailsProps = MarginProps & {
@@ -27,7 +32,7 @@ type DetailsProps = MarginProps & {
 const detailsHasStatusCss: styleFn = ({ hasStatus }) =>
   hasStatus
     ? css`
-        justify-content: space-between;
+        justify-content: space-around;
       `
     : css`
         justify-content: center;
@@ -39,4 +44,12 @@ export const Details = styled.View<DetailsProps>`
 
   ${margin}
   ${detailsHasStatusCss}
+`
+
+export const Title = styled(Text)`
+  color: ${getColor('list.item.title.color')};
+`
+
+export const Description = styled(Text)`
+  color: ${getColor('list.item.description.color')};
 `

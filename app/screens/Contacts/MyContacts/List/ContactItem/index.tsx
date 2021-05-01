@@ -1,67 +1,33 @@
-import React, { useCallback } from 'react'
-import { useMutation } from '@apollo/client'
-
-import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
-
-import { ChatChannelKind } from 'constants/values'
-
-import t from 'services/i18n'
-import { showError } from 'services/toast'
+import React from 'react'
 
 import Utils from 'utils'
 
-import { Button, Text } from 'components/ui'
+import { UserImage } from 'components/blocks'
 
-import { Avatar, Container, Details } from './styles'
+import { Container, Description, Details, Title } from './styles'
 
 type Props = {
   contact: Api.Contact
-  onOpenConversation: (channel: Api.ChatChannel) => void
+  first: boolean
 }
 
-function ContactItem({ contact, onOpenConversation }: Props) {
-  const [createChannel] = useMutation(createChannelMutation, {
-    onCompleted: (data) => {
-      onOpenConversation(data.createChannel)
-    },
-  })
-
+function ContactItem({ contact, first }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
-
-  const handleOpenContact = useCallback(async () => {
-    try {
-      await createChannel({
-        variables: {
-          name: null,
-          participants: [{ userId: contact.user.id }],
-          kind: ChatChannelKind.Direct,
-        },
-      })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [contact, createChannel])
+  const nickname = Utils.User.getNickname(contact.user)
 
   return (
-    <Container px={5}>
-      <Avatar />
+    <Container first={first} px={6}>
+      <UserImage label={nickname} labelColorString={nickname} size={50} />
 
       <Details hasStatus={hasStatus} ml={4}>
-        <Text fontSize={2} numberOfLines={1} bold>
+        <Title fontSize={2} numberOfLines={1} bold>
           {contact.user.login}
-        </Text>
+        </Title>
 
         {hasStatus && (
-          <Text color="textDescription" numberOfLines={1}>
-            {contact.user.profile.statusMessage}
-          </Text>
+          <Description numberOfLines={1}>{contact.user.profile.statusMessage}</Description>
         )}
       </Details>
-
-      <Button title="Chat" onPress={handleOpenContact} />
     </Container>
   )
 }

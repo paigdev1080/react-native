@@ -8,8 +8,8 @@ type Props = {
 
 function SectionItem({ label }: Props) {
   return (
-    <Row backgroundColor="backgroundSection" px={5} alignCenter stretch>
-      <Text color="textSection" numberOfLines={1} bold>
+    <Row backgroundColor="list.section.container.bg" px={5} alignCenter stretch>
+      <Text color="list.section.text.color" numberOfLines={1} bold>
         {label}
       </Text>
     </Row>

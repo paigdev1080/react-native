@@ -9,17 +9,22 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Button, Row, Text } from 'components/ui'
+import { UserImage } from 'components/blocks'
+import { Button, Row } from 'components/ui'
 
-import { Avatar, Container, Details } from './styles'
+import { Container, Description, Details, Title } from './styles'
 
 type Props = {
+  first: boolean
   invite: Api.Invite
   onInviteAccept: (invite: Api.Invite) => void
   onInviteReject: (invite: Api.Invite) => void
 }
 
-function InviteItem({ invite, onInviteAccept, onInviteReject }: Props) {
+function InviteItem({ invite, first, onInviteAccept, onInviteReject }: Props) {
+  const hasStatus = !!invite.invitedBy.profile.statusMessage
+  const nickname = Utils.User.getNickname(invite.invitedBy)
+
   const [acceptInvite] = useMutation(acceptInviteMutation, {
     update: (cache, { data }) => {
       if (data.acceptInvite.ok) {
@@ -35,8 +40,6 @@ function InviteItem({ invite, onInviteAccept, onInviteReject }: Props) {
       }
     },
   })
-
-  const hasStatus = !!invite.invitedBy.profile.statusMessage
 
   const handleAccept = useCallback(async () => {
     try {
@@ -61,18 +64,16 @@ function InviteItem({ invite, onInviteAccept, onInviteReject }: Props) {
   }, [invite, declineInvite])
 
   return (
-    <Container px={5}>
-      <Avatar />
+    <Container first={first} px={6}>
+      <UserImage label={nickname} labelColorString={nickname} size={50} />
 
       <Details hasStatus={hasStatus} ml={4}>
-        <Text fontSize={2} numberOfLines={1} bold>
-          {invite.invitedBy.login}
-        </Text>
+        <Title fontSize={2} numberOfLines={1} bold>
+          {nickname}
+        </Title>
 
         {hasStatus && (
-          <Text color="textDescription" numberOfLines={1}>
-            {invite.invitedBy.profile.statusMessage}
-          </Text>
+          <Description numberOfLines={1}>{invite.invitedBy.profile.statusMessage}</Description>
         )}
       </Details>
 

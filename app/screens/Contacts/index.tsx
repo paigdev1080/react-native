@@ -10,7 +10,6 @@ import { Column, HeaderButton, Icon } from 'components/ui'
 import MyContacts from './MyContacts'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onOpenConversation: (channel: Api.ChatChannel) => void
   onSearchUser: () => void
 }
 
@@ -19,7 +18,7 @@ enum Sections {
   All = 'all',
 }
 
-function ContactsScreen({ onOpenConversation, onSearchUser }: Props) {
+function ContactsScreen({ onSearchUser }: Props) {
   const navigation = useNavigation()
 
   // TODO: localize
@@ -36,9 +35,9 @@ function ContactsScreen({ onOpenConversation, onSearchUser }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      headerRightAccessory: (
+      renderAccessory: ({ tintColor }) => (
         <HeaderButton onPress={onSearchUser}>
-          <Icon glyph={searchIcon} size={17} />
+          <Icon glyph={searchIcon} size={17} tintColor={tintColor} />
         </HeaderButton>
       ),
     })
@@ -48,7 +47,7 @@ function ContactsScreen({ onOpenConversation, onSearchUser }: Props) {
     <Column stretch>
       <SectionControl items={sections} />
 
-      <MyContacts onOpenConversation={onOpenConversation} />
+      <MyContacts />
     </Column>
   )
 }

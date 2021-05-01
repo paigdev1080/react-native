@@ -24,8 +24,6 @@ function UserMessageItem({ message, nextMessage }: Props) {
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
-  // const nickname = Utils.User.getNickname(message.user)
-
   const renderTime = () => {
     if (sameUser && sameTime) return null
 
