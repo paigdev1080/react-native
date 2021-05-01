@@ -119,7 +119,7 @@ const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore 
       data={data}
       initialNumToRender={20}
       keyExtractor={keyExtractor}
-      py={5}
+      py={3}
       ref={listRef}
       renderItem={renderItem}
       inverted

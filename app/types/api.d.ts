@@ -88,6 +88,8 @@ declare namespace Api {
     content: string
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
+
+    user: ChatUser
   }
 
   type ChatUnreadCounter = {
