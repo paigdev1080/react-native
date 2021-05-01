@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react'
+import React, { useCallback, useMemo } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
@@ -6,7 +7,7 @@ import { Routes } from 'constants/navigation'
 // import { useApp } from 'services/app'
 import { useSession } from 'services/store/session'
 
-import { CreateConversationScreen, UserSearchScreen } from 'screens'
+import { UserSearchScreen } from 'screens'
 
 // import OnboardingNavigator from './onboarding'
 import { UtilityHeader } from 'components/headers'
@@ -51,15 +52,6 @@ function RootNavigator() {
         }}
       >
         {() => <UserSearchScreen />}
-      </Stack.Screen>
-
-      <Stack.Screen
-        name={Routes.CreateConversation}
-        options={{
-          header: (props) => <UtilityHeader {...props} />,
-        }}
-      >
-        {(props) => <CreateConversationScreen {...props} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

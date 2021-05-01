@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { useCallback } from 'react'
 import { useQuery } from '@apollo/client'
 
 import concat from 'lodash/concat'
@@ -12,10 +12,9 @@ import Shared from 'services/shared'
 
 import Utils from 'utils'
 
-import { Button, Column } from 'components/ui'
+import { Column } from 'components/ui'
 
 import List from './List'
-import { Footer } from './styles'
 
 const iQuery = {
   query: invitesQuery,
@@ -113,10 +112,6 @@ function MyContacts({ onOpenConversation }: Props) {
         onInviteReject={handleInviteReject}
         onOpenConversation={onOpenConversation}
       />
-
-      <Footer p={5}>
-        <Button title="Invite friend" />
-      </Footer>
     </Column>
   )
 }

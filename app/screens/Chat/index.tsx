@@ -9,6 +9,7 @@ import merge from 'lodash/merge'
 import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
+import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
@@ -21,11 +22,6 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onCreateConversation: () => void
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
-
-const getChannelsQuery = () => ({
-  query: channelsQuery,
-  variables: { first: 20 },
-})
 
 const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
   const data: any = cache.readQuery(query)
@@ -73,9 +69,20 @@ const updateUnreadCounter = (
   })
 }
 
-function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const cQuery = useMemo(() => getChannelsQuery(), [])
+const addChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: any) => {
+  const data: any = cache.readQuery(query)
 
+  if (!data) {
+    return
+  }
+
+  const channels = concat(channel, data.channels.channels)
+  cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
+}
+
+const cQuery = { query: channelsQuery, variables: { first: 20 } }
+
+function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   const { data, networkStatus, fetchMore } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     notifyOnNetworkStatusChange: true,
@@ -94,6 +101,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   useSubscription(unreadCountersUpdatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated, cQuery)
+    },
+  })
+
+  useSubscription(channelCreatedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      addChannel(client.cache, subscriptionData.data?.channelCreated, cQuery)
     },
   })
 

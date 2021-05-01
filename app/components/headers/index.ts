@@ -1,9 +1,7 @@
 import ConversationHeader from './Conversation'
 import GenericHeader from './Generic'
+import RichTextHeader from './RichText'
 import TitledHeader from './Titled'
 import UtilityHeader from './Utility'
 
-export { ConversationHeader, GenericHeader, TitledHeader, UtilityHeader }
-
-export { default as BrandedHeader } from './Branded'
-export { default as MainHeader } from './Main'
+export { ConversationHeader, GenericHeader, RichTextHeader, TitledHeader, UtilityHeader }

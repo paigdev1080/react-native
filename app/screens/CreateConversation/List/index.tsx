@@ -12,11 +12,19 @@ import ContactItem from './ContactItem'
 
 type Props = {
   contacts: Api.Contact[]
+  selectable: boolean
   selectedIds: string[]
-  onChangeSelection: (contactId: string, selected: boolean) => void
+  onItemToggleSelection: (contactId: string, selected: boolean) => void
+  onItemPress: (contactId: string) => void
 }
 
-function ContactList({ contacts, selectedIds, onChangeSelection }: Props) {
+function ContactList({
+  contacts,
+  selectable,
+  selectedIds,
+  onItemPress,
+  onItemToggleSelection,
+}: Props) {
   const [width, setWidth] = useState(0)
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
 
@@ -47,8 +55,10 @@ function ContactList({ contacts, selectedIds, onChangeSelection }: Props) {
   const rowRenderer = (type: any, item: Api.Contact) => (
     <ContactItem
       contact={item}
-      selected={includes(selectedIds, item.id)}
-      onChange={onChangeSelection}
+      selectable={selectable}
+      selected={includes(selectedIds, item.user?.id)}
+      onPress={onItemPress}
+      onToggleSelection={onItemToggleSelection}
     />
   )
 
@@ -56,7 +66,7 @@ function ContactList({ contacts, selectedIds, onChangeSelection }: Props) {
     <Column stretch onLayout={handleLayout}>
       <RecyclerListView
         dataProvider={dataProvider}
-        extendedState={{ selectedIds }}
+        extendedState={{ selectedIds, selectable }}
         layoutProvider={layoutProvider}
         rowRenderer={rowRenderer}
       />

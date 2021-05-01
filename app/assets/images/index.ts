@@ -17,19 +17,13 @@ import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
+import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
 import personIcon from './icons/person.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
-import sideMenuChangeEmailIcon from './icons/sideMenu/changeEmail.png'
-import sideMenuChangePasswordIcon from './icons/sideMenu/changePassword.png'
-import sideMenuEditProfileIcon from './icons/sideMenu/editProfile.png'
-import sideMenuLogoutIcon from './icons/sideMenu/logout.png'
-import sideMenuPrivacyPolicyIcon from './icons/sideMenu/privacyPolicy.png'
-import sideMenuRateAppIcon from './icons/sideMenu/rateApp.png'
-import sideMenuTermsOfUseIcon from './icons/sideMenu/termsOfUse.png'
 import smartphoneIcon from './icons/smartphone.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
@@ -64,19 +58,13 @@ export {
   eyeCrossedIcon,
   eyeFilledIcon,
   lightAppearanceIcon,
+  listSelectionIcon,
   lockIcon,
   lockFilledIcon,
   personIcon,
   photoLibraryIcon,
   plusIcon,
   searchIcon,
-  sideMenuChangeEmailIcon,
-  sideMenuChangePasswordIcon,
-  sideMenuEditProfileIcon,
-  sideMenuLogoutIcon,
-  sideMenuPrivacyPolicyIcon,
-  sideMenuRateAppIcon,
-  sideMenuTermsOfUseIcon,
   smartphoneIcon,
   tabsChatIcon,
   tabsContactIcon,

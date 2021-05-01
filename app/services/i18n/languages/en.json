@@ -37,23 +37,6 @@
     }
   },
   "screen": {
-    "sideMenu": {
-      "item": {
-        "editProfile": "Edit profile",
-        "changeEmail": "Change email",
-        "changePassword": "Change password",
-        "rateApp": "Rate our app",
-        "privacyPolicy": "Privacy policy",
-        "termsOfUse": "Terms of use",
-        "logout": "Logout"
-      },
-      "phrase": {
-        "appearance": "Appearance",
-        "autoMode": "Auto",
-        "darkMode": "Dark",
-        "lightMode": "Light"
-      }
-    },
     "welcome": {
       "phrase": {
         "slogan": "That’s our great slogan…",
@@ -249,6 +232,19 @@
     },
     "settings": {
       "title": "Settings"
+    },
+    "createConversation": {
+      "phrase": {
+        "newMessage": "New Message",
+        "newGroup": "New Group",
+        "contact": {
+          "one": "1 contact",
+          "other": "{{count}} contacts"
+        }
+      },
+      "button": {
+        "create": "Create"
+      }
     },
     "editProfile": {
       "title": "Profile",

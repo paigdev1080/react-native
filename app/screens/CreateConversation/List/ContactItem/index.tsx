@@ -7,22 +7,28 @@ import { Container, Details } from './styles'
 
 type Props = {
   contact: Api.Contact
+  selectable: boolean
   selected: boolean
-  onChange: (contactId: string, selected: boolean) => void
+  onToggleSelection: (contactId: string, selected: boolean) => void
+  onPress: (contactId: string) => void
 }
 
-function ContactItem({ contact, selected, onChange }: Props) {
+function ContactItem({ contact, selected, selectable, onPress, onToggleSelection }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
 
   const handlePress = useCallback(() => {
-    onChange(contact.id, !selected)
-  }, [contact, selected, onChange])
+    if (selectable) {
+      onToggleSelection(contact.user.id, !selected)
+    } else {
+      onPress(contact.user.id)
+    }
+  }, [contact, selected, selectable, onToggleSelection, onPress])
 
   const handleChange = useCallback(
     (nextSelected) => {
-      onChange(contact.id, nextSelected)
+      onToggleSelection(contact.user.id, nextSelected)
     },
-    [contact, onChange],
+    [contact, onToggleSelection],
   )
 
   return (
@@ -41,7 +47,7 @@ function ContactItem({ contact, selected, onChange }: Props) {
         )}
       </Details>
 
-      <Checkbox value={selected} onChange={handleChange} />
+      {selectable && <Checkbox value={selected} onChange={handleChange} />}
     </Container>
   )
 }
