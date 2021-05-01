@@ -14,6 +14,9 @@ export default {
       description: {
         color: palette.gray90,
       },
+      letter: {
+        color: palette.dodgerBlue,
+      },
     },
     section: {
       container: {
@@ -37,6 +40,9 @@ export default {
           },
           description: {
             color: palette.white,
+          },
+          letter: {
+            color: palette.scienceBlue,
           },
         },
         section: {

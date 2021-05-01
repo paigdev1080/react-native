@@ -3,31 +3,39 @@ import React from 'react'
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
+import { Column } from 'components/ui'
 
-import { Container, Description, Details, Title } from './styles'
+import { Container, Content, Description, Details, Letter, Title } from './styles'
 
 type Props = {
   contact: Api.Contact
   first: boolean
+  letter?: string
 }
 
-function ContactItem({ contact, first }: Props) {
+function ContactItem({ contact, letter, first }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
   const nickname = Utils.User.getNickname(contact.user)
 
   return (
-    <Container first={first} px={6}>
-      <UserImage label={nickname} labelColorString={nickname} size={50} />
+    <Container>
+      <Column pl={4} pt={3} width="50px">
+        {letter ? <Letter semiBold>{letter}</Letter> : null}
+      </Column>
 
-      <Details hasStatus={hasStatus} ml={4}>
-        <Title fontSize={2} numberOfLines={1} bold>
-          {contact.user.login}
-        </Title>
+      <Content first={first}>
+        <UserImage label={nickname} labelColorString={nickname} size={50} />
 
-        {hasStatus && (
-          <Description numberOfLines={1}>{contact.user.profile.statusMessage}</Description>
-        )}
-      </Details>
+        <Details hasStatus={hasStatus} ml={4}>
+          <Title fontSize={2} numberOfLines={1} bold>
+            {contact.user.login}
+          </Title>
+
+          {hasStatus && (
+            <Description numberOfLines={1}>{contact.user.profile.statusMessage}</Description>
+          )}
+        </Details>
+      </Content>
     </Container>
   )
 }

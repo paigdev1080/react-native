@@ -5,24 +5,28 @@ import { getColor } from 'services/theme'
 
 import { Text } from 'components/ui'
 
-type ContainerProps = PaddingProps & {
+export const Container = styled.View`
+  flex: 1;
+  flex-direction: row;
+`
+
+type ContentProps = PaddingProps & {
   first: boolean
 }
 
-const containerFirstCss: styleFn = ({ first }) =>
+const contentFirstCss: styleFn = ({ first }) =>
   !first &&
   css`
     border-top-width: 1px;
     border-top-color: ${getColor('list.separator.bg')};
   `
 
-export const Container = styled.View<ContainerProps>`
+export const Content = styled.View<ContentProps>`
   flex: 1;
-  align-items: center;
   flex-direction: row;
+  align-items: center;
 
-  ${padding};
-  ${containerFirstCss}
+  ${contentFirstCss}
 `
 
 type DetailsProps = MarginProps & {
@@ -52,4 +56,8 @@ export const Title = styled(Text)`
 
 export const Description = styled(Text)`
   color: ${getColor('list.item.description.color')};
+`
+
+export const Letter = styled(Text)`
+  color: ${getColor('list.item.letter.color')};
 `

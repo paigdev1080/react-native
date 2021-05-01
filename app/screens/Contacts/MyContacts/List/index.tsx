@@ -5,8 +5,12 @@ import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview
 
 import compact from 'lodash/compact'
 import concat from 'lodash/concat'
+import head from 'lodash/head'
 import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
+import toUpper from 'lodash/toUpper'
+
+import Utils from 'utils'
 
 import { Column } from 'components/ui'
 
@@ -24,6 +28,7 @@ type Props = {
 type Item = {
   type: ItemType
   data: any
+  letter?: string
   firstInSection?: boolean
 }
 
@@ -66,11 +71,17 @@ function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Prop
 
   useEffect(() => {
     setDataProvider((prevState) => {
-      const cList = map(contacts, (item, index) => ({
-        type: ItemType.Contact,
-        data: item,
-        firstInSection: index === 0,
-      }))
+      const cList = map(contacts, (item, index) => {
+        const prevLetter = toUpper(head(Utils.User.getNickname(contacts[index - 1]?.user)))
+        const nextLetter = toUpper(head(Utils.User.getNickname(item.user)))
+
+        return {
+          type: ItemType.Contact,
+          data: item,
+          letter: prevLetter !== nextLetter ? nextLetter : null,
+          firstInSection: index === 0,
+        }
+      })
       const iList = map(invites, (item, index) => ({
         type: ItemType.Invite,
         data: item,
@@ -110,7 +121,13 @@ function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Prop
           />
         )
       case ItemType.Contact:
-        return <ContactItem contact={item.data} first={item.firstInSection || false} />
+        return (
+          <ContactItem
+            contact={item.data}
+            first={item.firstInSection || false}
+            letter={item.letter}
+          />
+        )
       default:
         return null
     }
