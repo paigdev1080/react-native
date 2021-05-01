@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { useCallback } from 'react'
 import { ApolloCache, NetworkStatus, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
