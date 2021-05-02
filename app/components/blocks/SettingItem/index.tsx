@@ -7,11 +7,12 @@ import { ChevronIcon, Container } from './styles'
 type Props = {
   title: string
   renderIcon: () => Element
+  onPress?: () => void
 }
 
-function SettingItem({ title, renderIcon }: Props) {
+function SettingItem({ title, renderIcon, onPress }: Props) {
   return (
-    <Container px={6}>
+    <Container px={6} onPress={onPress}>
       <Row mr={3} width="24px" justifyCenter>
         {renderIcon()}
       </Row>

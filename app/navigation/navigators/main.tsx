@@ -4,6 +4,10 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
+import { useApp } from 'services/app'
+
+import { useOneSignal } from 'hooks'
+
 import { LogoutCoordinator } from 'coordinators'
 
 import { CreateConversationScreen } from 'screens'
@@ -15,8 +19,36 @@ import TabsNavigator from './tabs'
 
 const Stack = createStackNavigator()
 
+type PushData = {
+  id: string
+  kind: string
+  type: 'chat'
+}
+
 function MainNavigator() {
+  const { viewer } = useApp()
   const navigation = useNavigation<any>()
+
+  useOneSignal({
+    userId: viewer?.id,
+
+    onNotification: (notification) => {
+      const data = notification.additionalData as PushData | undefined
+
+      if (!data || !viewer) return
+
+      switch (data.type) {
+        case 'chat':
+          navigation.navigate(Routes.ConversationNavigator, {
+            screen: Routes.Conversation,
+            params: { channelId: data.id },
+          })
+          break
+        default:
+          break
+      }
+    },
+  })
 
   const handleOpenConversation = useCallback(
     (channel?: Api.ChatChannel) => {

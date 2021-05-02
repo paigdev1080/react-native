@@ -19,8 +19,13 @@ const linkingPrefixes = [
   `${Secrets.LINKING_DEEP_SCHEME}://`,
 ]
 
+const oneSignal = {
+  appId: Secrets.ONE_SIGNAL_APP_ID,
+}
+
 export default {
   api,
   app,
   linkingPrefixes,
+  oneSignal,
 }

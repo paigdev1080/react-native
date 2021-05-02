@@ -1,4 +1,5 @@
 import useExtraScrollHeight from './useExtraScrollHeight'
 import useGrid from './useGrid'
+import useOneSignal from './useOneSignal'
 
-export { useExtraScrollHeight, useGrid }
+export { useExtraScrollHeight, useGrid, useOneSignal }

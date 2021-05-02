@@ -6,6 +6,8 @@ import { settingsAboutIcon, settingsLanguageIcon, settingsLogOutIcon } from 'ass
 
 import { useScopedI18n } from 'services/i18n'
 
+import { LogoutCoordinator } from 'coordinators'
+
 import { SettingItem } from 'components/blocks'
 import { Icon, ScrollView } from 'components/ui'
 
@@ -38,6 +40,7 @@ function SettingsScreen(props: Props) {
       <SettingItem
         renderIcon={() => <Icon glyph={settingsLogOutIcon} size={20} />}
         title={s('button.logOut')}
+        onPress={LogoutCoordinator.start}
       />
     </ScrollView>
   )
