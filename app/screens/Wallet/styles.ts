@@ -1,13 +1,13 @@
 import styled from 'styled-components/native'
-import { padding, PaddingProps } from 'styled-system'
 
-type FooterProps = PaddingProps
+import { getColor } from 'services/theme'
 
-export const Footer = styled.View<FooterProps>`
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  left: 0;
+export const HEADER_HEIGHT = 190
+export const SHEET_CONTAINER_BORDER_RADIUS = 20
 
-  ${padding}
+export const SheetContainer = styled.View`
+  flex: 1;
+  background-color: ${getColor('background')};
+  border-top-left-radius: ${SHEET_CONTAINER_BORDER_RADIUS}px;
+  border-top-right-radius: ${SHEET_CONTAINER_BORDER_RADIUS}px;
 `

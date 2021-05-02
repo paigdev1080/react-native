@@ -6,6 +6,7 @@ function radians(degree: number) {
   return (degree * Math.PI) / 180
 }
 
+// TODO: add props for circles
 function ScreenGradientBackground() {
   return (
     <Container>

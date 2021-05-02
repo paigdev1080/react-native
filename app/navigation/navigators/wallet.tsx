@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useCallback } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
+import { useSafeAreaInsets } from 'services/safeArea'
 
 import { WalletScreen } from 'screens'
 
@@ -12,6 +14,13 @@ import { TitledHeader } from 'components/headers'
 const Stack = createStackNavigator()
 
 function WalletNavigator() {
+  const navigation = useNavigation()
+  const insets = useSafeAreaInsets()
+
+  const handleWalletScreenSend = useCallback(() => {
+    navigation.navigate(Routes.SendCoinsNavigator)
+  }, [navigation])
+
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -22,10 +31,11 @@ function WalletNavigator() {
       <Stack.Screen
         name={Routes.Wallet}
         options={{
+          header: () => null,
           title: t('screen.wallet.title'),
         }}
       >
-        {(props) => <WalletScreen {...props} />}
+        {(props) => <WalletScreen {...props} mt={insets.top} onSend={handleWalletScreenSend} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

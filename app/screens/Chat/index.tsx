@@ -142,7 +142,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
         onOpenConversation={onOpenConversation}
       />
 
-      <FABContainer mb={6} mr={5}>
+      <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
           onPress={onCreateConversation}

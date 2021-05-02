@@ -1,6 +1,7 @@
-import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import { styleFn } from 'styled-system'
+
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 type IndicatorRowProps = {
   height?: number
@@ -21,7 +22,7 @@ export const IndicatorRow = styled.View<IndicatorRowProps>`
   ${indicatorRowHeightCss}
 `
 
-type IndicatorProps = {
+type IndicatorProps = ThemeProps & {
   count?: number
   index?: number
 }
@@ -37,7 +38,7 @@ export const Indicator = styled.View<IndicatorProps>`
   position: absolute;
   top: 0;
   bottom: 0;
-  background-color: ${themeGet('components.sectionControl.indicatorColor')};
+  background-color: ${mapToTheme('components.sectionControl.indicatorColor')};
 
   ${indicatorParamsCss}
 `

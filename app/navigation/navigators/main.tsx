@@ -15,6 +15,7 @@ import { CreateConversationScreen } from 'screens'
 import { RichTextHeader } from 'components/headers'
 
 import ConversationNavigator from './conversation'
+import SendCoinsNavigator from './sendCoins'
 import TabsNavigator from './tabs'
 
 const Stack = createStackNavigator()
@@ -70,7 +71,7 @@ function MainNavigator() {
       >
         <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
-
+        <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen
           name={Routes.CreateConversation}
           options={{

@@ -1,0 +1,23 @@
+#import "graphql/fragments/transaction.graphql"
+
+mutation CreateTransaction(
+  $toUserId: ID!
+  $coin: Coin!
+  $amount: String!
+  $hash: String!
+  $channelId: ID
+  $fromAddress: String
+  $toAddress: String
+) {
+  createTransaction(
+    toUserId: $toUserId
+    coin: $coin
+    amount: $amount
+    hash: $hash
+    channelId: $channelId
+    fromAddress: $fromAddress
+    toAddress: $toAddress
+  ) {
+    ...TransactionFields
+  }
+}

@@ -1,8 +1,18 @@
 import ChatScreen from './Chat'
+import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
+import SendCoinsScreen from './SendCoins'
+import WalletsScreen from './Wallets'
 
-export { ChatScreen, ConversationScreen, CreateConversationScreen }
+export {
+  ChatScreen,
+  ContactsWalletsScreen,
+  ConversationScreen,
+  CreateConversationScreen,
+  SendCoinsScreen,
+  WalletsScreen,
+}
 
 export { default as ContactsScreen } from './Contacts'
 export { default as EditProfileScreen } from './EditProfile'

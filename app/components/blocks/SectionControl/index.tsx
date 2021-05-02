@@ -20,9 +20,10 @@ type Props = {
   height?: number | string
   indicatorHeight?: number
   items?: Item[]
+  light?: boolean
   selectedIndex?: number
   selectedValue?: Value
-  onChange?: (value: Value | undefined) => void
+  onChange?: (value?: Value) => void
 }
 
 // TODO: animate section change ?
@@ -30,6 +31,7 @@ function SectionControl({
   height,
   indicatorHeight,
   items,
+  light,
   selectedIndex,
   selectedValue,
   onChange,
@@ -63,13 +65,14 @@ function SectionControl({
           <ItemComponent
             active={index === currentIndex}
             key={item.value}
+            light={light}
             title={item.label}
             onPress={handleItemPress(index)}
           />
         ))}
       </Row>
       <IndicatorRow height={indicatorHeight}>
-        <Indicator count={items?.length} index={currentIndex} />
+        <Indicator count={items?.length} index={currentIndex} light={light} />
       </IndicatorRow>
     </Column>
   )
@@ -79,6 +82,7 @@ SectionControl.defaultProps = {
   height: 45,
   indicatorHeight: 3,
   items: undefined,
+  light: false,
   selectedIndex: undefined,
   selectedValue: undefined,
   onChange: undefined,

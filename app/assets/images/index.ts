@@ -6,6 +6,7 @@ import backArrowIcon from './icons/backArrow.png'
 import cameraIcon from './icons/camera.png'
 import checkmarkIcon from './icons/checkmark.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
+import chevronRightIcon from './icons/chevronRight.png'
 import companyAppleIcon from './icons/company/apple.png'
 import companyFacebookIcon from './icons/company/facebook.png'
 import companyGoogleIcon from './icons/company/google.png'
@@ -16,11 +17,14 @@ import darkAppearanceIcon from './icons/darkAppearance.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
+import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
+import outgoingIcon from './icons/outgoing.png'
 import personIcon from './icons/person.png'
+import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
@@ -28,6 +32,7 @@ import settingsAboutIcon from './icons/settings/about.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import smartphoneIcon from './icons/smartphone.png'
+import sortIcon from './icons/sort.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
@@ -50,6 +55,7 @@ export {
   cameraIcon,
   checkmarkIcon,
   chevronLeftIcon,
+  chevronRightIcon,
   companyAppleIcon,
   companyFacebookIcon,
   companyGoogleIcon,
@@ -60,11 +66,14 @@ export {
   eyeIcon,
   eyeCrossedIcon,
   eyeFilledIcon,
+  eyeFilledSmallIcon,
   lightAppearanceIcon,
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,
+  outgoingIcon,
   personIcon,
+  personSecondaryIcon,
   photoLibraryIcon,
   plusIcon,
   searchIcon,
@@ -72,6 +81,7 @@ export {
   settingsLanguageIcon,
   settingsLogOutIcon,
   smartphoneIcon,
+  sortIcon,
   tabsChatIcon,
   tabsContactIcon,
   tabsSettingsIcon,

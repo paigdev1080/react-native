@@ -1,0 +1,77 @@
+import React from 'react'
+
+import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
+
+import { COIN } from 'constants/wallet'
+
+import { Icon, Row, Text } from 'components/ui'
+
+import { Circle, Container } from './styles'
+
+type Props = {
+  wallet?: App.Wallet
+  onPress?: () => void
+}
+
+const COIN_ICON_HASH = {
+  [COIN.bitcoin]: walletBitcoinIcon,
+  [COIN.ethereum]: walletEthereumIcon,
+  [COIN.tron]: walletUnknownIcon,
+}
+
+// TODO: localize
+const COIN_NAME_HASH = {
+  [COIN.bitcoin]: 'Bitcoin',
+  [COIN.ethereum]: 'Ethereum',
+  [COIN.tron]: 'Tron',
+}
+
+const COIN_SYMBOL_HASH = {
+  [COIN.bitcoin]: 'BTC',
+  [COIN.ethereum]: 'ETH',
+  [COIN.tron]: 'TRX',
+}
+
+// NOTE: partial copy/paste of WalletListItem
+function SendCoinsScreenWallet({ wallet, onPress }: Props) {
+  if (!wallet) return null
+
+  const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
+  const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
+  const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
+
+  return (
+    <Container coin={wallet.coin} p={3} onPress={onPress}>
+      <Circle right={-11} top={-54} />
+      <Circle right={-38} top={31} />
+
+      <Row alignCenter>
+        <Icon glyph={icon} size={16} />
+
+        <Text color="textContrast" ml={3} numberOfLines={1} bold stretch>
+          {name}
+        </Text>
+      </Row>
+      <Row alignCenter>
+        <Text color="textContrast" fontSize={2} bold>
+          0.0000
+        </Text>
+
+        <Text color="textContrast" fontSize={0} ml={2} medium>
+          {symbol}
+        </Text>
+      </Row>
+
+      <Text color="textContrast" numberOfLines={1} medium>
+        {wallet.address}
+      </Text>
+    </Container>
+  )
+}
+
+SendCoinsScreenWallet.defaultProps = {
+  wallet: undefined,
+  onPress: undefined,
+}
+
+export default SendCoinsScreenWallet
