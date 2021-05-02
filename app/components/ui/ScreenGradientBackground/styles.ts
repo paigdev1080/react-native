@@ -12,6 +12,7 @@ export const Container = styled(LinearGradient).attrs(
       useAngle: true,
       angle: 315,
       angleCenter: { x: 0.5, y: 0.5 },
+      pointerEvents: 'none',
     } as LinearGradientProps),
 )`
   ${styles.absoluteFullSize()}

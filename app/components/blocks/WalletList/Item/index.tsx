@@ -10,7 +10,9 @@ import { Icon, Row, Text } from 'components/ui'
 import { Circle, Container } from './styles'
 
 type Props = WidthProps & {
+  disabled?: boolean
   wallet: App.Wallet
+  onPress?: () => void
 }
 
 const COIN_ICON_HASH = {
@@ -32,7 +34,7 @@ const COIN_SYMBOL_HASH = {
   [COIN.tron]: 'TRX',
 }
 
-function WalletListItem({ wallet, width }: Props) {
+function WalletListItem({ disabled, wallet, width, onPress }: Props) {
   const renderCoinInfo = () => {
     const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
     const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
@@ -65,7 +67,7 @@ function WalletListItem({ wallet, width }: Props) {
   }
 
   return (
-    <Container coin={wallet.coin} p={3} width={width}>
+    <Container coin={wallet.coin} disabled={disabled} p={3} width={width} onPress={onPress}>
       <Circle top />
       <Circle bottom />
 
@@ -77,6 +79,11 @@ function WalletListItem({ wallet, width }: Props) {
       </Text>
     </Container>
   )
+}
+
+WalletListItem.defaultProps = {
+  disabled: false,
+  onPress: undefined,
 }
 
 export default WalletListItem

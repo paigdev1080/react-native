@@ -1,13 +1,15 @@
 import styled, { css } from 'styled-components/native'
 import { mapToTheme } from 'styled-map'
-import { padding, PaddingProps, styleFn, WidthProps } from 'styled-system'
+import { padding, PaddingProps, styleFn, width, WidthProps } from 'styled-system'
 
 export type ContainerProps = PaddingProps &
   WidthProps & {
     coin: App.Coin
   }
 
-export const Container = styled.View<ContainerProps>`
+export const Container = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.7,
+})<ContainerProps>`
   background-color: ${mapToTheme('components.walletListItem.container.bg', 'coin')};
   height: 80px;
   border-radius: 4px;
@@ -15,6 +17,7 @@ export const Container = styled.View<ContainerProps>`
   justify-content: space-between;
 
   ${padding}
+  ${width}
 `
 
 export type CircleProps = {

@@ -3,9 +3,15 @@ import palette from '../palette'
 export default {
   title: {
     color: {
-      default: palette.silver,
-      active: palette.deepBlue80,
+      default: {
+        default: palette.silver,
+        light: `${palette.white}80`,
+      },
+      active: {
+        default: palette.deepBlue80,
+        light: palette.white,
+      },
     },
   },
-  indicatorColor: palette.deepBlue80,
+  indicatorColor: { default: palette.deepBlue80, light: palette.white },
 }

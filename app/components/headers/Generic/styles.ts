@@ -7,6 +7,8 @@ import { mapToTheme, ThemeProps } from 'services/theme'
 
 import { Icon } from 'components/ui'
 
+export const ACCESSORY_WIDTH = 44
+
 type ComponentProps = ThemeProps & {
   colorless?: boolean
 }
@@ -24,8 +26,9 @@ export const BackArrowIcon = styled(Icon).attrs((props: ComponentProps) => ({
 `
 
 export const BackButton = styled.TouchableOpacity`
+  flex-shrink: 0;
   flex-direction: row;
   align-items: center;
   height: 100%;
-  min-width: 44px;
+  width: ${ACCESSORY_WIDTH}px;
 `

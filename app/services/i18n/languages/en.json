@@ -271,6 +271,9 @@
           "message": "Profile has been updated"
         }
       }
+    },
+    "sendCoins": {
+      "title": "Send Crypto"
     }
   },
   "block": {

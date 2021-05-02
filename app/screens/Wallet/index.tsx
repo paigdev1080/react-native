@@ -1,89 +1,31 @@
-import React, { useCallback, useMemo } from 'react'
-import { Alert } from 'react-native'
-import { useMutation, useQuery } from '@apollo/client'
-import { t } from 'i18n-js'
-import WAValidator from 'multicoin-address-validator'
+import React, { useCallback, /* useEffect, */ useMemo, useState } from 'react'
+import { StatusBar } from 'react-native'
+import BottomSheet from '@gorhom/bottom-sheet'
+import { StackScreenProps } from '@react-navigation/stack'
+import { pick } from '@styled-system/props'
+// import axios from 'axios'
+import { MarginProps } from 'styled-system'
 
-import compact from 'lodash/compact'
-import concat from 'lodash/concat'
-import find from 'lodash/find'
-import isEmpty from 'lodash/isEmpty'
-import uniqBy from 'lodash/uniqBy'
+import { SectionControl } from 'components/blocks'
+import { Column, ScreenGradientBackground, ScreenShadowContainer } from 'components/ui'
 
-import addWalletsMutation from 'graphql/mutations/addWallets.graphql'
-import walletsQuery from 'graphql/queries/wallets.graphql'
+import Header from './Header'
+import { HEADER_HEIGHT, SheetContainer } from './styles'
+import Wallets from './Wallets'
 
-import { COIN, TW_COIN } from 'constants/wallet'
-
-import { showError } from 'services/toast'
-import Wallet from 'services/wallet'
-
-import Utils from 'utils'
-
-import { SectionControl, WalletList } from 'components/blocks'
-import { Button, Column } from 'components/ui'
-
-import { Footer } from './styles'
+type Props = StackScreenProps<Record<string, any | undefined>, string> &
+  MarginProps & {
+    onSend?: () => void
+  }
 
 enum Sections {
   wallet = 'wallet',
   transactions = 'transactions',
 }
 
-const TW_COINS = [TW_COIN.bitcoin, TW_COIN.ethereum, TW_COIN.tron]
-
-type WalletPayload = {
-  twId: App.TWCoin
-  coin: App.Coin
-  address: string
-}
-
-const createWalletsInput = (accounts: string[]): WalletPayload[] => {
-  const findWallet = (coin: string) =>
-    find(accounts, (account) => WAValidator.validate(account, coin)) as string | undefined
-
-  const btc = findWallet('btc')
-  const etc = findWallet('etc')
-  const trx = findWallet('trx')
-
-  return compact([
-    btc && {
-      twId: TW_COIN.bitcoin,
-      coin: COIN.bitcoin,
-      address: btc,
-    },
-    etc && {
-      twId: TW_COIN.ethereum,
-      coin: COIN.ethereum,
-      address: etc,
-    },
-    trx && {
-      twId: TW_COIN.tron,
-      coin: COIN.tron,
-      address: trx,
-    },
-  ])
-}
-
-function WalletScreen() {
-  const [addWallets] = useMutation(addWalletsMutation, {
-    update: (cache, { data }) => {
-      const prevWallets = cache.readQuery({
-        query: walletsQuery,
-      })
-
-      cache.writeQuery({
-        query: walletsQuery,
-        data: {
-          wallets: uniqBy(concat(prevWallets.wallets, data.addWallets), 'coin'),
-        },
-      })
-    },
-  })
-
-  const { data } = useQuery(walletsQuery, {
-    fetchPolicy: 'cache-and-network',
-  })
+function WalletScreen({ onSend, ...rest }: Props) {
+  const [containerHeight, setContainerHeight] = useState(0)
+  const [headerOpacity, setHeaderOpacity] = useState(1)
 
   // TODO: localize
   const sections = useMemo(
@@ -97,109 +39,83 @@ function WalletScreen() {
     [],
   )
 
-  const handleImport = useCallback(async () => {
-    let installed: boolean
+  // useEffect(() => {
+  //   async function load() {
+  //     const tronResponse = await axios.get(
+  //       'https://api.trongrid.io/v1/accounts/TQ5wUn9teSUZuLUYV3TFdCAPDQE93m4jpF',
+  //     )
+  //     console.log('tron balance', tronResponse.data.data[0].balance / 10 ** 6)
+  //
+  //     const btcResponse = await axios.get(
+  //       'https://api.blockcypher.com/v1/btc/main/addrs/14Dk62YdWrXgDqu4Rj9poKUZ1raXuWaWip',
+  //     )
+  //     console.log('btc balance', btcResponse.data.final_balance / 10 ** 8)
+  //
+  //     const ethResponse = await axios.get(
+  //       'https://api.blockcypher.com/v1/eth/main/addrs/0x83fE2a2fD8b9F0Fe25194EB894151Ad590B62089',
+  //     )
+  //     console.log('eth balance', ethResponse.data.final_balance / 10 ** 18)
+  //   }
+  //
+  //   load()
+  // }, [])
 
-    try {
-      installed = await Wallet.installed()
+  const sheetSnapPoints = useMemo(() => [containerHeight - HEADER_HEIGHT, containerHeight], [
+    containerHeight,
+  ])
 
-      if (!installed) {
-        Alert.alert('Info', 'Trust Wallet is not installed') // TODO: localize
-        return
+  const handleContainerLayout = useCallback(({ nativeEvent }) => {
+    setContainerHeight(nativeEvent.layout?.height)
+  }, [])
+
+  const handleHeaderAction = useCallback(
+    (action) => {
+      switch (action) {
+        case Header.Action.Send:
+          onSend?.()
+          break
+        default:
+          break
       }
-    } catch (e) {} // eslint-disable-line no-empty
-
-    const accounts = await Wallet.requestAccounts(TW_COINS)
-    const walletsInput = createWalletsInput(accounts)
-
-    if (isEmpty(walletsInput)) {
-      return
-    }
-
-    try {
-      await addWallets({ variables: { wallets: walletsInput } })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [addWallets])
+    },
+    [onSend],
+  )
 
   return (
     <Column stretch>
-      <SectionControl items={sections} />
+      <StatusBar barStyle="light-content" />
+      <ScreenGradientBackground />
 
-      <Column stretch>
-        <WalletList p={5} wallets={data?.wallets || []} />
+      <Column {...pick(rest)} stretch onLayout={handleContainerLayout}>
+        <Header height={HEADER_HEIGHT} opacity={headerOpacity} onAction={handleHeaderAction} />
+
+        <BottomSheet
+          backgroundComponent={() => null}
+          handleComponent={() => (
+            <Column px={8}>
+              <SectionControl items={sections} light />
+            </Column>
+          )}
+          overDragResistanceFactor={10}
+          snapPoints={sheetSnapPoints}
+          onChange={(index) => {
+            // TODO: find a way to animate opacity
+            setHeaderOpacity(1 - index)
+          }}
+        >
+          <SheetContainer>
+            <Wallets />
+          </SheetContainer>
+        </BottomSheet>
+
+        <ScreenShadowContainer hideTop />
       </Column>
-
-      <Footer p={5}>
-        <Button title="Import" onPress={handleImport} />
-      </Footer>
     </Column>
   )
 }
 
+WalletScreen.defaultProps = {
+  onSend: undefined,
+}
+
 export default WalletScreen
-
-// const makeTransaction = async (signingInput: Record<string, any>, coin: any, send = false) => {
-//   let installed: boolean
-
-//   try {
-//     installed = await Wallet.installed()
-
-//     if (installed) {
-//       const response = await Wallet.signTransaction(signingInput, coin, send)
-
-//       if (response) {
-//         Alert.alert('Transaction', response)
-//       }
-//     } else {
-//       Alert.alert('Info', 'Trust Wallet is not installed')
-//     }
-//   } catch (e) {} // eslint-disable-line no-empty
-// }
-
-// const sendBTC = useCallback(async () => {
-//   makeTransaction(
-//     {
-//       toAddress: 'bc1q8mxale6e9aqtwu0adqd9rucds34w9llzmzsn3z',
-//       amount: 0.001,
-//       feeLimit: 0.0001,
-//     },
-//     Wallet.CoinType.bitcoin,
-//     false,
-//   )
-// }, [])
-
-// const sendETH = useCallback(async () => {
-//   makeTransaction(
-//     {
-//       toAddress: '0x7cBcfB28FD35DAD9C67a8f75eD9119f397b9CCeC',
-//       amount: 0.001,
-//       feeLimit: 0.0001,
-//     },
-//     Wallet.CoinType.ethereum,
-//     false,
-//   )
-// }, [])
-
-// const sendTRX = useCallback(() => {
-//   makeTransaction(
-//     {
-//       toAddress: 'TKf1cQ1byLmG7TcKeMFu3Swc56r3H5xZc8',
-//       amount: 0.001,
-//       feeLimit: 0.0001,
-//     },
-//     Wallet.CoinType.tron,
-//     true,
-//   )
-// }, [])
-
-/* <ScreenShadowContainer p={5}>
-<Button mb={5} title="Get BTC, ETH, TRX wallet addresses" onPress={getAddresses} />
-<Button mb={5} title="Send 0.001 TRX" onPress={sendTRX} />
-<Button mb={5} title="Sign 0.001 ETH" onPress={sendETH} />
-<Button title="Sign 0.001 BTC" onPress={sendBTC} />
-</ScreenShadowContainer> */

@@ -4,12 +4,12 @@ import { PaddingProps } from 'styled-system'
 
 import { BottomGradient, Container, Content, TopGradient } from './styles'
 
-type Props = PaddingProps & { children?: Element }
+type Props = PaddingProps & { children?: Element; hideTop?: boolean }
 
-function ScreenShadowContainer({ children, ...rest }: Props) {
+function ScreenShadowContainer({ children, hideTop, ...rest }: Props) {
   return (
     <Container>
-      <TopGradient />
+      {!hideTop && <TopGradient />}
       <BottomGradient />
       <Content {...pick(rest)}>{children}</Content>
     </Container>
@@ -18,6 +18,7 @@ function ScreenShadowContainer({ children, ...rest }: Props) {
 
 ScreenShadowContainer.defaultProps = {
   children: undefined,
+  hideTop: false,
 }
 
 export default ScreenShadowContainer

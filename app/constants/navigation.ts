@@ -41,6 +41,11 @@ export enum Routes {
 
   EditProfileNavigator = 'EditProfileNavigator',
   EditProfile = 'EditProfile',
+
+  SendCoinsNavigator = 'SendCoinsNavigator',
+  SendCoinsRoot = 'SendCoinsRoot',
+  SendCoinsWallets = 'SendCoinsWallets',
+  SendCoinsContacts = 'SendCoinsContacts',
 }
 
 export const LINKING = {
