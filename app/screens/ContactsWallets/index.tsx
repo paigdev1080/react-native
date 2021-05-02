@@ -1,16 +1,24 @@
 import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { Column, Text } from 'components/ui'
+import { Column } from 'components/ui'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+import List from './List'
 
-function ContactsWalletsScreen(props: Props) {
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onContactSelect?: (contact: Api.Contact) => void
+}
+
+function ContactsWalletsScreen({ onContactSelect }: Props) {
   return (
     <Column>
-      <Text>Contacts Wallets</Text>
+      <List onItemPress={onContactSelect} />
     </Column>
   )
+}
+
+ContactsWalletsScreen.defaultProps = {
+  onContactSelect: undefined,
 }
 
 export default ContactsWalletsScreen

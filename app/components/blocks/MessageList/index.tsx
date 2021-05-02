@@ -1,15 +1,20 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import { DateTime } from 'luxon'
 
-import map from 'lodash/map'
+import transform from 'lodash/transform'
+
+import Utils from 'utils'
 
 import { Column, FlatList } from 'components/ui'
 
+import DateSeparatorItem from './DateSeparatorItem'
 import { Indicator } from './styles'
 import UserMessageItem from './UserMessageItem'
 
 type Props = {
   loadingMore: boolean
   messages: Api.ChatMessage[]
+  showAvatar: boolean
   onLoadMore: () => void
 }
 
@@ -22,6 +27,7 @@ type Item = {
   id: string
   type: ItemType
   data: any
+  showAvatar?: boolean
 }
 
 enum ItemType {
@@ -29,80 +35,104 @@ enum ItemType {
   UserMessage = 'UserMessage',
 }
 
-const MessageList = forwardRef<Ref, Props>(({ loadingMore, messages, onLoadMore }, ref) => {
-  const listRef = useRef<any>()
-  const data = useMemo(
-    () =>
-      map(messages, (item) => ({
-        id: `${ItemType.UserMessage}-${item.id}`,
-        type: ItemType.UserMessage,
-        data: item,
-      })),
-    [messages],
-  )
+const MessageList = forwardRef<Ref, Props>(
+  ({ loadingMore, showAvatar, messages, onLoadMore }, ref) => {
+    const listRef = useRef<any>()
 
-  const keyExtractor = useCallback((item: Item) => item.id, [])
+    const data = useMemo(
+      () =>
+        transform(
+          messages,
+          (acc: Item[], message, index) => {
+            const nextMessage = messages[index + 1] || null
+            const sameDate = Utils.Chat.isSameDate(message, nextMessage)
 
-  const scrollTo = useCallback((options: { animated?: boolean; offset: number }) => {
-    if (listRef.current && options) {
-      listRef.current.scrollToOffset(options)
-    }
-  }, [])
+            acc.push({
+              showAvatar,
+              id: `${ItemType.UserMessage}-${message.id}`,
+              type: ItemType.UserMessage,
+              data: message,
+            })
 
-  const scrollToBottom = useCallback(
-    (animated = true) => {
-      scrollTo({ offset: 0, animated })
-    },
-    [scrollTo],
-  )
+            if (!sameDate) {
+              acc.push({
+                id: `${ItemType.DateSeparator}-${index}`,
+                type: ItemType.DateSeparator,
+                data: DateTime.fromISO(message.insertedAt).toISODate(),
+              })
+            }
+          },
+          [],
+        ),
+      [showAvatar, messages],
+    )
 
-  useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
+    const keyExtractor = useCallback((item: Item) => item.id, [])
 
-  const renderFooter = useCallback(() => {
-    if (loadingMore) {
-      return (
-        <Column mb={4} alignCenter>
-          <Indicator />
-        </Column>
-      )
-    }
-
-    return null
-  }, [loadingMore])
-
-  const renderItem = useCallback(
-    ({ item, index }) => {
-      const nextItem = data[index - 1] || null
-
-      switch (item.type) {
-        case ItemType.UserMessage:
-          return (
-            <UserMessageItem
-              message={item.data}
-              nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
-            />
-          )
-        default:
-          return null
+    const scrollTo = useCallback((options: { animated?: boolean; offset: number }) => {
+      if (listRef.current && options) {
+        listRef.current.scrollToOffset(options)
       }
-    },
-    [data],
-  )
+    }, [])
 
-  return (
-    <FlatList
-      ListFooterComponent={renderFooter}
-      data={data}
-      initialNumToRender={20}
-      keyExtractor={keyExtractor}
-      py={5}
-      ref={listRef}
-      renderItem={renderItem}
-      inverted
-      onEndReached={onLoadMore}
-      onEndReachedThreshold={0.4}
-    />
-  )
-})
+    const scrollToBottom = useCallback(
+      (animated = true) => {
+        scrollTo({ offset: 0, animated })
+      },
+      [scrollTo],
+    )
+
+    useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
+
+    const renderFooter = useCallback(() => {
+      if (loadingMore) {
+        return (
+          <Column mb={4} alignCenter>
+            <Indicator />
+          </Column>
+        )
+      }
+
+      return null
+    }, [loadingMore])
+
+    const renderItem = useCallback(
+      ({ item, index }) => {
+        const nextItem = data[index - 1] || null
+
+        switch (item.type) {
+          case ItemType.UserMessage:
+            return (
+              <UserMessageItem
+                message={item.data}
+                nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
+                showAvatar={item.showAvatar}
+              />
+            )
+          case ItemType.DateSeparator:
+            return <DateSeparatorItem date={item.data} />
+          default:
+            return null
+        }
+      },
+      [data],
+    )
+
+    return (
+      <FlatList
+        ListFooterComponent={renderFooter}
+        data={data}
+        initialNumToRender={20}
+        keyExtractor={keyExtractor}
+        py={3}
+        ref={listRef}
+        renderItem={renderItem}
+        inverted
+        onEndReached={onLoadMore}
+        onEndReachedThreshold={0.4}
+      />
+    )
+  },
+)
 
 export default MessageList

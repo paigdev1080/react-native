@@ -1,11 +1,22 @@
+import ActivityIndicator from './ActivityIndicator'
 import BottomSheet from './BottomSheet'
+import Checkbox from './Checkbox'
 import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
 import PinInput from './PinInput'
 
-export { BottomSheet, Dot, FlatList, GradientButton, HeaderButton, PinInput }
+export {
+  ActivityIndicator,
+  BottomSheet,
+  Checkbox,
+  Dot,
+  FlatList,
+  GradientButton,
+  HeaderButton,
+  PinInput,
+}
 
 export { default as ActionSheet } from './ActionSheet'
 export { default as Button } from './Button'

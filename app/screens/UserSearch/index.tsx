@@ -13,27 +13,29 @@ import { SearchInput } from 'components/blocks'
 
 import List from './List'
 
-const getUsersQuery = (value: string) => ({
-  query: usersQuery,
-  variables: {
-    search: value,
-    limit: 10,
-    sort: {
-      column: 'login',
-      order: 'asc',
-    },
-  },
-})
-
 function UserSearchScreen() {
   const [value, setValue] = useState('')
   const client = useApolloClient()
   const navigation = useNavigation()
-  const uQuery = useMemo(() => getUsersQuery(value), [value])
+
+  const uQuery = useMemo(
+    () => ({
+      query: usersQuery,
+      variables: {
+        search: value,
+        limit: 10,
+        sort: {
+          column: 'login',
+          order: 'asc',
+        },
+      },
+    }),
+    [value],
+  )
 
   const { data } = useQuery(uQuery.query, {
     variables: uQuery.variables,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
     skip: value === '',
   })
 

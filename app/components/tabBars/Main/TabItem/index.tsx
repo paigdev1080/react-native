@@ -25,9 +25,11 @@ function TabItem({ focused, iconGlyph, iconProps, label, onPress, onLongPress, .
   return (
     <Container {...pick(rest)} onLongPress={onLongPress} onPress={handlePress}>
       <FocusMarker visible={focused} />
+
       <IconWrapper focused={focused}>
         <Icon {...iconProps} focused={focused} glyph={iconGlyph} />
       </IconWrapper>
+
       <Label focused={focused} mt={44}>
         {label}
       </Label>

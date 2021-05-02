@@ -53,12 +53,12 @@ function ConversationItem({ channel, first, onPress }: Props) {
   }
 
   return (
-    <Container first={first} px={5} py={4} onPress={handlePress}>
+    <Container first={first} px={6} py={4} onPress={handlePress}>
       <UserImage label={name} labelColorString={name} size={50} />
 
       <Details hasMessage={hasMessage} ml={4}>
         <Row alignCenter justifyBetween>
-          <Text fontSize={3} lineHeight={22} numberOfLines={1} semiBold stretch>
+          <Text fontSize={2} lineHeight={22} numberOfLines={1} semiBold stretch>
             {name}
           </Text>
 

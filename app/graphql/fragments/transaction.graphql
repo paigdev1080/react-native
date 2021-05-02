@@ -1,0 +1,15 @@
+fragment TransactionFields on Transaction {
+  id
+
+  fromUserId
+  fromAddress
+  toUserId
+  toAddress
+
+  hash
+  coin
+  amount
+
+  createdAt
+  updatedAt
+}

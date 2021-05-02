@@ -16,8 +16,8 @@ function ChatNavigator() {
   const navigation = useNavigation()
 
   const handleCreateConversation = useCallback(() => {
-    // navigation.navigate(Routes.CreateConversation)
-  }, [])
+    navigation.navigate(Routes.CreateConversation)
+  }, [navigation])
 
   const handleOpenConversation = useCallback(
     (channel) => {
@@ -33,7 +33,7 @@ function ChatNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} />,
+        header: (props) => <TitledHeader {...props} colorless />,
       }}
     >
       <Stack.Screen

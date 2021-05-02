@@ -18,6 +18,8 @@ import { Column, Row } from 'components/ui'
 
 import TabItem from './TabItem'
 
+import { Container } from './styles'
+
 type Props = {
   state: TabNavigationState<ParamListBase>
   descriptors: BottomTabDescriptorMap
@@ -71,11 +73,11 @@ function MainTabBar({ state, descriptors, navigation }: Props) {
   })
 
   return (
-    <Column backgroundColor="background">
+    <Container>
       <SafeAreaView bottom>
         <Row height="77px">{tabListEl}</Row>
       </SafeAreaView>
-    </Column>
+    </Container>
   )
 }
 

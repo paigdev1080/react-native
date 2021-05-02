@@ -1,67 +1,49 @@
-import React, { useCallback } from 'react'
-import { useMutation } from '@apollo/client'
-
-import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
-
-import { ChatKind } from 'constants/values'
-
-import t from 'services/i18n'
-import { showError } from 'services/toast'
+import React from 'react'
 
 import Utils from 'utils'
 
-import { Button, Text } from 'components/ui'
+import { UserImage } from 'components/blocks'
+import { Column, Row } from 'components/ui'
 
-import { Avatar, Container, Details } from './styles'
+import { Container, Content, Description, Details, Letter, Title } from './styles'
 
 type Props = {
   contact: Api.Contact
-  onOpenConversation: (channel: Api.ChatChannel) => void
+  first: boolean
+  letter?: string | null
 }
 
-function ContactItem({ contact, onOpenConversation }: Props) {
-  const [createChannel] = useMutation(createChannelMutation, {
-    onCompleted: (data) => {
-      onOpenConversation(data.createChannel)
-    },
-  })
-
+function ContactItem({ contact, letter, first }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
-
-  const handleOpenContact = useCallback(async () => {
-    try {
-      await createChannel({
-        variables: {
-          name: null,
-          participants: [{ userId: contact.user.id }],
-          kind: ChatKind.Direct,
-        },
-      })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [contact, createChannel])
+  const nickname = Utils.User.getNickname(contact.user)
 
   return (
-    <Container px={5}>
-      <Avatar />
+    <Container>
+      <Column pl={4} pt={3} width="50px">
+        {letter ? (
+          <Letter fontSize={2} semiBold>
+            {letter}
+          </Letter>
+        ) : null}
+      </Column>
 
-      <Details hasStatus={hasStatus} ml={4}>
-        <Text fontSize={2} numberOfLines={1} bold>
-          {contact.user.login}
-        </Text>
+      <Content first={first} pr={6}>
+        <UserImage label={nickname} labelColorString={nickname} size={50} />
 
-        {hasStatus && (
-          <Text color="textDescription" numberOfLines={1}>
-            {contact.user.profile.statusMessage}
-          </Text>
-        )}
-      </Details>
+        <Details hasStatus={hasStatus} ml={4}>
+          <Row alignCenter>
+            <Title fontSize={2} numberOfLines={1} bold>
+              {nickname}
+            </Title>
 
-      <Button title="Chat" onPress={handleOpenContact} />
+            {/* <ActivityIndicator ml={2} online /> */}
+          </Row>
+
+          {hasStatus && (
+            <Description numberOfLines={1}>{contact.user.profile.statusMessage}</Description>
+          )}
+        </Details>
+      </Content>
     </Container>
   )
 }

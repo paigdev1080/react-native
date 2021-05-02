@@ -35,7 +35,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
           </EyeIconContainer>
         </BalanceButtonContainer>
         <Text color="textContrast" fontSize={6} bold>
-          $1000
+          $--.--
         </Text>
       </Row>
       <Row mt={6}>

@@ -20,6 +20,19 @@ export default {
       },
     },
 
+    dateSeparatorItem: {
+      content: {
+        bg: palette.white,
+        borderColor: palette.whisper,
+      },
+      line: {
+        bg: palette.whisper,
+      },
+      date: {
+        color: palette.gray100,
+      },
+    },
+
     conversationItem: {
       separator: {
         color: palette.gray80,
@@ -64,6 +77,19 @@ export default {
           },
           content: {
             color: palette.white,
+          },
+        },
+
+        dateSeparatorItem: {
+          content: {
+            bg: palette.outerSpace,
+            borderColor: palette.outerSpace,
+          },
+          line: {
+            bg: palette.outerSpace,
+          },
+          date: {
+            color: chroma(palette.white).alpha(0.6).css(),
           },
         },
 

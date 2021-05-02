@@ -5,8 +5,12 @@ import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview
 
 import compact from 'lodash/compact'
 import concat from 'lodash/concat'
+import head from 'lodash/head'
 import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
+import toUpper from 'lodash/toUpper'
+
+import Utils from 'utils'
 
 import { Column } from 'components/ui'
 
@@ -19,12 +23,13 @@ type Props = {
   invites: Api.Invite[]
   onInviteAccept: (invite: Api.Invite) => void
   onInviteReject: (invite: Api.Invite) => void
-  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
 type Item = {
   type: ItemType
   data: any
+  letter?: string | null
+  firstInSection?: boolean
 }
 
 enum ItemType {
@@ -33,15 +38,10 @@ enum ItemType {
   Section = 'Section',
 }
 
-function ContactList({
-  invites,
-  contacts,
-  onInviteAccept,
-  onOpenConversation,
-  onInviteReject,
-}: Props) {
+function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Props) {
   const [width, setWidth] = useState(0)
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
+
   const layoutProvider = useMemo(
     () =>
       new LayoutProvider(
@@ -71,8 +71,22 @@ function ContactList({
 
   useEffect(() => {
     setDataProvider((prevState) => {
-      const cList = map(contacts, (item) => ({ type: ItemType.Contact, data: item }))
-      const iList = map(invites, (item) => ({ type: ItemType.Invite, data: item }))
+      const cList = map(contacts, (item, index) => {
+        const prevLetter = toUpper(head(Utils.User.getNickname(contacts[index - 1]?.user)))
+        const nextLetter = toUpper(head(Utils.User.getNickname(item.user)))
+
+        return {
+          type: ItemType.Contact,
+          data: item,
+          letter: prevLetter !== nextLetter ? nextLetter : null,
+          firstInSection: index === 0,
+        }
+      })
+      const iList = map(invites, (item, index) => ({
+        type: ItemType.Invite,
+        data: item,
+        firstInSection: index === 0,
+      }))
       const iSection = { type: ItemType.Section, data: 'Invitations' }
       const cSection = { type: ItemType.Section, data: 'Contacts' }
 
@@ -100,13 +114,20 @@ function ContactList({
       case ItemType.Invite:
         return (
           <InviteItem
+            first={item.firstInSection || false}
             invite={item.data}
             onInviteAccept={onInviteAccept}
             onInviteReject={onInviteReject}
           />
         )
       case ItemType.Contact:
-        return <ContactItem contact={item.data} onOpenConversation={onOpenConversation} />
+        return (
+          <ContactItem
+            contact={item.data}
+            first={item.firstInSection || false}
+            letter={item.letter}
+          />
+        )
       default:
         return null
     }

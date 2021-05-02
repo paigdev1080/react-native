@@ -19,21 +19,11 @@ function ContactsNavigator() {
     navigation.navigate(Routes.UserSearch)
   }, [navigation])
 
-  const handleOpenConversation = useCallback(
-    (channel?: Api.ChatChannel) => {
-      navigation.navigate(Routes.ConversationNavigator, {
-        screen: Routes.Conversation,
-        params: { channelId: channel?.id },
-      })
-    },
-    [navigation],
-  )
-
   return (
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} />,
+        header: (props) => <TitledHeader {...props} colorless />,
       }}
     >
       <Stack.Screen
@@ -42,13 +32,7 @@ function ContactsNavigator() {
           title: t('screen.contacts.title'),
         }}
       >
-        {(props) => (
-          <ContactsScreen
-            {...props}
-            onOpenConversation={handleOpenConversation}
-            onSearchUser={handleSearchUser}
-          />
-        )}
+        {(props) => <ContactsScreen {...props} onSearchUser={handleSearchUser} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

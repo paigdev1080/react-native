@@ -59,7 +59,7 @@ const createWalletsInput = (accounts: string[]): WalletPayload[] => {
 }
 
 function WalletScreenHeaderWallets() {
-  const { data: walletsData } = useQuery(walletsQuery, {
+  const { data: walletsData, loading } = useQuery(walletsQuery, {
     fetchPolicy: 'cache-and-network',
   })
   const [addWallets] = useMutation(addWalletsMutation, {
@@ -105,10 +105,17 @@ function WalletScreenHeaderWallets() {
     }
   }, [addWallets])
 
+  if (loading) {
+    return null
+  }
+
   return (
     <Column p={5}>
-      <WalletList wallets={walletsData?.wallets} selectionDisabled />
-      <Button mt={5} title="Import" onPress={handleImport} />
+      {isEmpty(walletsData?.wallets) ? (
+        <Button mt={5} title="Import" onPress={handleImport} />
+      ) : (
+        <WalletList wallets={walletsData?.wallets} selectionDisabled />
+      )}
     </Column>
   )
 }

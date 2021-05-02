@@ -5,8 +5,7 @@ query Me {
   me {
     id
     state
-    onboardingSteps
-    onboardingCompleted
+    login
 
     profile {
       ...UserProfileFields

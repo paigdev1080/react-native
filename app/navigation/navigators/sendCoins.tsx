@@ -31,7 +31,15 @@ function SendCoinsNavigator() {
 
   const handleWalletsWalletSelect = useCallback(
     (wallet) => {
-      sendCoinsScreenRef.current?.setCurrentWallet(wallet)
+      sendCoinsScreenRef.current?.setWallet(wallet)
+      navigation.navigate(Routes.SendCoinsRoot)
+    },
+    [navigation],
+  )
+
+  const handleContactsWalletsContactSelect = useCallback(
+    (contact) => {
+      sendCoinsScreenRef.current?.setContact(contact)
       navigation.navigate(Routes.SendCoinsRoot)
     },
     [navigation],
@@ -56,6 +64,9 @@ function SendCoinsNavigator() {
               {...props}
               ref={sendCoinsScreenRef}
               onContactSelect={handleSendCoinsContactSelect}
+              onFinish={() => {
+                navigation.goBack()
+              }}
               onWalletSelect={handleSendCoinsWalletSelect}
             />
           </SafeAreaView>
@@ -79,7 +90,9 @@ function SendCoinsNavigator() {
           title: 'Choose a Contact', // TODO: localize
         }}
       >
-        {(props) => <ContactsWalletsScreen {...props} />}
+        {(props) => (
+          <ContactsWalletsScreen {...props} onContactSelect={handleContactsWalletsContactSelect} />
+        )}
       </Stack.Screen>
     </Stack.Navigator>
   )

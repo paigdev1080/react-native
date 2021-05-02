@@ -13,6 +13,8 @@ import channelQuery from 'graphql/queries/chat/channel.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
 import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
 
+import { ChatChannelKind } from 'constants/values'
+
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
@@ -24,11 +26,6 @@ import { MessageInput, MessageList } from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
-
-const getMessagesQuery = (channelId: string) => ({
-  query: messagesQuery,
-  variables: { channelId, first: 20 },
-})
 
 const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
   const data: any = cache.readQuery(query)
@@ -46,7 +43,14 @@ function ConversationScreen({ route }: Props) {
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
 
   const channelId = route.params?.channelId
-  const mQuery = useMemo(() => getMessagesQuery(channelId), [channelId])
+
+  const mQuery = useMemo(
+    () => ({
+      query: messagesQuery,
+      variables: { channelId, first: 20 },
+    }),
+    [channelId],
+  )
 
   const { data: cData } = useQuery(channelQuery, {
     variables: { id: channelId },
@@ -60,15 +64,13 @@ function ConversationScreen({ route }: Props) {
 
   const cursor = mData?.messages?.lastCursor
   const loadingMore = networkStatus === NetworkStatus.fetchMore
+  const channel = cData?.channel
+  const messages = mData?.messages?.messages
 
   const hasUnreadMessages = useMemo(() => {
-    const channel = cData?.channel
-    const messages = mData?.messages?.messages
-
     if (!channel || !messages) return false
-
     return some(messages, (message) => Utils.Chat.isUnread(channel, message))
-  }, [cData, mData])
+  }, [channel, messages])
 
   const [createMessage] = useMutation(createMessageMutation, {
     // update: (cache, response: any) => {
@@ -102,12 +104,12 @@ function ConversationScreen({ route }: Props) {
       },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { messages, lastCursor: nextCursor } = fetchMoreResult.messages
+        const { messages: nextMessage, lastCursor: nextCursor } = fetchMoreResult.messages
 
         return merge({}, prev, {
           messages: {
             lastCursor: nextCursor,
-            messages: concat(prev.messages.messages, messages),
+            messages: concat(prev.messages.messages, nextMessage),
           },
         })
       },
@@ -140,6 +142,7 @@ function ConversationScreen({ route }: Props) {
         loadingMore={loadingMore}
         messages={mData?.messages?.messages || []}
         ref={listRef}
+        showAvatar={channel?.kind === ChatChannelKind.Group}
         onLoadMore={handleLoadMore}
       />
 

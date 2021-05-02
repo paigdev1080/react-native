@@ -1,5 +1,4 @@
-const getNickname = (user: Api.User | Api.ChatUser, fallback = 'Incognito') =>
-  user?.profile?.nickname || user?.login || fallback
+const getNickname = (user: any) => user?.profile?.nickname || user?.login
 
 export default {
   getNickname,

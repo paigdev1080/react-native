@@ -16,6 +16,7 @@ const bubbleIncomingCss: styleFn = ({ incoming }) =>
   `
 
 export const Bubble = styled.View<BubbleProps>`
+  flex-shrink: 1;
   align-items: center;
   justify-content: center;
   min-width: 44px;

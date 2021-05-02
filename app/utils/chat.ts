@@ -36,7 +36,7 @@ const isSameDate = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null)
   if (!messageB) return false
 
   const lDT = DateTime.fromISO(messageA.insertedAt)
-  const rDT = DateTime.fromISO(messageA.insertedAt)
+  const rDT = DateTime.fromISO(messageB.insertedAt)
 
   return lDT.hasSame(rDT, 'day')
 }

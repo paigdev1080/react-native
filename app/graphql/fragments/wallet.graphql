@@ -1,5 +1,6 @@
 fragment WalletFields on Wallet {
   id
+  userId
   twId
   address
   coin

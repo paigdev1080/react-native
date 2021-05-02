@@ -5,4 +5,15 @@ fragment ChatMessageFields on ChatMessage {
   content
   contentType
   insertedAt
+
+  user {
+    id
+    login
+    online
+
+    profile {
+      nickname
+      photoUrl
+    }
+  }
 }

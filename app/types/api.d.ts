@@ -2,6 +2,7 @@ declare namespace Api {
   type Viewer = {
     id: string
     login: string
+    state: string
     profile: UserProfile
   }
 
@@ -88,6 +89,8 @@ declare namespace Api {
     content: string
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
+
+    user: ChatUser
   }
 
   type ChatUnreadCounter = {

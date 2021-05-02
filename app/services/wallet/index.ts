@@ -1,4 +1,5 @@
 import { Linking } from 'react-native'
+import axios from 'axios'
 
 import Utils from 'utils'
 
@@ -112,6 +113,23 @@ class Wallet {
     )
 
     return this.sendRequest(request)
+  }
+
+  public async getBalance() {
+    // const tronResponse = await axios.get(
+    //   'https://api.trongrid.io/v1/accounts/TQ5wUn9teSUZuLUYV3TFdCAPDQE93m4jpF',
+    // )
+    // console.log('tron balance', tronResponse.data.data[0].balance / 10 ** 6)
+    //
+    // const btcResponse = await axios.get(
+    //   'https://api.blockcypher.com/v1/btc/main/addrs/14Dk62YdWrXgDqu4Rj9poKUZ1raXuWaWip',
+    // )
+    // console.log('btc balance', btcResponse.data.final_balance / 10 ** 8)
+    //
+    // const ethResponse = await axios.get(
+    //   'https://api.blockcypher.com/v1/eth/main/addrs/0x83fE2a2fD8b9F0Fe25194EB894151Ad590B62089',
+    // )
+    // console.log('eth balance', ethResponse.data.final_balance / 10 ** 18)
   }
 }
 

@@ -9,7 +9,7 @@ import { Icon, Row, Text } from 'components/ui'
 import { Circle, Container } from './styles'
 
 type Props = {
-  wallet: App.Wallet
+  wallet?: App.Wallet
   onPress?: () => void
 }
 
@@ -34,6 +34,8 @@ const COIN_SYMBOL_HASH = {
 
 // NOTE: partial copy/paste of WalletListItem
 function SendCoinsScreenWallet({ wallet, onPress }: Props) {
+  if (!wallet) return null
+
   const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
   const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
   const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
@@ -68,6 +70,7 @@ function SendCoinsScreenWallet({ wallet, onPress }: Props) {
 }
 
 SendCoinsScreenWallet.defaultProps = {
+  wallet: undefined,
   onPress: undefined,
 }
 

@@ -1,20 +1,45 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { LogoutCoordinator } from 'coordinators'
+import { settingsAboutIcon, settingsLanguageIcon, settingsLogOutIcon } from 'assets/images'
 
-import { Button, ScreenShadowContainer, Text } from 'components/ui'
+import { useScopedI18n } from 'services/i18n'
+
+import { SettingItem } from 'components/blocks'
+import { Icon, ScrollView } from 'components/ui'
+
+import { ProfileCard } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 function SettingsScreen(props: Props) {
+  const navigation = useNavigation()
+  const s = useScopedI18n('screen.settings')
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderBottomContent: () => <ProfileCard mx={4} />,
+    })
+  }, [navigation])
+
   return (
-    <ScreenShadowContainer p={5}>
-      <Text fontSize={2} semiBold>
-        Settings
-      </Text>
-      <Button mt={6} title="Logout" onPress={LogoutCoordinator.start} />
-    </ScreenShadowContainer>
+    <ScrollView py={11}>
+      <SettingItem
+        renderIcon={() => <Icon glyph={settingsLanguageIcon} size={20} />}
+        title={s('button.language')}
+      />
+
+      <SettingItem
+        renderIcon={() => <Icon glyph={settingsAboutIcon} size={20} />}
+        title={s('button.about')}
+      />
+
+      <SettingItem
+        renderIcon={() => <Icon glyph={settingsLogOutIcon} size={20} />}
+        title={s('button.logOut')}
+      />
+    </ScrollView>
   )
 }
 

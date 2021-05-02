@@ -16,7 +16,7 @@ function SettingsNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} />,
+        header: (props) => <TitledHeader extraHeight={44} {...props} />,
       }}
     >
       <Stack.Screen
