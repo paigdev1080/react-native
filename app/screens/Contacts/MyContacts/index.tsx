@@ -82,12 +82,12 @@ const removeInvite = (invite: Api.Invite, query: any) => {
 function MyContacts() {
   const { data: cData } = useQuery(cQuery.query, {
     variables: cQuery.variables,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
   })
 
   const { data: iData } = useQuery(iQuery.query, {
     variables: iQuery.variables,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
   })
 
   const handleInviteAccept = useCallback((invite: Api.Invite) => {

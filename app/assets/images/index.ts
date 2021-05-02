@@ -24,6 +24,9 @@ import personIcon from './icons/person.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
+import settingsAboutIcon from './icons/settings/about.png'
+import settingsLanguageIcon from './icons/settings/language.png'
+import settingsLogOutIcon from './icons/settings/logOut.png'
 import smartphoneIcon from './icons/smartphone.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
@@ -65,6 +68,9 @@ export {
   photoLibraryIcon,
   plusIcon,
   searchIcon,
+  settingsAboutIcon,
+  settingsLanguageIcon,
+  settingsLogOutIcon,
   smartphoneIcon,
   tabsChatIcon,
   tabsContactIcon,

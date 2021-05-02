@@ -58,7 +58,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
 
       <Details hasMessage={hasMessage} ml={4}>
         <Row alignCenter justifyBetween>
-          <Text fontSize={3} lineHeight={22} numberOfLines={1} semiBold stretch>
+          <Text fontSize={2} lineHeight={22} numberOfLines={1} semiBold stretch>
             {name}
           </Text>
 

@@ -14,6 +14,7 @@ export const Container = styled.View<ContainerProps>`
   flex-direction: row;
   align-items: center;
   background-color: ${getColor('settings.profileCard.container.bg')};
+  elevation: 8;
 
   ${margin}
   ${padding}

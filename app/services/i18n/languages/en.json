@@ -230,9 +230,6 @@
     "wallet": {
       "title": "My Balance"
     },
-    "settings": {
-      "title": "Settings"
-    },
     "createConversation": {
       "phrase": {
         "newMessage": "New Message",
@@ -244,6 +241,14 @@
       },
       "button": {
         "create": "Create"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "button": {
+        "about": "About this app",
+        "language": "Language",
+        "logOut": "Log out"
       }
     },
     "editProfile": {
