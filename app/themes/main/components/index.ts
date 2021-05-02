@@ -5,8 +5,6 @@ import composer from './composer'
 import eyeButton from './eyeButton'
 import gradientButton from './gradientButton'
 import header from './header'
-import headerConversation from './headerConversation'
-import headerUtility from './headerUtility'
 import link from './link'
 import searchInput from './searchInput'
 import sectionControl from './sectionControl'
@@ -24,8 +22,6 @@ export default {
   eyeButton,
   gradientButton,
   header,
-  headerConversation,
-  headerUtility,
   link,
   searchInput,
   sectionControl,

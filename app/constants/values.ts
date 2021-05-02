@@ -21,9 +21,4 @@ export enum ChatChannelKind {
   Group = 'GROUP',
 }
 
-export enum ChatChannelVisibility {
-  Private = 'PRIVATE',
-  Public = 'PUBLIC',
-}
-
 export const ONBOARDING_STEP_LIST = [OnboardingStep.Profile]

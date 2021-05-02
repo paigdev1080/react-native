@@ -11,7 +11,7 @@ export function SafeAreaProvider(props) {
 }
 
 type SafeAreaViewProps = {
-  children?: JSX.Element | JSX.Element[]
+  children?: Element | Element[]
   bottom?: boolean
   left?: boolean
   right?: boolean

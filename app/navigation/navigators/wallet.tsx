@@ -16,7 +16,7 @@ function WalletNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} />,
+        header: (props) => <TitledHeader {...props} colorless />,
       }}
     >
       <Stack.Screen

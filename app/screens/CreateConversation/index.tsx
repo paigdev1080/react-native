@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 
-import assign from 'lodash/assign'
 import concat from 'lodash/concat'
 import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
@@ -13,7 +12,7 @@ import { listSelectionIcon } from 'assets/images'
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 
-import { ChatChannelKind, ChatChannelVisibility } from 'constants/values'
+import { ChatChannelKind } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
@@ -52,16 +51,11 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
     async (usersIds) => {
       try {
         await createChannel({
-          variables: assign(
-            {
-              kind,
-              name: null,
-              participants: map(usersIds, (userId) => ({ userId })),
-            },
-            kind === ChatChannelKind.Group && {
-              visibility: ChatChannelVisibility.Private,
-            },
-          ),
+          variables: {
+            kind,
+            name: null,
+            participants: map(usersIds, (userId) => ({ userId })),
+          },
         })
       } catch (error) {
         showError({

@@ -4,15 +4,17 @@ import { StackHeaderProps } from '@react-navigation/stack'
 import { useTheme } from 'styled-components'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
-import { useApp } from 'services/app'
 import { SafeAreaView } from 'services/safeArea'
 import { getColor } from 'services/theme'
 
-import { Column, Row, StatusBar } from 'components/ui'
+import { Column, Row } from 'components/ui'
 
-import { ActionButton, ChevronIcon, Container, Text } from './styles'
+import { ActionButton, ChevronIcon, Container, StatusBar, Text } from './styles'
 
 type Props = StackHeaderProps & {
+  colorless?: boolean
+  extraHeight?: number
+
   scene: {
     descriptor: {
       options: {
@@ -29,8 +31,7 @@ type Props = StackHeaderProps & {
   }
 }
 
-function TitledHeader({ scene, previous, navigation }: Props) {
-  const { darkMode } = useApp()
+function TitledHeader({ scene, previous, navigation, colorless = false, extraHeight = 0 }: Props) {
   const theme = useTheme()
 
   const debouncedGoBack = useDebouncedCallback(() => {
@@ -43,7 +44,7 @@ function TitledHeader({ scene, previous, navigation }: Props) {
     if (previous) {
       return (
         <ActionButton mr={4} onPress={debouncedGoBack.callback}>
-          <ChevronIcon />
+          <ChevronIcon colorless={colorless} />
         </ActionButton>
       )
     }
@@ -58,7 +59,7 @@ function TitledHeader({ scene, previous, navigation }: Props) {
       return (
         <Column alignStart stretch>
           {title && (
-            <Text fontSize={6} numberOfLines={1} semiBold>
+            <Text colorless={colorless} fontSize={6} numberOfLines={1} semiBold>
               {title}
             </Text>
           )}
@@ -75,9 +76,17 @@ function TitledHeader({ scene, previous, navigation }: Props) {
       activeTintColor: getColor('titledHeader.accessoryIcon.active.tintColor')({ theme }),
     })
 
+  const renderExtraHeight = () => {
+    if (extraHeight) {
+      return <Column height={extraHeight} />
+    }
+
+    return null
+  }
+
   return (
-    <Container>
-      <StatusBar barStyle={darkMode ? 'light-content' : 'dark-content'} />
+    <Container colorless={colorless}>
+      <StatusBar colorless={colorless} />
 
       <SafeAreaView top>
         <Row height="56px" px={6} alignCenter>
@@ -85,6 +94,8 @@ function TitledHeader({ scene, previous, navigation }: Props) {
           {renderContent()}
           {renderAccessory()}
         </Row>
+
+        {renderExtraHeight()}
       </SafeAreaView>
     </Container>
   )

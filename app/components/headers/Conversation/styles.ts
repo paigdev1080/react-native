@@ -5,14 +5,14 @@ import { margin, MarginProps, styleFn } from 'styled-system'
 
 import { backArrowIcon } from 'assets/images'
 
-import { mapToTheme, ThemeProps } from 'services/theme'
+import { getColor, ThemeProps } from 'services/theme'
 
 import Utils from 'utils'
 
 import { Icon } from 'components/ui'
 
 export const Container = styled.View`
-  background-color: ${mapToTheme('components.headerConversation.container.bg')};
+  background-color: ${getColor('header.container.bg')};
 `
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
@@ -28,7 +28,7 @@ export const ActionButton = styled(TouchableOpacity).attrs({
 
 export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
   glyph: backArrowIcon,
-  tintColor: mapToTheme('components.headerConversation.chevronIcon.tintColor')(props),
+  tintColor: getColor('header.chevronIcon.tintColor')(props),
 }))`
   width: 8px;
   height: 14px;
