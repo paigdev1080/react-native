@@ -37,6 +37,7 @@ const palette = {
   cornerFlowerBlue: '#718bec',
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',
+  ebonyClay: '#233041',
   lima: '#48e82e',
   manatee: '#949ba6',
   mirage: '#1c2939',

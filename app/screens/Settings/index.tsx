@@ -1,21 +1,23 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { LogoutCoordinator } from 'coordinators'
+import { Column } from 'components/ui'
 
-import { Button, Column, Text } from 'components/ui'
+import { ProfileCard } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 function SettingsScreen(props: Props) {
-  return (
-    <Column stretch>
-      <Text fontSize={2} semiBold>
-        Settings
-      </Text>
-      <Button mt={6} title="Logout" onPress={LogoutCoordinator.start} />
-    </Column>
-  )
+  const navigation = useNavigation()
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderBottomContent: () => <ProfileCard mx={4} />,
+    })
+  }, [navigation])
+
+  return <Column stretch />
 }
 
 export default SettingsScreen

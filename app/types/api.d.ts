@@ -2,6 +2,7 @@ declare namespace Api {
   type Viewer = {
     id: string
     login: string
+    state: string
     profile: UserProfile
   }
 

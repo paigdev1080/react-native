@@ -25,7 +25,8 @@ type Props = StackHeaderProps & {
         }: {
           tintColor: string
           activeTintColor: string
-        }) => void
+        }) => Element
+        renderBottomContent?: () => Element
       }
     }
   }
@@ -76,9 +77,11 @@ function TitledHeader({ scene, previous, navigation, colorless = false, extraHei
       activeTintColor: getColor('titledHeader.accessoryIcon.active.tintColor')({ theme }),
     })
 
+  const renderBottomContent = () => scene?.descriptor?.options?.renderBottomContent?.()
+
   const renderExtraHeight = () => {
     if (extraHeight) {
-      return <Column height={extraHeight} />
+      return <Row height={extraHeight}>{renderBottomContent()}</Row>
     }
 
     return null
