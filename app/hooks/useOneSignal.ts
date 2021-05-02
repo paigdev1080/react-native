@@ -3,6 +3,8 @@ import OneSignal, { OSNotification } from 'react-native-onesignal'
 
 import ServicesConfig from 'config/services'
 
+import { invokeForPlatform } from 'services/picking'
+
 type Options = {
   userId?: string
   onNotification?: (notification: OSNotification) => void
@@ -13,8 +15,13 @@ function useOneSignal({ userId, onNotification }: Options = {}) {
     OneSignal.setAppId(ServicesConfig.oneSignal.appId)
     OneSignal.setLogLevel(6, 0)
     OneSignal.setRequiresUserPrivacyConsent(false)
-    OneSignal.promptForPushNotificationsWithUserResponse(() => {
-      // console.log('Prompt response:', response)
+
+    invokeForPlatform({
+      ios: () => {
+        OneSignal.promptForPushNotificationsWithUserResponse(() => {
+          // console.log('Prompt response:', response)
+        })
+      },
     })
   }, [])
 
