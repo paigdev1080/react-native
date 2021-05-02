@@ -1,3 +1,4 @@
+import activityIndicator from './activityIndicator'
 import button from './button'
 import checkbox from './checkbox'
 import composer from './composer'
@@ -16,6 +17,7 @@ import toast from './toast'
 import walletListItem from './walletListItem'
 
 export default {
+  activityIndicator,
   button,
   checkbox,
   composer,

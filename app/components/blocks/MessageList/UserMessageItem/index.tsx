@@ -13,9 +13,10 @@ import { Bubble, Content, Time } from './styles'
 type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
+  showAvatar: boolean
 }
 
-function UserMessageItem({ message, nextMessage }: Props) {
+function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
   const { viewer } = useApp()
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
@@ -43,7 +44,9 @@ function UserMessageItem({ message, nextMessage }: Props) {
     >
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Row alignEnd>
-          {incoming && <UserImage label={nickname} labelColorString={nickname} mr={3} size={32} />}
+          {incoming && showAvatar && (
+            <UserImage label={nickname} labelColorString={nickname} mr={3} size={32} />
+          )}
 
           <Bubble incoming={incoming} px={3} py={4}>
             <Content fontSize={2} lineHeight={1}>
@@ -52,7 +55,10 @@ function UserMessageItem({ message, nextMessage }: Props) {
           </Bubble>
         </Row>
 
-        {renderTime()}
+        <Row>
+          {incoming && showAvatar && <Row mr={3} width="32px" />}
+          {renderTime()}
+        </Row>
       </Column>
     </Row>
   )

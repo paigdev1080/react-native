@@ -47,9 +47,11 @@ export const Details = styled.View<DetailsProps>`
 `
 
 export const Title = styled(Text)`
+  flex-shrink: 1;
   color: ${getColor('list.item.title.color')};
 `
 
 export const Description = styled(Text)`
+  flex-shrink: 1;
   color: ${getColor('list.item.description.color')};
 `

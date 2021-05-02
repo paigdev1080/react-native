@@ -49,6 +49,7 @@ const palette = {
   silverChalice: '#b2b2b2',
   slateGray: '#747d8c',
   tarawera: '#063552',
+  treePoppy: '#f7981d',
   veniceBlue: '#0a4d7a',
   whisper: '#eeeeee',
   whiteSmoke: '#f3f3f3',
