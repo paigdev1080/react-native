@@ -18,16 +18,19 @@ export default {
     },
   },
 
+  checkmark: {
+    checked: {
+      tintColor: {
+        default: palette.white,
+      },
+    },
+  },
+
   __modes: {
     dark: {
       content: {
         borderColor: {
           default: chroma(palette.gray80).alpha(0.2).css(),
-        },
-      },
-      checkmark: {
-        tintColor: {
-          default: palette.white,
         },
       },
     },

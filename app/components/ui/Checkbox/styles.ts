@@ -42,17 +42,9 @@ type CheckmarkProps = ThemeProps & {
   checked: boolean
 }
 
-const checkmarkTintColor = (props: CheckmarkProps) => {
-  if (props.checked) {
-    return mapToTheme('components.checkbox.checkmark.checked.tintColor')(props)
-  }
-
-  return null
-}
-
 export const Checkmark = styled(Icon).attrs((props: CheckmarkProps) => ({
   glyph: checkmarkIcon,
-  tintColor: checkmarkTintColor(props),
+  tintColor: mapToTheme('components.checkbox.checkmark.checked.tintColor')(props),
 }))<CheckmarkProps>`
   width: 12px;
   height: 8px;

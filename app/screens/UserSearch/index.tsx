@@ -35,7 +35,7 @@ function UserSearchScreen() {
 
   const { data } = useQuery(uQuery.query, {
     variables: uQuery.variables,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
     skip: value === '',
   })
 
