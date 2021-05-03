@@ -1,3 +1,5 @@
+import { COIN } from 'constants/wallet'
+
 import { forPlatform } from 'services/picking'
 
 export const PASSWORD_MIN_LENGTH = 8
@@ -19,6 +21,12 @@ export enum OnboardingStep {
 export enum ChatChannelKind {
   Direct = 'DIRECT',
   Group = 'GROUP',
+}
+
+export const COIN_SYMBOLS = {
+  [COIN.bitcoin]: 'BTC',
+  [COIN.ethereum]: 'ETH',
+  [COIN.tron]: 'TRX',
 }
 
 export const ONBOARDING_STEP_LIST = [OnboardingStep.Profile]

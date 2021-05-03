@@ -124,6 +124,7 @@ declare namespace Api {
     amount: number
     toAddress?: string
     fromAddress?: string
+    createdAt: string
   }
 
   type Request = {

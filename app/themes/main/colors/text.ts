@@ -10,6 +10,9 @@ export default {
   textSection: palette.gray100,
   textPlaceholder: palette.gray100,
 
+  textSuccess: palette.dodgerBlue,
+  textDanger: palette.hardRed,
+
   __modes: {
     dark: {
       textPrimary: palette.white,
