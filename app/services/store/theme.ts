@@ -26,7 +26,7 @@ interface ThemeSubState {
 
 const INITIAL_STATE: ThemeSubState = {
   id: 'main',
-  appearance: ThemeAppearance.Auto,
+  appearance: ThemeAppearance.Light,
 }
 
 const themeModule: StoreonModule<ThemeState, ThemeEvents> = (store) => {

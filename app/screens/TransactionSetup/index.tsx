@@ -1,22 +1,13 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react'
-import { Alert, Keyboard } from 'react-native'
-import { useMutation, useQuery } from '@apollo/client'
+import { Keyboard } from 'react-native'
+import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import find from 'lodash/find'
 import toNumber from 'lodash/toNumber'
 
-import createTransactionMutation from 'graphql/mutations/createTransaction.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
 
-import { COIN, TW_COIN } from 'constants/wallet'
-
-import t from 'services/i18n'
-import { showError } from 'services/toast'
-import WalletService from 'services/wallet'
-import { useWalletBalance } from 'services/wallet/balance'
-
-import Utils from 'utils'
+import { COIN } from 'constants/wallet'
 
 import { Button, Column, Row } from 'components/ui'
 
@@ -31,36 +22,34 @@ const AMOUNT_SYMBOLS = {
   [COIN.tron]: 'TRX',
 }
 
-const COIN_IDS = {
-  [COIN.bitcoin]: TW_COIN.bitcoin,
-  [COIN.ethereum]: TW_COIN.ethereum,
-  [COIN.tron]: TW_COIN.tron,
+type FinishResult = {
+  amount: string
+  contact: Api.Contact
+  wallet: Api.Wallet
 }
 
 type Ref = {
   setContact: (contact: Api.Contact) => void
+  setLoading: (loading: boolean) => void
   setWallet: (wallet: Api.Wallet) => void
 }
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onContactSelect?: (coin?: Api.Coin) => void
-  onFinish?: (transaction: any) => void
+  onContactSelect?: (coin?: App.Coin) => void
+  onFinish?: (result: FinishResult) => void
   onWalletSelect?: () => void
 }
 
 // TODO: localize
-const SendCoinsScreen = forwardRef<Ref, Props>(
+const TransactionSetupScreen = forwardRef<Ref, Props>(
   ({ onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
     const [loading, setLoading] = useState(false)
     const [currentContact, setCurrentContact] = useState<Api.Contact | undefined>(undefined)
     const [currentWallet, setCurrentWallet] = useState<Api.Wallet | undefined>(undefined)
-    const [currentAmount, setCurrentAmount] = useState(undefined)
-
-    const _ = useWalletBalance(currentWallet)
+    const [currentAmount, setCurrentAmount] = useState<string | undefined>(undefined)
 
     const canSend = currentContact && toNumber(currentAmount) > 0
 
-    const [createTransaction] = useMutation(createTransactionMutation)
     const { data, loading: walletsLoading } = useQuery(walletsQuery, {
       fetchPolicy: 'cache-and-network',
     })
@@ -75,6 +64,7 @@ const SendCoinsScreen = forwardRef<Ref, Props>(
       ref,
       () => ({
         setContact: setCurrentContact,
+        setLoading,
         setWallet: setCurrentWallet,
       }),
       [],
@@ -87,44 +77,12 @@ const SendCoinsScreen = forwardRef<Ref, Props>(
     const handleSend = useCallback(async () => {
       if (!currentAmount || !currentContact || !currentWallet) return
 
-      try {
-        if (!(await WalletService.installed())) {
-          Alert.alert('Info', 'Trust Wallet is not installed')
-          return
-        }
-
-        const address = find(
-          currentContact.user?.wallets,
-          (wallet) => wallet.coin === currentWallet.coin,
-        )?.address
-
-        const response = await WalletService.signTransaction(
-          {
-            toAddress: address,
-            amount: toNumber(currentAmount),
-            feeLimit: 0.0001,
-          },
-          COIN_IDS[currentWallet.coin],
-          true,
-        )
-
-        const result = await createTransaction({
-          variables: {
-            toUserId: currentContact.user.id,
-            coin: currentWallet.coin,
-            amount: currentAmount,
-            hash: response,
-          },
-        })
-
-        onFinish?.(result?.data?.createTransaction)
-      } catch (error) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
-      }
-    }, [createTransaction, currentAmount, currentContact, currentWallet, onFinish])
+      onFinish?.({
+        amount: currentAmount,
+        contact: currentContact,
+        wallet: currentWallet,
+      })
+    }, [currentAmount, currentContact, currentWallet, onFinish])
 
     if (walletsLoading) {
       return null
@@ -163,10 +121,10 @@ const SendCoinsScreen = forwardRef<Ref, Props>(
   },
 )
 
-SendCoinsScreen.defaultProps = {
+TransactionSetupScreen.defaultProps = {
   onContactSelect: undefined,
   onWalletSelect: undefined,
   onFinish: undefined,
 }
 
-export default SendCoinsScreen
+export default TransactionSetupScreen

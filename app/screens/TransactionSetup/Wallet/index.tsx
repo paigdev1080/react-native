@@ -37,7 +37,7 @@ const COIN_SYMBOL_HASH = {
 }
 
 // NOTE: partial copy/paste of WalletListItem
-function SendCoinsScreenWallet({ disabled, wallet, onPress }: Props) {
+function TransactionSetupScreenWallet({ disabled, wallet, onPress }: Props) {
   const { balance } = useWalletBalance(wallet)
 
   if (!wallet) return null
@@ -68,17 +68,17 @@ function SendCoinsScreenWallet({ disabled, wallet, onPress }: Props) {
         </Text>
       </Row>
 
-      <Text color="textContrast" numberOfLines={1} medium>
+      <Text color="textContrast" ellipsizeMode="head" numberOfLines={1} medium>
         {wallet.address}
       </Text>
     </Container>
   )
 }
 
-SendCoinsScreenWallet.defaultProps = {
+TransactionSetupScreenWallet.defaultProps = {
   disabled: false,
   wallet: undefined,
   onPress: undefined,
 }
 
-export default SendCoinsScreenWallet
+export default TransactionSetupScreenWallet

@@ -14,7 +14,7 @@ import { Circle, Container } from './styles'
 
 type Props = WidthProps & {
   disabled?: boolean
-  wallet: App.Wallet
+  wallet: Api.Wallet
   onPress?: () => void
 }
 
@@ -69,7 +69,7 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
         </Text>
       </Row>
 
-      <Text color="textContrast" numberOfLines={1} medium>
+      <Text color="textContrast" ellipsizeMode="head" numberOfLines={1} medium>
         {wallet.address}
       </Text>
     </Container>

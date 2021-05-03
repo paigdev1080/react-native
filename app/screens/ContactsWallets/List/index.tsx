@@ -9,7 +9,7 @@ import Item from './Item'
 import { FlatList, ItemSeparator } from './styles'
 
 type Props = {
-  coin?: Api.Coin
+  coin?: App.Coin
   onItemPress?: (item: Api.Contact) => void
 }
 

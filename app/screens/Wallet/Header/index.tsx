@@ -28,7 +28,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
       <Text color="textContrast" fontSize={2} numberOfLines={1}>
         My Balance
       </Text>
-      <Row height={30}>
+      <Row height={30} mt={3}>
         <BalanceButtonContainer onPress={onVisibilityPress}>
           <EyeIconContainer>
             <Icon glyph={eyeFilledSmallIcon} size={13} />

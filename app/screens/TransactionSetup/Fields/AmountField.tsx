@@ -14,7 +14,7 @@ type Props = ContainerProps & {
   onChange?: (string) => void
 }
 
-function SendCoinsScreenAmountField({
+function TransactionSetupScreenAmountField({
   disabled,
   placeholder,
   symbol,
@@ -44,7 +44,7 @@ function SendCoinsScreenAmountField({
   )
 }
 
-SendCoinsScreenAmountField.defaultProps = {
+TransactionSetupScreenAmountField.defaultProps = {
   disabled: false,
   placeholder: undefined,
   symbol: undefined,
@@ -53,4 +53,4 @@ SendCoinsScreenAmountField.defaultProps = {
   onChange: undefined,
 }
 
-export default SendCoinsScreenAmountField
+export default TransactionSetupScreenAmountField

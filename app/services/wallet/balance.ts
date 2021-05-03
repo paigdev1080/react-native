@@ -5,7 +5,7 @@ import isNil from 'lodash/isNil'
 
 import { COIN } from 'constants/wallet'
 
-function requestURL(wallet: Api.Wallet): string | null {
+function requestURL(wallet: Api.Wallet): string | undefined {
   switch (wallet.coin) {
     case COIN.bitcoin:
       return `https://api.blockcypher.com/v1/btc/main/addrs/${wallet.address}`
@@ -14,17 +14,17 @@ function requestURL(wallet: Api.Wallet): string | null {
     case COIN.tron:
       return `https://api.trongrid.io/v1/accounts/${wallet.address}`
     default:
-      return null
+      return undefined
   }
 }
 
 function processResponse(data: any, wallet: Api.Wallet): number | undefined {
   switch (wallet.coin) {
-    case 'bitcoin': // Api.Coin.bitcoin:
+    case COIN.bitcoin:
       return data.final_balance / 10 ** 8
-    case 'ethereum': // Api.Coin.ethereum:
+    case COIN.ethereum:
       return data.final_balance / 10 ** 18
-    case 'tron': // Api.Coin.tron:
+    case COIN.tron:
       return data.data?.[0]?.balance / 10 ** 6
     default:
       return undefined

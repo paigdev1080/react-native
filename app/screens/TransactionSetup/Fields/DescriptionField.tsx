@@ -11,7 +11,7 @@ type Props = ContainerProps & {
   placeholder?: string
 }
 
-function SendCoinsScreenDescriptionField({ placeholder, ...rest }: Props) {
+function TransactionSetupScreenDescriptionField({ placeholder, ...rest }: Props) {
   return (
     <Container {...pick(rest)} px={5}>
       <AccessoryContainer left={5}>
@@ -22,8 +22,8 @@ function SendCoinsScreenDescriptionField({ placeholder, ...rest }: Props) {
   )
 }
 
-SendCoinsScreenDescriptionField.defaultProps = {
+TransactionSetupScreenDescriptionField.defaultProps = {
   placeholder: undefined,
 }
 
-export default SendCoinsScreenDescriptionField
+export default TransactionSetupScreenDescriptionField

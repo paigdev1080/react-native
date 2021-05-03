@@ -10,14 +10,20 @@ import { Column, Icon, Row, Text } from 'components/ui'
 import { ChevronIcon, Container } from './styles'
 
 type Props = {
-  coin?: Api.Coin
+  coin?: App.Coin
   contact?: Api.Contact
   disabled?: boolean
   title?: string
   onPress?: () => void
 }
 
-function SendCoinsScreenChooseContactButton({ coin, contact, disabled, title, onPress }: Props) {
+function TransactionSetupScreenChooseContactButton({
+  coin,
+  contact,
+  disabled,
+  title,
+  onPress,
+}: Props) {
   const data = useMemo(
     () => ({
       nickname: Utils.User.getNickname(contact?.user),
@@ -56,7 +62,7 @@ function SendCoinsScreenChooseContactButton({ coin, contact, disabled, title, on
   )
 }
 
-SendCoinsScreenChooseContactButton.defaultProps = {
+TransactionSetupScreenChooseContactButton.defaultProps = {
   coin: undefined,
   contact: undefined,
   disabled: false,
@@ -64,4 +70,4 @@ SendCoinsScreenChooseContactButton.defaultProps = {
   onPress: undefined,
 }
 
-export default SendCoinsScreenChooseContactButton
+export default TransactionSetupScreenChooseContactButton
