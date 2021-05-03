@@ -5,7 +5,7 @@ export type ContainerProps = PaddingProps & WidthProps
 
 export const Container = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
-  p: 3,
+  px: 5,
 })<ContainerProps>`
   height: 74px;
   overflow: hidden;
