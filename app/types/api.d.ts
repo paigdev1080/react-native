@@ -119,4 +119,4 @@ declare namespace Api {
   }
 }
 
-export as namespace Api
+// export as namespace Api

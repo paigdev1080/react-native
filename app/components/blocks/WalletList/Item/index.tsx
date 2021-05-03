@@ -1,11 +1,13 @@
 import React from 'react'
+import numeral from 'numeral'
 import { WidthProps } from 'styled-system'
 
 import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
 
 import { COIN } from 'constants/wallet'
 
-// import { useWalletBalance } from 'services/wallet/balance'
+import { useWalletBalance } from 'services/wallet/balance'
+
 import { Icon, Row, Text } from 'components/ui'
 
 import { Circle, Container } from './styles'
@@ -36,11 +38,19 @@ const COIN_SYMBOL_HASH = {
 }
 
 function WalletListItem({ disabled, wallet, width, onPress }: Props) {
-  const renderCoinInfo = () => {
-    const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
-    const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
+  const { balance } = useWalletBalance(wallet)
 
-    return (
+  if (!wallet) return null
+
+  const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
+  const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
+  const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
+
+  return (
+    <Container coin={wallet.coin} disabled={disabled} p={3} width={width} onPress={onPress}>
+      <Circle top />
+      <Circle bottom />
+
       <Row alignCenter>
         <Icon glyph={icon} size={16} />
 
@@ -48,32 +58,16 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
           {name}
         </Text>
       </Row>
-    )
-  }
 
-  const renderCurrentBalance = () => {
-    const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
-
-    return (
-      <Row alignCenter>
-        <Text color="textContrast" fontSize={2} bold>
-          0.0000
+      <Row alignCenter stretch>
+        <Text color="textContrast" fontSize={2} numberOfLines={1} bold stretch>
+          {numeral(balance).format('0,0.0000[00000]')}
         </Text>
 
         <Text color="textContrast" fontSize={0} ml={2} medium>
           {symbol}
         </Text>
       </Row>
-    )
-  }
-
-  return (
-    <Container coin={wallet.coin} disabled={disabled} p={3} width={width} onPress={onPress}>
-      <Circle top />
-      <Circle bottom />
-
-      {renderCoinInfo()}
-      {renderCurrentBalance()}
 
       <Text color="textContrast" numberOfLines={1} medium>
         {wallet.address}

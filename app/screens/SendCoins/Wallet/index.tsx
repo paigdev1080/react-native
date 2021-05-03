@@ -1,8 +1,11 @@
 import React from 'react'
+import numeral from 'numeral'
 
 import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
 
 import { COIN } from 'constants/wallet'
+
+import { useWalletBalance } from 'services/wallet/balance'
 
 import { Icon, Row, Text } from 'components/ui'
 
@@ -35,6 +38,8 @@ const COIN_SYMBOL_HASH = {
 
 // NOTE: partial copy/paste of WalletListItem
 function SendCoinsScreenWallet({ disabled, wallet, onPress }: Props) {
+  const { balance } = useWalletBalance(wallet)
+
   if (!wallet) return null
 
   const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
@@ -55,7 +60,7 @@ function SendCoinsScreenWallet({ disabled, wallet, onPress }: Props) {
       </Row>
       <Row alignCenter>
         <Text color="textContrast" fontSize={2} bold>
-          0.0000
+          {numeral(balance).format('0,0.0000[00000]')}
         </Text>
 
         <Text color="textContrast" fontSize={0} ml={2} medium>
