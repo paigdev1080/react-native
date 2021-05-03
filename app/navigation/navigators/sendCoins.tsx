@@ -124,13 +124,14 @@ function SendCoinsNavigator() {
       <Stack.Screen
         name={Routes.SendCoinsRoot}
         options={{
-          title: t('screen.sendCoins.title'),
+          title: t('screen.transactionSetup.title.send'),
         }}
       >
         {(props) => (
           <SafeAreaView bottom>
             <TransactionSetupScreen
               {...props}
+              actionButtonTitle="SEND"
               ref={transactionSetupScreenRef}
               onContactSelect={handleTransactionSetupContactSelect}
               onFinish={handleTransactionSetupFinish}

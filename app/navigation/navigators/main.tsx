@@ -15,6 +15,7 @@ import { CreateConversationScreen } from 'screens'
 import { RichTextHeader } from 'components/headers'
 
 import ConversationNavigator from './conversation'
+import RequestCoinsNavigator from './requestCoins'
 import SendCoinsNavigator from './sendCoins'
 import TabsNavigator from './tabs'
 
@@ -72,6 +73,7 @@ function MainNavigator() {
         <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
+        <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
         <Stack.Screen
           name={Routes.CreateConversation}
           options={{

@@ -273,8 +273,11 @@
         }
       }
     },
-    "sendCoins": {
-      "title": "Send Crypto"
+    "transactionSetup": {
+      "title": {
+        "request": "Request Crypto",
+        "send": "Send Crypto"
+      }
     }
   },
   "block": {

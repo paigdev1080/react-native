@@ -35,6 +35,7 @@ type Ref = {
 }
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  actionButtonTitle?: string
   onContactSelect?: (coin?: App.Coin) => void
   onFinish?: (result: FinishResult) => void
   onWalletSelect?: () => void
@@ -42,7 +43,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: localize
 const TransactionSetupScreen = forwardRef<Ref, Props>(
-  ({ onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
+  ({ actionButtonTitle, onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
     const [loading, setLoading] = useState(false)
     const [currentContact, setCurrentContact] = useState<Api.Contact | undefined>(undefined)
     const [currentWallet, setCurrentWallet] = useState<Api.Wallet | undefined>(undefined)
@@ -113,7 +114,12 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
               />
               {/* <DescriptionField mt={6} placeholder="Description (optional)" /> */}
             </Column>
-            <Button disabled={!canSend} loading={loading} title="SEND" onPress={handleSend} />
+            <Button
+              disabled={!canSend}
+              loading={loading}
+              title={actionButtonTitle}
+              onPress={handleSend}
+            />
           </>
         </Content>
       </Column>
@@ -122,6 +128,7 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
 )
 
 TransactionSetupScreen.defaultProps = {
+  actionButtonTitle: undefined,
   onContactSelect: undefined,
   onWalletSelect: undefined,
   onFinish: undefined,
