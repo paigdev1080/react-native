@@ -1,0 +1,7 @@
+#import "graphql/fragments/request.graphql"
+
+mutation DeclineRequest($id: ID!) {
+  declineRequest(id: $id) {
+    ...RequestFields
+  }
+}

@@ -1,0 +1,17 @@
+fragment RequestFields on Request {
+  id
+
+  fromUserId
+  fromAddress
+  toUserId
+  toAddress
+
+  coin
+  amount
+  state
+
+  transactionId
+
+  createdAt
+  updatedAt
+}

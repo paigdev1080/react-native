@@ -9,7 +9,9 @@ import { SectionControl } from 'components/blocks'
 import { Column, ScreenGradientBackground, ScreenShadowContainer } from 'components/ui'
 
 import Header from './Header'
+import Requests from './Requests'
 import { HEADER_HEIGHT, SheetContainer } from './styles'
+import Transactions from './Transactions'
 import Wallets from './Wallets'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> &
@@ -27,6 +29,7 @@ enum Sections {
 function WalletScreen({ onRequest, onSend, ...rest }: Props) {
   const [containerHeight, setContainerHeight] = useState(0)
   const [headerOpacity, setHeaderOpacity] = useState(1)
+  const [currentSection, setCurrentSection] = useState<Sections>(Sections.wallet)
 
   // TODO: localize
   const sections = useMemo(
@@ -77,7 +80,12 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
           backgroundComponent={() => null}
           handleComponent={() => (
             <Column px={6}>
-              <SectionControl items={sections} light />
+              <SectionControl
+                items={sections}
+                selectedValue={currentSection}
+                light
+                onChange={(value) => setCurrentSection(value as Sections)}
+              />
             </Column>
           )}
           overDragResistanceFactor={10}
@@ -88,7 +96,9 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
           }}
         >
           <SheetContainer>
-            <Wallets />
+            {currentSection === Sections.wallet && <Wallets />}
+            {currentSection === Sections.transactions && <Transactions />}
+            {currentSection === Sections.requests && <Requests />}
           </SheetContainer>
         </BottomSheet>
 

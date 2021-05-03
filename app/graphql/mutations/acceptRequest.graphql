@@ -1,0 +1,7 @@
+#import "graphql/fragments/request.graphql"
+
+mutation AcceptRequest($id: ID!, $hash: String!) {
+  acceptRequest(id: $id, hash: $hash) {
+    ...RequestFields
+  }
+}

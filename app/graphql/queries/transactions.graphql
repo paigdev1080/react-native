@@ -1,0 +1,12 @@
+#import "graphql/fragments/transaction.graphql"
+
+query Transaction($page: Int, $limit: Int, $direction: Direction, $sort: [SortInput!]) {
+  transactions(page: $page, limit: $limit, direction: $direction, sort: $sort) {
+    count
+    pages
+
+    rows {
+      ...TransactionFields
+    }
+  }
+}
