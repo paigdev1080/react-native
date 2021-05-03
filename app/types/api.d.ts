@@ -140,5 +140,6 @@ declare namespace Api {
     transactionsId?: string
     toAddress?: string
     fromAddress?: string
+    createdAt: string
   }
 }
