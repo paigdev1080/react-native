@@ -25,9 +25,12 @@ function SendCoinsNavigator() {
     navigation.navigate(Routes.SendCoinsWallets)
   }, [navigation])
 
-  const handleSendCoinsContactSelect = useCallback(() => {
-    navigation.navigate(Routes.SendCoinsContacts)
-  }, [navigation])
+  const handleSendCoinsContactSelect = useCallback(
+    (coin) => {
+      navigation.navigate(Routes.SendCoinsContacts, { coin })
+    },
+    [navigation],
+  )
 
   const handleWalletsWalletSelect = useCallback(
     (wallet) => {
@@ -91,7 +94,12 @@ function SendCoinsNavigator() {
         }}
       >
         {(props) => (
-          <ContactsWalletsScreen {...props} onContactSelect={handleContactsWalletsContactSelect} />
+          <SafeAreaView bottom>
+            <ContactsWalletsScreen
+              {...props}
+              onContactSelect={handleContactsWalletsContactSelect}
+            />
+          </SafeAreaView>
         )}
       </Stack.Screen>
     </Stack.Navigator>

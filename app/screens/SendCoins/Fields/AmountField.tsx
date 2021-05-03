@@ -6,6 +6,7 @@ import { Text } from 'components/ui'
 import { AccessoryContainer, Container, ContainerProps, TextInput } from './styles'
 
 type Props = ContainerProps & {
+  disabled?: boolean
   placeholder?: string
   symbol?: string
   symbolColor?: string
@@ -14,6 +15,7 @@ type Props = ContainerProps & {
 }
 
 function SendCoinsScreenAmountField({
+  disabled,
   placeholder,
   symbol,
   symbolColor,
@@ -30,12 +32,20 @@ function SendCoinsScreenAmountField({
           </Text>
         )}
       </AccessoryContainer>
-      <TextInput ml={37} placeholder={placeholder} value={value} onChangeText={onChange} />
+      <TextInput
+        editable={!disabled}
+        keyboardType="decimal-pad"
+        ml={37}
+        placeholder={placeholder}
+        value={value}
+        onChangeText={onChange}
+      />
     </Container>
   )
 }
 
 SendCoinsScreenAmountField.defaultProps = {
+  disabled: false,
   placeholder: undefined,
   symbol: undefined,
   symbolColor: undefined,

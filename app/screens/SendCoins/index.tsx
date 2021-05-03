@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react'
-import { Alert } from 'react-native'
+import { Alert, Keyboard } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -14,6 +14,7 @@ import { COIN, TW_COIN } from 'constants/wallet'
 import t from 'services/i18n'
 import { showError } from 'services/toast'
 import WalletService from 'services/wallet'
+import { useWalletBalance } from 'services/wallet/balance'
 
 import Utils from 'utils'
 
@@ -21,6 +22,7 @@ import { Button, Column, Row } from 'components/ui'
 
 import ChooseContactButton from './ChooseContactButton'
 import { AmountField } from './Fields'
+import { Content } from './styles'
 import Wallet from './Wallet'
 
 const AMOUNT_SYMBOLS = {
@@ -37,11 +39,11 @@ const COIN_IDS = {
 
 type Ref = {
   setContact: (contact: Api.Contact) => void
-  setWallet: (wallet: App.Wallet) => void
+  setWallet: (wallet: Api.Wallet) => void
 }
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onContactSelect?: () => void
+  onContactSelect?: (coin?: Api.Coin) => void
   onFinish?: (transaction: any) => void
   onWalletSelect?: () => void
 }
@@ -49,14 +51,17 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 // TODO: localize
 const SendCoinsScreen = forwardRef<Ref, Props>(
   ({ onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
+    const [loading, setLoading] = useState(false)
     const [currentContact, setCurrentContact] = useState<Api.Contact | undefined>(undefined)
-    const [currentWallet, setCurrentWallet] = useState<App.Wallet | undefined>(undefined)
+    const [currentWallet, setCurrentWallet] = useState<Api.Wallet | undefined>(undefined)
     const [currentAmount, setCurrentAmount] = useState(undefined)
+
+    const _ = useWalletBalance(currentWallet)
 
     const canSend = currentContact && toNumber(currentAmount) > 0
 
     const [createTransaction] = useMutation(createTransactionMutation)
-    const { data, loading } = useQuery(walletsQuery, {
+    const { data, loading: walletsLoading } = useQuery(walletsQuery, {
       fetchPolicy: 'cache-and-network',
     })
 
@@ -74,6 +79,10 @@ const SendCoinsScreen = forwardRef<Ref, Props>(
       }),
       [],
     )
+
+    const handleContactSelect = useCallback(() => {
+      onContactSelect?.(currentWallet?.coin)
+    }, [currentWallet, onContactSelect])
 
     const handleSend = useCallback(async () => {
       if (!currentAmount || !currentContact || !currentWallet) return
@@ -117,33 +126,38 @@ const SendCoinsScreen = forwardRef<Ref, Props>(
       }
     }, [createTransaction, currentAmount, currentContact, currentWallet, onFinish])
 
-    if (loading) {
+    if (walletsLoading) {
       return null
     }
 
     return (
       <Column stretch>
         <Row backgroundColor="genericPrimary" p={5}>
-          <Wallet wallet={currentWallet} onPress={onWalletSelect} />
+          <Wallet disabled={loading} wallet={currentWallet} onPress={onWalletSelect} />
         </Row>
-        <Column pb={5} pt={6} px={5} justifyBetween stretch>
-          <Column>
-            <ChooseContactButton
-              contact={currentContact}
-              title="Choose Contact"
-              onPress={onContactSelect}
-            />
-            <AmountField
-              mt={6}
-              placeholder="Amount"
-              symbol={AMOUNT_SYMBOLS[currentWallet?.coin || COIN.bitcoin]}
-              value={currentAmount}
-              onChange={setCurrentAmount}
-            />
-            {/* <DescriptionField mt={6} placeholder="Description (optional)" /> */}
-          </Column>
-          <Button disabled={!canSend} title="SEND" onPress={handleSend} />
-        </Column>
+        <Content pb={5} pt={6} px={5} onPress={Keyboard.dismiss}>
+          <>
+            <Column>
+              <ChooseContactButton
+                coin={currentWallet?.coin}
+                contact={currentContact}
+                disabled={loading}
+                title="Choose Contact"
+                onPress={handleContactSelect}
+              />
+              <AmountField
+                disabled={loading}
+                mt={6}
+                placeholder="Amount"
+                symbol={AMOUNT_SYMBOLS[currentWallet?.coin || COIN.bitcoin]}
+                value={currentAmount}
+                onChange={setCurrentAmount}
+              />
+              {/* <DescriptionField mt={6} placeholder="Description (optional)" /> */}
+            </Column>
+            <Button disabled={!canSend} loading={loading} title="SEND" onPress={handleSend} />
+          </>
+        </Content>
       </Column>
     )
   },

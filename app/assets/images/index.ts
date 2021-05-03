@@ -1,5 +1,7 @@
 import arrowIcon from './icons/arrow.png'
 import arrowForwardIcon from './icons/arrowForward.png'
+import arrowIncomingIcon from './icons/arrowIncoming.png'
+import arrowOutgoingIcon from './icons/arrowOutgoing.png'
 import arrowRightIcon from './icons/arrowRight.png'
 import autoAppearanceIcon from './icons/autoAppearance.png'
 import backArrowIcon from './icons/backArrow.png'
@@ -22,7 +24,6 @@ import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
-import outgoingIcon from './icons/outgoing.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
@@ -49,6 +50,8 @@ import logoTitledImage from './logoTitled.png'
 export {
   arrowIcon,
   arrowForwardIcon,
+  arrowIncomingIcon,
+  arrowOutgoingIcon,
   arrowRightIcon,
   autoAppearanceIcon,
   backArrowIcon,
@@ -71,7 +74,6 @@ export {
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,
-  outgoingIcon,
   personIcon,
   personSecondaryIcon,
   photoLibraryIcon,

@@ -1,5 +1,14 @@
-const getNickname = (user: any) => user?.profile?.nickname || user?.login
+import find from 'lodash/find'
+
+function getNickname(user?: Api.User | Api.ChatUser): string | undefined {
+  return user?.profile?.nickname || user?.login
+}
+
+function getWalletAddress(user?: Api.User, coin?: Api.Coin): string | undefined {
+  return find(user?.wallets, (wallet) => wallet.coin === coin)?.address
+}
 
 export default {
   getNickname,
+  getWalletAddress,
 }

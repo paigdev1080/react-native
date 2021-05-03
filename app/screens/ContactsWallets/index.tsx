@@ -9,10 +9,10 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onContactSelect?: (contact: Api.Contact) => void
 }
 
-function ContactsWalletsScreen({ onContactSelect }: Props) {
+function ContactsWalletsScreen({ route, onContactSelect }: Props) {
   return (
-    <Column>
-      <List onItemPress={onContactSelect} />
+    <Column stretch>
+      <List coin={route?.params?.coin} onItemPress={onContactSelect} />
     </Column>
   )
 }

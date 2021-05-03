@@ -14,15 +14,17 @@ import Wallets from './Wallets'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> &
   MarginProps & {
+    onRequest?: () => void
     onSend?: () => void
   }
 
 enum Sections {
-  wallet = 'wallet',
-  transactions = 'transactions',
+  wallet = 1,
+  transactions,
+  requests,
 }
 
-function WalletScreen({ onSend, ...rest }: Props) {
+function WalletScreen({ onRequest, onSend, ...rest }: Props) {
   const [containerHeight, setContainerHeight] = useState(0)
   const [headerOpacity, setHeaderOpacity] = useState(1)
 
@@ -34,6 +36,7 @@ function WalletScreen({ onSend, ...rest }: Props) {
         value: Sections.transactions,
         label: 'Transactions',
       },
+      { value: Sections.requests, label: 'Requests' },
     ],
     [],
   )
@@ -49,6 +52,9 @@ function WalletScreen({ onSend, ...rest }: Props) {
   const handleHeaderAction = useCallback(
     (action) => {
       switch (action) {
+        case Header.Action.Request:
+          onRequest?.()
+          break
         case Header.Action.Send:
           onSend?.()
           break
@@ -56,7 +62,7 @@ function WalletScreen({ onSend, ...rest }: Props) {
           break
       }
     },
-    [onSend],
+    [onRequest, onSend],
   )
 
   return (
@@ -70,7 +76,7 @@ function WalletScreen({ onSend, ...rest }: Props) {
         <BottomSheet
           backgroundComponent={() => null}
           handleComponent={() => (
-            <Column px={8}>
+            <Column px={6}>
               <SectionControl items={sections} light />
             </Column>
           )}
@@ -93,6 +99,7 @@ function WalletScreen({ onSend, ...rest }: Props) {
 }
 
 WalletScreen.defaultProps = {
+  onRequest: undefined,
   onSend: undefined,
 }
 

@@ -1,42 +1,47 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
-import { Row } from 'components/ui'
+import { Column, Text } from 'components/ui'
 
-import { Container, Description, Details, Title } from './styles'
+import { Container } from './styles'
 
 type Props = {
   contact: Api.Contact
+  coin?: Api.Coin
   onPress?: () => void
 }
 
-function ContactsWalletsScreenListItem({ contact, onPress }: Props) {
-  const hasStatus = !!contact.user.profile.statusMessage
-  const nickname = Utils.User.getNickname(contact.user)
+function ContactsWalletsScreenListItem({ contact, coin, onPress }: Props) {
+  const data = useMemo(
+    () => ({
+      nickname: Utils.User.getNickname(contact.user),
+      walletAddress: Utils.User.getWalletAddress(contact.user, coin),
+    }),
+    [contact, coin],
+  )
 
   return (
     <Container px={5} onPress={onPress}>
-      <UserImage label={nickname} labelColorString={nickname} size={50} />
+      <UserImage label={data.nickname} size={50} />
 
-      <Details hasStatus={hasStatus} ml={4}>
-        <Row alignCenter>
-          <Title fontSize={2} numberOfLines={1} bold>
-            {nickname}
-          </Title>
-          {/* <ActivityIndicator ml={2} online /> */}
-        </Row>
-
-        {hasStatus && (
-          <Description numberOfLines={1}>{contact.user.profile.statusMessage}</Description>
+      <Column ml={4} stretch>
+        <Text fontSize={2} numberOfLines={1} bold>
+          {data.nickname}
+        </Text>
+        {!!data.walletAddress && (
+          <Text color="textDescription" ellipsizeMode="head" mr={10} mt={2} numberOfLines={1}>
+            {data.walletAddress}
+          </Text>
         )}
-      </Details>
+      </Column>
     </Container>
   )
 }
 
 ContactsWalletsScreenListItem.defaultProps = {
+  coin: undefined,
   onPress: undefined,
 }
 

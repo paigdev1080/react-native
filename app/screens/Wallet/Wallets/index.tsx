@@ -110,7 +110,7 @@ function WalletScreenHeaderWallets() {
   }
 
   return (
-    <Column p={5}>
+    <Column p={5} stretch>
       {isEmpty(walletsData?.wallets) ? (
         <Button mt={5} title="Import" onPress={handleImport} />
       ) : (

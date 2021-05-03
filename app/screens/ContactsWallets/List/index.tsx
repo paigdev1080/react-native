@@ -9,10 +9,11 @@ import Item from './Item'
 import { FlatList, ItemSeparator } from './styles'
 
 type Props = {
+  coin?: Api.Coin
   onItemPress?: (item: Api.Contact) => void
 }
 
-function ContactsWalletsScreenList({ onItemPress }: Props) {
+function ContactsWalletsScreenList({ coin, onItemPress }: Props) {
   const [refreshing, setRefreshing] = useState(false)
 
   const { data, refetch } = useQuery(contactsQuery, {
@@ -38,6 +39,7 @@ function ContactsWalletsScreenList({ onItemPress }: Props) {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       renderItem={({ item }) => (
         <Item
+          coin={coin}
           contact={item as Api.Contact}
           onPress={() => {
             onItemPress?.(item as Api.Contact)
@@ -49,6 +51,7 @@ function ContactsWalletsScreenList({ onItemPress }: Props) {
 }
 
 ContactsWalletsScreenList.defaultProps = {
+  coin: undefined,
   onItemPress: undefined,
 }
 

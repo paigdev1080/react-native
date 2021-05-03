@@ -1,38 +1,55 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 
 import { personSecondaryIcon } from 'assets/images'
 
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
-import { Icon, Row, Text } from 'components/ui'
+import { Column, Icon, Row, Text } from 'components/ui'
 
 import { ChevronIcon, Container } from './styles'
 
 type Props = {
+  coin?: Api.Coin
   contact?: Api.Contact
+  disabled?: boolean
   title?: string
   onPress?: () => void
 }
 
-function SendCoinsScreenChooseContactButton({ contact, title, onPress }: Props) {
-  const nickname = Utils.User.getNickname(contact?.user || {})
+function SendCoinsScreenChooseContactButton({ coin, contact, disabled, title, onPress }: Props) {
+  const data = useMemo(
+    () => ({
+      nickname: Utils.User.getNickname(contact?.user),
+      walletAddress: Utils.User.getWalletAddress(contact?.user, coin),
+    }),
+    [coin, contact],
+  )
 
   return (
-    <Container onPress={onPress}>
-      {contact ? (
-        <Row alignCenter>
-          <UserImage label={nickname} size={32} />
-          <Text ml={3} numberOfLines={1} semiBold>
-            {nickname}
-          </Text>
-        </Row>
-      ) : (
-        <Row>
-          <Icon glyph={personSecondaryIcon} size={21} />
-          {!!title && <Text ml={5}>{title}</Text>}
-        </Row>
-      )}
+    <Container disabled={disabled} onPress={onPress}>
+      <Row alignCenter stretch>
+        {contact ? (
+          <>
+            <UserImage label={data.nickname} size={32} />
+            <Column ml={3} stretch>
+              <Text fontSize={2} numberOfLines={1} semiBold>
+                {data.nickname}
+              </Text>
+              {data.walletAddress && (
+                <Text color="textDescription" ellipsizeMode="head" mr={10} numberOfLines={1}>
+                  {data.walletAddress}
+                </Text>
+              )}
+            </Column>
+          </>
+        ) : (
+          <>
+            <Icon glyph={personSecondaryIcon} size={21} />
+            {!!title && <Text ml={5}>{title}</Text>}
+          </>
+        )}
+      </Row>
 
       <ChevronIcon />
     </Container>
@@ -40,7 +57,9 @@ function SendCoinsScreenChooseContactButton({ contact, title, onPress }: Props) 
 }
 
 SendCoinsScreenChooseContactButton.defaultProps = {
+  coin: undefined,
   contact: undefined,
+  disabled: false,
   title: undefined,
   onPress: undefined,
 }
