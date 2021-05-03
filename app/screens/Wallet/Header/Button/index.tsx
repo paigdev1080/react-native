@@ -25,7 +25,7 @@ function WalletScreenHeaderButton({
   onPress,
 }: Props) {
   return (
-    <Container hidden={hidden} onPress={onPress}>
+    <Container disabled={hidden} hidden={hidden} onPress={onPress}>
       <IconContainer backgroundColor={backgroundColor} borderColor={borderColor}>
         {!!icon && <Icon glyph={icon.glyph} size={icon.size} />}
       </IconContainer>

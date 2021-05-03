@@ -9,7 +9,7 @@ import { ItemSeparator, List } from './styles'
 type Props = PaddingProps & {
   p?: number
   selectionDisabled?: boolean
-  wallets?: App.Wallet[]
+  wallets?: Api.Wallet[]
   onSelect?: (wallet: App.Wallet) => void
 }
 

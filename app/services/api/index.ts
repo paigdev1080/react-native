@@ -90,6 +90,7 @@ const getRequester = ({
 
 type RequestResolve = (response: SuccessResponse | FailureResponse) => void
 
+/// AAAAAAAAAAAAAAA)($@ IU){ S{IUNB{UIOB
 type ApiCall = (dirtyOptions: Partial<Options>) => Promise<SuccessResponse | FailureResponse>
 
 export default function createApi() {

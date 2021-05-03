@@ -2,6 +2,7 @@ import { NavigatorScreenParams } from '@react-navigation/native'
 
 import { Routes } from 'constants/navigation'
 
+// THIS IS BULLSHIIIIT !@!!!!
 declare global {
   type AuthStackParamList = {
     [Routes.Welcome]: undefined

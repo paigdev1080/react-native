@@ -9,31 +9,37 @@ import { SectionControl } from 'components/blocks'
 import { Column, ScreenGradientBackground, ScreenShadowContainer } from 'components/ui'
 
 import Header from './Header'
+import Requests from './Requests'
 import { HEADER_HEIGHT, SheetContainer } from './styles'
+import Transactions from './Transactions'
 import Wallets from './Wallets'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> &
   MarginProps & {
+    onRequest?: () => void
     onSend?: () => void
   }
 
-enum Sections {
-  wallet = 'wallet',
-  transactions = 'transactions',
+enum Section {
+  wallet = 1,
+  transactions,
+  requests,
 }
 
-function WalletScreen({ onSend, ...rest }: Props) {
+function WalletScreen({ onRequest, onSend, ...rest }: Props) {
   const [containerHeight, setContainerHeight] = useState(0)
   const [headerOpacity, setHeaderOpacity] = useState(1)
+  const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
   // TODO: localize
   const sections = useMemo(
     () => [
-      { value: Sections.wallet, label: 'Wallet' },
+      { value: Section.wallet, label: 'Wallet' },
       {
-        value: Sections.transactions,
+        value: Section.transactions,
         label: 'Transactions',
       },
+      { value: Section.requests, label: 'Requests' },
     ],
     [],
   )
@@ -49,6 +55,9 @@ function WalletScreen({ onSend, ...rest }: Props) {
   const handleHeaderAction = useCallback(
     (action) => {
       switch (action) {
+        case Header.Action.Request:
+          onRequest?.()
+          break
         case Header.Action.Send:
           onSend?.()
           break
@@ -56,7 +65,7 @@ function WalletScreen({ onSend, ...rest }: Props) {
           break
       }
     },
-    [onSend],
+    [onRequest, onSend],
   )
 
   return (
@@ -70,8 +79,13 @@ function WalletScreen({ onSend, ...rest }: Props) {
         <BottomSheet
           backgroundComponent={() => null}
           handleComponent={() => (
-            <Column px={8}>
-              <SectionControl items={sections} light />
+            <Column px={6}>
+              <SectionControl
+                items={sections}
+                selectedValue={currentSection}
+                light
+                onChange={(value) => setCurrentSection(value as Section)}
+              />
             </Column>
           )}
           overDragResistanceFactor={10}
@@ -82,7 +96,9 @@ function WalletScreen({ onSend, ...rest }: Props) {
           }}
         >
           <SheetContainer>
-            <Wallets />
+            {currentSection === Section.wallet && <Wallets />}
+            {currentSection === Section.transactions && <Transactions />}
+            {currentSection === Section.requests && <Requests />}
           </SheetContainer>
         </BottomSheet>
 
@@ -93,6 +109,7 @@ function WalletScreen({ onSend, ...rest }: Props) {
 }
 
 WalletScreen.defaultProps = {
+  onRequest: undefined,
   onSend: undefined,
 }
 

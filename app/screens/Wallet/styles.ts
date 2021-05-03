@@ -2,7 +2,7 @@ import styled from 'styled-components/native'
 
 import { getColor } from 'services/theme'
 
-export const HEADER_HEIGHT = 190
+export const HEADER_HEIGHT = 198
 export const SHEET_CONTAINER_BORDER_RADIUS = 20
 
 export const SheetContainer = styled.View`

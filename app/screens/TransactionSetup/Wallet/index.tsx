@@ -1,15 +1,19 @@
 import React from 'react'
+import numeral from 'numeral'
 
 import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
 
 import { COIN } from 'constants/wallet'
+
+import { useWalletBalance } from 'services/wallet/balance'
 
 import { Icon, Row, Text } from 'components/ui'
 
 import { Circle, Container } from './styles'
 
 type Props = {
-  wallet?: App.Wallet
+  disabled?: boolean
+  wallet?: Api.Wallet
   onPress?: () => void
 }
 
@@ -33,7 +37,9 @@ const COIN_SYMBOL_HASH = {
 }
 
 // NOTE: partial copy/paste of WalletListItem
-function SendCoinsScreenWallet({ wallet, onPress }: Props) {
+function TransactionSetupScreenWallet({ disabled, wallet, onPress }: Props) {
+  const { balance } = useWalletBalance(wallet)
+
   if (!wallet) return null
 
   const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
@@ -41,7 +47,7 @@ function SendCoinsScreenWallet({ wallet, onPress }: Props) {
   const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
 
   return (
-    <Container coin={wallet.coin} p={3} onPress={onPress}>
+    <Container coin={wallet.coin} disabled={disabled} p={3} onPress={onPress}>
       <Circle right={-11} top={-54} />
       <Circle right={-38} top={31} />
 
@@ -54,7 +60,7 @@ function SendCoinsScreenWallet({ wallet, onPress }: Props) {
       </Row>
       <Row alignCenter>
         <Text color="textContrast" fontSize={2} bold>
-          0.0000
+          {numeral(balance).format('0,0.0000[00000]')}
         </Text>
 
         <Text color="textContrast" fontSize={0} ml={2} medium>
@@ -62,16 +68,17 @@ function SendCoinsScreenWallet({ wallet, onPress }: Props) {
         </Text>
       </Row>
 
-      <Text color="textContrast" numberOfLines={1} medium>
+      <Text color="textContrast" ellipsizeMode="head" numberOfLines={1} medium>
         {wallet.address}
       </Text>
     </Container>
   )
 }
 
-SendCoinsScreenWallet.defaultProps = {
+TransactionSetupScreenWallet.defaultProps = {
+  disabled: false,
   wallet: undefined,
   onPress: undefined,
 }
 
-export default SendCoinsScreenWallet
+export default TransactionSetupScreenWallet

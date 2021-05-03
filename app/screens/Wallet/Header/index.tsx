@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { eyeFilledSmallIcon, outgoingIcon } from 'assets/images'
+import { arrowIncomingIcon, arrowOutgoingIcon, eyeFilledSmallIcon } from 'assets/images'
 
 import { Icon, Row, Text } from 'components/ui'
 
@@ -28,7 +28,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
       <Text color="textContrast" fontSize={2} numberOfLines={1}>
         My Balance
       </Text>
-      <Row height={30}>
+      <Row height={30} mt={3}>
         <BalanceButtonContainer onPress={onVisibilityPress}>
           <EyeIconContainer>
             <Icon glyph={eyeFilledSmallIcon} size={13} />
@@ -43,7 +43,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
           backgroundColor="screens.wallet.button.send.backgroundColor"
           borderColor="screens.wallet.button.send.borderColor"
           icon={{
-            glyph: outgoingIcon,
+            glyph: arrowOutgoingIcon,
             size: 25,
           }}
           title="Send"
@@ -54,8 +54,11 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
         <Button
           backgroundColor="screens.wallet.button.request.backgroundColor"
           borderColor="screens.wallet.button.request.borderColor"
+          icon={{
+            glyph: arrowIncomingIcon,
+            size: 25,
+          }}
           title="Request"
-          hidden
           onPress={() => {
             onAction?.(Action.Request)
           }}

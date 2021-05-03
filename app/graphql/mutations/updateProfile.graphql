@@ -1,7 +1,7 @@
 #import "graphql/fragments/userProfile.graphql"
 
-mutation UpdateProfile($firstName: String, $lastName: String, $photoUrl: String) {
-  updateProfile(firstName: $firstName, lastName: $lastName, photoUrl: $photoUrl) {
+mutation UpdateProfile($nickname: String, $photoUrl: String) {
+  updateProfile(nickname: $nickname, photoUrl: $photoUrl) {
     ...UserProfileFields
   }
 }

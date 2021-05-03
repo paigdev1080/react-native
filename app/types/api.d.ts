@@ -13,6 +13,7 @@ declare namespace Api {
     profile: UserProfile
     contact?: Contact
     invite?: Invite
+    wallets: Wallet[]
   }
 
   type UserProfile = {
@@ -98,5 +99,48 @@ declare namespace Api {
     channelId: string
     hasUnreadMessages: boolean
     unreadCount: number
+  }
+
+  type Wallet = {
+    __typename: 'Wallet'
+    id: string
+    userId: string
+    address: string
+    coin: Coin
+    twId?: string
+
+    user?: User
+  }
+
+  type Transaction = {
+    __typename: 'Transaction'
+    id: string
+    fromUserId: string
+    fromUser: User
+    toUserId: string
+    toUser: User
+    hash: string
+    coin: Coin
+    amount: number
+    toAddress?: string
+    fromAddress?: string
+    createdAt: string
+  }
+
+  type Request = {
+    __typename: 'Request'
+    id: string
+    fromUserId: string
+    fromUser: User
+    toUserId: string
+    toUser: User
+    hash: string
+    coin: Coin
+    amount: number
+    state: string
+    transactionsId?: string
+    toAddress?: string
+    fromAddress?: string
+    createdAt: string
   }
 }

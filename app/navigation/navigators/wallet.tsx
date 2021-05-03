@@ -17,8 +17,12 @@ function WalletNavigator() {
   const navigation = useNavigation()
   const insets = useSafeAreaInsets()
 
-  const handleWalletScreenSend = useCallback(() => {
+  const handleWalletSend = useCallback(() => {
     navigation.navigate(Routes.SendCoinsNavigator)
+  }, [navigation])
+
+  const handleWalletRequest = useCallback(() => {
+    navigation.navigate(Routes.RequestCoinsNavigator)
   }, [navigation])
 
   return (
@@ -35,7 +39,14 @@ function WalletNavigator() {
           title: t('screen.wallet.title'),
         }}
       >
-        {(props) => <WalletScreen {...props} mt={insets.top} onSend={handleWalletScreenSend} />}
+        {(props) => (
+          <WalletScreen
+            {...props}
+            mt={insets.top}
+            onRequest={handleWalletRequest}
+            onSend={handleWalletSend}
+          />
+        )}
       </Stack.Screen>
     </Stack.Navigator>
   )
