@@ -1,10 +1,4 @@
 declare namespace Api {
-  enum Coin {
-    ethereum = 'ethereum',
-    bitcoin = 'bitcoin',
-    tron = 'tron',
-  }
-
   type Viewer = {
     id: string
     login: string
@@ -107,7 +101,7 @@ declare namespace Api {
     unreadCount: number
   }
 
-  export type Wallet = {
+  type Wallet = {
     __typename: 'Wallet'
     id: string
     userId: string
@@ -118,5 +112,3 @@ declare namespace Api {
     user?: User
   }
 }
-
-// export as namespace Api

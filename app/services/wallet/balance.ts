@@ -3,20 +3,22 @@ import useSWR from 'swr'
 
 import isNil from 'lodash/isNil'
 
-function requestURL(wallet: any): string | null {
+import { COIN } from 'constants/wallet'
+
+function requestURL(wallet: Api.Wallet): string | null {
   switch (wallet.coin) {
-    case 'bitcoin': // Api.Coin.bitcoin:
+    case COIN.bitcoin:
       return `https://api.blockcypher.com/v1/btc/main/addrs/${wallet.address}`
-    case 'ethereum': // Api.Coin.ethereum:
+    case COIN.ethereum:
       return `https://api.blockcypher.com/v1/eth/main/addrs/${wallet.address}`
-    case 'tron': // Api.Coin.tron:
+    case COIN.tron:
       return `https://api.trongrid.io/v1/accounts/${wallet.address}`
     default:
       return null
   }
 }
 
-function processResponse(data: any, wallet: any): number | undefined {
+function processResponse(data: any, wallet: Api.Wallet): number | undefined {
   switch (wallet.coin) {
     case 'bitcoin': // Api.Coin.bitcoin:
       return data.final_balance / 10 ** 8
@@ -32,7 +34,7 @@ function processResponse(data: any, wallet: any): number | undefined {
 const fetcher = (url, wallet) =>
   axios.get(url).then((response) => processResponse(response.data, wallet))
 
-function useWalletBalance(wallet?: any) {
+function useWalletBalance(wallet?: Api.Wallet) {
   const { data: balance, error } = useSWR(wallet ? [requestURL(wallet), wallet] : null, fetcher)
 
   return { balance, loading: isNil(balance) && !error }
