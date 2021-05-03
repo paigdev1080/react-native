@@ -4,7 +4,7 @@ function getNickname(user?: Api.User | Api.ChatUser): string | undefined {
   return user?.profile?.nickname || user?.login
 }
 
-function getWalletAddress(user?: Api.User, coin?: Api.Coin): string | undefined {
+function getWalletAddress(user?: Api.User, coin?: App.Coin): string | undefined {
   return find(user?.wallets, (wallet) => wallet.coin === coin)?.address
 }
 
