@@ -111,4 +111,30 @@ declare namespace Api {
 
     user?: User
   }
+
+  type Transaction = {
+    __typename: 'Transaction'
+    id: string
+    fromUserId: string
+    toUserId: string
+    hash: string
+    coin: Coin
+    amount: number
+    toAddress?: string
+    fromAddress?: string
+  }
+
+  type Request = {
+    __typename: 'Request'
+    id: string
+    fromUserId: string
+    toUserId: string
+    hash: string
+    coin: Coin
+    amount: number
+    state: string
+    transactionsId?: string
+    toAddress?: string
+    fromAddress?: string
+  }
 }

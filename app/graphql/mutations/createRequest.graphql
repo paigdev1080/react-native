@@ -1,0 +1,21 @@
+#import "graphql/fragments/request.graphql"
+
+mutation CreateRequest(
+  $toUserId: ID!
+  $coin: Coin!
+  $amount: String!
+  $channelId: ID
+  $fromAddress: String
+  $toAddress: String
+) {
+  createRequest(
+    toUserId: $toUserId
+    coin: $coin
+    amount: $amount
+    channelId: $channelId
+    fromAddress: $fromAddress
+    toAddress: $toAddress
+  ) {
+    ...RequestFields
+  }
+}

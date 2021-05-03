@@ -43,7 +43,7 @@ type Ref = {
 }
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onContactSelect?: (coin?: Api.Coin) => void
+  onContactSelect?: (coin?: App.Coin) => void
   onFinish?: (transaction: any) => void
   onWalletSelect?: () => void
 }
