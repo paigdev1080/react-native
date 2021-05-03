@@ -1,7 +1,7 @@
 import axios from 'axios'
 import useSWR from 'swr'
 
-// type Wallet = Api.Wallet
+import { COIN } from 'constants/wallet'
 
 const fetcher = (url) => axios.get(url).then((response) => response.data)
 
@@ -9,11 +9,11 @@ function requestURL(wallet?: Api.Wallet): string | null {
   if (!wallet) return null
 
   switch (wallet.coin) {
-    case Api.Coin.bitcoin:
+    case COIN.bitcoin:
       return `https://api.blockcypher.com/v1/btc/main/addrs/${wallet.address}`
-    case Api.Coin.ethereum:
+    case COIN.ethereum:
       return `https://api.blockcypher.com/v1/eth/main/addrs/${wallet.address}`
-    case Api.Coin.tron:
+    case COIN.tron:
       return `https://api.trongrid.io/v1/accounts/${wallet.address}`
     default:
       return null
