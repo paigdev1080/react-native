@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import { PixelRatio } from 'react-native'
 import { DateTime } from 'luxon'
+import numeral from 'numeral'
 import { WidthProps } from 'styled-system'
 
 import { COIN_SYMBOLS } from 'constants/values'
@@ -61,7 +62,7 @@ function TransactionListItem({ transaction, onPress }: Props) {
         <Row alignEnd>
           <Text color={directionColor} fontSize={2} semiBold>
             {direction === TransactionDirection.outgoing ? '-' : '+'}
-            {transaction.amount}
+            {numeral(transaction.amount).format('0,0.00[00000000]')}
           </Text>
           <Text
             color={directionColor}
