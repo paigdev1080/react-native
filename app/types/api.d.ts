@@ -124,6 +124,7 @@ declare namespace Api {
     amount: number
     toAddress?: string
     fromAddress?: string
+    createdAt: string
   }
 
   type Request = {
@@ -140,5 +141,6 @@ declare namespace Api {
     transactionsId?: string
     toAddress?: string
     fromAddress?: string
+    createdAt: string
   }
 }

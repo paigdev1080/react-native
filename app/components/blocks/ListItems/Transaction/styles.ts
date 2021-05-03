@@ -7,11 +7,11 @@ export const Container = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
   p: 3,
 })<ContainerProps>`
-  height: 106px;
-  border-radius: 4px;
+  height: 74px;
   overflow: hidden;
+  flex-direction: row;
   justify-content: space-between;
-  background: black;
+  align-items: center;
 
   ${padding}
   ${width}
