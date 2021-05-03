@@ -116,7 +116,9 @@ declare namespace Api {
     __typename: 'Transaction'
     id: string
     fromUserId: string
+    fromUser: User
     toUserId: string
+    toUser: User
     hash: string
     coin: Coin
     amount: number
@@ -128,7 +130,9 @@ declare namespace Api {
     __typename: 'Request'
     id: string
     fromUserId: string
+    fromUser: User
     toUserId: string
+    toUser: User
     hash: string
     coin: Coin
     amount: number

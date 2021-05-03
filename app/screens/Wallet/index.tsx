@@ -20,7 +20,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> &
     onSend?: () => void
   }
 
-enum Sections {
+enum Section {
   wallet = 1,
   transactions,
   requests,
@@ -29,17 +29,17 @@ enum Sections {
 function WalletScreen({ onRequest, onSend, ...rest }: Props) {
   const [containerHeight, setContainerHeight] = useState(0)
   const [headerOpacity, setHeaderOpacity] = useState(1)
-  const [currentSection, setCurrentSection] = useState<Sections>(Sections.wallet)
+  const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
   // TODO: localize
   const sections = useMemo(
     () => [
-      { value: Sections.wallet, label: 'Wallet' },
+      { value: Section.wallet, label: 'Wallet' },
       {
-        value: Sections.transactions,
+        value: Section.transactions,
         label: 'Transactions',
       },
-      { value: Sections.requests, label: 'Requests' },
+      { value: Section.requests, label: 'Requests' },
     ],
     [],
   )
@@ -84,7 +84,7 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
                 items={sections}
                 selectedValue={currentSection}
                 light
-                onChange={(value) => setCurrentSection(value as Sections)}
+                onChange={(value) => setCurrentSection(value as Section)}
               />
             </Column>
           )}
@@ -96,9 +96,9 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
           }}
         >
           <SheetContainer>
-            {currentSection === Sections.wallet && <Wallets />}
-            {currentSection === Sections.transactions && <Transactions />}
-            {currentSection === Sections.requests && <Requests />}
+            {currentSection === Section.wallet && <Wallets />}
+            {currentSection === Section.transactions && <Transactions />}
+            {currentSection === Section.requests && <Requests />}
           </SheetContainer>
         </BottomSheet>
 
