@@ -31,6 +31,7 @@ export default function WalletScreenHeaderRequests() {
         loading ? <Text alignCenter>Loading...</Text> : <Text alignCenter>No requests</Text>
       }
       data={data?.requests?.rows}
+      pt={2}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       renderItem={({ item }) => <RequestListItem request={item as Api.Request} />}
     />

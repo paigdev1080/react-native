@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { PixelRatio } from 'react-native'
 import { DateTime } from 'luxon'
 import { WidthProps } from 'styled-system'
 
@@ -9,7 +10,7 @@ import { useApp } from 'services/app'
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
-import { Column, Text } from 'components/ui'
+import { Column, Row, Text } from 'components/ui'
 
 import { Container } from './styles'
 
@@ -22,6 +23,8 @@ enum TransactionDirection {
   incoming = 'incoming',
   outgoing = 'outgoing',
 }
+
+const SYMBOL_PADDING_BOTTOM = `${PixelRatio.roundToNearestPixel(1.5)}px`
 
 function TransactionListItem({ transaction, onPress }: Props) {
   const { viewer } = useApp()
@@ -41,28 +44,36 @@ function TransactionListItem({ transaction, onPress }: Props) {
   )
 
   const nickname = Utils.User.getNickname(user)
+  const directionColor = direction === TransactionDirection.incoming ? 'textSuccess' : 'textDanger'
 
   return (
     <Container onPress={() => onPress?.(transaction)}>
       <UserImage image={user?.profile?.avatar?.small?.url} label={nickname} size={50} />
-      <Column ml={3} stretch>
-        <Text fontSize={2} medium>
+      <Column ml={4} stretch>
+        <Text fontSize={2} numberOfLines={1} medium>
           {nickname}
         </Text>
-        <Text color="textSecondary" ellipsizeMode="middle" numberOfLines={1}>
+        <Text color="textSecondary" ellipsizeMode="middle" mt={1} numberOfLines={1}>
           {transaction.hash}
         </Text>
       </Column>
-      <Column ml={4} alignEnd justifyCenter noShrink>
-        <Text
-          color={direction === TransactionDirection.incoming ? 'textSuccess' : 'textDanger'}
-          fontSize={2}
-          medium
-        >
-          {direction === TransactionDirection.outgoing ? '-' : '+'} {transaction.amount}{' '}
-          {COIN_SYMBOLS[transaction.coin]}
-        </Text>
-        <Text color="textSecondary">
+      <Column ml={3} alignEnd justifyCenter noShrink>
+        <Row alignEnd>
+          <Text color={directionColor} fontSize={2} semiBold>
+            {direction === TransactionDirection.outgoing ? '-' : '+'}
+            {transaction.amount}
+          </Text>
+          <Text
+            color={directionColor}
+            fontSize={0}
+            ml={1}
+            numberOfLines={1}
+            pb={SYMBOL_PADDING_BOTTOM}
+          >
+            {COIN_SYMBOLS[transaction.coin]}
+          </Text>
+        </Row>
+        <Text color="textSecondary" mt={1} numberOfLines={1}>
           {DateTime.fromISO(transaction.createdAt).toLocaleString(DateTime.DATETIME_SHORT)}
         </Text>
       </Column>

@@ -29,6 +29,7 @@ export default function WalletScreenHeaderTransactions() {
         loading ? <Text alignCenter>Loading...</Text> : <Text alignCenter>No requests</Text>
       }
       data={data?.transactions?.rows}
+      pt={2}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       renderItem={({ item }) => <TransactionListItem transaction={item as Api.Transaction} />}
     />

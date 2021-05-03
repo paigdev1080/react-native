@@ -50,9 +50,9 @@ function RequestListItem({ request, onPress }: Props) {
           </Text>
         )}
       </Column>
-      <Column ml={3} alignEnd noShrink>
+      <Column ml={3} alignEnd justifyCenter noShrink>
         <Row alignEnd>
-          <Text color="textSuccess" fontSize={2} numberOfLines={1} medium>
+          <Text color="textSuccess" fontSize={2} numberOfLines={1} semiBold>
             {numeral(request.amount).format('0,0.00[00000000]')}
           </Text>
           <Text
