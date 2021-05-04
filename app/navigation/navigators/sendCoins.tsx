@@ -4,7 +4,6 @@ import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
-import find from 'lodash/find'
 import toNumber from 'lodash/toNumber'
 
 import acceptRequestMutation from 'graphql/mutations/acceptRequest.graphql'
@@ -64,11 +63,7 @@ function SendCoinsNavigator() {
           return
         }
 
-        const address = find(
-          contact.user?.wallets,
-          (contactWallet) => contactWallet.coin === wallet.coin,
-        )?.address
-
+        const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
         const response = await WalletService.signTransaction(
           {
             toAddress: address,
@@ -79,17 +74,17 @@ function SendCoinsNavigator() {
           true,
         )
 
-        await createTransaction({
-          variables: {
-            toUserId: contact.user.id,
-            coin: wallet.coin,
-            amount,
-            hash: response,
-          },
-        })
-
         if (requestId) {
           await acceptRequest({ variables: { id: requestId, hash: response } })
+        } else {
+          await createTransaction({
+            variables: {
+              toUserId: contact.user.id,
+              coin: wallet.coin,
+              amount,
+              hash: response,
+            },
+          })
         }
 
         navigation.goBack()
