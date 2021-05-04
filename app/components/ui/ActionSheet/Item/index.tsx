@@ -2,9 +2,9 @@ import React, { useCallback, useState } from 'react'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
 import Text from 'components/ui/Text'
-import { Column } from 'components/ui/View'
+import { Column, Row } from 'components/ui/View'
 
-import { Container, Icon, itemColor } from './styles'
+import { ChevronIcon, Container, Icon, itemColor } from './styles'
 
 import { Option } from '../types'
 
@@ -32,13 +32,17 @@ function OptionItem({ option, onPress }: Props) {
       onPressOut={handlePressOut}
     >
       <Container color={color} pressed={pressed}>
-        {option.iconGlyph && (
-          <Column mr={4} width={18} alignCenter justifyCenter>
-            <Icon {...option.iconProps} glyph={option.iconGlyph} tintColor={color} />
-          </Column>
-        )}
-
-        <Text color={color}>{option.label}</Text>
+        <Row>
+          {option.iconGlyph && (
+            <Column mr={4} width={18} alignCenter justifyCenter>
+              <Icon {...option.iconProps} glyph={option.iconGlyph} tintColor={color} />
+            </Column>
+          )}
+          <Text fontSize={2} numberOfLines={1} medium>
+            {option.label}
+          </Text>
+        </Row>
+        <ChevronIcon />
       </Container>
     </TouchableWithoutFeedback>
   )

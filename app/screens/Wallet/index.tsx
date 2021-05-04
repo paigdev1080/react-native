@@ -17,6 +17,7 @@ import Wallets from './Wallets'
 type Props = StackScreenProps<Record<string, any | undefined>, string> &
   MarginProps & {
     onRequest?: () => void
+    onRequestAccept?: (request: Api.Request) => void
     onSend?: () => void
   }
 
@@ -26,7 +27,7 @@ enum Section {
   requests,
 }
 
-function WalletScreen({ onRequest, onSend, ...rest }: Props) {
+function WalletScreen({ onRequest, onRequestAccept, onSend, ...rest }: Props) {
   const [containerHeight, setContainerHeight] = useState(0)
   const [headerOpacity, setHeaderOpacity] = useState(1)
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
@@ -78,6 +79,7 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
 
         <BottomSheet
           backgroundComponent={() => null}
+          enableContentPanningGesture={false}
           handleComponent={() => (
             <Column px={6}>
               <SectionControl
@@ -98,7 +100,7 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
           <SheetContainer>
             {currentSection === Section.wallet && <Wallets />}
             {currentSection === Section.transactions && <Transactions />}
-            {currentSection === Section.requests && <Requests />}
+            {currentSection === Section.requests && <Requests onAccept={onRequestAccept} />}
           </SheetContainer>
         </BottomSheet>
 
@@ -110,6 +112,7 @@ function WalletScreen({ onRequest, onSend, ...rest }: Props) {
 
 WalletScreen.defaultProps = {
   onRequest: undefined,
+  onRequestAccept: undefined,
   onSend: undefined,
 }
 

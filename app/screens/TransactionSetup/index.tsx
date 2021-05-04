@@ -3,8 +3,10 @@ import { Keyboard } from 'react-native'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import find from 'lodash/find'
 import toNumber from 'lodash/toNumber'
 
+import requestQuery from 'graphql/queries/request.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
 
 import { COIN } from 'constants/wallet'
@@ -14,6 +16,7 @@ import { Button, Column, Row } from 'components/ui'
 import ChooseContactButton from './ChooseContactButton'
 import { AmountField } from './Fields'
 import { Content } from './styles'
+import { useRequestData } from './utils'
 import Wallet from './Wallet'
 
 const AMOUNT_SYMBOLS = {
@@ -26,6 +29,7 @@ type FinishResult = {
   amount: string
   contact: Api.Contact
   wallet: Api.Wallet
+  requestId?: string
 }
 
 type Ref = {
@@ -43,7 +47,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: localize
 const TransactionSetupScreen = forwardRef<Ref, Props>(
-  ({ actionButtonTitle, onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
+  ({ actionButtonTitle, route, onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
     const [loading, setLoading] = useState(false)
     const [currentContact, setCurrentContact] = useState<Api.Contact | undefined>(undefined)
     const [currentWallet, setCurrentWallet] = useState<Api.Wallet | undefined>(undefined)
@@ -51,15 +55,24 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
 
     const canSend = currentContact && toNumber(currentAmount) > 0
 
-    const { data, loading: walletsLoading } = useQuery(walletsQuery, {
+    const requestData = useRequestData(route?.params?.requestId)
+    const { data: walletsData, loading: walletsLoading } = useQuery(walletsQuery, {
       fetchPolicy: 'cache-and-network',
     })
 
     useEffect(() => {
+      if (!requestData) return
+
+      setCurrentContact(requestData.contact)
+      setCurrentWallet(requestData.wallet)
+      setCurrentAmount(requestData.amount)
+    }, [requestData])
+
+    useEffect(() => {
       if (!currentWallet) {
-        setCurrentWallet(data?.wallets?.[0])
+        setCurrentWallet(walletsData?.wallets?.[0])
       }
-    }, [currentWallet, data])
+    }, [currentWallet, walletsData])
 
     useImperativeHandle(
       ref,
@@ -82,8 +95,9 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
         amount: currentAmount,
         contact: currentContact,
         wallet: currentWallet,
+        requestId: route?.params?.requestId,
       })
-    }, [currentAmount, currentContact, currentWallet, onFinish])
+    }, [currentAmount, currentContact, currentWallet, route, onFinish])
 
     if (walletsLoading) {
       return null

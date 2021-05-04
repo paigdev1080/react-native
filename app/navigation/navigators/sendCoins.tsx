@@ -7,6 +7,7 @@ import { createStackNavigator } from '@react-navigation/stack'
 import find from 'lodash/find'
 import toNumber from 'lodash/toNumber'
 
+import acceptRequestMutation from 'graphql/mutations/acceptRequest.graphql'
 import createTransactionMutation from 'graphql/mutations/createTransaction.graphql'
 
 import { Routes } from 'constants/navigation'
@@ -34,6 +35,7 @@ const COIN_IDS = {
 function SendCoinsNavigator() {
   const transactionSetupScreenRef = useRef<ElementRef<typeof TransactionSetupScreen>>(null)
   const navigation = useNavigation()
+  const [acceptRequest] = useMutation(acceptRequestMutation)
   const [createTransaction] = useMutation(createTransactionMutation)
 
   const navigateToRoot = useCallback(() => {
@@ -52,7 +54,7 @@ function SendCoinsNavigator() {
   )
 
   const handleTransactionSetupFinish = useCallback(
-    async ({ amount, contact, wallet }) => {
+    async ({ amount, contact, wallet, requestId }) => {
       try {
         transactionSetupScreenRef.current?.setLoading(true)
 
@@ -86,6 +88,10 @@ function SendCoinsNavigator() {
           },
         })
 
+        if (requestId) {
+          await acceptRequest({ variables: { id: requestId, hash: response } })
+        }
+
         navigation.goBack()
       } catch (error) {
         transactionSetupScreenRef.current?.setLoading(false)
@@ -95,7 +101,7 @@ function SendCoinsNavigator() {
         })
       }
     },
-    [createTransaction, navigation],
+    [acceptRequest, createTransaction, navigation],
   )
 
   const handleWalletsWalletSelect = useCallback(

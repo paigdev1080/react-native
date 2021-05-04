@@ -1,5 +1,7 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { pick } from '@styled-system/props'
+
+import replace from 'lodash/replace'
 
 import { Text } from 'components/ui'
 
@@ -23,6 +25,13 @@ function TransactionSetupScreenAmountField({
   onChange,
   ...rest
 }: Props) {
+  const handleChangeText = useCallback(
+    (text) => {
+      onChange?.(replace(text, ',', '.'))
+    },
+    [onChange],
+  )
+
   return (
     <Container {...pick(rest)} px={5}>
       <AccessoryContainer left={5}>
@@ -38,7 +47,7 @@ function TransactionSetupScreenAmountField({
         ml={37}
         placeholder={placeholder}
         value={value}
-        onChangeText={onChange}
+        onChangeText={handleChangeText}
       />
     </Container>
   )
