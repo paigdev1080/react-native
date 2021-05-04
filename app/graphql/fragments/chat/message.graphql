@@ -5,6 +5,9 @@ fragment ChatMessageFields on ChatMessage {
   content
   contentType
   insertedAt
+  systemKind
+  transactionId
+  requestCryptoId
 
   user {
     id

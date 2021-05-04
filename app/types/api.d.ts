@@ -90,7 +90,9 @@ declare namespace Api {
     content: string
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
-
+    transactionId: string | null
+    requestCryptoId: string | null
+    systemKind: 'PARTICIPANT_JOINED' | 'PARTICIPANT_LEFT' | 'REQUEST_CRYPTO' | 'SEND_CRYPTO'
     user: ChatUser
   }
 
@@ -108,7 +110,6 @@ declare namespace Api {
     address: string
     coin: Coin
     twId?: string
-
     user?: User
   }
 
@@ -137,7 +138,7 @@ declare namespace Api {
     hash: string
     coin: Coin
     amount: number
-    state: string
+    state: 'pending' | 'accepted' | 'declined'
     transactionsId?: string
     toAddress?: string
     fromAddress?: string

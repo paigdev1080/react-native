@@ -9,7 +9,7 @@ def pods()
 
   use_react_native!(
     :path => config[:reactNativePath],
-    :hermes_enabled => false
+    :hermes_enabled => true
   )
 
   pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
@@ -37,12 +37,12 @@ use_flipper!({
 post_install do |installer|
   react_native_post_install(installer)
 
-  # Fix for Flipper-Folly on iOS 14.5
-  find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
-    "atomic_notify_one(state)", "folly::atomic_notify_one(state)")
+  # # Fix for Flipper-Folly on iOS 14.5
+  # find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
+  #   "atomic_notify_one(state)", "folly::atomic_notify_one(state)")
 
-  find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
-    "atomic_wait_until(&state, previous | data, deadline)", "folly::atomic_wait_until(&state, previous | data, deadline)")
+  # find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
+  #   "atomic_wait_until(&state, previous | data, deadline)", "folly::atomic_wait_until(&state, previous | data, deadline)")
 end
 
 def find_and_replace(dir, findstr, replacestr)

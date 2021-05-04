@@ -1,0 +1,7 @@
+#import "graphql/fragments/request.graphql"
+
+query Request($id: ID!) {
+  request(id: $id) {
+    ...RequestFields
+  }
+}
