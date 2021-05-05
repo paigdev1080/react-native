@@ -19,6 +19,15 @@ function ContactsNavigator() {
     navigation.navigate(Routes.UserSearch)
   }, [navigation])
 
+  const handleContactPress = useCallback(
+    (contact: Api.Contact) => {
+      navigation.navigate(Routes.UserProfile, {
+        userId: contact?.user?.id,
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -32,7 +41,13 @@ function ContactsNavigator() {
           title: t('screen.contacts.title'),
         }}
       >
-        {(props) => <ContactsScreen {...props} onSearchUser={handleSearchUser} />}
+        {(props) => (
+          <ContactsScreen
+            {...props}
+            onContactPress={handleContactPress}
+            onSearchUser={handleSearchUser}
+          />
+        )}
       </Stack.Screen>
     </Stack.Navigator>
   )

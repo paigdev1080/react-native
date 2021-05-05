@@ -1,18 +1,19 @@
 import React, { useCallback, useState } from 'react'
-import { useMutation } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
 import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
+import userQuery from 'graphql/queries/user.graphql'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Column, Icon, ScrollView, Text } from 'components/ui'
+import { Column, Icon, ScrollView, Switch, Text } from 'components/ui'
 
 import Option from './Option'
 
@@ -20,9 +21,14 @@ type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 function UserProfileScreen({ route }: Props) {
   const [blocked, setBlocked] = useState(false)
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false)
   const s = useScopedI18n('screen.userProfile')
 
   const userId = route?.params?.userId
+
+  const { data: uData } = useQuery(userQuery, {
+    variables: { id: userId },
+  })
 
   const [blockContact] = useMutation(blockContactMutation, {
     onCompleted: () => {
@@ -58,6 +64,16 @@ function UserProfileScreen({ route }: Props) {
     }
   }, [userId, unblockContact])
 
+  const handleNotificationsChange = useCallback((nextValue) => {
+    setNotificationsEnabled(nextValue)
+  }, [])
+
+  if (!uData) {
+    return null
+  }
+
+  const nickname = Utils.User.getNickname(uData.user)
+
   return (
     <ScrollView py={11}>
       <Text color="userProfile.section.color" mb={3} mx={6} semiBold>
@@ -66,19 +82,18 @@ function UserProfileScreen({ route }: Props) {
 
       <Option
         renderIcon={() => <Icon glyph={peopleIcon} height={14} width={22} />}
-        title={s('button.createGroup', {
-          nickname: 'MOCK NICKNAME',
-        })}
+        title={s('button.createGroup', { nickname })}
       />
 
       <Option
         renderIcon={() => <Icon glyph={pencilIcon} size={19} />}
-        title={s('button.changeNickname', {
-          nickname: 'MOCK NICKNAME',
-        })}
+        title={s('button.changeNickname')}
       />
 
       <Option
+        renderAccessory={() => (
+          <Switch value={notificationsEnabled} onChange={handleNotificationsChange} />
+        )}
         renderIcon={() => <Icon glyph={bellIcon} size={20} />}
         title={s('button.notifications')}
       />

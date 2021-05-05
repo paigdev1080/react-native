@@ -6,6 +6,7 @@ import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
 import PinInput from './PinInput'
+import Switch from './Switch'
 
 export {
   ActivityIndicator,
@@ -16,6 +17,7 @@ export {
   GradientButton,
   HeaderButton,
   PinInput,
+  Switch,
 }
 
 export { default as ActionSheet } from './ActionSheet'

@@ -9,10 +9,11 @@ import { Column, HeaderButton, Icon } from 'components/ui'
 import MyContacts from './MyContacts'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onContactPress: (contact: Api.Contact) => void
   onSearchUser: () => void
 }
 
-function ContactsScreen({ onSearchUser }: Props) {
+function ContactsScreen({ onSearchUser, onContactPress }: Props) {
   const navigation = useNavigation()
 
   useEffect(() => {
@@ -27,7 +28,7 @@ function ContactsScreen({ onSearchUser }: Props) {
 
   return (
     <Column stretch>
-      <MyContacts />
+      <MyContacts onContactPress={onContactPress} />
     </Column>
   )
 }

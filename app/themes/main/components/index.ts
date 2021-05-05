@@ -9,6 +9,7 @@ import link from './link'
 import searchInput from './searchInput'
 import sectionControl from './sectionControl'
 import socialButton from './socialButton'
+import switchComponent from './switch'
 import tabBar from './tarBar'
 import textInput from './textInput'
 import toast from './toast'
@@ -26,6 +27,7 @@ export default {
   searchInput,
   sectionControl,
   socialButton,
+  switch: switchComponent,
   tabBar,
   textInput,
   toast,
