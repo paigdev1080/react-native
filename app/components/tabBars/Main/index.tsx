@@ -14,11 +14,10 @@ import map from 'lodash/map'
 
 import { SafeAreaView } from 'services/safeArea'
 
-import { Column, Row } from 'components/ui'
-
-import TabItem from './TabItem'
+import { Row } from 'components/ui'
 
 import { Container } from './styles'
+import TabItem from './TabItem'
 
 type Props = {
   state: TabNavigationState<ParamListBase>
@@ -75,7 +74,7 @@ function MainTabBar({ state, descriptors, navigation }: Props) {
   return (
     <Container>
       <SafeAreaView bottom>
-        <Row height="77px">{tabListEl}</Row>
+        <Row height={77}>{tabListEl}</Row>
       </SafeAreaView>
     </Container>
   )

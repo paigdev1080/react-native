@@ -19,7 +19,7 @@ function ContactItem({ contact, letter, first }: Props) {
 
   return (
     <Container>
-      <Column pl={4} pt={3} width="50px">
+      <Column pl={4} pt={3} width={50}>
         {letter ? (
           <Letter fontSize={2} semiBold>
             {letter}

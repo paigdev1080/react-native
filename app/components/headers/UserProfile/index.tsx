@@ -102,8 +102,8 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
       <StatusBar />
 
       <SafeAreaView top>
-        <Column height="221px">
-          <Column mt={7} alignCenter stretch>
+        <Column height={180}>
+          <Column mt={6} alignCenter stretch>
             <UserImage label="MOCK NICKNAME" labelColorString="MOCK NICKNAME" size={50} />
 
             <Row mt={4} alignCenter>

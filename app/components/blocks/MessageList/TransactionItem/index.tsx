@@ -130,7 +130,7 @@ function TransactionItem({ message, nextMessage, showAvatar }: Props) {
         </Bubble>
 
         <Row>
-          {incoming && showAvatar && <Row mr={3} width="32px" />}
+          {incoming && showAvatar && <Row mr={3} width={32} />}
           {renderTime()}
         </Row>
       </Column>

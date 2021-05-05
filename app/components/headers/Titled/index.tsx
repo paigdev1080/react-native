@@ -92,7 +92,7 @@ function TitledHeader({ scene, previous, navigation, colorless = false, extraHei
       <StatusBar colorless={colorless} />
 
       <SafeAreaView top>
-        <Row height="56px" px={6} alignCenter>
+        <Row height={56} px={6} alignCenter>
           {renderBackButton()}
           {renderContent()}
           {renderAccessory()}

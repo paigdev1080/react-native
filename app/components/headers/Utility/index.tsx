@@ -53,7 +53,7 @@ function UtilityHeader({ scene, previous, navigation }: Props) {
       <StatusBar barStyle="light-content" />
 
       <SafeAreaView top>
-        <Row height="42px" pt={2} px={5} alignCenter>
+        <Row height={42} pt={2} px={5} alignCenter>
           {renderBackButton()}
           {renderContent()}
         </Row>

@@ -14,6 +14,7 @@ import statusColors from './status'
 import storybookColors from './storybook'
 import textColors from './text'
 import titledHeaderColors from './titledHeader'
+import userProfileColors from './userProfile'
 
 export default merge(
   {},
@@ -31,4 +32,5 @@ export default merge(
   storybookColors,
   textColors,
   titledHeaderColors,
+  userProfileColors,
 )

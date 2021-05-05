@@ -55,7 +55,7 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
         <StatusBar barStyle="light-content" />
 
         <SafeAreaView top>
-          <Column height="56px" pt={2} px={5} />
+          <Column height={56} pt={2} px={5} />
         </SafeAreaView>
       </Container>
     )
@@ -121,8 +121,8 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
       <StatusBar barStyle="light-content" />
 
       <SafeAreaView top>
-        <Column height="56px" pt={2} px={5} justifyCenter>
-          <Row height="40px" alignCenter>
+        <Column height={56} pt={2} px={5} justifyCenter>
+          <Row height={40} alignCenter>
             {renderBackButton()}
             {renderAvatar()}
             {renderDetails()}

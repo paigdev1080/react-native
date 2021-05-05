@@ -13,7 +13,7 @@ type Props = {
 function SettingItem({ title, renderIcon, onPress }: Props) {
   return (
     <Container px={6} onPress={onPress}>
-      <Row mr={3} width="24px" justifyCenter>
+      <Row mr={3} width={24} justifyCenter>
         {renderIcon()}
       </Row>
 

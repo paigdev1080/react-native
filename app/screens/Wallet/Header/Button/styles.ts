@@ -42,6 +42,5 @@ export const IconContainer = styled.View<IconContainerProps>`
   border: solid 2px transparent;
   border-radius: ${getSpace(2)}px;
 
-  ${backgroundColor}
   ${borderColor}
 `

@@ -66,7 +66,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
         </Row>
 
         {hasMessage && (
-          <Row height="20px" alignCenter justifyBetween>
+          <Row height={20} alignCenter justifyBetween>
             <Message numberOfLines={1} unread={unread} medium stretch>
               {channel.lastMessage?.content}
             </Message>
