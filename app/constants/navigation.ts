@@ -46,11 +46,15 @@ export enum Routes {
   SendCoinsRoot = 'SendCoinsRoot',
   SendCoinsWallets = 'SendCoinsWallets',
   SendCoinsContacts = 'SendCoinsContacts',
+  SendCoinsTransaction = 'SendCoinsTransaction',
 
   RequestCoinsNavigator = 'RequestCoinsNavigator',
   RequestCoinsRoot = 'RequestCoinsRoot',
   RequestCoinsWallets = 'RequestCoinsWallets',
   RequestCoinsContacts = 'RequestCoinsContacts',
+
+  TransactionDetailNavigator = 'TransactionDetailNavigator',
+  TransactionDetailRoot = 'TransactionDetailRoot',
 }
 
 export const LINKING = {

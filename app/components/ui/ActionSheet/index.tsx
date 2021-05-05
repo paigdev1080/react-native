@@ -8,16 +8,12 @@ import React, {
 } from 'react'
 import { Keyboard } from 'react-native'
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import delay from 'lodash/delay'
 import map from 'lodash/map'
 
-import { crossCircledIcon } from 'assets/images'
-
 import { SafeAreaView } from 'services/safeArea'
 
-import Icon from 'components/ui/Icon'
 import Text from 'components/ui/Text'
 import { Column } from 'components/ui/View'
 
@@ -45,19 +41,24 @@ const ActionSheet = forwardRef<Ref, Props>(({ title, options }, ref) => {
     Keyboard.dismiss()
   }, [])
 
-  const hide = useCallback(() => {
-    sheetRef?.current?.close()
+  const oneHundredPercentHide = useCallback(() => {
+    sheetRef.current?.close()
   }, [])
 
-  const handleClosePress = useCallback(() => {
-    hide()
-  }, [hide])
+  const hideForSure = useCallback(() => {
+    oneHundredPercentHide()
+  }, [oneHundredPercentHide])
+
+  const hide = useCallback(() => {
+    hideForSure()
+  }, [hideForSure])
 
   const handleOptionPress = useCallback(
     (option: Option) => () => {
       hide()
 
       if (option.onPress) {
+        // THE HELL ???!?!?!?!
         delay(option.onPress, ANIMATION_DURATION)
       }
     },
@@ -69,16 +70,12 @@ const ActionSheet = forwardRef<Ref, Props>(({ title, options }, ref) => {
   const renderHeader = useCallback(
     () => (
       <Header>
-        <TouchableOpacity onPress={handleClosePress}>
-          <Icon glyph={crossCircledIcon} size={22} tintColor="genericPrimary" />
-        </TouchableOpacity>
-
-        <Text fontSize={2} ml={5} numberOfLines={1} bold>
+        <Text fontSize={2} numberOfLines={1} bold>
           {title}
         </Text>
       </Header>
     ),
-    [title, handleClosePress],
+    [title],
   )
 
   const renderBackground = useCallback((props) => <Background {...props} />, [])

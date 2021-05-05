@@ -1,12 +1,24 @@
 #import "graphql/fragments/request.graphql"
 
-query Requests($page: Int, $limit: Int, $direction: Direction, $sort: [SortInput!]) {
-  requests(page: $page, limit: $limit, direction: $direction, sort: $sort) {
-    count
-    pages
-
+query Requests(
+  $page: Int
+  $limit: Int
+  $direction: Direction
+  $state: RequestState
+  $sort: [SortInput!]
+) {
+  requests(
+    page: $page
+    limit: $limit
+    direction: $direction
+    state: $state
+    sort: $sort
+  ) {
     rows {
       ...RequestFields
     }
+
+    count
+    pages
   }
 }

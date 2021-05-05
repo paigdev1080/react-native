@@ -13,7 +13,7 @@ declare namespace Api {
     profile: UserProfile
     contact?: Contact
     invite?: Invite
-    wallets: Wallet[]
+    wallets?: Wallet[]
   }
 
   type UserProfile = {

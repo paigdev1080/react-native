@@ -7,13 +7,16 @@ import {
   SpaceProps,
   styleFn,
   TypographyProps,
+  width,
+  WidthProps,
 } from 'styled-system'
 
 import { styles } from 'services/theme'
 
 export type Props = ColorProps &
   SpaceProps &
-  TypographyProps & {
+  TypographyProps &
+  WidthProps & {
     alignCenter?: boolean
     bold?: boolean
     light?: boolean
@@ -46,6 +49,7 @@ const Text = styled.Text<Props>`
   ${color}
   ${space}
   ${fontSize}
+  ${width}
   ${styles.fontFamily}
   ${styles.lineHeight}
   ${textShrinkCss}

@@ -9,7 +9,7 @@ import { Container } from './styles'
 
 type Props = {
   contact: Api.Contact
-  coin?: Api.Coin
+  coin?: App.Coin
   onPress?: () => void
 }
 

@@ -273,6 +273,9 @@
         }
       }
     },
+    "transaction": {
+      "title": "Transaction Detail"
+    },
     "transactionSetup": {
       "title": {
         "request": "Request Crypto",
