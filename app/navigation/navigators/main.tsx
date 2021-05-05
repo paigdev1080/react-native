@@ -10,9 +10,9 @@ import { useOneSignal } from 'hooks'
 
 import { LogoutCoordinator } from 'coordinators'
 
-import { CreateConversationScreen } from 'screens'
+import { CreateConversationScreen, UserProfileScreen } from 'screens'
 
-import { RichTextHeader } from 'components/headers'
+import { RichTextHeader, UserProfileHeader } from 'components/headers'
 
 import ConversationNavigator from './conversation'
 import RequestCoinsNavigator from './requestCoins'
@@ -74,6 +74,16 @@ function MainNavigator() {
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
+
+        <Stack.Screen
+          name={Routes.UserProfile}
+          options={{
+            header: (props) => <UserProfileHeader {...props} />,
+          }}
+        >
+          {(props) => <UserProfileScreen {...props} />}
+        </Stack.Screen>
+
         <Stack.Screen
           name={Routes.CreateConversation}
           options={{

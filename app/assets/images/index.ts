@@ -9,6 +9,9 @@ import cameraIcon from './icons/camera.png'
 import checkmarkIcon from './icons/checkmark.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import chevronRightIcon from './icons/chevronRight.png'
+import communicationPanelChatIcon from './icons/communicationPanel/chat.png'
+import communicationPanelVideoCallIcon from './icons/communicationPanel/videoCall.png'
+import communicationPanelVoiceCallIcon from './icons/communicationPanel/voiceCall.png'
 import companyAppleIcon from './icons/company/apple.png'
 import companyFacebookIcon from './icons/company/facebook.png'
 import companyGoogleIcon from './icons/company/google.png'
@@ -20,6 +23,7 @@ import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
+import infoIcon from './icons/info.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
@@ -59,6 +63,9 @@ export {
   checkmarkIcon,
   chevronLeftIcon,
   chevronRightIcon,
+  communicationPanelChatIcon,
+  communicationPanelVideoCallIcon,
+  communicationPanelVoiceCallIcon,
   companyAppleIcon,
   companyFacebookIcon,
   companyGoogleIcon,
@@ -70,6 +77,7 @@ export {
   eyeCrossedIcon,
   eyeFilledIcon,
   eyeFilledSmallIcon,
+  infoIcon,
   lightAppearanceIcon,
   listSelectionIcon,
   lockIcon,

@@ -29,6 +29,7 @@ export enum Routes {
   Contacts = 'Contacts',
   Contact = 'Contact',
   UserSearch = 'UserSearch',
+  UserProfile = 'UserProfile',
 
   WalletNavigator = 'WalletNavigator',
   Wallet = 'Wallet',

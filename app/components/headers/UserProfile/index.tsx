@@ -1,0 +1,131 @@
+import React, { useCallback } from 'react'
+import { useMutation } from '@apollo/client'
+import { StackActions } from '@react-navigation/native'
+import { StackHeaderProps } from '@react-navigation/stack'
+import { useDebouncedCallback } from 'use-debounce/lib'
+
+import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+
+import { Routes } from 'constants/navigation'
+import { ChatChannelKind } from 'constants/values'
+
+import t from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
+import { showError } from 'services/toast'
+
+import Utils from 'utils'
+
+import { CommunicationPanel, UserImage } from 'components/blocks'
+import { Column, Row, Text } from 'components/ui'
+
+import {
+  ActionButton,
+  ChevronIcon,
+  Container,
+  PanelContainer,
+  StatusBar,
+  TopContainer,
+} from './styles'
+
+type Props = StackHeaderProps & {
+  scene: {
+    route?: {
+      params?: {
+        channelId?: string
+        userId?: string
+      }
+    }
+  }
+}
+
+function UserProfileHeader({ scene, previous, navigation }: Props) {
+  const userId = scene?.route?.params?.userId
+  const channelId = scene?.route?.params?.channelId
+
+  const [createChannel] = useMutation(createChannelMutation, {
+    onCompleted: (data) => {
+      openConversation(data.createChannel.id)
+    },
+  })
+
+  const debouncedGoBack = useDebouncedCallback(() => {
+    if (navigation.isFocused() && navigation.canGoBack()) {
+      navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
+    }
+  }, 50)
+
+  const renderBackButton = () => {
+    if (previous) {
+      return (
+        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+          <ChevronIcon />
+        </ActionButton>
+      )
+    }
+
+    return null
+  }
+
+  const openConversation = useCallback(
+    (id: string) => {
+      navigation.navigate(Routes.ConversationNavigator, {
+        screen: Routes.Conversation,
+        params: { channelId: id },
+      })
+    },
+    [navigation],
+  )
+
+  const handleChat = useCallback(async () => {
+    if (channelId) {
+      openConversation(channelId)
+    } else {
+      try {
+        await createChannel({
+          variables: {
+            kind: ChatChannelKind.Direct,
+            name: null,
+            participants: [{ userId }],
+          },
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    }
+  }, [userId, channelId, createChannel, openConversation])
+
+  return (
+    <Container>
+      <StatusBar />
+
+      <SafeAreaView top>
+        <Column height="221px">
+          <Column mt={7} alignCenter stretch>
+            <UserImage label="MOCK NICKNAME" labelColorString="MOCK NICKNAME" size={50} />
+
+            <Row mt={4} alignCenter>
+              <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
+                MOCK NICKNAME
+              </Text>
+            </Row>
+
+            <Text color="textContrast" mt={2} numberOfLines={1}>
+              MOCK STATUS
+            </Text>
+          </Column>
+
+          <TopContainer ml={6}>{renderBackButton()}</TopContainer>
+
+          <PanelContainer px={6}>
+            <CommunicationPanel onChat={handleChat} />
+          </PanelContainer>
+        </Column>
+      </SafeAreaView>
+    </Container>
+  )
+}
+
+export default UserProfileHeader

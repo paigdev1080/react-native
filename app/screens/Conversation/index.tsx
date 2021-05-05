@@ -1,11 +1,14 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
+import { BaseNavigationContainer, useNavigation } from '@react-navigation/core'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import concat from 'lodash/concat'
 import merge from 'lodash/merge'
 import some from 'lodash/some'
+
+import { infoIcon } from 'assets/images'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
@@ -23,7 +26,7 @@ import { showError } from 'services/toast'
 import Utils from 'utils'
 
 import { MessageInput, MessageList } from 'components/blocks'
-import { Column } from 'components/ui'
+import { Column, HeaderButton, Icon } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
@@ -39,6 +42,7 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
 }
 
 function ConversationScreen({ route }: Props) {
+  const navigation = useNavigation()
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
 
@@ -88,6 +92,16 @@ function ConversationScreen({ route }: Props) {
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
     },
   })
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderAccessory: ({ tintColor }) => (
+        <HeaderButton>
+          <Icon glyph={infoIcon} size={20} tintColor={tintColor} />
+        </HeaderButton>
+      ),
+    })
+  }, [navigation])
 
   useEffect(() => {
     readMessages()
