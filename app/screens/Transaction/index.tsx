@@ -72,7 +72,7 @@ function TransactionScreen({ route, onBack }: Props) {
                 {Utils.User.getNickname(transaction?.toUser)}
               </Text>
               {!!transaction?.toAddress && (
-                <Text color="textNeutral" mt={2} numberOfLines={1}>
+                <Text color="textNeutral" ellipsizeMode="head" mt={2} numberOfLines={1}>
                   {transaction.toAddress}
                 </Text>
               )}

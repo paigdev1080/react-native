@@ -5,8 +5,8 @@ import { getColor, useTheme } from 'services/theme'
 
 import { Column } from 'components/ui'
 
-const TRIANGLE_WIDTH = 24
-const TRIANGLE_HEIGHT = 8
+const TRIANGLE_WIDTH = 20
+const TRIANGLE_HEIGHT = 7
 
 function TransactionScreenScrollViewFooter() {
   const theme = useTheme()

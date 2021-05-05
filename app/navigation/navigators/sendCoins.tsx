@@ -19,7 +19,12 @@ import WalletService from 'services/wallet'
 
 import Utils from 'utils'
 
-import { ContactsWalletsScreen, TransactionSetupScreen, WalletsScreen } from 'screens'
+import {
+  ContactsWalletsScreen,
+  TransactionScreen,
+  TransactionSetupScreen,
+  WalletsScreen,
+} from 'screens'
 
 import { GenericHeader } from 'components/headers'
 
@@ -75,9 +80,13 @@ function SendCoinsNavigator() {
         )
 
         if (requestId) {
-          await acceptRequest({ variables: { id: requestId, hash: response } })
+          const result = await acceptRequest({ variables: { id: requestId, hash: response } })
+
+          navigation.navigate(Routes.SendCoinsTransaction, {
+            transactionId: result?.data?.acceptRequest?.transactionId,
+          })
         } else {
-          await createTransaction({
+          const result = await createTransaction({
             variables: {
               toUserId: contact.user.id,
               coin: wallet.coin,
@@ -85,9 +94,11 @@ function SendCoinsNavigator() {
               hash: response,
             },
           })
-        }
 
-        navigation.goBack()
+          navigation.navigate(Routes.SendCoinsTransaction, {
+            transactionId: result?.data?.createTransaction?.id,
+          })
+        }
       } catch (error) {
         transactionSetupScreenRef.current?.setLoading(false)
         showError({
@@ -165,6 +176,20 @@ function SendCoinsNavigator() {
               {...props}
               onContactSelect={handleContactsWalletsContactSelect}
             />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.SendCoinsTransaction}
+        options={{
+          header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+          title: t('screen.transaction.title'),
+        }}
+      >
+        {(props) => (
+          <SafeAreaView backgroundColor="backgroundSecondary" bottom>
+            <TransactionScreen {...props} onBack={navigation.goBack} />
           </SafeAreaView>
         )}
       </Stack.Screen>
