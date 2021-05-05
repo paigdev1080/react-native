@@ -243,6 +243,19 @@
         "create": "Create"
       }
     },
+    "userProfile": {
+      "phrase": {
+        "activities": "Activities"
+      },
+      "button": {
+        "createGroup": "Create new group with {{nickname}}",
+        "changeNickname": "Change Nickname",
+        "notifications": "Notifications",
+        "deleteConversation": "Delete conversation",
+        "blockContact": "Block",
+        "unblockContact": "Unblock"
+      }
+    },
     "settings": {
       "title": "Settings",
       "button": {

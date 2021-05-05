@@ -5,10 +5,15 @@ import arrowOutgoingIcon from './icons/arrowOutgoing.png'
 import arrowRightIcon from './icons/arrowRight.png'
 import autoAppearanceIcon from './icons/autoAppearance.png'
 import backArrowIcon from './icons/backArrow.png'
+import bellIcon from './icons/bell.png'
+import blockIcon from './icons/block.png'
 import cameraIcon from './icons/camera.png'
 import checkmarkIcon from './icons/checkmark.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import chevronRightIcon from './icons/chevronRight.png'
+import communicationPanelChatIcon from './icons/communicationPanel/chat.png'
+import communicationPanelVideoCallIcon from './icons/communicationPanel/videoCall.png'
+import communicationPanelVoiceCallIcon from './icons/communicationPanel/voiceCall.png'
 import companyAppleIcon from './icons/company/apple.png'
 import companyFacebookIcon from './icons/company/facebook.png'
 import companyGoogleIcon from './icons/company/google.png'
@@ -20,10 +25,13 @@ import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
+import infoIcon from './icons/info.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
+import pencilIcon from './icons/pencil.png'
+import peopleIcon from './icons/people.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
@@ -39,6 +47,7 @@ import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
 import tabsWalletIcon from './icons/tabs/wallet.png'
 import trashIcon from './icons/trash.png'
+import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
 import walletBitcoinIcon from './icons/wallet/bitcoin.png'
@@ -56,10 +65,15 @@ export {
   arrowRightIcon,
   autoAppearanceIcon,
   backArrowIcon,
+  bellIcon,
+  blockIcon,
   cameraIcon,
   checkmarkIcon,
   chevronLeftIcon,
   chevronRightIcon,
+  communicationPanelChatIcon,
+  communicationPanelVideoCallIcon,
+  communicationPanelVoiceCallIcon,
   companyAppleIcon,
   companyFacebookIcon,
   companyGoogleIcon,
@@ -71,10 +85,13 @@ export {
   eyeCrossedIcon,
   eyeFilledIcon,
   eyeFilledSmallIcon,
+  infoIcon,
   lightAppearanceIcon,
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,
+  pencilIcon,
+  peopleIcon,
   personIcon,
   personSecondaryIcon,
   photoLibraryIcon,
@@ -90,6 +107,7 @@ export {
   tabsSettingsIcon,
   tabsWalletIcon,
   trashIcon,
+  trashBinIcon,
   userAvatarIcon,
   userAvatarDarkIcon,
   walletBitcoinIcon,

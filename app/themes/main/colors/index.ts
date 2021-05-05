@@ -3,6 +3,7 @@ import merge from 'lodash/merge'
 import backgroundColors from './background'
 import borderColors from './border'
 import chatColors from './chat'
+import communicationPanelColors from './communicationPanel'
 import genericColors from './generic'
 import headerColors from './header'
 import indicatorColors from './indicator'
@@ -14,12 +15,14 @@ import statusColors from './status'
 import storybookColors from './storybook'
 import textColors from './text'
 import titledHeaderColors from './titledHeader'
+import userProfileColors from './userProfile'
 
 export default merge(
   {},
   borderColors,
   backgroundColors,
   chatColors,
+  communicationPanelColors,
   genericColors,
   headerColors,
   indicatorColors,
@@ -31,4 +34,5 @@ export default merge(
   storybookColors,
   textColors,
   titledHeaderColors,
+  userProfileColors,
 )

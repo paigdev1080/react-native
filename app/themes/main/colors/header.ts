@@ -23,6 +23,13 @@ export default {
         tintColor: palette.black,
       },
     },
+    actionIcon: {
+      tintColor: palette.white,
+
+      colorless: {
+        tintColor: palette.black,
+      },
+    },
     text: {
       color: palette.white,
 

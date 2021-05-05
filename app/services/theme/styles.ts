@@ -1,10 +1,13 @@
 import { css, DefaultTheme } from 'styled-components/native'
-import { styleFn, system } from 'styled-system'
+import { compose, styleFn, system } from 'styled-system'
 
 import isString from 'lodash/isString'
 import join from 'lodash/join'
+import pick from 'lodash/pick'
 
-import { getLineHeight } from './helpers'
+import { invokeForPlatform } from 'services/picking'
+
+import { getLineHeight, getShadow } from './helpers'
 
 interface FontFamilyOptions {
   secondary?: boolean
@@ -13,6 +16,8 @@ interface FontFamilyOptions {
   medium?: boolean
   semiBold?: boolean
 }
+
+const mapProps = (mapper) => (func) => (props) => func(mapper(props))
 
 export const fontFamily: styleFn = ({
   secondary,
@@ -86,3 +91,42 @@ export const lineHeight: styleFn = ({ fontSize, lineHeight: lineHeightProp, them
     line-height: ${value}px;
   `
 }
+
+export const shadowColor = system({
+  shadowColor: {
+    property: 'shadowColor',
+    scale: 'colors',
+  },
+})
+
+export const shadowRadius = system({
+  shadowRadius: {
+    property: 'shadowRadius',
+    scale: 'radii',
+  },
+})
+
+export const shadowOffset = system({
+  shadowOffset: true,
+})
+
+export const shadowOpacity = system({
+  shadowOpacity: true,
+})
+
+export const elevation = system({
+  elevation: true,
+})
+
+export const shadowComposite = mapProps((props) => {
+  const shadowProps = getShadow(props.shadow)(props)
+  const platformShadowProps = invokeForPlatform({
+    ios: () => pick(shadowProps, 'shadowColor', 'shadowOffset', 'shadowOpacity', 'shadowRadius'),
+    android: () => pick(shadowProps, 'shadowColor', 'elevation'),
+  })
+
+  return {
+    ...platformShadowProps,
+    ...props,
+  }
+})(compose(shadowColor, shadowOffset, shadowRadius, shadowOpacity, elevation))

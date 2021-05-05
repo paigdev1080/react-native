@@ -1,0 +1,7 @@
+#import "graphql/fragments/user.graphql"
+
+query User($id: ID!) {
+  user(id: $id) {
+    ...UserFields
+  }
+}

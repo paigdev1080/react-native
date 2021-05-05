@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 
 import Utils from 'utils'
 
@@ -11,15 +11,20 @@ type Props = {
   contact: Api.Contact
   first: boolean
   letter?: string | null
+  onPress: (contact: Api.Contact) => void
 }
 
-function ContactItem({ contact, letter, first }: Props) {
+function ContactItem({ contact, letter, first, onPress }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
   const nickname = Utils.User.getNickname(contact.user)
 
+  const handlePress = useCallback(() => {
+    onPress(contact)
+  }, [contact, onPress])
+
   return (
     <Container>
-      <Column pl={4} pt={3} width="50px">
+      <Column pl={4} pt={3} width={50}>
         {letter ? (
           <Letter fontSize={2} semiBold>
             {letter}
@@ -27,7 +32,7 @@ function ContactItem({ contact, letter, first }: Props) {
         ) : null}
       </Column>
 
-      <Content first={first} pr={6}>
+      <Content first={first} pr={6} onPress={handlePress}>
         <UserImage label={nickname} labelColorString={nickname} size={50} />
 
         <Details hasStatus={hasStatus} ml={4}>

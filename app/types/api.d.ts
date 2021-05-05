@@ -47,6 +47,7 @@ declare namespace Api {
   type Contact = {
     __typename: 'Contact'
     id: string
+    blockedAt: string
     user: User
   }
 

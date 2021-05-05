@@ -1,12 +1,14 @@
 import colors from './colors'
 import components from './components'
 import screen from './screen'
+import shadows from './shadows'
 import typography from './typography'
 
 export default {
   colors,
   components,
   screen,
+  shadows,
   typography,
 
   name: 'SappChat main theme',

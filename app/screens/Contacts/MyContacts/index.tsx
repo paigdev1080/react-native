@@ -79,7 +79,11 @@ const removeInvite = (invite: Api.Invite, query: any) => {
   client.writeQuery({ ...query, data: { invites: { ...data.invites, rows } } })
 }
 
-function MyContacts() {
+type Props = {
+  onContactPress: (contact: Api.Contact) => void
+}
+
+function MyContacts({ onContactPress }: Props) {
   const { data: cData } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'network-only',
@@ -104,6 +108,7 @@ function MyContacts() {
       <List
         contacts={cData?.contacts?.rows || []}
         invites={iData?.invites?.rows || []}
+        onContactPress={onContactPress}
         onInviteAccept={handleInviteAccept}
         onInviteReject={handleInviteReject}
       />

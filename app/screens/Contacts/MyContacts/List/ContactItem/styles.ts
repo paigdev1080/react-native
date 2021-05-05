@@ -1,3 +1,4 @@
+import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-system'
 
@@ -21,7 +22,12 @@ const contentFirstCss: styleFn = ({ first }) =>
     border-top-color: ${getColor('list.separator.bg')};
   `
 
-export const Content = styled.View<ContentProps>`
+export const Content = styled(TouchableOpacity).attrs({
+  activeOpacity: 0.7,
+  containerStyle: {
+    flex: 1,
+  },
+})<ContentProps>`
   flex: 1;
   flex-direction: row;
   align-items: center;

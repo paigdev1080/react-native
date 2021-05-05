@@ -86,7 +86,7 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
       <StatusBar barStyle="light-content" />
 
       <SafeAreaView top>
-        <Row height="56px" px={5} alignCenter>
+        <Row height={56} px={5} alignCenter>
           {renderBackButton()}
           {renderContent()}
           {renderAccessory()}

@@ -21,6 +21,7 @@ import SectionItem from './SectionItem'
 type Props = {
   contacts: Api.Contact[]
   invites: Api.Invite[]
+  onContactPress: (contact: Api.Contact) => void
   onInviteAccept: (invite: Api.Invite) => void
   onInviteReject: (invite: Api.Invite) => void
 }
@@ -38,7 +39,7 @@ enum ItemType {
   Section = 'Section',
 }
 
-function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Props) {
+function ContactList({ invites, contacts, onInviteAccept, onInviteReject, onContactPress }: Props) {
   const [width, setWidth] = useState(0)
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
 
@@ -126,6 +127,7 @@ function ContactList({ invites, contacts, onInviteAccept, onInviteReject }: Prop
             contact={item.data}
             first={item.firstInSection || false}
             letter={item.letter}
+            onPress={onContactPress}
           />
         )
       default:

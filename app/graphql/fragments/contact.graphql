@@ -1,5 +1,7 @@
 fragment ContactFields on Contact {
   id
+  nickname
+  blockedAt
 
   user {
     id

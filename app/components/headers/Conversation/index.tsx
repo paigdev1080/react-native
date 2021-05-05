@@ -4,7 +4,14 @@ import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
+import head from 'lodash/head'
+
+import { infoIcon } from 'assets/images'
+
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+
+import { Routes } from 'constants/navigation'
+import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { SafeAreaView } from 'services/safeArea'
@@ -12,7 +19,7 @@ import { SafeAreaView } from 'services/safeArea'
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
-import { Column, Row, StatusBar, Text } from 'components/ui'
+import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 
 import { ActionButton, ChevronIcon, Container, Details } from './styles'
 
@@ -28,6 +35,7 @@ type Props = StackHeaderProps & {
 
 function ConversationHeader({ scene, previous, navigation }: Props) {
   const { viewer } = useApp()
+
   const channelId = scene.route?.params?.channelId
 
   const { data } = useQuery(chatChannelQuery, {
@@ -47,7 +55,7 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
         <StatusBar barStyle="light-content" />
 
         <SafeAreaView top>
-          <Column height="56px" pt={2} px={5} />
+          <Column height={56} pt={2} px={5} />
         </SafeAreaView>
       </Container>
     )
@@ -56,6 +64,15 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
   const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
   const name = Utils.Chat.getParticipantsName(participants)
   const online = Utils.Chat.getParticipantsOnline(participants)
+
+  const handleProfile = () => {
+    const userId = head(participants)?.user?.id
+
+    navigation.navigate(Routes.UserProfile, {
+      channelId,
+      userId,
+    })
+  }
 
   const renderBackButton = () => {
     if (previous) {
@@ -85,16 +102,31 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     </Details>
   )
 
+  const renderActions = () => {
+    if (data?.channel?.kind !== ChatChannelKind.Direct) {
+      return null
+    }
+
+    return (
+      <Row>
+        <HeaderButton onPress={handleProfile}>
+          <Icon glyph={infoIcon} size={20} tintColor="header.actionIcon.tintColor" />
+        </HeaderButton>
+      </Row>
+    )
+  }
+
   return (
     <Container>
       <StatusBar barStyle="light-content" />
 
       <SafeAreaView top>
-        <Column height="56px" pt={2} px={5} justifyCenter>
-          <Row height="40px" alignCenter>
+        <Column height={56} pt={2} px={5} justifyCenter>
+          <Row height={40} alignCenter>
             {renderBackButton()}
             {renderAvatar()}
             {renderDetails()}
+            {renderActions()}
           </Row>
         </Column>
       </SafeAreaView>

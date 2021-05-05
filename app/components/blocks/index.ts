@@ -1,3 +1,4 @@
+import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
 import EyeButton from './EyeButton'
 import MessageInput from './MessageInput'
@@ -12,6 +13,7 @@ import WalletList from './WalletList'
 export * from './storybook'
 
 export {
+  CommunicationPanel,
   ConversationList,
   EyeButton,
   MessageInput,

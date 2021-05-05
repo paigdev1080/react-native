@@ -56,7 +56,7 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
         </Row>
 
         <Row>
-          {incoming && showAvatar && <Row mr={3} width="32px" />}
+          {incoming && showAvatar && <Row mr={3} width={32} />}
           {renderTime()}
         </Row>
       </Column>
