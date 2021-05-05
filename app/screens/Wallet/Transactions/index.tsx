@@ -8,7 +8,11 @@ import { RefreshControl, Text } from 'components/ui'
 
 import { FlatList, ItemSeparator } from './styles'
 
-export default function WalletScreenHeaderTransactions() {
+type Props = {
+  onSelect?: (transaction: Api.Transaction) => void
+}
+
+function WalletScreenTransactions({ onSelect }: Props) {
   const [refreshing, setRefreshing] = useState(false)
 
   const { data, loading, refetch } = useQuery(transactionsQuery, {
@@ -31,7 +35,20 @@ export default function WalletScreenHeaderTransactions() {
       data={data?.transactions?.rows}
       pt={2}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
-      renderItem={({ item }) => <TransactionListItem transaction={item as Api.Transaction} />}
+      renderItem={({ item }) => (
+        <TransactionListItem
+          transaction={item as Api.Transaction}
+          onPress={() => {
+            onSelect?.(item as Api.Transaction)
+          }}
+        />
+      )}
     />
   )
 }
+
+WalletScreenTransactions.defaultProps = {
+  onSelect: undefined,
+}
+
+export default WalletScreenTransactions

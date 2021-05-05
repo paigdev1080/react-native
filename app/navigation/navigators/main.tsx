@@ -18,6 +18,7 @@ import ConversationNavigator from './conversation'
 import RequestCoinsNavigator from './requestCoins'
 import SendCoinsNavigator from './sendCoins'
 import TabsNavigator from './tabs'
+import TransactionDetailNavigator from './transactionDetail'
 
 const Stack = createStackNavigator()
 
@@ -74,6 +75,10 @@ function MainNavigator() {
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
+        <Stack.Screen
+          component={TransactionDetailNavigator}
+          name={Routes.TransactionDetailNavigator}
+        />
         <Stack.Screen
           name={Routes.CreateConversation}
           options={{

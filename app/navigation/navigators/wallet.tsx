@@ -35,6 +35,16 @@ function WalletNavigator() {
     [navigation],
   )
 
+  const handleWalletTransactionSelect = useCallback(
+    (transaction) => {
+      navigation.navigate(Routes.TransactionDetailNavigator, {
+        screen: Routes.TransactionDetailRoot,
+        params: { transactionId: transaction.id },
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -56,6 +66,7 @@ function WalletNavigator() {
             onRequest={handleWalletRequest}
             onRequestAccept={handleWalletRequestAccept}
             onSend={handleWalletSend}
+            onTransactionSelect={handleWalletTransactionSelect}
           />
         )}
       </Stack.Screen>

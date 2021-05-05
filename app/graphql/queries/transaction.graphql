@@ -1,0 +1,7 @@
+#import "graphql/fragments/transaction.graphql"
+
+query Transaction($id: ID!) {
+  transaction(id: $id) {
+    ...TransactionFields
+  }
+}
