@@ -53,6 +53,7 @@ import userAvatarDarkIcon from './icons/userAvatarDark.png'
 import walletBitcoinIcon from './icons/wallet/bitcoin.png'
 import walletEthereumIcon from './icons/wallet/ethereum.png'
 import walletUnknownIcon from './icons/wallet/unknown.png'
+import confettiImage from './confetti.png'
 import logoImage from './logo.png'
 import logoTitledImage from './logoTitled.png'
 
@@ -112,6 +113,7 @@ export {
   walletBitcoinIcon,
   walletEthereumIcon,
   walletUnknownIcon,
+  confettiImage,
   logoImage,
   logoTitledImage,
 }

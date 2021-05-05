@@ -5,10 +5,9 @@ import { getColor, getSpace } from 'services/theme'
 export const Header = styled.View`
   flex-direction: row;
   align-items: center;
+  justify-content: center;
   height: 66px;
-  padding-horizontal: ${getSpace(5)}px;
-  border-bottom-width: 1px;
-  border-bottom-color: ${getColor('borderLight')};
+  padding: 0 ${getSpace(5)}px;
 `
 
 export const Background = styled.View`

@@ -40,8 +40,8 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
       </Row>
       <Row mt={6}>
         <Button
-          backgroundColor="screens.wallet.button.send.backgroundColor"
-          borderColor="screens.wallet.button.send.borderColor"
+          backgroundColor="screen.wallet.button.send.backgroundColor"
+          borderColor="screen.wallet.button.send.borderColor"
           icon={{
             glyph: arrowOutgoingIcon,
             size: 25,
@@ -52,8 +52,8 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
           }}
         />
         <Button
-          backgroundColor="screens.wallet.button.request.backgroundColor"
-          borderColor="screens.wallet.button.request.borderColor"
+          backgroundColor="screen.wallet.button.request.backgroundColor"
+          borderColor="screen.wallet.button.request.borderColor"
           icon={{
             glyph: arrowIncomingIcon,
             size: 25,
@@ -64,8 +64,8 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
           }}
         />
         <Button
-          backgroundColor="screens.wallet.button.exchange.backgroundColor"
-          borderColor="screens.wallet.button.exchange.borderColor"
+          backgroundColor="screen.wallet.button.exchange.backgroundColor"
+          borderColor="screen.wallet.button.exchange.borderColor"
           title="Exchange"
           hidden
           onPress={() => {
@@ -73,8 +73,8 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
           }}
         />
         <Button
-          backgroundColor="screens.wallet.button.defi.backgroundColor"
-          borderColor="screens.wallet.button.defi.borderColor"
+          backgroundColor="screen.wallet.button.defi.backgroundColor"
+          borderColor="screen.wallet.button.defi.borderColor"
           title="DeFi"
           hidden
           onPress={() => {

@@ -2,6 +2,7 @@ import ChatScreen from './Chat'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
+import TransactionScreen from './Transaction'
 import TransactionSetupScreen from './TransactionSetup'
 import WalletsScreen from './Wallets'
 
@@ -10,6 +11,7 @@ export {
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
+  TransactionScreen,
   TransactionSetupScreen,
   WalletsScreen,
 }

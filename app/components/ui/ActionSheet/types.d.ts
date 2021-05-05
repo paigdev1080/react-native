@@ -1,7 +1,7 @@
 export type Option = {
-  style?: 'destructive'
+  style?: 'destructive' // FUCKING STUPIDITY !!!!!
   iconGlyph?: number
-  iconProps?: Record<string, unknown>
+  iconProps?: Record<string, unknown> // LOL WHAT ?
   label: string
   onPress?: () => void
 }

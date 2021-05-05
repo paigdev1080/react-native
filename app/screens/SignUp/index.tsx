@@ -6,7 +6,7 @@ import validate from 'validate.js'
 
 import upperCase from 'lodash/upperCase'
 
-import { checkmarkIcon, lockIcon, personIcon } from 'assets/images'
+import { lockIcon, personIcon } from 'assets/images'
 
 import signUpMutation from 'graphql/mutations/signUp.graphql'
 

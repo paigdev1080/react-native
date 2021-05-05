@@ -4,9 +4,9 @@ import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
-import find from 'lodash/find'
 import toNumber from 'lodash/toNumber'
 
+import acceptRequestMutation from 'graphql/mutations/acceptRequest.graphql'
 import createTransactionMutation from 'graphql/mutations/createTransaction.graphql'
 
 import { Routes } from 'constants/navigation'
@@ -19,7 +19,12 @@ import WalletService from 'services/wallet'
 
 import Utils from 'utils'
 
-import { ContactsWalletsScreen, TransactionSetupScreen, WalletsScreen } from 'screens'
+import {
+  ContactsWalletsScreen,
+  TransactionScreen,
+  TransactionSetupScreen,
+  WalletsScreen,
+} from 'screens'
 
 import { GenericHeader } from 'components/headers'
 
@@ -34,6 +39,7 @@ const COIN_IDS = {
 function SendCoinsNavigator() {
   const transactionSetupScreenRef = useRef<ElementRef<typeof TransactionSetupScreen>>(null)
   const navigation = useNavigation()
+  const [acceptRequest] = useMutation(acceptRequestMutation)
   const [createTransaction] = useMutation(createTransactionMutation)
 
   const navigateToRoot = useCallback(() => {
@@ -52,7 +58,7 @@ function SendCoinsNavigator() {
   )
 
   const handleTransactionSetupFinish = useCallback(
-    async ({ amount, contact, wallet }) => {
+    async ({ amount, contact, wallet, requestId }) => {
       try {
         transactionSetupScreenRef.current?.setLoading(true)
 
@@ -62,11 +68,7 @@ function SendCoinsNavigator() {
           return
         }
 
-        const address = find(
-          contact.user?.wallets,
-          (contactWallet) => contactWallet.coin === wallet.coin,
-        )?.address
-
+        const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
         const response = await WalletService.signTransaction(
           {
             toAddress: address,
@@ -77,16 +79,26 @@ function SendCoinsNavigator() {
           true,
         )
 
-        await createTransaction({
-          variables: {
-            toUserId: contact.user.id,
-            coin: wallet.coin,
-            amount,
-            hash: response,
-          },
-        })
+        if (requestId) {
+          const result = await acceptRequest({ variables: { id: requestId, hash: response } })
 
-        navigation.goBack()
+          navigation.navigate(Routes.SendCoinsTransaction, {
+            transactionId: result?.data?.acceptRequest?.transactionId,
+          })
+        } else {
+          const result = await createTransaction({
+            variables: {
+              toUserId: contact.user.id,
+              coin: wallet.coin,
+              amount,
+              hash: response,
+            },
+          })
+
+          navigation.navigate(Routes.SendCoinsTransaction, {
+            transactionId: result?.data?.createTransaction?.id,
+          })
+        }
       } catch (error) {
         transactionSetupScreenRef.current?.setLoading(false)
         showError({
@@ -95,7 +107,7 @@ function SendCoinsNavigator() {
         })
       }
     },
-    [createTransaction, navigation],
+    [acceptRequest, createTransaction, navigation],
   )
 
   const handleWalletsWalletSelect = useCallback(
@@ -164,6 +176,20 @@ function SendCoinsNavigator() {
               {...props}
               onContactSelect={handleContactsWalletsContactSelect}
             />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.SendCoinsTransaction}
+        options={{
+          header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+          title: t('screen.transaction.title'),
+        }}
+      >
+        {(props) => (
+          <SafeAreaView backgroundColor="backgroundSecondary" bottom>
+            <TransactionScreen {...props} onBack={navigation.goBack} />
           </SafeAreaView>
         )}
       </Stack.Screen>

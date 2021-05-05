@@ -8,6 +8,7 @@ import genericColors from './generic'
 import headerColors from './header'
 import indicatorColors from './indicator'
 import listColors from './list'
+import screenColors from './screen'
 import settingsColors from './settings'
 import socialButtonColors from './socialButton'
 import statusColors from './status'
@@ -26,6 +27,7 @@ export default merge(
   headerColors,
   indicatorColors,
   listColors,
+  screenColors,
   settingsColors,
   socialButtonColors,
   statusColors,
