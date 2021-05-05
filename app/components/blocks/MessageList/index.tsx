@@ -9,6 +9,7 @@ import { Column, FlatList } from 'components/ui'
 
 import DateSeparatorItem from './DateSeparatorItem'
 import { Indicator } from './styles'
+import TransactionItem from './TransactionItem'
 import UserMessageItem from './UserMessageItem'
 
 type Props = {
@@ -32,6 +33,7 @@ type Item = {
 
 enum ItemType {
   DateSeparator = 'DateSeparator',
+  Transaction = 'Transaction',
   UserMessage = 'UserMessage',
 }
 
@@ -47,12 +49,21 @@ const MessageList = forwardRef<Ref, Props>(
             const nextMessage = messages[index + 1] || null
             const sameDate = Utils.Chat.isSameDate(message, nextMessage)
 
-            acc.push({
-              showAvatar,
-              id: `${ItemType.UserMessage}-${message.id}`,
-              type: ItemType.UserMessage,
-              data: message,
-            })
+            if (message.systemKind === 'SEND_CRYPTO' || message.systemKind === 'REQUEST_CRYPTO') {
+              acc.push({
+                showAvatar,
+                id: `${ItemType.Transaction}-${message.transactionId || message.requestCryptoId}`,
+                type: ItemType.Transaction,
+                data: message,
+              })
+            } else {
+              acc.push({
+                showAvatar,
+                id: `${ItemType.UserMessage}-${message.id}`,
+                type: ItemType.UserMessage,
+                data: message,
+              })
+            }
 
             if (!sameDate) {
               acc.push({
@@ -106,6 +117,18 @@ const MessageList = forwardRef<Ref, Props>(
               <UserMessageItem
                 message={item.data}
                 nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
+                showAvatar={item.showAvatar}
+              />
+            )
+          case ItemType.Transaction:
+            return (
+              <TransactionItem
+                message={item.data}
+                nextMessage={
+                  nextItem?.type === ItemType.UserMessage || nextItem?.type === ItemType.Transaction
+                    ? nextItem.data
+                    : null
+                }
                 showAvatar={item.showAvatar}
               />
             )

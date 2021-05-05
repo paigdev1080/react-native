@@ -3,11 +3,11 @@ import palette from '../palette'
 export default {
   container: {
     backgroundColor: {
+      secondary: '#cee5ff',
       default: palette.deepBlue100,
     },
     border: {
       radius: {
-        small: '16px',
         default: '4px',
       },
       width: {
@@ -33,6 +33,7 @@ export default {
   },
   title: {
     color: {
+      secondary: palette.dodgerBlue,
       default: palette.white,
     },
     fontSize: {
@@ -105,11 +106,13 @@ export default {
   pressed: {
     container: {
       backgroundColor: {
+        secondary: '#cee5ff',
         default: palette.deepBlue80,
       },
     },
     title: {
       color: {
+        secondary: palette.dodgerBlue,
         default: palette.white,
       },
     },

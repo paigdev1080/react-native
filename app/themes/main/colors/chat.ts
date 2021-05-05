@@ -1,5 +1,7 @@
 import chroma from 'chroma-js'
 
+import { COIN } from 'constants/wallet'
+
 import palette from '../palette'
 
 export default {
@@ -33,6 +35,42 @@ export default {
       },
     },
 
+    transactionItem: {
+      bubble: {
+        bg: palette.white,
+        borderColor: palette.whiteSmoke,
+      },
+      operationType: {
+        bg: '#19d07e',
+        borderColor: '#00ab5e',
+
+        request: {
+          bg: '#0073f7',
+          borderColor: '#0460c9',
+        },
+      },
+      operationTypeIcon: {
+        tintColor: palette.white,
+      },
+      operationName: {
+        color: '#19d07e',
+
+        request: {
+          color: '#0073f7',
+        },
+      },
+      state: {
+        color: palette.silverChalice,
+      },
+      time: {
+        color: palette.gray100,
+
+        unread: {
+          color: palette.dodgerBlue,
+        },
+      },
+    },
+
     conversationItem: {
       separator: {
         color: palette.gray80,
@@ -58,7 +96,6 @@ export default {
         color: palette.white,
       },
     },
-
     indicator: {
       color: palette.dodgerBlue,
     },
@@ -79,7 +116,6 @@ export default {
             color: palette.white,
           },
         },
-
         dateSeparatorItem: {
           content: {
             bg: palette.outerSpace,
@@ -90,6 +126,12 @@ export default {
           },
           date: {
             color: chroma(palette.white).alpha(0.6).css(),
+          },
+        },
+        transactionItem: {
+          bubble: {
+            bg: chroma(palette.alto).alpha(0.12).css(),
+            borderColor: palette.clear,
           },
         },
 

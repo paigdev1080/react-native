@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import OneSignal, { OSNotification } from 'react-native-onesignal'
 
+import noop from 'lodash/noop'
+
 import ServicesConfig from 'config/services'
 
 import { invokeForPlatform } from 'services/picking'
@@ -18,9 +20,7 @@ function useOneSignal({ userId, onNotification }: Options = {}) {
 
     invokeForPlatform({
       ios: () => {
-        OneSignal.promptForPushNotificationsWithUserResponse(() => {
-          // console.log('Prompt response:', response)
-        })
+        OneSignal.promptForPushNotificationsWithUserResponse(noop)
       },
     })
   }, [])
