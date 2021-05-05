@@ -17,7 +17,7 @@ function Option({ title, renderIcon, onPress }: Props) {
         {renderIcon()}
       </Row>
 
-      <Text numberOfLines={1} medium stretch>
+      <Text numberOfLines={1} stretch>
         {title}
       </Text>
     </Container>

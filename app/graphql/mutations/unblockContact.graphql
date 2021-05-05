@@ -1,0 +1,7 @@
+#import "graphql/fragments/contact.graphql"
+
+mutation UnblockContact($userId: ID!) {
+  unblockContact(userId: $userId) {
+    ...ContactFields
+  }
+}

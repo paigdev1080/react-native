@@ -252,7 +252,8 @@
         "changeNickname": "Change Nickname",
         "notifications": "Notifications",
         "deleteConversation": "Delete conversation",
-        "blockContact": "Block"
+        "blockContact": "Block",
+        "unblockContact": "Unblock"
       }
     },
     "settings": {

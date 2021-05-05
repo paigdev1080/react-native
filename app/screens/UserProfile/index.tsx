@@ -1,9 +1,16 @@
-import React from 'react'
+import React, { useCallback, useState } from 'react'
+import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
-import { useScopedI18n } from 'services/i18n'
+import blockContactMutation from 'graphql/mutations/blockContact.graphql'
+import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
+
+import t, { useScopedI18n } from 'services/i18n'
+import { showError } from 'services/toast'
+
+import Utils from 'utils'
 
 import { Column, Icon, ScrollView, Text } from 'components/ui'
 
@@ -11,8 +18,45 @@ import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-function UserProfileScreen(props: Props) {
+function UserProfileScreen({ route }: Props) {
+  const [blocked, setBlocked] = useState(false)
   const s = useScopedI18n('screen.userProfile')
+
+  const userId = route?.params?.userId
+
+  const [blockContact] = useMutation(blockContactMutation, {
+    onCompleted: () => {
+      setBlocked(true)
+    },
+  })
+
+  const [unblockContact] = useMutation(unblockContactMutation, {
+    onCompleted: () => {
+      setBlocked(false)
+    },
+  })
+
+  const handleBlock = useCallback(async () => {
+    try {
+      await blockContact({ variables: { userId } })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [userId, blockContact])
+
+  const handleUnblock = useCallback(async () => {
+    try {
+      await unblockContact({ variables: { userId } })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [userId, unblockContact])
 
   return (
     <ScrollView py={11}>
@@ -48,7 +92,8 @@ function UserProfileScreen(props: Props) {
 
       <Option
         renderIcon={() => <Icon glyph={blockIcon} size={20} />}
-        title={s('button.blockContact')}
+        title={blocked ? s('button.unblockContact') : s('button.blockContact')}
+        onPress={blocked ? handleUnblock : handleBlock}
       />
     </ScrollView>
   )

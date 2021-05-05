@@ -5,11 +5,13 @@ import { StackScreenProps } from '@react-navigation/stack'
 import concat from 'lodash/concat'
 import map from 'lodash/map'
 import merge from 'lodash/merge'
+import reject from 'lodash/reject'
 
 import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
+import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
@@ -80,6 +82,17 @@ const addChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: an
   cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
 }
 
+const removeChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: any) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const channels = reject(data.channels.channels, { id: channel.id })
+  cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
+}
+
 const cQuery = { query: channelsQuery, variables: { first: 20 } }
 
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
@@ -107,6 +120,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   useSubscription(channelCreatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       addChannel(client.cache, subscriptionData.data?.channelCreated, cQuery)
+    },
+  })
+
+  useSubscription(channelDeletedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      removeChannel(client.cache, subscriptionData.data?.channelDeleted, cQuery)
     },
   })
 

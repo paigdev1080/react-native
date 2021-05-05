@@ -1,7 +1,7 @@
 import find from 'lodash/find'
 
 function getNickname(user?: Api.User | Api.ChatUser): string | undefined {
-  return user?.profile?.nickname || user?.login
+  return user?.contact?.nickname || user?.profile?.nickname || user?.login
 }
 
 function getWalletAddress(user?: Api.User, coin?: App.Coin): string | undefined {

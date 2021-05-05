@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/channel.graphql"
+
+subscription ChatChannelDeleted {
+  channelDeleted {
+    ...ChatChannelFields
+  }
+}
