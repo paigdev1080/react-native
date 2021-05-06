@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { useQuery } from '@apollo/client'
 import { DateTime } from 'luxon'
+import numeral from 'numeral'
 
 import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
 
@@ -31,6 +32,7 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  onAction?: () => void
 }
 
 const COIN_ICON_HASH = {
@@ -45,7 +47,7 @@ const REQUEST_STATE_TEXT_HASH = {
   [RequestState.declined]: 'Declined',
 }
 
-function TransactionItem({ message, nextMessage, showAvatar }: Props) {
+function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) {
   const request = message.systemKind === 'REQUEST_CRYPTO'
 
   const { data: tData } = useQuery(transactionQuery, {
@@ -91,6 +93,22 @@ function TransactionItem({ message, nextMessage, showAvatar }: Props) {
     )
   }
 
+  const handleAction = useCallback(() => {
+    // NOTE: temp condition to prevent multiple payments for one request or from paying for self request
+    // should be extracted up in hierarchy
+    if (
+      request &&
+      (message?.user?.id === viewer?.id ||
+        !rData?.request ||
+        rData.request?.state !== RequestState.pending)
+    ) {
+      return
+    }
+    // --
+
+    onAction?.()
+  }, [message, rData, request, viewer, onAction])
+
   return (
     <Row
       mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
@@ -122,11 +140,11 @@ function TransactionItem({ message, nextMessage, showAvatar }: Props) {
             <Icon glyph={icon} mr={2} size={24} />
 
             <Amount coin={coin} fontSize={5} medium>
-              {amount}
+              {numeral(amount).format('0,0.00[0000]')}
             </Amount>
           </Row>
 
-          <Button title="Details" secondary small />
+          <Button title="Details" secondary small onPress={handleAction} />
         </Bubble>
 
         <Row>

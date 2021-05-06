@@ -1,5 +1,4 @@
 #import "graphql/fragments/contact.graphql"
-#import "graphql/fragments/wallet.graphql"
 
 query Contacts($page: Int, $limit: Int, $search: String, $sort: [SortInput!]) {
   contacts(page: $page, limit: $limit, search: $search, sort: $sort) {
@@ -8,12 +7,6 @@ query Contacts($page: Int, $limit: Int, $search: String, $sort: [SortInput!]) {
 
     rows {
       ...ContactFields
-
-      user {
-        wallets {
-          ...WalletFields
-        }
-      }
     }
   }
 }
