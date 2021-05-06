@@ -40,4 +40,4 @@ function useWalletBalance(wallet?: Api.Wallet) {
   return { balance, loading: isNil(balance) && !error }
 }
 
-export { useWalletBalance }
+export default useWalletBalance

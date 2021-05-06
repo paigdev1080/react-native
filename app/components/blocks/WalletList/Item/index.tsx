@@ -6,7 +6,7 @@ import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets
 
 import { COIN } from 'constants/wallet'
 
-import { useWalletBalance } from 'services/wallet/balance'
+import useWalletBalance from 'services/wallet/balance'
 
 import { Icon, Row, Text } from 'components/ui'
 
