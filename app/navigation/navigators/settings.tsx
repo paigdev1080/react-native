@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useCallback } from 'react'
+import { useNavigation } from '@react-navigation/core'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
@@ -12,6 +13,12 @@ import { TitledHeader } from 'components/headers'
 const Stack = createStackNavigator()
 
 function SettingsNavigator() {
+  const navigation = useNavigation<any>()
+
+  const handleSettingsOpenPrivacy = useCallback(() => {
+    navigation.navigate(Routes.Privacy)
+  }, [navigation])
+
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -25,7 +32,7 @@ function SettingsNavigator() {
           title: t('screen.settings.title'),
         }}
       >
-        {(props) => <SettingsScreen {...props} />}
+        {(props) => <SettingsScreen {...props} onOpenPrivacy={handleSettingsOpenPrivacy} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

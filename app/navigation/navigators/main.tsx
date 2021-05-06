@@ -5,12 +5,13 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
+import t from 'services/i18n'
 
 import { useOneSignal } from 'hooks'
 
 import { LogoutCoordinator } from 'coordinators'
 
-import { CreateConversationScreen, UserProfileScreen } from 'screens'
+import { BlockedScreen, CreateConversationScreen, PrivacyScreen, UserProfileScreen } from 'screens'
 
 import { RichTextHeader, UserProfileHeader } from 'components/headers'
 
@@ -69,6 +70,10 @@ function MainNavigator() {
     })
   }, [navigation])
 
+  const handlePrivacyOpenBlocked = useCallback(() => {
+    navigation.navigate(Routes.Blocked)
+  }, [navigation])
+
   return (
     <>
       <Stack.Navigator
@@ -81,6 +86,30 @@ function MainNavigator() {
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
+        <Stack.Screen
+          component={TransactionDetailNavigator}
+          name={Routes.TransactionDetailNavigator}
+        />
+
+        <Stack.Screen
+          name={Routes.Privacy}
+          options={{
+            title: t('screen.privacy.title'),
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => <PrivacyScreen {...props} onOpenBlocked={handlePrivacyOpenBlocked} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.Blocked}
+          options={{
+            title: t('screen.blocked.title'),
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => <BlockedScreen {...props} />}
+        </Stack.Screen>
 
         <Stack.Screen
           name={Routes.UserProfile}
@@ -93,10 +122,6 @@ function MainNavigator() {
           )}
         </Stack.Screen>
 
-        <Stack.Screen
-          component={TransactionDetailNavigator}
-          name={Routes.TransactionDetailNavigator}
-        />
         <Stack.Screen
           name={Routes.CreateConversation}
           options={{

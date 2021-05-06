@@ -15,6 +15,7 @@ type Props = ContainerProps & {
   small?: boolean
   secondary?: boolean
   stretch?: boolean
+  tertiary?: boolean
   title?: string
   style?: StyleProp<ViewStyle>
   onPress?: () => void
@@ -30,6 +31,7 @@ const Button = ({
   small,
   stretch,
   style,
+  tertiary,
   title,
   onPress,
   ...restProps
@@ -44,7 +46,13 @@ const Button = ({
 
     if (title) {
       return (
-        <Title disabled={disabled} outline={outline} pressed={pressed} secondary={secondary}>
+        <Title
+          disabled={disabled}
+          outline={outline}
+          pressed={pressed}
+          secondary={secondary}
+          tertiary={tertiary}
+        >
           {title}
         </Title>
       )
@@ -83,6 +91,7 @@ const Button = ({
       small={small}
       stretch={stretch}
       style={style}
+      tertiary={tertiary}
       onPress={onPress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}

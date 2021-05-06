@@ -59,6 +59,8 @@ export type ContainerProps = MarginProps & PaddingProps
 
 export const Container = styled(TouchableWithoutFeedback).attrs((props) => ({
   containerStyle: {
+    flexShrink: 1,
+
     ...containerStretchStyle(props),
     ...margin(props),
     ...padding(props),
@@ -106,6 +108,7 @@ export const Title = styled.Text.attrs({
   color: ${mapToTheme('components.button.title.color')};
   font-size: ${mapToTheme('components.button.title.fontSize')};
   line-height: ${mapToTheme('components.button.title.lineHeight')};
+  flex-shrink: 1;
 
   ${titleOutlineCss}
   ${titleOutlineDisabledCss}

@@ -36,6 +36,8 @@ export enum Routes {
 
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',
+  Privacy = 'Privacy',
+  Blocked = 'Blocked',
 
   HomeNavigator = 'HomeNavigator',
   Home = 'HomeNavigator',

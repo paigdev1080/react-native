@@ -60,7 +60,7 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
     variables: { userId },
   })
 
-  const channelId = cData?.directChannel.id
+  const channelId = cData?.directChannel?.id
   const contactId = uData?.user?.contact?.id
   const blocked = uData?.user?.contact ? !!uData?.user?.contact?.blockedAt : true
 
@@ -190,11 +190,13 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
 
       <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
 
-      <Option
-        renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-        title={s('button.deleteConversation')}
-        onPress={handleDeleteChannel}
-      />
+      {!!channelId && (
+        <Option
+          renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
+          title={s('button.deleteConversation')}
+          onPress={handleDeleteChannel}
+        />
+      )}
 
       {!blocked && (
         <Option

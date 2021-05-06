@@ -259,8 +259,29 @@
       "title": "Settings",
       "button": {
         "about": "About this app",
+        "privacy": "Security and Privacy",
         "language": "Language",
         "logOut": "Log out"
+      }
+    },
+    "privacy": {
+      "title": "Security and Privacy",
+      "button": {
+        "blocked": "Blocked Contacts"
+      }
+    },
+    "blocked": {
+      "title": "Blocked Contacts",
+      "phrase": {
+        "noBlocked": "You haven’t blocked anyone."
+      },
+      "prompt": {
+        "unblock": {
+          "title": "Unblock",
+          "message": "You will see {{nickname}} in your contact. Are you sure you want to unblock {{nickname}}?",
+          "positiveButton": "Unblock",
+          "negativeButton": "Cancel"
+        }
       }
     },
     "editProfile": {

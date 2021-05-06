@@ -21,7 +21,7 @@ function ProfileCard({ style, ...restProps }: Props) {
   const nickname = Utils.User.getNickname(viewer)
 
   return (
-    <Container {...pick(restProps)} pl={4} pr={6} style={style}>
+    <Container {...pick(restProps)} pl={4} pr={6} shadow="card" style={style}>
       <UserImage label={nickname} labelColorString={nickname} size={50} />
 
       <Details hasStatus={hasStatus} mx={4}>

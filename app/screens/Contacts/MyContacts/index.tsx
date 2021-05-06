@@ -12,8 +12,6 @@ import Shared from 'services/shared'
 
 import Utils from 'utils'
 
-import { Column } from 'components/ui'
-
 import List from './List'
 
 const iQuery = {
@@ -104,15 +102,13 @@ function MyContacts({ onContactPress }: Props) {
   }, [])
 
   return (
-    <Column stretch>
-      <List
-        contacts={cData?.contacts?.rows || []}
-        invites={iData?.invites?.rows || []}
-        onContactPress={onContactPress}
-        onInviteAccept={handleInviteAccept}
-        onInviteReject={handleInviteReject}
-      />
-    </Column>
+    <List
+      contacts={cData?.contacts?.rows || []}
+      invites={iData?.invites?.rows || []}
+      onContactPress={onContactPress}
+      onInviteAccept={handleInviteAccept}
+      onInviteReject={handleInviteReject}
+    />
   )
 }
 

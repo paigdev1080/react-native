@@ -3,7 +3,7 @@ import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-syst
 
 import { backArrowIcon } from 'assets/images'
 
-import { getColor } from 'services/theme'
+import { getColor, styles } from 'services/theme'
 
 import { Icon, Text as TextUI } from 'components/ui'
 
@@ -14,10 +14,10 @@ export const Container = styled.View<ContainerProps>`
   flex-direction: row;
   align-items: center;
   background-color: ${getColor('settings.profileCard.container.bg')};
-  elevation: 8;
 
   ${margin}
   ${padding}
+  ${styles.shadowComposite}
 `
 
 type DetailsProps = MarginProps & {

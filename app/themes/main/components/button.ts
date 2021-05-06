@@ -3,6 +3,7 @@ import palette from '../palette'
 export default {
   container: {
     backgroundColor: {
+      tertiary: palette.dodgerBlue,
       secondary: '#cee5ff',
       default: palette.deepBlue100,
     },
@@ -106,6 +107,7 @@ export default {
   pressed: {
     container: {
       backgroundColor: {
+        tertiary: palette.dodgerBlue,
         secondary: '#cee5ff',
         default: palette.deepBlue80,
       },

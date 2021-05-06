@@ -7,6 +7,7 @@ import autoAppearanceIcon from './icons/autoAppearance.png'
 import backArrowIcon from './icons/backArrow.png'
 import bellIcon from './icons/bell.png'
 import blockIcon from './icons/block.png'
+import blockedUserIcon from './icons/blockedUser.png'
 import cameraIcon from './icons/camera.png'
 import checkmarkIcon from './icons/checkmark.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
@@ -38,8 +39,10 @@ import photoLibraryIcon from './icons/photoLibrary.png'
 import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
+import settingsBlockedIcon from './icons/settings/blocked.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
+import settingsPrivacyIcon from './icons/settings/privacy.png'
 import smartphoneIcon from './icons/smartphone.png'
 import sortIcon from './icons/sort.png'
 import tabsChatIcon from './icons/tabs/chat.png'
@@ -67,6 +70,7 @@ export {
   backArrowIcon,
   bellIcon,
   blockIcon,
+  blockedUserIcon,
   cameraIcon,
   checkmarkIcon,
   chevronLeftIcon,
@@ -98,8 +102,10 @@ export {
   plusIcon,
   searchIcon,
   settingsAboutIcon,
+  settingsBlockedIcon,
   settingsLanguageIcon,
   settingsLogOutIcon,
+  settingsPrivacyIcon,
   smartphoneIcon,
   sortIcon,
   tabsChatIcon,

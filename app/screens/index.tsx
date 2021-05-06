@@ -1,16 +1,20 @@
+import BlockedScreen from './Blocked'
 import ChatScreen from './Chat'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
+import PrivacyScreen from './Privacy'
 import TransactionScreen from './Transaction'
 import TransactionSetupScreen from './TransactionSetup'
 import WalletsScreen from './Wallets'
 
 export {
+  BlockedScreen,
   ChatScreen,
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
+  PrivacyScreen,
   TransactionScreen,
   TransactionSetupScreen,
   WalletsScreen,
