@@ -33,7 +33,7 @@ const ANIMATION_CONFIG = {
 
 function Switch({ value = true, onChange }: Props) {
   const theme = useTheme()
-  const animation = useSharedValue(0)
+  const animation = useSharedValue(value ? 1 : 0)
 
   const colors = useMemo(
     () => ({
