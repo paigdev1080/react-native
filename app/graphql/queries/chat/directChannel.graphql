@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/channel.graphql"
+
+query ChatDirectChannel($userId: UUID4!) {
+  directChannel(userId: $userId) {
+    ...ChatChannelFields
+  }
+}

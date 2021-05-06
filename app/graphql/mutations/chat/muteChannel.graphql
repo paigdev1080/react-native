@@ -1,0 +1,5 @@
+mutation ChatMuteChannel($channelId: UUID4!) {
+  muteChannel(channelId: $channelId) {
+    ok
+  }
+}

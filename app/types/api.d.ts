@@ -62,6 +62,7 @@ declare namespace Api {
     participants: ChatParticipant[]
     lastMessage: ChatMessage | null
     lastReadAt: string
+    muted: boolean
   }
 
   type ChatUser = {

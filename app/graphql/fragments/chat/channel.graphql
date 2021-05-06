@@ -8,6 +8,7 @@ fragment ChatChannelFields on ChatChannel {
   unreadCount
   hasUnreadMessages
   lastReadAt
+  muted
 
   lastMessage {
     ...ChatMessageFields
