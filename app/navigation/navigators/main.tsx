@@ -63,6 +63,12 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleUserProfileDeleteChannel = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator, {
+      screen: Routes.Chat,
+    })
+  }, [navigation])
+
   return (
     <>
       <Stack.Navigator
@@ -82,7 +88,9 @@ function MainNavigator() {
             header: (props) => <UserProfileHeader {...props} />,
           }}
         >
-          {(props) => <UserProfileScreen {...props} />}
+          {(props) => (
+            <UserProfileScreen {...props} onDeleteChannel={handleUserProfileDeleteChannel} />
+          )}
         </Stack.Screen>
 
         <Stack.Screen

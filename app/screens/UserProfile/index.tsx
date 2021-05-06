@@ -1,10 +1,11 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
+import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
@@ -19,7 +20,9 @@ import { Column, Icon, ScrollView, Switch, Text } from 'components/ui'
 
 import Option from './Option'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onDeleteChannel: () => void
+}
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
   const id = cache.identify({
@@ -45,7 +48,7 @@ const updateBlockedAt = (cache: ApolloCache<any>, contactId: string, blockedAt: 
   })
 }
 
-function UserProfileScreen({ route }: Props) {
+function UserProfileScreen({ route, onDeleteChannel }: Props) {
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
 
@@ -83,7 +86,15 @@ function UserProfileScreen({ route }: Props) {
     },
   })
 
-  const block = useCallback(async () => {
+  const [deleteChannel] = useMutation(deleteChannelMutation, {
+    update: (cache, { data }) => {
+      if (data.deleteChannel.ok) {
+        onDeleteChannel()
+      }
+    },
+  })
+
+  const handleBlock = useCallback(async () => {
     try {
       await blockContact({ variables: { userId } })
     } catch (error) {
@@ -94,7 +105,7 @@ function UserProfileScreen({ route }: Props) {
     }
   }, [userId, blockContact])
 
-  const mute = useCallback(async () => {
+  const handleMute = useCallback(async () => {
     try {
       await muteChannel({
         variables: { channelId },
@@ -113,7 +124,7 @@ function UserProfileScreen({ route }: Props) {
     }
   }, [channelId, muteChannel])
 
-  const unmute = useCallback(async () => {
+  const handleUnmute = useCallback(async () => {
     try {
       await unmuteChannel({
         variables: { channelId },
@@ -132,10 +143,21 @@ function UserProfileScreen({ route }: Props) {
     }
   }, [channelId, unmuteChannel])
 
-  const handleNotificationsChange = useCallback((nextValue) => (nextValue ? unmute() : mute()), [
-    mute,
-    unmute,
-  ])
+  const handleNotificationsChange = useCallback(
+    (nextValue) => (nextValue ? handleUnmute() : handleMute()),
+    [handleMute, handleUnmute],
+  )
+
+  const handleDeleteChannel = useCallback(async () => {
+    try {
+      await deleteChannel({ variables: { channelId } })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, deleteChannel])
 
   if (!uData || !cData) {
     return null
@@ -171,13 +193,14 @@ function UserProfileScreen({ route }: Props) {
       <Option
         renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
         title={s('button.deleteConversation')}
+        onPress={handleDeleteChannel}
       />
 
       {!blocked && (
         <Option
           renderIcon={() => <Icon glyph={blockIcon} size={20} />}
           title={s('button.blockContact')}
-          onPress={block}
+          onPress={handleBlock}
         />
       )}
     </ScrollView>
