@@ -7,7 +7,6 @@ import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'asset
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
-import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
@@ -34,8 +33,19 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
   })
 }
 
+const updateBlockedAt = (cache: ApolloCache<any>, contactId: string, blockedAt: string | null) => {
+  const id = cache.identify({
+    __typename: 'Contact',
+    id: contactId,
+  })
+
+  cache.modify({
+    id,
+    fields: { blockedAt: () => blockedAt },
+  })
+}
+
 function UserProfileScreen({ route }: Props) {
-  const [blocked, setBlocked] = useState(false)
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
 
@@ -48,16 +58,12 @@ function UserProfileScreen({ route }: Props) {
   })
 
   const channelId = cData?.directChannel.id
+  const contactId = uData?.user?.contact?.id
+  const blocked = uData?.user?.contact ? !!uData?.user?.contact?.blockedAt : true
 
   const [blockContact] = useMutation(blockContactMutation, {
-    onCompleted: () => {
-      setBlocked(true)
-    },
-  })
-
-  const [unblockContact] = useMutation(unblockContactMutation, {
-    onCompleted: () => {
-      setBlocked(false)
+    update: (cache, { data }) => {
+      updateBlockedAt(cache, contactId, data.blockContact.blockedAt)
     },
   })
 
@@ -87,17 +93,6 @@ function UserProfileScreen({ route }: Props) {
       })
     }
   }, [userId, blockContact])
-
-  const unblock = useCallback(async () => {
-    try {
-      await unblockContact({ variables: { userId } })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [userId, unblockContact])
 
   const mute = useCallback(async () => {
     try {
@@ -178,11 +173,13 @@ function UserProfileScreen({ route }: Props) {
         title={s('button.deleteConversation')}
       />
 
-      <Option
-        renderIcon={() => <Icon glyph={blockIcon} size={20} />}
-        title={blocked ? s('button.unblockContact') : s('button.blockContact')}
-        onPress={blocked ? unblock : block}
-      />
+      {!blocked && (
+        <Option
+          renderIcon={() => <Icon glyph={blockIcon} size={20} />}
+          title={s('button.blockContact')}
+          onPress={block}
+        />
+      )}
     </ScrollView>
   )
 }
