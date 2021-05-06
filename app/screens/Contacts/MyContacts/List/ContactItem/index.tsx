@@ -17,6 +17,7 @@ type Props = {
 function ContactItem({ contact, letter, first, onPress }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
   const nickname = Utils.User.getNickname(contact.user)
+  const userId = contact.user.id
 
   const handlePress = useCallback(() => {
     onPress(contact)
@@ -33,7 +34,7 @@ function ContactItem({ contact, letter, first, onPress }: Props) {
       </Column>
 
       <Content first={first} pr={6} onPress={handlePress}>
-        <UserImage label={nickname} labelColorString={nickname} size={50} />
+        <UserImage label={nickname} labelColorString={userId} size={50} />
 
         <Details hasStatus={hasStatus} ml={4}>
           <Row alignCenter>

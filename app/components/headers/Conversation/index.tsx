@@ -64,10 +64,9 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
   const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
   const name = Utils.Chat.getParticipantsName(participants)
   const online = Utils.Chat.getParticipantsOnline(participants)
+  const userId = head(participants)?.user?.id
 
   const handleProfile = () => {
-    const userId = head(participants)?.user?.id
-
     navigation.navigate(Routes.UserProfile, {
       channelId,
       userId,
@@ -86,7 +85,7 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     return null
   }
 
-  const renderAvatar = () => <UserImage label={name} labelColorString={name} size={35} />
+  const renderAvatar = () => <UserImage label={name} labelColorString={userId} size={35} />
 
   const renderDetails = () => (
     <Details ml={4} online={online}>

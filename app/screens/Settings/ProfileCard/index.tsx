@@ -22,7 +22,7 @@ function ProfileCard({ style, ...restProps }: Props) {
 
   return (
     <Container {...pick(restProps)} pl={4} pr={6} shadow="card" style={style}>
-      <UserImage label={nickname} labelColorString={nickname} size={50} />
+      <UserImage label={nickname} labelColorString={viewer?.id} size={50} />
 
       <Details hasStatus={hasStatus} mx={4}>
         <Text fontSize={2} numberOfLines={1} bold>

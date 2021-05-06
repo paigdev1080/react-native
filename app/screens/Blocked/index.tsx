@@ -84,7 +84,7 @@ function BlockedScreen() {
     return null
   }
 
-  if (isEmpty(data?.contacts)) {
+  if (isEmpty(data?.contacts?.rows)) {
     return (
       <Column alignCenter justifyCenter stretch>
         <Icon glyph={blockedUserIcon} height={87} mb={5} width={79} />

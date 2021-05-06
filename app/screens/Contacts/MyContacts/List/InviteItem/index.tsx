@@ -24,6 +24,7 @@ type Props = {
 function InviteItem({ invite, first, onInviteAccept, onInviteReject }: Props) {
   const hasStatus = !!invite.invitedBy.profile.statusMessage
   const nickname = Utils.User.getNickname(invite.invitedBy)
+  const userId = invite.invitedBy.id
 
   const [acceptInvite] = useMutation(acceptInviteMutation, {
     update: (cache, { data }) => {
@@ -65,7 +66,7 @@ function InviteItem({ invite, first, onInviteAccept, onInviteReject }: Props) {
 
   return (
     <Container first={first} px={6}>
-      <UserImage label={nickname} labelColorString={nickname} size={50} />
+      <UserImage label={nickname} labelColorString={userId} size={50} />
 
       <Details hasStatus={hasStatus} ml={4}>
         <Title fontSize={2} numberOfLines={1} bold>
