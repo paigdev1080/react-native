@@ -3,12 +3,11 @@ import { Keyboard } from 'react-native'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import find from 'lodash/find'
 import toNumber from 'lodash/toNumber'
 
-import requestQuery from 'graphql/queries/request.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
 
+import { COIN_SYMBOLS } from 'constants/values'
 import { COIN } from 'constants/wallet'
 
 import { Button, Column, Row } from 'components/ui'
@@ -16,20 +15,15 @@ import { Button, Column, Row } from 'components/ui'
 import ChooseContactButton from './ChooseContactButton'
 import { AmountField } from './Fields'
 import { Content } from './styles'
-import { useRequestData } from './utils'
+import { useRouteParams } from './utils'
 import Wallet from './Wallet'
-
-const AMOUNT_SYMBOLS = {
-  [COIN.bitcoin]: 'BTC',
-  [COIN.ethereum]: 'ETH',
-  [COIN.tron]: 'TRX',
-}
 
 type FinishResult = {
   amount: string
   contact: Api.Contact
   wallet: Api.Wallet
   requestId?: string
+  channelId?: string
 }
 
 type Ref = {
@@ -54,8 +48,9 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
     const [currentAmount, setCurrentAmount] = useState<string | undefined>(undefined)
 
     const canSend = currentContact && toNumber(currentAmount) > 0
+    const editingDisabled = loading || route?.params?.requestId
 
-    const requestData = useRequestData(route?.params?.requestId)
+    const requestData = useRouteParams(route?.params)
     const { data: walletsData, loading: walletsLoading } = useQuery(walletsQuery, {
       fetchPolicy: 'cache-and-network',
     })
@@ -69,10 +64,9 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
     }, [requestData])
 
     useEffect(() => {
-      if (!currentWallet) {
-        setCurrentWallet(walletsData?.wallets?.[0])
-      }
-    }, [currentWallet, walletsData])
+      // NOTE: race hotfix
+      setCurrentWallet((prev) => prev || walletsData?.wallets?.[0])
+    }, [walletsData])
 
     useImperativeHandle(
       ref,
@@ -96,6 +90,7 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
         contact: currentContact,
         wallet: currentWallet,
         requestId: route?.params?.requestId,
+        channelId: route?.params?.channelId,
       })
     }, [currentAmount, currentContact, currentWallet, route, onFinish])
 
@@ -106,7 +101,7 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
     return (
       <Column stretch>
         <Row backgroundColor="genericPrimary" p={5}>
-          <Wallet disabled={loading} wallet={currentWallet} onPress={onWalletSelect} />
+          <Wallet disabled={editingDisabled} wallet={currentWallet} onPress={onWalletSelect} />
         </Row>
         <Content pb={5} pt={6} px={5} onPress={Keyboard.dismiss}>
           <>
@@ -114,15 +109,15 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
               <ChooseContactButton
                 coin={currentWallet?.coin}
                 contact={currentContact}
-                disabled={loading}
+                disabled={editingDisabled}
                 title="Choose Contact"
                 onPress={handleContactSelect}
               />
               <AmountField
-                disabled={loading}
+                disabled={editingDisabled}
                 mt={6}
                 placeholder="Amount"
-                symbol={AMOUNT_SYMBOLS[currentWallet?.coin || COIN.bitcoin]}
+                symbol={COIN_SYMBOLS[currentWallet?.coin || COIN.bitcoin]}
                 value={currentAmount}
                 onChange={setCurrentAmount}
               />

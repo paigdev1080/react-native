@@ -1,6 +1,7 @@
 import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
 import EyeButton from './EyeButton'
+import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
 import MessageList from './MessageList'
 import PhotoPicker from './PhotoPicker'
@@ -18,6 +19,7 @@ export {
   CommunicationPanel,
   ConversationList,
   EyeButton,
+  MessageApplications,
   MessageInput,
   MessageList,
   PhotoPicker,

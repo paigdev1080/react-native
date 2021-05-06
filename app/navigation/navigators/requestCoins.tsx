@@ -43,7 +43,7 @@ function RequestCoinsNavigator() {
   )
 
   const handleTransactionSetupFinish = useCallback(
-    async ({ amount, contact, wallet }) => {
+    async ({ amount, contact, wallet, channelId }) => {
       try {
         transactionSetupScreenRef.current?.setLoading(true)
         await createRequest({
@@ -56,6 +56,7 @@ function RequestCoinsNavigator() {
               (contactWallet) => contactWallet.coin === wallet.coin,
             )?.address,
             fromAddress: wallet.address,
+            channelId,
           },
         })
 

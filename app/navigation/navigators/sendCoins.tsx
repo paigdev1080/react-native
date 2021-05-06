@@ -58,7 +58,7 @@ function SendCoinsNavigator() {
   )
 
   const handleTransactionSetupFinish = useCallback(
-    async ({ amount, contact, wallet, requestId }) => {
+    async ({ amount, contact, wallet, requestId, channelId }) => {
       try {
         transactionSetupScreenRef.current?.setLoading(true)
 
@@ -92,6 +92,7 @@ function SendCoinsNavigator() {
               coin: wallet.coin,
               amount,
               hash: response,
+              channelId,
             },
           })
 

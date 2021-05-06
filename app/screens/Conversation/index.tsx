@@ -1,6 +1,6 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
-import { BaseNavigationContainer, useNavigation } from '@react-navigation/core'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
@@ -25,10 +25,15 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { MessageInput, MessageList } from 'components/blocks'
+import { MessageApplications, MessageInput, MessageList } from 'components/blocks'
 import { Column, HeaderButton, Icon } from 'components/ui'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onRequestAccept?: (id: string) => void
+  onRequestCoins?: (channelId: string) => void
+  onSendCoins?: (channelId: string) => void
+  onTransactionDetail?: (id: string) => void
+}
 
 const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
   const data: any = cache.readQuery(query)
@@ -41,7 +46,13 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
-function ConversationScreen({ route }: Props) {
+function ConversationScreen({
+  onRequestAccept,
+  onRequestCoins,
+  onSendCoins,
+  onTransactionDetail,
+  route,
+}: Props) {
   const navigation = useNavigation()
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
@@ -150,6 +161,24 @@ function ConversationScreen({ route }: Props) {
     [channelId, createMessage],
   )
 
+  const handleApplicationsAction = useCallback(
+    (action) => {
+      if (!channelId) return
+
+      switch (action) {
+        case MessageApplications.Action.RequestCoins:
+          onRequestCoins?.(channelId)
+          break
+        case MessageApplications.Action.SendCoins:
+          onSendCoins?.(channelId)
+          break
+        default:
+          break
+      }
+    },
+    [channelId, onRequestCoins, onSendCoins],
+  )
+
   return (
     <Column stretch>
       <MessageList
@@ -158,12 +187,17 @@ function ConversationScreen({ route }: Props) {
         ref={listRef}
         showAvatar={channel?.kind === ChatChannelKind.Group}
         onLoadMore={handleLoadMore}
+        onRequestAccept={onRequestAccept}
+        onTransactionDetail={onTransactionDetail}
       />
 
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={{ width: '100%' }} bottom>
-          <Column pb={5} pt={4} px={6}>
+          <Column pb={5} pt={4} px={6} borderTop>
             <MessageInput onSendMessage={handleSendMessage} />
+            {channel?.participants?.length === 2 && (
+              <MessageApplications onAction={handleApplicationsAction} />
+            )}
           </Column>
         </SafeAreaView>
 

@@ -1,6 +1,9 @@
 import React from 'react'
+import numeral from 'numeral'
 
 import { arrowIncomingIcon, arrowOutgoingIcon, eyeFilledSmallIcon } from 'assets/images'
+
+import useWalletValue from 'services/wallet/value'
 
 import { Icon, Row, Text } from 'components/ui'
 
@@ -21,21 +24,27 @@ type Props = {
   onVisibilityPress?: () => void
 }
 
+const TEMP_HIDE_VISIBILITY_CONTROL = true
+
 // TODO: localize
 function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Props) {
+  const { value } = useWalletValue()
+
   return (
     <Container height={height} opacity={opacity} px={5} py={3}>
       <Text color="textContrast" fontSize={2} numberOfLines={1}>
         My Balance
       </Text>
       <Row height={30} mt={3}>
-        <BalanceButtonContainer onPress={onVisibilityPress}>
-          <EyeIconContainer>
-            <Icon glyph={eyeFilledSmallIcon} size={13} />
-          </EyeIconContainer>
-        </BalanceButtonContainer>
+        {!TEMP_HIDE_VISIBILITY_CONTROL && (
+          <BalanceButtonContainer onPress={onVisibilityPress}>
+            <EyeIconContainer>
+              <Icon glyph={eyeFilledSmallIcon} size={13} />
+            </EyeIconContainer>
+          </BalanceButtonContainer>
+        )}
         <Text color="textContrast" fontSize={6} bold>
-          $--.--
+          {numeral(value).format('$0,0.00')}
         </Text>
       </Row>
       <Row mt={6}>
