@@ -1,9 +1,12 @@
+import CheckMemoScreen from 'screens/CheckMemo'
+
 import BlockedScreen from './Blocked'
 import ChatScreen from './Chat'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
 import PrivacyScreen from './Privacy'
+import SignUpMemoScreen from './SignUpMemo'
 import TransactionScreen from './Transaction'
 import TransactionSetupScreen from './TransactionSetup'
 import WalletsScreen from './Wallets'
@@ -11,10 +14,12 @@ import WalletsScreen from './Wallets'
 export {
   BlockedScreen,
   ChatScreen,
+  CheckMemoScreen,
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
   PrivacyScreen,
+  SignUpMemoScreen,
   TransactionScreen,
   TransactionSetupScreen,
   WalletsScreen,

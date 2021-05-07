@@ -22,7 +22,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   const { viewer } = useApp()
 
   const handlePress = useCallback(() => {
-    onPress(channel)
+    onPress(channel) // HOW MANY MORE TIMES IT'S GOING TO BE LIKE THIS ??!?!?!?!
   }, [channel, onPress])
 
   if (!viewer) {

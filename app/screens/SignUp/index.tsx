@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo } from 'react'
-import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form, FormRenderProps } from 'react-final-form'
 import validate from 'validate.js'
@@ -8,10 +7,7 @@ import upperCase from 'lodash/upperCase'
 
 import { lockIcon, personIcon } from 'assets/images'
 
-import signUpMutation from 'graphql/mutations/signUp.graphql'
-
-import t, { useScopedI18n } from 'services/i18n'
-import { showError } from 'services/toast'
+import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
@@ -30,7 +26,7 @@ import {
 } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onFinish?: (result?: { accessToken: string; refreshToken: string }) => void
+  onFinish?: (result?: { login: string; pin: string }) => void
   onSignIn?: () => void
 }
 
@@ -48,7 +44,6 @@ interface FormValues {
 
 function SignUpScreen({ onFinish, onSignIn, route }: Props) {
   const { extraScrollHeight, onLayout } = useExtraScrollHeight()
-  const [signUp] = useMutation(signUpMutation)
   const s = useScopedI18n('screen.signUp')
 
   const initialValues = useMemo(
@@ -88,24 +83,12 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
 
   const handleFormSubmit = useCallback(
     async (values) => {
-      try {
-        const response = await signUp({
-          variables: {
-            login: values[FormFields.Login],
-            pin: values[FormFields.PIN],
-            withRefresh: true,
-          },
-        })
-
-        onFinish?.(response?.data?.signUp)
-      } catch (error) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
-      }
+      onFinish?.({
+        login: values[FormFields.Login],
+        pin: values[FormFields.PIN],
+      })
     },
-    [signUp, onFinish],
+    [onFinish],
   )
 
   const renderForm = useCallback(

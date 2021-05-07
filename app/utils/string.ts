@@ -1,5 +1,6 @@
 import 'react-native-get-random-values'
 
+import faker from 'faker'
 import { formatPhoneNumberIntl } from 'react-phone-number-input'
 import stringReplace from 'react-string-replace'
 import { v4 } from 'uuid'
@@ -9,6 +10,8 @@ import join from 'lodash/join'
 import map from 'lodash/map'
 import split from 'lodash/split'
 import startsWith from 'lodash/startsWith'
+import toLower from 'lodash/toLower'
+import toUpper from 'lodash/toUpper'
 import trim from 'lodash/trim'
 
 const formatPhoneNumber = (phoneNumber: string) => {
@@ -51,11 +54,30 @@ const uuidv4 = () => v4()
 
 const clean = (value: string) => trim(value.replace(/\n\s*\n/g, '\n\n'))
 
+function randomWords(count = 10) {
+  let i = 0
+  const result = new Set<string>()
+
+  do {
+    const word = faker.random.word()
+    // NOTE: exclude existing words, words with dashes and numbers
+    // and all upper case words (i.e abbreviations)
+    if (!result.has(word) && !/[0-9-]+/.test(word) && word !== toUpper(word)) {
+      result.add(toLower(word))
+    }
+
+    i += 1
+  } while (result.size !== count && i < 10000)
+
+  return Array.from(result)
+}
+
 export default {
   clean,
   formatPhoneNumber,
   makeAcronym,
   noSpaces,
+  randomWords,
   replaceWithComponent,
   sanitize,
   singleSpaces,

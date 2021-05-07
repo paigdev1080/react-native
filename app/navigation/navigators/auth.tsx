@@ -1,19 +1,30 @@
-import React, { useCallback } from 'react'
+import React, { ElementRef, useCallback, useRef, useState } from 'react'
+import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator, StackNavigationProp } from '@react-navigation/stack'
 
+import join from 'lodash/join'
+
+import signUpMutation from 'graphql/mutations/signUp.graphql'
+
 import { Routes } from 'constants/navigation'
 
+import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 import { set } from 'services/store/session'
+import { showError } from 'services/toast'
+
+import Utils from 'utils'
 
 import {
+  CheckMemoScreen,
   ResetPasswordDoneScreen,
   ResetPasswordScreen,
   SetupNewPasswordScreen,
   SetupPasswordScreen,
   SignInScreen,
   SignUpDoneScreen,
+  SignUpMemoScreen,
   SignUpScreen,
   WelcomeScreen,
 } from 'screens'
@@ -25,7 +36,14 @@ const Stack = createStackNavigator()
 
 // TODO: clean this shit
 function AuthNavigator() {
+  const checkMemoScreenRef = useRef<ElementRef<typeof CheckMemoScreen>>(null)
+
+  const [login, setLogin] = useState<string | undefined>(undefined)
+  const [pin, setPin] = useState<string | undefined>(undefined)
+  const [memo, setMemo] = useState<string[]>([])
+
   const navigation = useNavigation<StackNavigationProp<any>>()
+  const [signUp] = useMutation(signUpMutation)
 
   const handleWelcomeScreenSignUp = useCallback(() => {
     navigation.navigate(Routes.SignUp)
@@ -35,9 +53,14 @@ function AuthNavigator() {
     navigation.replace(Routes.Welcome)
   }, [navigation])
 
-  const handleSignUpScreenFinish = useCallback((result) => {
-    set(result)
-  }, [])
+  const handleSignUpScreenFinish = useCallback(
+    (result) => {
+      setLogin(result.login)
+      setPin(result.pin)
+      navigation.navigate(Routes.SignUpMemo)
+    },
+    [navigation],
+  )
 
   const handleSignInScreenFinish = useCallback((result) => {
     set(result)
@@ -60,6 +83,33 @@ function AuthNavigator() {
     },
     [navigation],
   )
+
+  const handleSignUpMemoFinish = useCallback(
+    (newMemo) => {
+      setMemo(newMemo)
+      navigation.navigate(Routes.SignUpMemoConfirm, { memo: newMemo })
+    },
+    [navigation],
+  )
+
+  const handleCheckMemoFinish = useCallback(async () => {
+    if (!memo) return
+
+    try {
+      checkMemoScreenRef.current?.setLoading(true)
+
+      const result = await signUp({
+        variables: { login, pin, memo: join(memo, ' '), withRefresh: true },
+      })
+      set(result?.data?.signUp)
+    } catch (error) {
+      checkMemoScreenRef.current?.setLoading(false)
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [login, memo, pin, signUp])
 
   return (
     <Column stretch>
@@ -95,6 +145,39 @@ function AuthNavigator() {
                 {...props}
                 onFinish={handleSignUpScreenFinish}
                 onSignIn={handleSignUpScreenSignIn}
+              />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen name={Routes.SignUpMemo} options={{ title: 'Mnemonic Phrase' }}>
+          {(props) => (
+            <SafeAreaView bottom>
+              <SignUpMemoScreen {...props} onFinish={handleSignUpMemoFinish} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.SignUpMemoConfirm}
+          options={{
+            header: (props) => (
+              <GenericHeader
+                {...props}
+                onBack={() => {
+                  navigation.navigate(Routes.SignUpMemo)
+                }}
+              />
+            ),
+            title: 'Confirm Phrase',
+          }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <CheckMemoScreen
+                {...props}
+                ref={checkMemoScreenRef}
+                onFinish={handleCheckMemoFinish}
               />
             </SafeAreaView>
           )}
