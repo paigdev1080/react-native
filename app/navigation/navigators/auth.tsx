@@ -101,6 +101,10 @@ function AuthNavigator() {
       const result = await signUp({
         variables: { login, pin, memo: join(memo, ' '), withRefresh: true },
       })
+
+      setLogin(undefined)
+      setPin(undefined)
+      setMemo(undefined)
       set(result?.data?.signUp)
     } catch (error) {
       checkMemoScreenRef.current?.setLoading(false)
