@@ -25,7 +25,7 @@ const SYMBOL_PADDING_BOTTOM = `${PixelRatio.roundToNearestPixel(1.5)}px`
 function RequestListItem({ request, onPress }: Props) {
   const { viewer } = useApp()
 
-  const { address, nickname } = useMemo(() => {
+  const { address, nickname, user } = useMemo(() => {
     const incoming = request.toUserId === viewer?.id
     const internalUser = incoming ? request.fromUser : request.toUser
     const internalNickname = Utils.User.getNickname(internalUser)
@@ -40,9 +40,9 @@ function RequestListItem({ request, onPress }: Props) {
   return (
     <Container px={5} onPress={onPress}>
       <UserImage
-        image={internalUser?.profile?.avatar?.medium?.url}
+        image={user?.profile?.avatar?.medium?.url}
         label={nickname}
-        labelColorString={internalUser?.id}
+        labelColorString={user?.id}
         size={50}
       />
       <Column ml={4} stretch>
