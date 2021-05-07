@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { useNavigation } from '@react-navigation/core'
+import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
@@ -13,7 +13,7 @@ import { TitledHeader } from 'components/headers'
 const Stack = createStackNavigator()
 
 function SettingsNavigator() {
-  const navigation = useNavigation<any>()
+  const navigation = useNavigation()
 
   const handleSettingsOpenPrivacy = useCallback(() => {
     navigation.navigate(Routes.Privacy)

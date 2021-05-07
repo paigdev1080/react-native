@@ -6,6 +6,8 @@ export enum Routes {
   SignIn = 'SignIn',
   SignUp = 'SignUp',
   SignUpDone = 'SignUpDone',
+  SignUpMemo = 'SignUpMemo',
+  SignUpMemoConfirm = 'SignUpMemoConfirm',
   SetupPassword = 'SetupPassword',
   SetupNewPassword = 'SetupNewPassword',
   ResetPassword = 'ResetPassword',

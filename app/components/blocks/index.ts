@@ -1,6 +1,7 @@
 import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
 import EyeButton from './EyeButton'
+import MemoPhrase from './MemoPhrase'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
 import MessageList from './MessageList'
@@ -19,6 +20,7 @@ export {
   CommunicationPanel,
   ConversationList,
   EyeButton,
+  MemoPhrase,
   MessageApplications,
   MessageInput,
   MessageList,
