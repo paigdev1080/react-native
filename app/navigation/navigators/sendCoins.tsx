@@ -73,11 +73,15 @@ function SendCoinsNavigator() {
           {
             toAddress: address,
             amount: toNumber(amount),
-            feeLimit: 0.0001,
+            feeLimit: 1,
           },
           COIN_IDS[wallet.coin],
           true,
         )
+
+        if (!response) {
+          return
+        }
 
         if (requestId) {
           const result = await acceptRequest({ variables: { id: requestId, hash: response } })
@@ -101,11 +105,12 @@ function SendCoinsNavigator() {
           })
         }
       } catch (error) {
-        transactionSetupScreenRef.current?.setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
         })
+      } finally {
+        transactionSetupScreenRef.current?.setLoading(false)
       }
     },
     [acceptRequest, createTransaction, navigation],
