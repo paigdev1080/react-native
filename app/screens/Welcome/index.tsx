@@ -9,11 +9,12 @@ import signInMutation from 'graphql/mutations/signIn.graphql'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+import { useUserInfo } from 'services/store/userInfo'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Column, Image, ScreenGradientBackground, StatusBar, Text } from 'components/ui'
+import { Button, Column, Image, ScreenGradientBackground, StatusBar, Text } from 'components/ui'
 
 import Modal from './SignInModal'
 import { CreateAccountButton, LoginButton } from './styles'
@@ -29,6 +30,8 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
   const s = useScopedI18n('screen.welcome')
 
   const [signIn] = useMutation(signInMutation)
+
+  const { clearPIN, checkPIN, savePIN } = useUserInfo() // NOTE: temp
 
   const handleSignIn = useCallback(
     async (values) => {
@@ -76,6 +79,33 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
               {upperCase(s('button.signIn'))}
             </Text>
           </LoginButton>
+
+          {/* TEMP SHIT */}
+          <Button
+            title="Set"
+            onPress={() => {
+              savePIN('555555')
+            }}
+          />
+          <Button
+            title="Check Correct"
+            onPress={async () => {
+              console.log('check pin', await checkPIN('555555'))
+            }}
+          />
+          <Button
+            title="Check Incorrect"
+            onPress={async () => {
+              console.log('check pin', await checkPIN('66555'))
+            }}
+          />
+          <Button
+            title="Clear"
+            onPress={() => {
+              clearPIN()
+            }}
+          />
+          {/* -- TEMP SHIT  */}
         </Column>
       </SafeAreaView>
       <Modal

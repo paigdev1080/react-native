@@ -20,6 +20,7 @@ import WalletService from 'services/wallet'
 import Utils from 'utils'
 
 import {
+  ConfirmPINScreen,
   ContactsWalletsScreen,
   TransactionScreen,
   TransactionSetupScreen,
@@ -130,6 +131,7 @@ function SendCoinsNavigator() {
   return (
     <Stack.Navigator
       headerMode="screen"
+      initialRouteName={Routes.SendCoinsConfirmPIN /* TEMP */}
       screenOptions={{
         header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
       }}
@@ -177,6 +179,20 @@ function SendCoinsNavigator() {
               {...props}
               onContactSelect={handleContactsWalletsContactSelect}
             />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.SendCoinsConfirmPIN}
+        options={{
+          header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+          title: 'Confirm PIN',
+        }}
+      >
+        {(props) => (
+          <SafeAreaView bottom>
+            <ConfirmPINScreen {...props} />
           </SafeAreaView>
         )}
       </Stack.Screen>
