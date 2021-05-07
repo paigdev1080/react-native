@@ -43,7 +43,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
       return (
         <TouchableWithoutFeedback onPress={handleUploadPress}>
           <Column alignCenter>
-            <Photo image={previewPhoto} mb={5} />
+            <Photo image={previewPhoto} />
             <Button title={s('button.changePhoto')} onPress={handleUploadPress} />
           </Column>
         </TouchableWithoutFeedback>
@@ -54,7 +54,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
       return (
         <TouchableWithoutFeedback onPress={handleUploadPress}>
           <Column alignCenter>
-            <Photo image={photo} mb={5} />
+            <Photo image={photo} />
             <Button title={s('button.changePhoto')} onPress={handleUploadPress} />
           </Column>
         </TouchableWithoutFeedback>
@@ -64,7 +64,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
     return (
       <TouchableWithoutFeedback onPress={handleUploadPress}>
         <Column alignCenter>
-          <FallbackIcon darkMode={darkMode} mb={5} />
+          <FallbackIcon darkMode={darkMode} />
           <Button title={s('button.uploadPhoto')} onPress={handleUploadPress} />
         </Column>
       </TouchableWithoutFeedback>
@@ -72,7 +72,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
   }, [photo, previewPhoto, darkMode, s, handleUploadPress])
 
   return (
-    <Container {...pick(restProps)} disabled={disabled}>
+    <Container {...pick(restProps)} disabled={disabled} pb={3}>
       {contentEl}
 
       <ActionSheet
