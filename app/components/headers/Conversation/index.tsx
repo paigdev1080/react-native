@@ -43,6 +43,8 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     skip: !channelId,
   })
 
+  const isGroup = data?.channel?.kind === ChatChannelKind.Group
+
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation.isFocused() && navigation.canGoBack()) {
       navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
@@ -64,12 +66,12 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
   const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
   const name = Utils.Chat.getParticipantsName(participants)
   const online = Utils.Chat.getParticipantsOnline(participants)
-  const userId = head(participants)?.user?.id
+  const user = head(participants)?.user
 
   const handleProfile = () => {
     navigation.navigate(Routes.UserProfile, {
       channelId,
-      userId,
+      userId: user?.id,
     })
   }
 
@@ -85,7 +87,20 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     return null
   }
 
-  const renderAvatar = () => <UserImage label={name} labelColorString={userId} size={35} />
+  const renderAvatar = () => {
+    if (isGroup) {
+      return <UserImage label={name} labelColorString={user?.id} size={35} />
+    }
+
+    return (
+      <UserImage
+        image={user?.profile?.avatar?.medium?.url}
+        label={name}
+        labelColorString={user?.id}
+        size={35}
+      />
+    )
+  }
 
   const renderDetails = () => (
     <Details ml={4} online={online}>

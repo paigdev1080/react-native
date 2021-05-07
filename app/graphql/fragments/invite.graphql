@@ -1,3 +1,5 @@
+#import "./userProfile.graphql"
+
 fragment InviteFields on Invite {
   id
   inviteToken
@@ -7,8 +9,7 @@ fragment InviteFields on Invite {
     login
 
     profile {
-      userId
-      statusMessage
+      ...UserProfileFields
     }
   }
 }

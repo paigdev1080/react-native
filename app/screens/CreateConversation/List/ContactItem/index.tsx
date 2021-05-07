@@ -33,7 +33,12 @@ function ContactItem({ contact, selected, selectable, onPress, onToggleSelection
 
   return (
     <Container px={5} onPress={handlePress}>
-      <UserImage label={contact.user.login} labelColorString={contact.user.id} size={50} />
+      <UserImage
+        image={contact.user.profile?.avatar?.medium?.url}
+        label={contact.user.login}
+        labelColorString={contact.user.id}
+        size={50}
+      />
 
       <Details hasStatus={hasStatus} ml={4}>
         <Text fontSize={2} numberOfLines={1} bold>

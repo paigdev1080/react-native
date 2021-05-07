@@ -46,7 +46,12 @@ function ContactItem({
       )}
 
       <Content {...contentProps} first={first} onPress={handlePress}>
-        <UserImage label={nickname} labelColorString={contact.user.id} size={50} />
+        <UserImage
+          image={contact.user.profile?.avatar?.medium?.url}
+          label={nickname}
+          labelColorString={contact.user.id}
+          size={50}
+        />
 
         <Details hasStatus={hasStatus} ml={4}>
           <Row alignCenter>

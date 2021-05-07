@@ -1,0 +1,11 @@
+fragment ChatImageFields on ChatImage {
+  url
+
+  small {
+    url
+  }
+
+  medium {
+    url
+  }
+}

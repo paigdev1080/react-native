@@ -33,7 +33,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   const name = Utils.Chat.getParticipantsName(participants)
   const hasMessage = !!channel.lastMessage
   const unread = channel.hasUnreadMessages
-  const userId = head(participants)?.user?.id
+  const user = head(participants)?.user
 
   const renderTime = () => {
     if (hasMessage) {
@@ -57,7 +57,12 @@ function ConversationItem({ channel, first, onPress }: Props) {
 
   return (
     <Container first={first} px={6} py={4} onPress={handlePress}>
-      <UserImage label={name} labelColorString={userId} size={50} />
+      <UserImage
+        image={user?.profile?.avatar?.medium?.url}
+        label={name}
+        labelColorString={user?.id}
+        size={50}
+      />
 
       <Details hasMessage={hasMessage} ml={4}>
         <Row alignCenter justifyBetween>

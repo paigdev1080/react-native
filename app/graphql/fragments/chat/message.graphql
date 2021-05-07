@@ -1,3 +1,5 @@
+#import "./image.graphql"
+
 fragment ChatMessageFields on ChatMessage {
   id
   userId
@@ -16,7 +18,10 @@ fragment ChatMessageFields on ChatMessage {
 
     profile {
       nickname
-      photoUrl
+
+      avatar {
+        ...ChatImageFields
+      }
     }
   }
 }

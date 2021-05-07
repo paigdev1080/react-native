@@ -70,10 +70,22 @@ declare namespace Api {
     id: string
     login: string
     online: boolean
+    profile: ChatUserProfile
+  }
 
-    profile: {
-      nickname: string
-      photoUrl: string
+  type ChatUserProfile = {
+    __typename: 'ChatUserProfile'
+    id: string
+    nickname: string
+
+    avatar?: {
+      url: string
+
+      xsmall?: ChatImageSize
+      small?: ChatImageSize
+      medium?: ChatImageSize
+      large?: ChatImageSize
+      xlarge?: ChatImageSize
     }
   }
 
@@ -103,6 +115,10 @@ declare namespace Api {
     channelId: string
     hasUnreadMessages: boolean
     unreadCount: number
+  }
+
+  type ChatImageSize = {
+    url?: string
   }
 
   type Wallet = {

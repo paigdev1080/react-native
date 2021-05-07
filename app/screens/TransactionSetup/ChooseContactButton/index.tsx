@@ -37,7 +37,12 @@ function TransactionSetupScreenChooseContactButton({
       <Row alignCenter stretch>
         {contact ? (
           <>
-            <UserImage label={data.nickname} size={32} />
+            <UserImage
+              image={contact?.user?.profile?.avatar?.medium?.url}
+              label={data.nickname}
+              labelColorString={contact?.user?.id}
+              size={32}
+            />
             <Column ml={3} stretch>
               <Text fontSize={2} numberOfLines={1} semiBold>
                 {data.nickname}

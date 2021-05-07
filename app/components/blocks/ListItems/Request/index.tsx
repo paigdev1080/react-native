@@ -39,7 +39,12 @@ function RequestListItem({ request, onPress }: Props) {
 
   return (
     <Container px={5} onPress={onPress}>
-      <UserImage label={nickname} size={50} />
+      <UserImage
+        image={internalUser?.profile?.avatar?.medium?.url}
+        label={nickname}
+        labelColorString={internalUser?.id}
+        size={50}
+      />
       <Column ml={4} stretch>
         <Text fontSize={2} numberOfLines={1} medium>
           {nickname}

@@ -12,9 +12,9 @@ import toUpper from 'lodash/toUpper'
 
 import Utils from 'utils'
 
+import { ContactItem } from 'components/blocks'
 import { Column } from 'components/ui'
 
-import ContactItem from './ContactItem'
 import InviteItem from './InviteItem'
 import SectionItem from './SectionItem'
 
@@ -125,8 +125,10 @@ function ContactList({ invites, contacts, onInviteAccept, onInviteReject, onCont
         return (
           <ContactItem
             contact={item.data}
+            contentProps={{ pr: 6 }}
             first={item.firstInSection || false}
             letter={item.letter}
+            withLetter
             onPress={onContactPress}
           />
         )

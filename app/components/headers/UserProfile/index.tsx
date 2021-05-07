@@ -106,12 +106,18 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
     if (!uData) return null
 
     const nickname = Utils.User.getNickname(uData.user)
-    const hasStatus = !!uData.user.profile.statusMessage
+    const { user } = uData
+    const hasStatus = !!user.profile.statusMessage
 
     return (
       <Column stretch>
         <Column mt={6} alignCenter stretch>
-          <UserImage label={nickname} labelColorString={userId} size={50} />
+          <UserImage
+            image={user.profile?.avatar?.medium?.url}
+            label={nickname}
+            labelColorString={user.id}
+            size={50}
+          />
 
           <Row mt={4} alignCenter>
             <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
@@ -121,7 +127,7 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
 
           {hasStatus && (
             <Text color="textContrast" mt={2} numberOfLines={1}>
-              {uData.user.profile.statusMessage}
+              {user.profile.statusMessage}
             </Text>
           )}
         </Column>

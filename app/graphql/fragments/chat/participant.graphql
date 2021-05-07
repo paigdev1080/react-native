@@ -1,3 +1,5 @@
+#import "./image.graphql"
+
 fragment ChatParticipantFields on ChatParticipant {
   id
   admin
@@ -9,7 +11,10 @@ fragment ChatParticipantFields on ChatParticipant {
 
     profile {
       nickname
-      photoUrl
+
+      avatar {
+        ...ChatImageFields
+      }
     }
   }
 }

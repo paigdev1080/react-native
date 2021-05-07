@@ -118,7 +118,13 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
     >
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         {incoming && showAvatar && (
-          <UserImage label={nickname} labelColorString={message.userId} mr={3} size={32} />
+          <UserImage
+            image={message.user?.profile?.avatar?.medium?.url}
+            label={nickname}
+            labelColorString={message.userId}
+            mr={3}
+            size={32}
+          />
         )}
 
         <Bubble p={4}>

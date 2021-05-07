@@ -45,7 +45,13 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Row alignEnd>
           {incoming && showAvatar && (
-            <UserImage label={nickname} labelColorString={message.user.id} mr={3} size={32} />
+            <UserImage
+              image={message.user?.profile?.avatar?.medium?.url}
+              label={nickname}
+              labelColorString={message.userId}
+              mr={3}
+              size={32}
+            />
           )}
 
           <Bubble incoming={incoming} px={3} py={4}>

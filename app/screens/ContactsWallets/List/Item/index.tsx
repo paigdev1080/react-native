@@ -24,7 +24,12 @@ function ContactsWalletsScreenListItem({ contact, coin, onPress }: Props) {
 
   return (
     <Container px={5} onPress={onPress}>
-      <UserImage label={data.nickname} size={50} />
+      <UserImage
+        image={contact.user?.profile?.avatar?.medium?.url}
+        label={data.nickname}
+        labelColorString={contact.user?.id}
+        size={50}
+      />
 
       <Column ml={4} stretch>
         <Text fontSize={2} numberOfLines={1} bold>

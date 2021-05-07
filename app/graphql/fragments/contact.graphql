@@ -1,3 +1,4 @@
+#import "./userProfile.graphql"
 #import "./wallet.graphql"
 
 fragment ContactFields on Contact {
@@ -10,8 +11,7 @@ fragment ContactFields on Contact {
     login
 
     profile {
-      userId
-      statusMessage
+      ...UserProfileFields
     }
 
     wallets {
