@@ -8,6 +8,7 @@ import blockContactMutation from 'graphql/mutations/blockContact.graphql'
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
+import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
@@ -70,6 +71,12 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
     },
   })
 
+  const [unblockContact] = useMutation(unblockContactMutation, {
+    update: (cache) => {
+      updateBlockedAt(cache, contactId, null)
+    },
+  })
+
   const [muteChannel] = useMutation(muteChannelMutation, {
     update: (cache, { data }) => {
       if (data.muteChannel.ok) {
@@ -104,6 +111,17 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
       })
     }
   }, [userId, blockContact])
+
+  const handleUnblock = useCallback(async () => {
+    try {
+      await unblockContact({ variables: { userId } })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [userId, unblockContact])
 
   const handleMute = useCallback(async () => {
     try {
@@ -201,8 +219,8 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
       {!blocked && (
         <Option
           renderIcon={() => <Icon glyph={blockIcon} size={20} />}
-          title={s('button.blockContact')}
-          onPress={handleBlock}
+          title={blocked ? s('button.unblockContact') : s('button.blockContact')}
+          onPress={blocked ? handleUnblock : handleBlock}
         />
       )}
     </ScrollView>

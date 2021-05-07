@@ -81,6 +81,8 @@ function ConversationScreen({
   const loadingMore = networkStatus === NetworkStatus.fetchMore
   const channel = cData?.channel
   const messages = mData?.messages?.messages
+  const isGroup = channel?.kind === ChatChannelKind.Group
+  const isDM = channel?.kind === ChatChannelKind.Direct
 
   const hasUnreadMessages = useMemo(() => {
     if (!channel || !messages) return false
@@ -124,9 +126,7 @@ function ConversationScreen({
     }
 
     fetchMore({
-      variables: {
-        after: cursor,
-      },
+      variables: { after: cursor },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
         const { messages: nextMessage, lastCursor: nextCursor } = fetchMoreResult.messages
@@ -185,7 +185,7 @@ function ConversationScreen({
         loadingMore={loadingMore}
         messages={mData?.messages?.messages || []}
         ref={listRef}
-        showAvatar={channel?.kind === ChatChannelKind.Group}
+        showAvatar={isGroup}
         onLoadMore={handleLoadMore}
         onRequestAccept={onRequestAccept}
         onTransactionDetail={onTransactionDetail}
@@ -193,11 +193,10 @@ function ConversationScreen({
 
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={{ width: '100%' }} bottom>
-          <Column pb={5} pt={4} px={6} borderTop>
+          <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
             <MessageInput onSendMessage={handleSendMessage} />
-            {channel?.participants?.length === 2 && (
-              <MessageApplications onAction={handleApplicationsAction} />
-            )}
+
+            {isDM && <MessageApplications onAction={handleApplicationsAction} />}
           </Column>
         </SafeAreaView>
 

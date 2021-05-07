@@ -56,6 +56,7 @@ function BlockedScreen() {
   const { data, loading } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'cache-and-network',
+    nextFetchPolicy: 'cache-first',
   })
 
   const handleContactPress = useCallback((contact: Api.Contact) => {

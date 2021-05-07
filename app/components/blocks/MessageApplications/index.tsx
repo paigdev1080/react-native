@@ -28,6 +28,7 @@ function MessageApplications({ onAction, ...rest }: Props) {
       >
         <Icon glyph={arrowOutgoingIcon} size={25} tintColor="genericPrimary" />
       </Button>
+
       <Button
         onPress={() => {
           onAction?.(Action.RequestCoins)
