@@ -40,7 +40,7 @@ function AuthNavigator() {
 
   const [login, setLogin] = useState<string | undefined>(undefined)
   const [pin, setPin] = useState<string | undefined>(undefined)
-  const [memo, setMemo] = useState<string[]>([])
+  const [memo, setMemo] = useState<string[] | undefined>(undefined)
 
   const navigation = useNavigation<StackNavigationProp<any>>()
   const [signUp] = useMutation(signUpMutation)
@@ -154,7 +154,20 @@ function AuthNavigator() {
           )}
         </Stack.Screen>
 
-        <Stack.Screen name={Routes.SignUpMemo} options={{ title: 'Mnemonic Phrase' }}>
+        <Stack.Screen
+          name={Routes.SignUpMemo}
+          options={{
+            header: (props) => (
+              <GenericHeader
+                {...props}
+                onBack={() => {
+                  navigation.navigate(Routes.SignUp)
+                }}
+              />
+            ),
+            title: 'Mnemonic Phrase',
+          }}
+        >
           {(props) => (
             <SafeAreaView bottom>
               <SignUpMemoScreen {...props} onFinish={handleSignUpMemoFinish} />

@@ -92,7 +92,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
   )
 
   const renderForm = useCallback(
-    ({ form, submitting, handleSubmit }: FormRenderProps<FormValues>) => {
+    ({ form, handleSubmit }: FormRenderProps<FormValues>) => {
       const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
 
       return (
@@ -103,7 +103,6 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
                 <TextInput
                   autoCapitalize="none"
                   autoCorrect={false}
-                  disabled={submitting}
                   error={errors[FormFields.Login]}
                   label={s('form.label.login')}
                   leftAccessory={() => <Icon glyph={personIcon} size={24} />}
@@ -115,7 +114,6 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
             <Field name={FormFields.PIN}>
               {({ input: { value, onChange } }) => (
                 <PinInput
-                  disabled={submitting}
                   error={errors[FormFields.PIN]}
                   label={s('form.label.pin')}
                   leftAccessory={() => <Icon glyph={lockIcon} size={24} />}
@@ -128,7 +126,6 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
             <Field name={FormFields.ConfirmPIN}>
               {({ input: { value, onChange } }) => (
                 <PinInput
-                  disabled={submitting}
                   error={errors[FormFields.ConfirmPIN]}
                   label={s('form.label.confirmPIN')}
                   leftAccessory={() => <Icon glyph={lockIcon} size={24} />}
@@ -141,11 +138,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
           </Column>
 
           <Column>
-            <Button
-              loading={submitting}
-              title={upperCase(s('button.signUp'))}
-              onPress={handleSubmit}
-            />
+            <Button title={upperCase(s('button.signUp'))} onPress={handleSubmit} />
             <Row mt={6} justifyCenter>
               <Text numberOfLines={1}>{s('phrase.alreadyHaveAccount')}</Text>
               <Link ml={1} title={s('button.signIn')} bold onPress={onSignIn} />
