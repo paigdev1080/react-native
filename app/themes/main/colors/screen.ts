@@ -5,5 +5,10 @@ export default {
     transaction: {
       title: palette.dodgerBlue,
     },
+    signUpMemo: {
+      info: {
+        background: palette.pattensBlue,
+      },
+    },
   },
 }

@@ -2,11 +2,13 @@ mutation SignUp(
   $login: String!
   $pin: String!
   $withRefresh: Boolean
+  $memo: String
 ) {
   signUp(
     login: $login
     pin: $pin
     withRefresh: $withRefresh
+    memo: $memo
   ) {
     accessToken
     refreshToken
