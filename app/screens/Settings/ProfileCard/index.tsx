@@ -23,8 +23,13 @@ function ProfileCard({ style, onPress, ...restProps }: Props) {
 
   return (
     <Container {...pick(restProps)} shadow="card" style={style}>
-      <Content pl={4} pr={6}>
-        <UserImage label={nickname} labelColorString={viewer?.id} size={50} />
+      <Content pl={4} pr={6} onPress={onPress}>
+        <UserImage
+          image={viewer?.profile?.avatar?.medium?.url}
+          label={nickname}
+          labelColorString={viewer?.id}
+          size={50}
+        />
 
         <Details hasStatus={hasStatus} mx={4}>
           <Text fontSize={2} numberOfLines={1} bold>

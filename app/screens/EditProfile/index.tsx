@@ -1,89 +1,41 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import { Field, Form } from 'react-final-form'
-import validate from 'validate.js'
 
 import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
-import { SafeAreaView } from 'services/safeArea'
 import Shared from 'services/shared'
 import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { useExtraScrollHeight } from 'hooks'
-
 import { PhotoPicker } from 'components/blocks'
-import { Button, Column, KeyboardAwareScrollView, TextInput } from 'components/ui'
+import { ScrollView } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-enum FormFields {
-  FirstName = 'firstName',
-  LastName = 'lastName',
-}
-
-interface FormValues {
-  [FormFields.FirstName]: string
-  [FormFields.LastName]: string
-}
-
-interface Photo {
-  file: Files.File | null
-  fileUri: Files.Uri | null
-}
-
-interface MutationVariables {
-  firstName: string
-  lastName: string
-  photoUrl?: string
+type Photo = {
+  file: App.File | null
+  fileUri: App.File['uri'] | null
 }
 
 function EditProfileScreen(props: Props) {
-  const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
-  const { extraScrollHeight, onLayout } = useExtraScrollHeight()
   const { viewer } = useApp()
+  const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
   const [updateProfile] = useMutation(updateProfileMutation)
+
   const s = useScopedI18n('screen.editProfile')
 
-  const initialValues = useMemo(
-    () => ({
-      [FormFields.FirstName]: viewer?.profile?.firstName || '',
-      [FormFields.LastName]: viewer?.profile?.lastName || '',
-    }),
-    [viewer],
-  )
-
-  const constraints = useMemo(
-    () => ({
-      [FormFields.FirstName]: {
-        presence: {
-          allowEmpty: false,
-          message: `^${s('form.error.firstNameRequired')}`,
-        },
-      },
-      [FormFields.LastName]: {
-        presence: {
-          allowEmpty: false,
-          message: `^${s('form.error.lastNameRequired')}`,
-        },
-      },
-    }),
-    [s],
-  )
-
-  const onSubmit = async (values: FormValues) => {
-    try {
-      const variables: MutationVariables = {
-        firstName: values[FormFields.FirstName],
-        lastName: values[FormFields.LastName],
+  const updatePhoto = useCallback(
+    async (file?: Photo['file']) => {
+      const variables = {
+        photoUrl: null,
       }
 
-      if (photo.file) {
-        const response = await Shared.getApi().uploader.uploadProfilePhoto(photo.file)
+      if (file) {
+        const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
 
         if (response.ok) {
           variables.photoUrl = response.url
@@ -95,84 +47,39 @@ function EditProfileScreen(props: Props) {
         }
       }
 
-      await updateProfile({ variables })
+      try {
+        await updateProfile({ variables })
 
-      showSuccess({
-        title: s('toastMessage.profileChanged.title'),
-        message: s('toastMessage.profileChanged.message'),
-      })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }
+        showSuccess({
+          title: s('toastMessage.profileChanged.title'),
+          message: s('toastMessage.profileChanged.message'),
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [s, updateProfile],
+  )
 
-  const handlePhotoChange = useCallback((file: Photo['file'], fileUri?: Photo['fileUri']) => {
-    setPhoto({ file, fileUri: fileUri || null })
-  }, [])
-
-  const renderForm = ({ form, submitting, handleSubmit }) => {
-    const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
-
-    return (
-      <Column>
-        <PhotoPicker
-          disabled={submitting}
-          mb={6}
-          photo={viewer?.profile?.avatar?.medium?.url}
-          previewPhoto={photo.fileUri}
-          onChange={handlePhotoChange}
-        />
-
-        <Field name={FormFields.FirstName}>
-          {({ input: { value, onChange } }) => (
-            <TextInput
-              disabled={submitting}
-              error={errors[FormFields.FirstName]}
-              label={s('form.label.firstName')}
-              mb={5}
-              value={value}
-              onChange={onChange}
-            />
-          )}
-        </Field>
-
-        <Field name={FormFields.LastName}>
-          {({ input: { value, onChange } }) => (
-            <TextInput
-              disabled={submitting}
-              error={errors[FormFields.LastName]}
-              label={s('form.label.lastName')}
-              mb={6}
-              value={value}
-              onChange={onChange}
-            />
-          )}
-        </Field>
-
-        <Button loading={submitting} title={s('button.save')} onPress={handleSubmit} />
-      </Column>
-    )
-  }
+  const handlePhotoChange = useCallback(
+    (file: Photo['file'], fileUri?: Photo['fileUri']) => {
+      setPhoto({ file, fileUri: fileUri || null })
+      updatePhoto(file)
+    },
+    [updatePhoto],
+  )
 
   return (
-    <KeyboardAwareScrollView
-      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
-      extraScrollHeight={extraScrollHeight}
-      p={5}
-      onLayout={onLayout}
-    >
-      <SafeAreaView stretch={false} bottom>
-        <Form
-          initialValues={initialValues}
-          render={renderForm}
-          validate={(values) => validate(values, constraints)}
-          onSubmit={onSubmit}
-        />
-      </SafeAreaView>
-    </KeyboardAwareScrollView>
+    <ScrollView p={6}>
+      <PhotoPicker
+        photo={viewer?.profile?.avatar?.medium?.url}
+        previewPhoto={photo.fileUri}
+        onChange={handlePhotoChange}
+      />
+    </ScrollView>
   )
 }
 

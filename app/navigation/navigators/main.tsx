@@ -16,6 +16,7 @@ import { BlockedScreen, CreateConversationScreen, PrivacyScreen, UserProfileScre
 import { RichTextHeader, UserProfileHeader } from 'components/headers'
 
 import ConversationNavigator from './conversation'
+import EditProfileNavigator from './editProfile'
 import RequestCoinsNavigator from './requestCoins'
 import SendCoinsNavigator from './sendCoins'
 import TabsNavigator from './tabs'
@@ -86,6 +87,7 @@ function MainNavigator() {
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
+        <Stack.Screen component={EditProfileNavigator} name={Routes.EditProfileNavigator} />
         <Stack.Screen
           component={TransactionDetailNavigator}
           name={Routes.TransactionDetailNavigator}

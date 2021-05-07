@@ -1,5 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
-import { useNavigation } from '@react-navigation/native'
+import React, { useMemo } from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
@@ -13,7 +12,6 @@ import { UserSearchScreen } from 'screens'
 import { UtilityHeader } from 'components/headers'
 
 import AuthNavigator from './auth'
-import EditProfileNavigator from './editProfile'
 import MainNavigator from './main'
 
 const Stack = createStackNavigator()
@@ -42,8 +40,6 @@ function RootNavigator() {
       }}
     >
       {routes}
-
-      <Stack.Screen component={EditProfileNavigator} name={Routes.EditProfileNavigator} />
 
       <Stack.Screen
         name={Routes.UserSearch}

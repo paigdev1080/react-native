@@ -1,6 +1,6 @@
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import React, { useCallback, useMemo, useState } from 'react'
 import { Field, Form } from 'react-final-form'
 import validate from 'validate.js'
 
@@ -36,8 +36,8 @@ interface FormValues {
 }
 
 interface Photo {
-  file: Files.File | null
-  fileUri: Files.Uri | null
+  file: App.File | null
+  fileUri: App.File['uri'] | null
 }
 
 interface MutationVariables {

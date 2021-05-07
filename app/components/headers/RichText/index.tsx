@@ -9,7 +9,7 @@ import { getColor } from 'services/theme'
 
 import { Column, Row, StatusBar } from 'components/ui'
 
-import { ActionButton, ChevronIcon, Container, Text } from './styles'
+import { ActionButton, ChevronIcon, Container, Edge, Text } from './styles'
 
 type Props = StackHeaderProps & {
   scene: {
@@ -41,9 +41,11 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
   const renderBackButton = () => {
     if (previous) {
       return (
-        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
-          <ChevronIcon />
-        </ActionButton>
+        <Edge>
+          <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+            <ChevronIcon />
+          </ActionButton>
+        </Edge>
       )
     }
 
@@ -75,11 +77,15 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
     return null
   }
 
-  const renderAccessory = () =>
-    scene?.descriptor?.options?.renderAccessory?.({
-      tintColor: getColor('header.accessoryIcon.tintColor')({ theme }),
-      activeTintColor: getColor('header.accessoryIcon.active.tintColor')({ theme }),
-    })
+  const renderAccessory = () => {
+    const accEl =
+      scene?.descriptor?.options?.renderAccessory?.({
+        tintColor: getColor('header.accessoryIcon.tintColor')({ theme }),
+        activeTintColor: getColor('header.accessoryIcon.active.tintColor')({ theme }),
+      }) || null
+
+    return <Edge>{accEl}</Edge>
+  }
 
   return (
     <Container>

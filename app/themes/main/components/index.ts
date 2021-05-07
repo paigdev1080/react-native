@@ -6,6 +6,7 @@ import eyeButton from './eyeButton'
 import gradientButton from './gradientButton'
 import header from './header'
 import link from './link'
+import photoPicker from './photoPicker'
 import searchInput from './searchInput'
 import sectionControl from './sectionControl'
 import socialButton from './socialButton'
@@ -24,6 +25,7 @@ export default {
   gradientButton,
   header,
   link,
+  photoPicker,
   searchInput,
   sectionControl,
   socialButton,

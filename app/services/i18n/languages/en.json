@@ -286,20 +286,7 @@
       }
     },
     "editProfile": {
-      "title": "Profile",
-      "form": {
-        "label": {
-          "firstName": "First name",
-          "lastName": "Last name"
-        },
-        "error": {
-          "firstNameRequired": "First name is required",
-          "lastNameRequired": "Last name is required"
-        }
-      },
-      "button": {
-        "save": "Save"
-      },
+      "title": "My Profile",
       "toastMessage": {
         "profileChanged": {
           "title": "Success",
@@ -329,8 +316,8 @@
         "uploadPhoto": "Upload new photo"
       },
       "button": {
-        "changePhoto": "Change photo",
-        "uploadPhoto": "Upload new photo"
+        "changePhoto": "Change",
+        "uploadPhoto": "Upload"
       },
       "action": {
         "upload": "Upload from library",

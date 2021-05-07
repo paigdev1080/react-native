@@ -5,11 +5,17 @@ declare global {
     type Coin = typeof COIN[keyof typeof COIN]
     type TWCoin = typeof TW_COIN[keyof typeof TW_COIN]
 
-    interface Wallet {
+    type Wallet = {
       id: string
       twId: TWCoin
       address: string
       coin: Coin
+    }
+
+    type File = {
+      name?: string
+      type?: string
+      uri?: string
     }
   }
 }

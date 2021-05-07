@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -8,6 +8,8 @@ import {
   settingsLogOutIcon,
   settingsPrivacyIcon,
 } from 'assets/images'
+
+import { Routes } from 'constants/navigation'
 
 import { useScopedI18n } from 'services/i18n'
 
@@ -26,11 +28,17 @@ function SettingsScreen({ onOpenPrivacy }: Props) {
   const navigation = useNavigation()
   const s = useScopedI18n('screen.settings')
 
-  useEffect(() => {
-    navigation.setOptions({
-      renderBottomContent: () => <ProfileCard mx={4} />,
+  const handleProfile = useCallback(() => {
+    navigation.navigate(Routes.EditProfileNavigator, {
+      screen: Routes.EditProfile,
     })
   }, [navigation])
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderBottomContent: () => <ProfileCard mx={4} onPress={handleProfile} />,
+    })
+  }, [navigation, handleProfile])
 
   return (
     <ScrollView py={10}>

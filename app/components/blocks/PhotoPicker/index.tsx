@@ -14,10 +14,11 @@ import Utils from 'utils'
 
 import { ActionSheet, Column, Link } from 'components/ui'
 
+import Button from './Button'
 import { Container, ContainerProps, FallbackIcon, Photo } from './styles'
 
-type File = Files.File | null
-type FileUri = Files.Uri | null
+type File = App.File | null
+type FileUri = App.File['uri'] | null
 
 type Props = ContainerProps & {
   photo?: string
@@ -43,7 +44,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
         <TouchableWithoutFeedback onPress={handleUploadPress}>
           <Column alignCenter>
             <Photo image={previewPhoto} mb={5} />
-            <Link title={s('button.changePhoto')} onPress={handleUploadPress} />
+            <Button title={s('button.changePhoto')} onPress={handleUploadPress} />
           </Column>
         </TouchableWithoutFeedback>
       )
@@ -54,7 +55,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
         <TouchableWithoutFeedback onPress={handleUploadPress}>
           <Column alignCenter>
             <Photo image={photo} mb={5} />
-            <Link title={s('button.changePhoto')} onPress={handleUploadPress} />
+            <Button title={s('button.changePhoto')} onPress={handleUploadPress} />
           </Column>
         </TouchableWithoutFeedback>
       )
@@ -64,7 +65,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
       <TouchableWithoutFeedback onPress={handleUploadPress}>
         <Column alignCenter>
           <FallbackIcon darkMode={darkMode} mb={5} />
-          <Link title={s('button.uploadPhoto')} onPress={handleUploadPress} />
+          <Button title={s('button.uploadPhoto')} onPress={handleUploadPress} />
         </Column>
       </TouchableWithoutFeedback>
     )

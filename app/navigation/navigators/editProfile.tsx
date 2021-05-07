@@ -7,6 +7,8 @@ import t from 'services/i18n'
 
 import { EditProfileScreen } from 'screens'
 
+import { RichTextHeader } from 'components/headers'
+
 const Stack = createStackNavigator()
 
 function EditProfileNavigator() {
@@ -14,7 +16,7 @@ function EditProfileNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: () => null,
+        header: (props) => <RichTextHeader {...props} />,
       }}
     >
       <Stack.Screen

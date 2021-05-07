@@ -3,7 +3,7 @@ import { lookup } from 'react-native-mime-types'
 
 import { forPlatform } from 'services/picking'
 
-function pickerResponseToFile(response: ImagePickerResponse): Files.File {
+function pickerResponseToFile(response: ImagePickerResponse): App.File {
   const name = response.fileName || response.uri?.split('/').pop()
   const type = response.type || lookup(name)
 

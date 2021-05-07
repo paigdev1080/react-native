@@ -9,6 +9,7 @@ import bellIcon from './icons/bell.png'
 import blockIcon from './icons/block.png'
 import blockedUserIcon from './icons/blockedUser.png'
 import cameraIcon from './icons/camera.png'
+import camera2Icon from './icons/camera2.png'
 import checkmarkIcon from './icons/checkmark.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import chevronRightIcon from './icons/chevronRight.png'
@@ -72,6 +73,7 @@ export {
   blockIcon,
   blockedUserIcon,
   cameraIcon,
+  camera2Icon,
   checkmarkIcon,
   chevronLeftIcon,
   chevronRightIcon,

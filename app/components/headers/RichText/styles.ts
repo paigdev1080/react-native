@@ -17,6 +17,11 @@ export const Container = styled.View`
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
+export const Edge = styled.View`
+  width: 15%;
+  height: 100%;
+`
+
 export const ActionButton = styled(TouchableOpacity).attrs({
   hitSlop: Utils.Presentational.getHitSlop(12),
   activeOpacity: 0.7,
