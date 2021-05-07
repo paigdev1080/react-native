@@ -9,30 +9,33 @@ import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
 
-import { ChevronIcon, Container, Details, Text } from './styles'
+import { ChevronIcon, Container, Content, Details, Text } from './styles'
 
 type Props = MarginProps & {
   style?: ViewStyle
+  onPress: () => void
 }
 
-function ProfileCard({ style, ...restProps }: Props) {
+function ProfileCard({ style, onPress, ...restProps }: Props) {
   const { viewer } = useApp()
   const hasStatus = !!viewer?.profile?.statusMessage
   const nickname = Utils.User.getNickname(viewer)
 
   return (
-    <Container {...pick(restProps)} pl={4} pr={6} shadow="card" style={style}>
-      <UserImage label={nickname} labelColorString={viewer?.id} size={50} />
+    <Container {...pick(restProps)} shadow="card" style={style}>
+      <Content pl={4} pr={6}>
+        <UserImage label={nickname} labelColorString={viewer?.id} size={50} />
 
-      <Details hasStatus={hasStatus} mx={4}>
-        <Text fontSize={2} numberOfLines={1} bold>
-          {nickname}
-        </Text>
+        <Details hasStatus={hasStatus} mx={4}>
+          <Text fontSize={2} numberOfLines={1} bold>
+            {nickname}
+          </Text>
 
-        {hasStatus && <Text numberOfLines={1}>{viewer?.profile?.statusMessage}</Text>}
-      </Details>
+          {hasStatus && <Text numberOfLines={1}>{viewer?.profile?.statusMessage}</Text>}
+        </Details>
 
-      <ChevronIcon />
+        <ChevronIcon />
+      </Content>
     </Container>
   )
 }

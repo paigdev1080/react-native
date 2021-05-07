@@ -1,3 +1,4 @@
+import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-system'
 
@@ -7,17 +8,29 @@ import { getColor, styles } from 'services/theme'
 
 import { Icon, Text as TextUI } from 'components/ui'
 
-type ContainerProps = MarginProps & PaddingProps
+type ContainerProps = MarginProps
 
 export const Container = styled.View<ContainerProps>`
-  height: 74px;
-  flex-direction: row;
-  align-items: center;
+  height: 78px;
+  border-radius: 4px;
   background-color: ${getColor('settings.profileCard.container.bg')};
 
   ${margin}
-  ${padding}
   ${styles.shadowComposite}
+`
+
+type ContentProps = PaddingProps
+
+export const Content = styled(TouchableOpacity).attrs((props) => ({
+  activeOpacity: 0.7,
+  containerStyle: {
+    flex: 1,
+    ...padding(props),
+  },
+}))<ContentProps>`
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
 `
 
 type DetailsProps = MarginProps & {
