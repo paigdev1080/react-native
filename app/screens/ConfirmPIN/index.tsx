@@ -4,10 +4,11 @@ import { StackScreenProps } from '@react-navigation/stack'
 import { lockImage } from 'assets/images'
 
 import { useUserInfo } from 'services/store/userInfo'
+import { showError } from 'services/toast'
 
 import { Column, Image, Text } from 'components/ui'
 
-import { PinInput, PinInputContainer } from './styles'
+import { ActivityIndicator, PinInput, PinInputContainer } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onSuccess?: () => void
@@ -15,10 +16,27 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: localize
 function ConfirmPINScreen({ onSuccess }: Props) {
+  const [loading, setLoading] = useState(false)
+  const [autoFocus, setAutoFocus] = useState(true)
   const [pin, setPIN] = useState(undefined)
+  const { checkPIN } = useUserInfo()
 
-  const handleFulfill = useCallback((result) => {}, [pin])
-  useUserInfo()
+  const handleFulfill = useCallback(
+    async (result) => {
+      setLoading(true)
+      const correct = await checkPIN(result)
+
+      setLoading(false)
+      if (correct) {
+        setAutoFocus(false)
+        onSuccess?.()
+      } else {
+        setPIN(undefined)
+        showError({ title: 'Oops', message: 'Incorrect PIN' })
+      }
+    },
+    [checkPIN, onSuccess],
+  )
 
   return (
     <Column pt={10} alignCenter>
@@ -27,7 +45,16 @@ function ConfirmPINScreen({ onSuccess }: Props) {
         Enter PIN
       </Text>
       <PinInputContainer mt={5}>
-        <PinInput value={pin} onFulfill={handleFulfill} onTextChange={setPIN} />
+        {loading ? (
+          <ActivityIndicator />
+        ) : (
+          <PinInput
+            autoFocus={autoFocus}
+            value={pin}
+            onFulfill={handleFulfill}
+            onTextChange={setPIN}
+          />
+        )}
       </PinInputContainer>
     </Column>
   )

@@ -59,7 +59,7 @@ function useUserInfo() {
     dispatch('userInfo/set', { pinDigest: undefined })
   }, [dispatch])
 
-  return { clearPIN, checkPIN, savePIN }
+  return { clearPIN, checkPIN, savePIN, pinSaved: !!data?.pinDigest }
 }
 
 export default userInfoModule

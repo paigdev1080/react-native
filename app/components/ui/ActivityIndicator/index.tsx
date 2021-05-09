@@ -10,6 +10,7 @@ type Props = MarginProps & {
   online?: boolean
 }
 
+// WTF ??!?!?! it's no activity indicator !!
 function OnlineIndicator({ online = false, offline = false, idle = false, ...restProps }: Props) {
   return <Container {...pick(restProps)} idle={idle} offline={offline} online={online} />
 }

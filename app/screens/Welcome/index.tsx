@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useMutation } from '@apollo/client'
 
 import upperCase from 'lodash/upperCase'
@@ -14,7 +14,7 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Button, Column, Image, ScreenGradientBackground, StatusBar, Text } from 'components/ui'
+import { Column, Image, ScreenGradientBackground, StatusBar, Text } from 'components/ui'
 
 import Modal from './SignInModal'
 import { CreateAccountButton, LoginButton } from './styles'
@@ -25,13 +25,12 @@ interface Props {
 }
 
 function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
+  const modalRef = useRef<ElementRef<typeof Modal>>(null)
   const [loading, setLoading] = useState(false)
-  const [modalVisible, setModalVisible] = useState(false)
   const s = useScopedI18n('screen.welcome')
 
   const [signIn] = useMutation(signInMutation)
-
-  const { clearPIN, checkPIN, savePIN } = useUserInfo() // NOTE: temp
+  const { savePIN } = useUserInfo()
 
   const handleSignIn = useCallback(
     async (values) => {
@@ -46,6 +45,8 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
           },
         })
 
+        await savePIN(values?.pin)
+        modalRef.current?.hide()
         onSignInFinish?.(response?.data?.signIn)
       } catch (error) {
         setLoading(false)
@@ -55,7 +56,7 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
         })
       }
     },
-    [signIn, onSignInFinish],
+    [savePIN, signIn, onSignInFinish],
   )
 
   return (
@@ -69,53 +70,14 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
           <CreateAccountButton mt={11} onPress={onSignUp}>
             <Text semiBold>{upperCase(s('button.signUp'))}</Text>
           </CreateAccountButton>
-          <LoginButton
-            mt={5}
-            onPress={() => {
-              setModalVisible(true)
-            }}
-          >
+          <LoginButton mt={5} onPress={modalRef.current?.show}>
             <Text color="background" semiBold>
               {upperCase(s('button.signIn'))}
             </Text>
           </LoginButton>
-
-          {/* TEMP SHIT */}
-          <Button
-            title="Set"
-            onPress={() => {
-              savePIN('555555')
-            }}
-          />
-          <Button
-            title="Check Correct"
-            onPress={async () => {
-              console.log('check pin', await checkPIN('555555'))
-            }}
-          />
-          <Button
-            title="Check Incorrect"
-            onPress={async () => {
-              console.log('check pin', await checkPIN('66555'))
-            }}
-          />
-          <Button
-            title="Clear"
-            onPress={() => {
-              clearPIN()
-            }}
-          />
-          {/* -- TEMP SHIT  */}
         </Column>
       </SafeAreaView>
-      <Modal
-        loading={loading}
-        visible={modalVisible}
-        onClose={() => {
-          setModalVisible(false)
-        }}
-        onFinish={handleSignIn}
-      />
+      <Modal loading={loading} ref={modalRef} onFinish={handleSignIn} />
     </Column>
   )
 }
