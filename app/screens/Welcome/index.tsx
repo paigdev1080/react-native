@@ -1,4 +1,4 @@
-import React, { ElementRef, useCallback, useRef, useState } from 'react'
+import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
 import { useMutation } from '@apollo/client'
 
 import upperCase from 'lodash/upperCase'
@@ -27,7 +27,14 @@ interface Props {
 function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
   const modalRef = useRef<ElementRef<typeof Modal>>(null)
   const [loading, setLoading] = useState(false)
+  const [, setFix] = useState(0)
   const s = useScopedI18n('screen.welcome')
+
+  useEffect(() => {
+    // NOTE: hotfix for BottomSheet not exposing it's ref properly
+    setFix(1)
+    // --
+  }, [])
 
   const [signIn] = useMutation(signInMutation)
   const { savePIN } = useUserInfo()
@@ -45,8 +52,9 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
           },
         })
 
-        await savePIN(values?.pin)
         modalRef.current?.hide()
+
+        await savePIN(values?.pin)
         onSignInFinish?.(response?.data?.signIn)
       } catch (error) {
         setLoading(false)
@@ -63,7 +71,6 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
     <Column stretch>
       <StatusBar barStyle="light-content" />
       <ScreenGradientBackground />
-
       <SafeAreaView bottom top>
         <Column alignCenter justifyCenter stretch>
           <Image height={140} source={logoTitledImage} width={155} />

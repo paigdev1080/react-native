@@ -26,7 +26,7 @@ const ANIMATION_DURATION = 350
 
 const BottomSheet = forwardRef<Ref, Props>(
   ({ backdropOpacity, backgroundBorderRadius, children, hideHeader, onClose }, ref) => {
-    const sheetRef = useRef<BottomSheetModal>(null)
+    const sheetRef = useRef<any>(null)
     const [endSnapPoint, setEndSnapPoint] = useState(0)
     const { height: wHeight } = useWindowDimensions()
 
@@ -45,8 +45,6 @@ const BottomSheet = forwardRef<Ref, Props>(
       },
       [onClose],
     )
-
-    useImperativeHandle(ref, () => ({ show, hide }), [show, hide])
 
     const renderHeader = useCallback(() => {
       if (hideHeader) return null
@@ -75,6 +73,8 @@ const BottomSheet = forwardRef<Ref, Props>(
       },
       [wHeight],
     )
+
+    useImperativeHandle(ref, () => ({ show, hide }), [show, hide])
 
     return (
       <>

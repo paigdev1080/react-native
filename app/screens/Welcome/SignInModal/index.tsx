@@ -2,7 +2,6 @@ import React, {
   ElementRef,
   forwardRef,
   useCallback,
-  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -35,7 +34,6 @@ type FormValues = {
 
 type Props = {
   loading?: boolean
-  visible?: boolean
   onClose?: () => void
   onFinish?: (values: FormValues) => void
 }
@@ -43,19 +41,11 @@ type Props = {
 type Ref = ElementRef<typeof BottomSheet>
 
 const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
-  ({ loading, visible, onClose, onFinish }: Props, ref) => {
-    const sheetRef = useRef<Ref>(null)
+  ({ loading, onClose, onFinish }: Props, ref) => {
+    const sheetRef = useRef<any>(null)
     const [pinHidden, setPinHidden] = useState(true)
 
     const s = useScopedI18n('screen.welcome')
-
-    useEffect(() => {
-      // if (visible) {
-      //   sheetRef.current?.show()
-      // } else {
-      //   sheetRef.current?.hide()
-      // }
-    }, [visible])
 
     const spacer = useMemo(() => {
       // TODO: extract to component
@@ -194,7 +184,6 @@ const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
 
 WelcomeScreenSignInModal.defaultProps = {
   loading: false,
-  visible: false,
   onClose: undefined,
   onFinish: undefined,
 }

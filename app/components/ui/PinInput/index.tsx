@@ -45,6 +45,7 @@ function PinInput({
           codeLength={PIN_LENGTH}
           editable={!disabled}
           inputProps={{ caretHidden: false }}
+          keyboardType="number-pad"
           mask={<Mask />}
           maskDelay={350}
           placeholder={placeholderPresented ? <Placeholder /> : null}
