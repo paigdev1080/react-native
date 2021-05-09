@@ -5,6 +5,7 @@ import { Routes } from 'constants/navigation'
 
 // import { useApp } from 'services/app'
 import { useSession } from 'services/store/session'
+import { useUserInfo } from 'services/store/userInfo'
 
 import { UserSearchScreen } from 'screens'
 
@@ -18,10 +19,12 @@ const Stack = createStackNavigator()
 
 function RootNavigator() {
   const { authenticated } = useSession()
+  const { pinSaved } = useUserInfo()
+
   // const { viewer } = useApp()
 
   const routes = useMemo(() => {
-    if (!authenticated) {
+    if (!authenticated || !pinSaved) {
       return <Stack.Screen component={AuthNavigator} name={Routes.AuthNavigator} />
     }
 
@@ -30,7 +33,7 @@ function RootNavigator() {
     // }
 
     return <Stack.Screen component={MainNavigator} name={Routes.MainNavigator} />
-  }, [authenticated])
+  }, [authenticated, pinSaved])
 
   return (
     <Stack.Navigator

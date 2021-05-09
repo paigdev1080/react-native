@@ -12,6 +12,7 @@ import { Routes } from 'constants/navigation'
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 import { set } from 'services/store/session'
+import { useUserInfo } from 'services/store/userInfo'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
@@ -34,7 +35,6 @@ import { Column } from 'components/ui'
 
 const Stack = createStackNavigator()
 
-// TODO: clean this shit
 function AuthNavigator() {
   const checkMemoScreenRef = useRef<ElementRef<typeof CheckMemoScreen>>(null)
 
@@ -44,6 +44,7 @@ function AuthNavigator() {
 
   const navigation = useNavigation<StackNavigationProp<any>>()
   const [signUp] = useMutation(signUpMutation)
+  const { savePIN } = useUserInfo()
 
   const handleWelcomeScreenSignUp = useCallback(() => {
     navigation.navigate(Routes.SignUp)
@@ -105,6 +106,8 @@ function AuthNavigator() {
       setLogin(undefined)
       setPin(undefined)
       setMemo(undefined)
+
+      await savePIN(pin)
       set(result?.data?.signUp)
     } catch (error) {
       checkMemoScreenRef.current?.setLoading(false)
@@ -113,7 +116,7 @@ function AuthNavigator() {
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [login, memo, pin, signUp])
+  }, [login, memo, pin, savePIN, signUp])
 
   return (
     <Column stretch>

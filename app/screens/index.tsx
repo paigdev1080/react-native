@@ -1,7 +1,7 @@
-import CheckMemoScreen from 'screens/CheckMemo'
-
 import BlockedScreen from './Blocked'
 import ChatScreen from './Chat'
+import CheckMemoScreen from './CheckMemo'
+import ConfirmPINScreen from './ConfirmPIN'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
@@ -15,6 +15,7 @@ export {
   BlockedScreen,
   ChatScreen,
   CheckMemoScreen,
+  ConfirmPINScreen,
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,

@@ -7,9 +7,10 @@ import Shared from 'services/shared'
 import i18nModule, { I18N_STATE_KEY, I18nEvents, I18nState } from './i18n'
 import sessionModule, { SESSION_STATE_KEY, SessionEvents, SessionState } from './session'
 import themeModule, { THEME_STATE_KEY, ThemeEvents, ThemeState } from './theme'
+import userInfoModule, { USER_INFO_STATE_KEY, UserInfoEvents, UserInfoState } from './userInfo'
 
-type State = I18nState & ThemeState & SessionState
-type Events = I18nEvents & ThemeEvents & SessionEvents
+type State = I18nState & ThemeState & SessionState & UserInfoState
+type Events = I18nEvents & ThemeEvents & SessionEvents & UserInfoEvents
 
 export type Store = StoreonStore<State, Events>
 
@@ -18,7 +19,8 @@ export default function createStore(): Store {
     i18nModule,
     sessionModule,
     themeModule,
-    persistState([I18N_STATE_KEY, SESSION_STATE_KEY, THEME_STATE_KEY], {
+    userInfoModule,
+    persistState([I18N_STATE_KEY, SESSION_STATE_KEY, THEME_STATE_KEY, USER_INFO_STATE_KEY], {
       storage: AsyncStorage,
     }),
   ])

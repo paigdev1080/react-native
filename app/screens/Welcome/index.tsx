@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useMutation } from '@apollo/client'
 
 import upperCase from 'lodash/upperCase'
@@ -9,6 +9,7 @@ import signInMutation from 'graphql/mutations/signIn.graphql'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+import { useUserInfo } from 'services/store/userInfo'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
@@ -24,11 +25,12 @@ interface Props {
 }
 
 function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
+  const modalRef = useRef<ElementRef<typeof Modal>>(null)
   const [loading, setLoading] = useState(false)
-  const [modalVisible, setModalVisible] = useState(false)
   const s = useScopedI18n('screen.welcome')
 
   const [signIn] = useMutation(signInMutation)
+  const { savePIN } = useUserInfo()
 
   const handleSignIn = useCallback(
     async (values) => {
@@ -43,6 +45,8 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
           },
         })
 
+        await savePIN(values?.pin)
+        modalRef.current?.hide()
         onSignInFinish?.(response?.data?.signIn)
       } catch (error) {
         setLoading(false)
@@ -52,7 +56,7 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
         })
       }
     },
-    [signIn, onSignInFinish],
+    [savePIN, signIn, onSignInFinish],
   )
 
   return (
@@ -66,26 +70,14 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
           <CreateAccountButton mt={11} onPress={onSignUp}>
             <Text semiBold>{upperCase(s('button.signUp'))}</Text>
           </CreateAccountButton>
-          <LoginButton
-            mt={5}
-            onPress={() => {
-              setModalVisible(true)
-            }}
-          >
+          <LoginButton mt={5} onPress={modalRef.current?.show}>
             <Text color="background" semiBold>
               {upperCase(s('button.signIn'))}
             </Text>
           </LoginButton>
         </Column>
       </SafeAreaView>
-      <Modal
-        loading={loading}
-        visible={modalVisible}
-        onClose={() => {
-          setModalVisible(false)
-        }}
-        onFinish={handleSignIn}
-      />
+      <Modal loading={loading} ref={modalRef} onFinish={handleSignIn} />
     </Column>
   )
 }
