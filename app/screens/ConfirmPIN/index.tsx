@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { forwardRef, useCallback, useImperativeHandle, useState } from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import { lockImage } from 'assets/images'
@@ -14,8 +14,12 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onSuccess?: () => void
 }
 
+type Ref = {
+  setLoading: (loading: boolean) => void
+}
+
 // TODO: localize
-function ConfirmPINScreen({ onSuccess }: Props) {
+const ConfirmPINScreen = forwardRef<Ref, Props>(({ onSuccess }: Props, ref) => {
   const [loading, setLoading] = useState(false)
   const [autoFocus, setAutoFocus] = useState(true)
   const [pin, setPIN] = useState(undefined)
@@ -38,6 +42,14 @@ function ConfirmPINScreen({ onSuccess }: Props) {
     [checkPIN, onSuccess],
   )
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      setLoading,
+    }),
+    [],
+  )
+
   return (
     <Column pt={10} alignCenter>
       <Image height={139} source={lockImage} width={147} />
@@ -58,7 +70,7 @@ function ConfirmPINScreen({ onSuccess }: Props) {
       </PinInputContainer>
     </Column>
   )
-}
+})
 
 ConfirmPINScreen.defaultProps = {
   onSuccess: undefined,

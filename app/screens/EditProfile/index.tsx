@@ -2,6 +2,8 @@ import React, { useCallback, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import { pencilIcon } from 'assets/images'
+
 import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
 
 import { useApp } from 'services/app'
@@ -12,7 +14,9 @@ import { showError, showSuccess } from 'services/toast'
 import Utils from 'utils'
 
 import { PhotoPicker } from 'components/blocks'
-import { ScrollView } from 'components/ui'
+import { Column, Row, ScrollView, Text } from 'components/ui'
+
+import { EditStatusContainer, EditStatusIcon } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
@@ -27,6 +31,8 @@ function EditProfileScreen(props: Props) {
   const [updateProfile] = useMutation(updateProfileMutation)
 
   const s = useScopedI18n('screen.editProfile')
+
+  const nickname = Utils.User.getNickname(viewer)
 
   const updatePhoto = useCallback(
     async (file?: Photo['file']) => {
@@ -79,6 +85,22 @@ function EditProfileScreen(props: Props) {
         previewPhoto={photo.fileUri}
         onChange={handlePhotoChange}
       />
+
+      <Column mt={4} alignCenter>
+        <Text fontSize={3} mb={2} numberOfLines={1} bold>
+          {nickname}
+        </Text>
+
+        <Row alignCenter>
+          <Text mr={3} numberOfLines={1}>
+            Your status here
+          </Text>
+
+          <EditStatusContainer>
+            <EditStatusIcon glyph={pencilIcon} size={12} />
+          </EditStatusContainer>
+        </Row>
+      </Column>
     </ScrollView>
   )
 }

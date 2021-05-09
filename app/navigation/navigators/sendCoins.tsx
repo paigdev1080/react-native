@@ -39,6 +39,7 @@ const COIN_IDS = {
 // TODO: localize
 function SendCoinsNavigator() {
   const transactionSetupScreenRef = useRef<ElementRef<typeof TransactionSetupScreen>>(null)
+  const confirmPINScreenRef = useRef<ElementRef<typeof ConfirmPINScreen>>(null)
   const [transactionParams, setTransactionParams] = useState<any>(undefined)
 
   const navigation = useNavigation()
@@ -72,11 +73,11 @@ function SendCoinsNavigator() {
     try {
       const { amount, contact, wallet, requestId, channelId } = transactionParams
 
-      transactionSetupScreenRef.current?.setLoading(true)
+      confirmPINScreenRef.current?.setLoading(true)
 
       if (!(await WalletService.installed())) {
         Alert.alert('Info', 'Trust Wallet is not installed')
-        transactionSetupScreenRef.current?.setLoading(false)
+        confirmPINScreenRef.current?.setLoading(false)
         return
       }
 
@@ -85,7 +86,7 @@ function SendCoinsNavigator() {
         {
           toAddress: address,
           amount: toNumber(amount),
-          feeLimit: 0.0001,
+          feeLimit: 1,
         },
         COIN_IDS[wallet.coin],
         true,
@@ -94,6 +95,7 @@ function SendCoinsNavigator() {
       if (requestId) {
         const result = await acceptRequest({ variables: { id: requestId, hash: response } })
 
+        confirmPINScreenRef.current?.setLoading(false)
         navigation.navigate(Routes.SendCoinsTransaction, {
           transactionId: result?.data?.acceptRequest?.transactionId,
         })
@@ -108,12 +110,13 @@ function SendCoinsNavigator() {
           },
         })
 
+        confirmPINScreenRef.current?.setLoading(false)
         navigation.navigate(Routes.SendCoinsTransaction, {
           transactionId: result?.data?.createTransaction?.id,
         })
       }
     } catch (error) {
-      transactionSetupScreenRef.current?.setLoading(false)
+      confirmPINScreenRef.current?.setLoading(false)
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -194,13 +197,17 @@ function SendCoinsNavigator() {
       <Stack.Screen
         name={Routes.SendCoinsConfirmPIN}
         options={{
-          header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+          header: (props) => <GenericHeader {...props} onBack={navigateToRoot} />,
           title: 'Confirm PIN',
         }}
       >
         {(props) => (
           <SafeAreaView bottom>
-            <ConfirmPINScreen {...props} onSuccess={handleConfirmPINSuccess} />
+            <ConfirmPINScreen
+              {...props}
+              ref={confirmPINScreenRef}
+              onSuccess={handleConfirmPINSuccess}
+            />
           </SafeAreaView>
         )}
       </Stack.Screen>

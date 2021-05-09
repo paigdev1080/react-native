@@ -37,6 +37,7 @@ export const PinInput = styled(SmoothPinCodeInput).attrs((props) => ({
   cellStyle: null,
   cellStyleFocused: null,
   codeLength: PIN_LENGTH,
+  keyboardType: 'number-pad',
   mask: <Mask />,
   password: true,
   placeholder: <Placeholder />,

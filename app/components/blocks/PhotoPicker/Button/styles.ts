@@ -8,7 +8,7 @@ type ContainerProps = PaddingProps
 export const Container = styled(TouchableWithoutFeedback).attrs({
   containerStyle: {
     position: 'absolute',
-    bottom: 10,
+    bottom: -7,
     // left: 0,
     // right: 0,
   },
