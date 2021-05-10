@@ -340,6 +340,11 @@
           }
         }
       }
+    },
+    "messageInput": {
+      "phrase": {
+        "editMessage": "Edit message"
+      }
     }
   },
   "header": {

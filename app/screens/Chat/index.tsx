@@ -14,6 +14,7 @@ import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreate
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
+import messageEditedSubscription from 'graphql/subscriptions/chat/messageEdited.graphql'
 import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
 import { ConversationList } from 'components/blocks'
@@ -109,6 +110,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   useSubscription(messageCreatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateLastMessage(client.cache, subscriptionData.data?.messageCreated, cQuery)
+    },
+  })
+
+  useSubscription(messageEditedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateLastMessage(client.cache, subscriptionData.data?.messageEdited, cQuery)
     },
   })
 

@@ -17,6 +17,7 @@ type Props = {
   messages: Api.ChatMessage[]
   showAvatar: boolean
   onDeleteMessage: (message: Api.ChatMessage) => void
+  onEditMessage: (message: Api.ChatMessage) => void
   onLoadMore: () => void
   onRequestAccept?: (id: string) => void
   onTransactionDetail?: (id: string) => void
@@ -50,6 +51,7 @@ const MessageList = forwardRef<Ref, Props>(
       onRequestAccept,
       onTransactionDetail,
       onDeleteMessage,
+      onEditMessage,
     },
     ref,
   ) => {
@@ -145,6 +147,7 @@ const MessageList = forwardRef<Ref, Props>(
                 nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
                 showAvatar={item.showAvatar}
                 onDeleteMessage={onDeleteMessage}
+                onEditMessage={onEditMessage}
               />
             )
           case ItemType.Transaction:

@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/message.graphql"
+
+mutation ChatEditMessage($id: UUID!, $content: String!) {
+  editMessage(id: $id, content: $content) {
+    ...ChatMessageFields
+  }
+}

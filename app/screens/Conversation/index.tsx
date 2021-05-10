@@ -1,10 +1,11 @@
-import React, { ElementRef, useCallback, useEffect, useMemo, useRef } from 'react'
+import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import concat from 'lodash/concat'
+import map from 'lodash/map'
 import merge from 'lodash/merge'
 import reject from 'lodash/reject'
 import some from 'lodash/some'
@@ -13,11 +14,13 @@ import { infoIcon } from 'assets/images'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
+import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
 import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
 import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
+import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
 import { ChatChannelKind } from 'constants/values'
 
@@ -49,6 +52,19 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
+const updateMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const messages = map(data.messages.messages, (messageItem) =>
+    messageItem.id === message.id ? message : messageItem,
+  )
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+}
+
 const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
   const data: any = cache.readQuery(query)
 
@@ -67,6 +83,7 @@ function ConversationScreen({
   onTransactionDetail,
   route,
 }: Props) {
+  const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const navigation = useNavigation()
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
@@ -97,6 +114,7 @@ function ConversationScreen({
   const messages = mData?.messages?.messages
   const isGroup = channel?.kind === ChatChannelKind.Group
   const isDM = channel?.kind === ChatChannelKind.Direct
+  const inputValue = eMessage?.content || ''
 
   const hasUnreadMessages = useMemo(() => {
     if (!channel || !messages) return false
@@ -104,6 +122,12 @@ function ConversationScreen({
   }, [channel, messages])
 
   const [createMessage] = useMutation(createMessageMutation, {
+    // update: (cache, response: any) => {
+    //   addMessage(cache, response.data.createMessage, mQuery)
+    // },
+  })
+
+  const [editMessage] = useMutation(editMessageMutation, {
     // update: (cache, response: any) => {
     //   addMessage(cache, response.data.createMessage, mQuery)
     // },
@@ -123,6 +147,14 @@ function ConversationScreen({
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
+    },
+  })
+
+  useSubscription(messageEditedChannelSubscription, {
+    variables: { channelId },
+    skip: !channelId,
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateMessage(client.cache, subscriptionData.data?.messageEdited, mQuery)
     },
   })
 
@@ -170,17 +202,30 @@ function ConversationScreen({
 
   const handleSendMessage = useCallback(
     async (content) => {
-      try {
-        await createMessage({ variables: { channelId, content } })
-        listRef.current?.scrollToBottom()
-      } catch (error) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
+      if (eMessage) {
+        setEMessage(null)
+
+        try {
+          await editMessage({ variables: { content, id: eMessage.id } })
+        } catch (error) {
+          showError({
+            title: t('common.toastMessage.error.title'),
+            message: Utils.Error.formatMessage(error.message),
+          })
+        }
+      } else {
+        try {
+          await createMessage({ variables: { channelId, content } })
+          listRef.current?.scrollToBottom()
+        } catch (error) {
+          showError({
+            title: t('common.toastMessage.error.title'),
+            message: Utils.Error.formatMessage(error.message),
+          })
+        }
       }
     },
-    [channelId, createMessage],
+    [channelId, eMessage, createMessage, editMessage],
   )
 
   const handleDeleteMessage = useCallback(
@@ -196,6 +241,14 @@ function ConversationScreen({
     },
     [deleteMessage],
   )
+
+  const handleEditMessage = useCallback((message: Api.ChatMessage) => {
+    setEMessage(message)
+  }, [])
+
+  const handleCancelInput = useCallback(() => {
+    setEMessage(null)
+  }, [])
 
   const handleApplicationsAction = useCallback(
     (action) => {
@@ -228,6 +281,7 @@ function ConversationScreen({
         ref={listRef}
         showAvatar={isGroup}
         onDeleteMessage={handleDeleteMessage}
+        onEditMessage={handleEditMessage}
         onLoadMore={handleLoadMore}
         onRequestAccept={onRequestAccept}
         onTransactionDetail={onTransactionDetail}
@@ -236,7 +290,12 @@ function ConversationScreen({
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={{ width: '100%' }} bottom>
           <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
-            <MessageInput onSendMessage={handleSendMessage} />
+            <MessageInput
+              editing={!!eMessage}
+              value={inputValue}
+              onCancelInput={handleCancelInput}
+              onSendMessage={handleSendMessage}
+            />
 
             {isDM && <MessageApplications onAction={handleApplicationsAction} />}
           </Column>

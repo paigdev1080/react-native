@@ -107,6 +107,8 @@ declare namespace Api {
     transactionId: string | null
     requestCryptoId: string | null
     systemKind: 'PARTICIPANT_JOINED' | 'PARTICIPANT_LEFT' | 'REQUEST_CRYPTO' | 'SEND_CRYPTO'
+    read: boolean
+    edited: boolean
     user: ChatUser
   }
 

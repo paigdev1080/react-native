@@ -34,6 +34,7 @@ import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
 import pencilIcon from './icons/pencil.png'
+import pencil2Icon from './icons/pencil2.png'
 import peopleIcon from './icons/people.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
@@ -100,6 +101,7 @@ export {
   lockIcon,
   lockFilledIcon,
   pencilIcon,
+  pencil2Icon,
   peopleIcon,
   personIcon,
   personSecondaryIcon,
