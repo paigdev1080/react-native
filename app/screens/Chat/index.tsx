@@ -13,6 +13,7 @@ import channelsQuery from 'graphql/queries/chat/channels.graphql'
 import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
+import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
 import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
 import { ConversationList } from 'components/blocks'
@@ -33,7 +34,7 @@ const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, qu
   }
 
   const channels = map(data.channels.channels, (channel: Api.ChatChannel) =>
-    channel.id === message.channelId ? { ...channel, lastMessage: message } : channel,
+    channel.id === message.channelId ? { ...channel, lastMessage: null } : channel,
   )
 
   cache.writeQuery({
@@ -108,6 +109,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   useSubscription(messageCreatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateLastMessage(client.cache, subscriptionData.data?.messageCreated, cQuery)
+    },
+  })
+
+  useSubscription(messageDeletedSubscription, {
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateLastMessage(client.cache, subscriptionData.data?.messageDeleted, cQuery)
     },
   })
 

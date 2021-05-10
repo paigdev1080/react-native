@@ -22,6 +22,7 @@ import companyGoogleIcon from './icons/company/google.png'
 import companyLinkedInIcon from './icons/company/linkedIn.png'
 import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
+import crossCircled2Icon from './icons/crossCircled2.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
@@ -85,9 +86,10 @@ export {
   companyFacebookIcon,
   companyGoogleIcon,
   companyLinkedInIcon,
-  darkAppearanceIcon,
   crossIcon,
   crossCircledIcon,
+  crossCircled2Icon,
+  darkAppearanceIcon,
   eyeIcon,
   eyeCrossedIcon,
   eyeFilledIcon,

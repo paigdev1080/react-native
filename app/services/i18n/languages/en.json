@@ -292,6 +292,11 @@
           "title": "Success",
           "message": "Profile has been updated"
         }
+      },
+      "sheet": {
+        "editStatusMessage": {
+          "title": "Status message"
+        }
       }
     },
     "transaction": {
@@ -323,6 +328,17 @@
         "upload": "Upload from library",
         "take": "Take a photo",
         "delete": "Delete"
+      }
+    },
+    "messageList": {
+      "action": {
+        "message": {
+          "title": "Message",
+          "option": {
+            "editMessage": "Edit message",
+            "deleteMessage": "Delete message"
+          }
+        }
       }
     }
   },

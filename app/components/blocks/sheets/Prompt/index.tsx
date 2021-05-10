@@ -1,6 +1,6 @@
 import React, { ElementRef, forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
 
-import { crossCircledIcon } from 'assets/images'
+import { crossCircled2Icon } from 'assets/images'
 
 import { BottomSheet, Button, Column, Icon, Row, Text } from 'components/ui'
 
@@ -56,7 +56,7 @@ const PromptSheet = forwardRef<Ref, Props>(
           </Text>
 
           <CloseContainer mr={5} mt={5} onPress={hide}>
-            <Icon glyph={crossCircledIcon} size={17} />
+            <Icon glyph={crossCircled2Icon} size={20} />
           </CloseContainer>
         </Column>
 

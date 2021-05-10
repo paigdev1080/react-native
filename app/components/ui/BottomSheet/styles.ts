@@ -1,5 +1,6 @@
+import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
-import { styleFn } from 'styled-system'
+import { margin, MarginProps, styleFn } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
@@ -31,3 +32,15 @@ export const ContentHolder = styled.View`
   position: absolute;
   top: -99999px;
 `
+
+type CloseContainerProps = MarginProps
+
+export const CloseContainer = styled(TouchableOpacity).attrs((props) => ({
+  activeOpacity: 0.7,
+  containerStyle: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    ...margin(props),
+  },
+}))<CloseContainerProps>``

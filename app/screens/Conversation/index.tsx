@@ -6,15 +6,18 @@ import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import concat from 'lodash/concat'
 import merge from 'lodash/merge'
+import reject from 'lodash/reject'
 import some from 'lodash/some'
 
 import { infoIcon } from 'assets/images'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
+import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
 import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
+import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
 
 import { ChatChannelKind } from 'constants/values'
 
@@ -43,6 +46,17 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
   }
 
   const messages = concat(message, data.messages.messages)
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+}
+
+const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const messages = reject(data.messages.messages, { id: message.id })
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
@@ -95,6 +109,12 @@ function ConversationScreen({
     // },
   })
 
+  const [deleteMessage] = useMutation(deleteMessageMutation, {
+    // update: (cache, response: any) => {
+    //   removeMessage(cache, response.data.deleteMessage, mQuery)
+    // },
+  })
+
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
   })
@@ -103,6 +123,13 @@ function ConversationScreen({
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
+    },
+  })
+
+  useSubscription(messageDeletedChannelSubscription, {
+    variables: { channelId },
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      removeMessage(client.cache, subscriptionData.data?.messageDeleted, mQuery)
     },
   })
 
@@ -141,11 +168,6 @@ function ConversationScreen({
     })
   }, [cursor, loadingMore, fetchMore])
 
-  const renderSpacer = () =>
-    invokeForPlatform({
-      ios: () => <KeyboardSpacer topSpacing={-bottom} />,
-    })
-
   const handleSendMessage = useCallback(
     async (content) => {
       try {
@@ -159,6 +181,20 @@ function ConversationScreen({
       }
     },
     [channelId, createMessage],
+  )
+
+  const handleDeleteMessage = useCallback(
+    async (message: Api.ChatMessage) => {
+      try {
+        await deleteMessage({ variables: { id: message.id } })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [deleteMessage],
   )
 
   const handleApplicationsAction = useCallback(
@@ -179,6 +215,11 @@ function ConversationScreen({
     [channelId, onRequestCoins, onSendCoins],
   )
 
+  const renderSpacer = () =>
+    invokeForPlatform({
+      ios: () => <KeyboardSpacer topSpacing={-bottom} />,
+    })
+
   return (
     <Column stretch>
       <MessageList
@@ -186,6 +227,7 @@ function ConversationScreen({
         messages={mData?.messages?.messages || []}
         ref={listRef}
         showAvatar={isGroup}
+        onDeleteMessage={handleDeleteMessage}
         onLoadMore={handleLoadMore}
         onRequestAccept={onRequestAccept}
         onTransactionDetail={onTransactionDetail}

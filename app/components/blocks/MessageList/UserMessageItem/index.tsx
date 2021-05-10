@@ -1,12 +1,13 @@
-import React, { memo } from 'react'
+import React, { ElementRef, memo, useCallback, useRef } from 'react'
 import { DateTime } from 'luxon'
 
 import { useApp } from 'services/app'
+import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
-import { Column, Row } from 'components/ui'
+import { ActionSheet, Column, Row } from 'components/ui'
 
 import { Bubble, Content, Time } from './styles'
 
@@ -14,10 +15,13 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  onDeleteMessage: (message: Api.ChatMessage) => void
 }
 
-function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
+function UserMessageItem({ message, nextMessage, showAvatar, onDeleteMessage }: Props) {
   const { viewer } = useApp()
+  const sheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
+  const s = useScopedI18n('block.messageList')
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
   const sameTime = Utils.Chat.isSameTime(message, nextMessage)
@@ -34,6 +38,14 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
       </Time>
     )
   }
+
+  const handleLongPress = useCallback(() => {
+    sheetRef.current?.show()
+  }, [])
+
+  const handleDeleteMessage = useCallback(() => {
+    onDeleteMessage(message)
+  }, [message, onDeleteMessage])
 
   return (
     <Row
@@ -54,7 +66,7 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
             />
           )}
 
-          <Bubble incoming={incoming} px={3} py={4}>
+          <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
             <Content fontSize={2} lineHeight={1}>
               {message.content}
             </Content>
@@ -66,6 +78,23 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
           {renderTime()}
         </Row>
       </Column>
+
+      {!incoming && (
+        <ActionSheet
+          options={[
+            {
+              label: s('action.message.option.editMessage'),
+              onPress: () => console.log('edit message'),
+            },
+            {
+              label: s('action.message.option.deleteMessage'),
+              onPress: handleDeleteMessage,
+            },
+          ]}
+          ref={sheetRef}
+          title={s('action.message.title')}
+        />
+      )}
     </Row>
   )
 }
