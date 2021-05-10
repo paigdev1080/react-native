@@ -1,13 +1,13 @@
 {
   "name": "boilerplate",
-  "version": "0.4.18",
+  "version": "0.4.19",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
     "start:reset": "npx react-native start --reset-cache",
     "android:run": "ENVFILE=.env.staging npx react-native run-android --variant=stagingDebug --appIdSuffix=staging",
     "android:run:production": "ENVFILE=.env.production npx react-native run-android --variant=productionDebug",
-    "ios:run": "npx react-native run-ios --scheme \"Staging\" --simulator=\"iPhone 12 Pro\"",
+    "ios:run": "npx react-native run-ios --scheme \"Staging\" --simulator=\"iPhone 12 Pro Max\"",
     "ios:run:production": "npx react-native run-ios --scheme \"Production\"",
     "lint": "eslint 'app/**/*.{js,ts,tsx}' --fix",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",

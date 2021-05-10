@@ -12,7 +12,7 @@ import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
-import { ActionSheet, Column, Link } from 'components/ui'
+import { ActionSheet, Column } from 'components/ui'
 
 import Button from './Button'
 import { Container, ContainerProps, FallbackIcon, Photo } from './styles'

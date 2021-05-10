@@ -11,9 +11,15 @@ import { useOneSignal } from 'hooks'
 
 import { LogoutCoordinator } from 'coordinators'
 
-import { BlockedScreen, CreateConversationScreen, PrivacyScreen, UserProfileScreen } from 'screens'
+import {
+  BlockedScreen,
+  CreateConversationScreen,
+  PrivacyScreen,
+  UserGroupProfileScreen,
+  UserProfileScreen,
+} from 'screens'
 
-import { RichTextHeader, UserProfileHeader } from 'components/headers'
+import { RichTextHeader, UserGroupProfileHeader, UserProfileHeader } from 'components/headers'
 
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
@@ -73,6 +79,12 @@ function MainNavigator() {
     })
   }, [navigation])
 
+  const handleUserGroupProfileDeleteChannel = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator, {
+      screen: Routes.Chat,
+    })
+  }, [navigation])
+
   const handlePrivacyOpenBlocked = useCallback(() => {
     navigation.navigate(Routes.Blocked)
   }, [navigation])
@@ -125,6 +137,20 @@ function MainNavigator() {
         >
           {(props) => (
             <UserProfileScreen {...props} onDeleteChannel={handleUserProfileDeleteChannel} />
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.UserGroupProfile}
+          options={{
+            header: (props) => <UserGroupProfileHeader {...props} />,
+          }}
+        >
+          {(props) => (
+            <UserGroupProfileScreen
+              {...props}
+              onDeleteChannel={handleUserGroupProfileDeleteChannel}
+            />
           )}
         </Stack.Screen>
 

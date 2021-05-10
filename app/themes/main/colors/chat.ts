@@ -1,7 +1,5 @@
 import chroma from 'chroma-js'
 
-import { COIN } from 'constants/wallet'
-
 import palette from '../palette'
 
 export default {
@@ -19,6 +17,12 @@ export default {
       },
       time: {
         color: palette.gray100,
+      },
+      readIndicator: {
+        tintColor: palette.dodgerBlue,
+      },
+      editedIndicator: {
+        tintColor: palette.gray100,
       },
     },
 
@@ -94,6 +98,9 @@ export default {
       },
       unreadCounterValue: {
         color: palette.white,
+      },
+      readIndicator: {
+        tintColor: palette.dodgerBlue,
       },
     },
     indicator: {

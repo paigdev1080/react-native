@@ -1,13 +1,17 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Keyboard, useWindowDimensions } from 'react-native'
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet'
-import { TouchableOpacity } from 'react-native-gesture-handler'
+
+import { crossCircled2Icon } from 'assets/images'
 
 import { SafeAreaView } from 'services/safeArea'
 
 import { Column } from 'components/ui/View'
 
-import { Background, ContentHolder, Header } from './styles'
+import { Background, CloseContainer, ContentHolder } from './styles'
+
+import Icon from '../Icon'
+import Text from '../Text'
 
 type Ref = {
   hide: () => void
@@ -18,14 +22,29 @@ type Props = {
   backdropOpacity?: number
   backgroundBorderRadius?: number | string
   children: JSX.Element | JSX.Element[]
+  title?: string
   hideHeader?: boolean
   onClose?: () => void
+  onBeforeClose?: () => void
+  onBeforeOpen?: () => void
 }
 
 const ANIMATION_DURATION = 350
 
 const BottomSheet = forwardRef<Ref, Props>(
-  ({ backdropOpacity, backgroundBorderRadius, children, hideHeader, onClose }, ref) => {
+  (
+    {
+      backdropOpacity = 0.5,
+      backgroundBorderRadius,
+      children,
+      title = '',
+      hideHeader = false,
+      onClose,
+      onBeforeClose,
+      onBeforeOpen,
+    },
+    ref,
+  ) => {
     const sheetRef = useRef<any>(null)
     const [endSnapPoint, setEndSnapPoint] = useState(0)
     const { height: wHeight } = useWindowDimensions()
@@ -46,15 +65,29 @@ const BottomSheet = forwardRef<Ref, Props>(
       [onClose],
     )
 
+    const handleAnimate = useCallback(
+      (fromIndex: number, toIndex: number) => {
+        if (fromIndex <= 0 && toIndex > 0) onBeforeOpen?.()
+        if (fromIndex >= 1 && toIndex < 1) onBeforeClose?.()
+      },
+      [onBeforeOpen, onBeforeClose],
+    )
+
     const renderHeader = useCallback(() => {
       if (hideHeader) return null
 
       return (
-        <Header>
-          <TouchableOpacity onPress={hide} />
-        </Header>
+        <Column height={54} alignCenter justifyCenter>
+          <Text fontSize={3} semiBold>
+            {title}
+          </Text>
+
+          <CloseContainer mr={5} mt={5} onPress={hide}>
+            <Icon glyph={crossCircled2Icon} size={20} />
+          </CloseContainer>
+        </Column>
       )
-    }, [hide, hideHeader])
+    }, [title, hide, hideHeader])
 
     const renderBackground = useCallback(
       (props) => <Background {...props} borderRadius={backgroundBorderRadius} />,
@@ -87,6 +120,7 @@ const BottomSheet = forwardRef<Ref, Props>(
           handleComponent={renderHeader}
           ref={sheetRef}
           snapPoints={[endSnapPoint]}
+          onAnimate={handleAnimate}
           onChange={handleChange}
         >
           <BottomSheetScrollView>{contentEl}</BottomSheetScrollView>
@@ -97,12 +131,5 @@ const BottomSheet = forwardRef<Ref, Props>(
     )
   },
 )
-
-BottomSheet.defaultProps = {
-  backdropOpacity: 0.5,
-  backgroundBorderRadius: undefined,
-  hideHeader: false,
-  onClose: undefined,
-}
 
 export default BottomSheet

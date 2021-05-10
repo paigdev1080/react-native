@@ -1,12 +1,15 @@
-import React, { memo } from 'react'
+import React, { ElementRef, memo, useCallback, useRef } from 'react'
 import { DateTime } from 'luxon'
 
+import { checkmarkIcon, pencil2Icon } from 'assets/images'
+
 import { useApp } from 'services/app'
+import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
-import { Column, Row } from 'components/ui'
+import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
 import { Bubble, Content, Time } from './styles'
 
@@ -14,26 +17,72 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  onDeleteMessage: (message: Api.ChatMessage) => void
+  onEditMessage: (message: Api.ChatMessage) => void
 }
 
-function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
+function UserMessageItem({
+  message,
+  nextMessage,
+  showAvatar,
+  onDeleteMessage,
+  onEditMessage,
+}: Props) {
   const { viewer } = useApp()
+  const sheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
+  const s = useScopedI18n('block.messageList')
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
   const sameTime = Utils.Chat.isSameTime(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)
+  const lastRead = Utils.Chat.isLastRead(message, nextMessage)
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
-  const renderTime = () => {
-    if (sameUser && sameTime) return null
+  const renderMeta = () => {
+    if (lastRead || !(sameUser && sameTime) || message.edited) {
+      return (
+        <Row mt={2} alignCenter>
+          <Time fontSize={0}>
+            {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+          </Time>
 
-    return (
-      <Time fontSize={0} mt={2}>
-        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
-      </Time>
-    )
+          {message.edited && (
+            <Icon
+              glyph={pencil2Icon}
+              ml={2}
+              size={10}
+              tintColor="chat.userMessageItem.editedIndicator.tintColor"
+            />
+          )}
+
+          {!incoming && lastRead && (
+            <Icon
+              glyph={checkmarkIcon}
+              height={9}
+              ml={2}
+              tintColor="chat.userMessageItem.readIndicator.tintColor"
+              width={11}
+            />
+          )}
+        </Row>
+      )
+    }
+
+    return null
   }
+
+  const handleLongPress = useCallback(() => {
+    sheetRef.current?.show()
+  }, [])
+
+  const handleEditMessage = useCallback(() => {
+    onEditMessage(message)
+  }, [message, onEditMessage])
+
+  const handleDeleteMessage = useCallback(() => {
+    onDeleteMessage(message)
+  }, [message, onDeleteMessage])
 
   return (
     <Row
@@ -54,7 +103,7 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
             />
           )}
 
-          <Bubble incoming={incoming} px={3} py={4}>
+          <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
             <Content fontSize={2} lineHeight={1}>
               {message.content}
             </Content>
@@ -63,9 +112,26 @@ function UserMessageItem({ message, nextMessage, showAvatar }: Props) {
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}
-          {renderTime()}
+          {renderMeta()}
         </Row>
       </Column>
+
+      {!incoming && (
+        <ActionSheet
+          options={[
+            {
+              label: s('action.message.option.editMessage'),
+              onPress: handleEditMessage,
+            },
+            {
+              label: s('action.message.option.deleteMessage'),
+              onPress: handleDeleteMessage,
+            },
+          ]}
+          ref={sheetRef}
+          title={s('action.message.title')}
+        />
+      )}
     </Row>
   )
 }

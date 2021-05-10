@@ -22,6 +22,7 @@ import companyGoogleIcon from './icons/company/google.png'
 import companyLinkedInIcon from './icons/company/linkedIn.png'
 import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
+import crossCircled2Icon from './icons/crossCircled2.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
@@ -33,6 +34,7 @@ import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
 import pencilIcon from './icons/pencil.png'
+import pencil2Icon from './icons/pencil2.png'
 import peopleIcon from './icons/people.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
@@ -86,9 +88,10 @@ export {
   companyFacebookIcon,
   companyGoogleIcon,
   companyLinkedInIcon,
-  darkAppearanceIcon,
   crossIcon,
   crossCircledIcon,
+  crossCircled2Icon,
+  darkAppearanceIcon,
   eyeIcon,
   eyeCrossedIcon,
   eyeFilledIcon,
@@ -99,6 +102,7 @@ export {
   lockIcon,
   lockFilledIcon,
   pencilIcon,
+  pencil2Icon,
   peopleIcon,
   personIcon,
   personSecondaryIcon,

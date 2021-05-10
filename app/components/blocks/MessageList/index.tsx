@@ -16,6 +16,8 @@ type Props = {
   loadingMore: boolean
   messages: Api.ChatMessage[]
   showAvatar: boolean
+  onDeleteMessage: (message: Api.ChatMessage) => void
+  onEditMessage: (message: Api.ChatMessage) => void
   onLoadMore: () => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
 }
@@ -39,7 +41,18 @@ enum ItemType {
 }
 
 const MessageList = forwardRef<Ref, Props>(
-  ({ loadingMore, showAvatar, messages, onLoadMore, onSystemMessageAction }, ref) => {
+  (
+    {
+      loadingMore,
+      messages,
+      showAvatar,
+      onDeleteMessage,
+      onEditMessage,
+      onLoadMore,
+      onSystemMessageAction,
+    },
+    ref,
+  ) => {
     const listRef = useRef<any>()
 
     const data = useMemo(
@@ -119,6 +132,8 @@ const MessageList = forwardRef<Ref, Props>(
                 message={item.data}
                 nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
                 showAvatar={item.showAvatar}
+                onDeleteMessage={onDeleteMessage}
+                onEditMessage={onEditMessage}
               />
             )
           case ItemType.Transaction:
@@ -142,7 +157,8 @@ const MessageList = forwardRef<Ref, Props>(
             return null
         }
       },
-      [data, onSystemMessageAction],
+
+      [data, onDeleteMessage, onSystemMessageAction],
     )
 
     return (

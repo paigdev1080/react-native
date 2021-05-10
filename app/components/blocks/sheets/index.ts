@@ -1,3 +1,4 @@
+import GenericSheet from './Generic'
 import PromptSheet from './Prompt'
 
-export { PromptSheet }
+export { GenericSheet, PromptSheet }

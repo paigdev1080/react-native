@@ -1,0 +1,5 @@
+mutation ChatDeleteMessage($id: UUID!) {
+  deleteMessage(id: $id) {
+    ok
+  }
+}

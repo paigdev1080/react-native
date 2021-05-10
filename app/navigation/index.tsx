@@ -18,7 +18,7 @@ import { ProgressScreen } from 'screens'
 import RootNavigator from './navigators/root'
 
 function Navigation() {
-  const { authenticated } = useSession()
+  const { authenticated, accessToken } = useSession()
   const { theme, darkMode } = useTheme()
 
   const { data, loading } = useQuery(meQuery, {

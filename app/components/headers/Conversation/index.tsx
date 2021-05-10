@@ -64,15 +64,16 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
   }
 
   const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
-  const name = Utils.Chat.getParticipantsName(participants)
+  const name = Utils.Chat.getConversationName(data.channel, viewer)
   const online = Utils.Chat.getParticipantsOnline(participants)
   const user = head(participants)?.user
 
   const handleProfile = () => {
-    navigation.navigate(Routes.UserProfile, {
-      channelId,
-      userId: user?.id,
-    })
+    if (isGroup) {
+      navigation.navigate(Routes.UserGroupProfile, { channelId })
+    } else {
+      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
+    }
   }
 
   const renderBackButton = () => {
@@ -116,19 +117,13 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
     </Details>
   )
 
-  const renderActions = () => {
-    if (data?.channel?.kind !== ChatChannelKind.Direct) {
-      return null
-    }
-
-    return (
-      <Row>
-        <HeaderButton onPress={handleProfile}>
-          <Icon glyph={infoIcon} size={20} tintColor="header.actionIcon.tintColor" />
-        </HeaderButton>
-      </Row>
-    )
-  }
+  const renderActions = () => (
+    <Row>
+      <HeaderButton onPress={handleProfile}>
+        <Icon glyph={infoIcon} size={20} tintColor="header.actionIcon.tintColor" />
+      </HeaderButton>
+    </Row>
+  )
 
   return (
     <Container>
