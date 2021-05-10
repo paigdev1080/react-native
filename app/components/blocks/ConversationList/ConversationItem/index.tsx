@@ -2,12 +2,14 @@ import React, { useCallback } from 'react'
 
 import head from 'lodash/head'
 
+import { checkmarkIcon } from 'assets/images'
+
 import { useApp } from 'services/app'
 
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
-import { Row, Text } from 'components/ui'
+import { Icon, Row, Text } from 'components/ui'
 
 import { Container, Details, Message, Time } from './styles'
 import UnreadCounter from './UnreadCounter'
@@ -34,6 +36,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   const hasMessage = !!channel.lastMessage
   const unread = channel.hasUnreadMessages
   const user = head(participants)?.user
+  const incoming = channel.lastMessage?.userId !== viewer?.id
 
   const renderTime = () => {
     if (hasMessage) {
@@ -47,9 +50,21 @@ function ConversationItem({ channel, first, onPress }: Props) {
     return null
   }
 
-  const renderUnreadCounter = () => {
+  const renderMeta = () => {
     if (channel.unreadCount > 0) {
       return <UnreadCounter count={channel.unreadCount} ml={3} />
+    }
+
+    if (!incoming && channel.lastMessage?.read) {
+      return (
+        <Icon
+          glyph={checkmarkIcon}
+          height={9}
+          ml={2}
+          tintColor="chat.userMessageItem.readIndicator.tintColor"
+          width={11}
+        />
+      )
     }
 
     return null
@@ -79,7 +94,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
               {channel.lastMessage?.content}
             </Message>
 
-            {renderUnreadCounter()}
+            {renderMeta()}
           </Row>
         )}
       </Details>
