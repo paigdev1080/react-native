@@ -8,7 +8,7 @@ import { Column } from 'components/ui'
 const TRIANGLE_WIDTH = 20
 const TRIANGLE_HEIGHT = 7
 
-function TransactionScreenScrollViewFooter() {
+function BillCutLine() {
   const theme = useTheme()
   const fillColor = useMemo(() => getColor('background')({ theme }), [theme])
 
@@ -29,4 +29,4 @@ function TransactionScreenScrollViewFooter() {
   )
 }
 
-export default TransactionScreenScrollViewFooter
+export default BillCutLine

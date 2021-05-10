@@ -1,4 +1,5 @@
 import ActivityIndicator from './ActivityIndicator'
+import BillCutLine from './BillCutLine'
 import BottomSheet from './BottomSheet'
 import Checkbox from './Checkbox'
 import Dot from './Dot'
@@ -7,9 +8,11 @@ import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
 import PinInput from './PinInput'
 import Switch from './Switch'
+import TransactionStatusImage from './TransactionStatusImage'
 
 export {
   ActivityIndicator,
+  BillCutLine,
   BottomSheet,
   Checkbox,
   Dot,
@@ -18,6 +21,7 @@ export {
   HeaderButton,
   PinInput,
   Switch,
+  TransactionStatusImage,
 }
 
 export { default as ActionSheet } from './ActionSheet'

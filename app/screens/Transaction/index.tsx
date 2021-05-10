@@ -11,10 +11,8 @@ import { COIN_SYMBOLS } from 'constants/values'
 
 import Utils from 'utils'
 
-import { Button, Column, Row, Text } from 'components/ui'
+import { BillCutLine, Button, Column, Row, Text, TransactionStatusImage } from 'components/ui'
 
-import Image from './Image'
-import ScrollViewFooter from './ScrollViewFooter'
 import { Item, ScrollViewHeader } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
@@ -27,7 +25,7 @@ function TransactionScreen({ route, onBack }: Props) {
     variables: { id: route?.params?.transactionId },
     skip: !route?.params?.transactionId,
   })
-  const transaction = data?.transaction
+  const transaction = data?.transaction as Api.Transaction
 
   if (loading) {
     return null
@@ -38,7 +36,7 @@ function TransactionScreen({ route, onBack }: Props) {
       <ScrollView showsVerticalScrollIndicator={false}>
         <ScrollViewHeader />
         <Column backgroundColor="background" pb={8} px={5} alignCenter stretch>
-          <Image mt={7} />
+          <TransactionStatusImage mt={7} />
           <Text color="screen.transaction.title" mt={5} width={120} alignCenter semiBold>
             Sent crypto successfully!
           </Text>
@@ -53,7 +51,7 @@ function TransactionScreen({ route, onBack }: Props) {
               <Text numberOfLines={1} medium>
                 {Utils.User.getNickname(transaction?.fromUser)}
               </Text>
-              {!!transaction?.toAddress && (
+              {!!transaction?.fromAddress && (
                 <Text color="textNeutral" ellipsizeMode="head" mt={2} numberOfLines={1}>
                   {transaction.fromAddress}
                 </Text>
@@ -64,7 +62,7 @@ function TransactionScreen({ route, onBack }: Props) {
           <Row mt={6}>
             <Item>
               <Text color="textDescription" medium>
-                From
+                To
               </Text>
             </Item>
             <Column stretch>
@@ -106,7 +104,7 @@ function TransactionScreen({ route, onBack }: Props) {
             </Column>
           </Row>
         </Column>
-        <ScrollViewFooter />
+        <BillCutLine />
         <Column height={48} />
       </ScrollView>
       <Button title="BACK HOME" onPress={onBack} />

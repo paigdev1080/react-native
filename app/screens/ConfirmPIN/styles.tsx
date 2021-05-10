@@ -46,5 +46,4 @@ export const PinInput = styled(SmoothPinCodeInput).attrs((props) => ({
 
 export const ActivityIndicator = styled.ActivityIndicator.attrs((props) => ({
   color: getColor('genericPrimary')(props),
-  size: INPUT_CELL_SIZE,
 }))``

@@ -29,10 +29,9 @@ import { MessageApplications, MessageInput, MessageList } from 'components/block
 import { Column, HeaderButton, Icon } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onRequestAccept?: (id: string) => void
   onRequestCoins?: (channelId: string) => void
   onSendCoins?: (channelId: string) => void
-  onTransactionDetail?: (id: string) => void
+  onSystemMessageAction?: (message: Api.ChatMessage) => void
 }
 
 const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
@@ -46,13 +45,7 @@ const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: an
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
-function ConversationScreen({
-  onRequestAccept,
-  onRequestCoins,
-  onSendCoins,
-  onTransactionDetail,
-  route,
-}: Props) {
+function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
   const navigation = useNavigation()
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
@@ -187,15 +180,13 @@ function ConversationScreen({
         ref={listRef}
         showAvatar={isGroup}
         onLoadMore={handleLoadMore}
-        onRequestAccept={onRequestAccept}
-        onTransactionDetail={onTransactionDetail}
+        onSystemMessageAction={onSystemMessageAction}
       />
 
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={{ width: '100%' }} bottom>
           <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
             <MessageInput onSendMessage={handleSendMessage} />
-
             {isDM && <MessageApplications onAction={handleApplicationsAction} />}
           </Column>
         </SafeAreaView>
