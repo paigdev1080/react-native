@@ -15,7 +15,11 @@ const Stack = createStackNavigator()
 function SettingsNavigator() {
   const navigation = useNavigation()
 
-  const handleSettingsOpenPrivacy = useCallback(() => {
+  const handleSettingsAbout = useCallback(() => {
+    navigation.navigate(Routes.AboutNavigator)
+  }, [navigation])
+
+  const handleSettingsPrivacy = useCallback(() => {
     navigation.navigate(Routes.Privacy)
   }, [navigation])
 
@@ -32,7 +36,13 @@ function SettingsNavigator() {
           title: t('screen.settings.title'),
         }}
       >
-        {(props) => <SettingsScreen {...props} onOpenPrivacy={handleSettingsOpenPrivacy} />}
+        {(props) => (
+          <SettingsScreen
+            {...props}
+            onAbout={handleSettingsAbout}
+            onPrivacy={handleSettingsPrivacy}
+          />
+        )}
       </Stack.Screen>
     </Stack.Navigator>
   )

@@ -1,3 +1,5 @@
+import AboutScreen from './About'
+import AboutAppScreen from './AboutApp'
 import BlockedScreen from './Blocked'
 import ChatScreen from './Chat'
 import CheckMemoScreen from './CheckMemo'
@@ -14,8 +16,11 @@ import TransactionSetupScreen from './TransactionSetup'
 import UserGroupProfileScreen from './UserGroupProfile'
 import WalletInfoScreen from './WalletInfo'
 import WalletsScreen from './Wallets'
+import WebScreen from './Web'
 
 export {
+  AboutScreen,
+  AboutAppScreen,
   BlockedScreen,
   ChatScreen,
   CheckMemoScreen,
@@ -32,6 +37,7 @@ export {
   UserGroupProfileScreen,
   WalletInfoScreen,
   WalletsScreen,
+  WebScreen,
 }
 
 export { default as ContactsScreen } from './Contacts'

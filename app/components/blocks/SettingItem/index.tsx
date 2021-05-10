@@ -6,16 +6,19 @@ import { ChevronIcon, Container } from './styles'
 
 type Props = {
   title: string
-  renderIcon: () => Element
+  renderIcon?: () => Element
   onPress?: () => void
 }
 
 function SettingItem({ title, renderIcon, onPress }: Props) {
+  // WHAT THE HELL ?!?!?! WHY PX HERE ?!? PX FROM PROPS !!!!!
   return (
     <Container px={6} onPress={onPress}>
-      <Row mr={3} width={24} justifyCenter>
-        {renderIcon()}
-      </Row>
+      {!!renderIcon && (
+        <Row mr={3} width={24} justifyCenter>
+          {renderIcon?.()}
+        </Row>
+      )}
 
       <Text numberOfLines={1} medium stretch>
         {title}
@@ -24,6 +27,11 @@ function SettingItem({ title, renderIcon, onPress }: Props) {
       <ChevronIcon />
     </Container>
   )
+}
+
+SettingItem.defaultProps = {
+  renderIcon: undefined,
+  onPress: undefined,
 }
 
 export default SettingItem
