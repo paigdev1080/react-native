@@ -9,6 +9,7 @@ import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
+import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import { showError } from 'services/toast'
 
@@ -37,6 +38,7 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
 
 function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props) {
   const s = useScopedI18n('screen.userGroupProfile')
+  const { viewer } = useApp()
   const channelId = route?.params?.channelId
 
   const { data: cData } = useQuery(channelQuery, {
@@ -123,13 +125,30 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
 
   const handleShowMembers = useCallback(() => {
     onShowMembers(channelId)
-  }, [channelId])
+  }, [channelId, onShowMembers])
 
   if (!cData) {
     return null
   }
 
   const muted = cData?.channel?.muted
+  const isCreator = viewer?.id === cData?.channel?.creatorId
+
+  const renderSubsection = () => {
+    if (!channelId || !isCreator) return null
+
+    return (
+      <>
+        <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
+
+        <Option
+          renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
+          title={s('button.deleteConversation')}
+          onPress={handleDeleteChannel}
+        />
+      </>
+    )
+  }
 
   return (
     <ScrollView py={11}>
@@ -154,15 +173,7 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
         title={s('button.notifications')}
       />
 
-      <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
-
-      {!!channelId && (
-        <Option
-          renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-          title={s('button.deleteConversation')}
-          onPress={handleDeleteChannel}
-        />
-      )}
+      {renderSubsection()}
     </ScrollView>
   )
 }
