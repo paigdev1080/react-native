@@ -1,14 +1,19 @@
 import React, { useCallback } from 'react'
-import { useQuery } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 
 import concat from 'lodash/concat'
 import orderBy from 'lodash/orderBy'
 import reject from 'lodash/reject'
 
+import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 import invitesQuery from 'graphql/queries/invites.graphql'
 
+import { ChatChannelKind } from 'constants/values'
+
+import t from 'services/i18n'
 import Shared from 'services/shared'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
@@ -47,6 +52,7 @@ const addContact = (invite: Api.Invite, query: any) => {
   const contact: Api.Contact = {
     __typename: 'Contact',
     id: Utils.String.uuidv4(),
+    blockedAt: null,
 
     user: {
       __typename: 'User',
@@ -79,9 +85,10 @@ const removeInvite = (invite: Api.Invite, query: any) => {
 
 type Props = {
   onContactPress: (contact: Api.Contact) => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-function MyContacts({ onContactPress }: Props) {
+function MyContacts({ onContactPress, onOpenConversation }: Props) {
   const { data: cData } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'network-only',
@@ -92,10 +99,34 @@ function MyContacts({ onContactPress }: Props) {
     fetchPolicy: 'network-only',
   })
 
-  const handleInviteAccept = useCallback((invite: Api.Invite) => {
-    removeInvite(invite, iQuery)
-    addContact(invite, cQuery)
-  }, [])
+  const [createChannel] = useMutation(createChannelMutation, {
+    onCompleted: (data) => {
+      onOpenConversation(data.createChannel)
+    },
+  })
+
+  const handleInviteAccept = useCallback(
+    async (invite: Api.Invite) => {
+      removeInvite(invite, iQuery)
+      addContact(invite, cQuery)
+
+      try {
+        await createChannel({
+          variables: {
+            kind: ChatChannelKind.Direct,
+            name: null,
+            participants: [{ userId: invite.invitedBy.id }],
+          },
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [createChannel],
+  )
 
   const handleInviteReject = useCallback((invite: Api.Invite) => {
     removeInvite(invite, iQuery)

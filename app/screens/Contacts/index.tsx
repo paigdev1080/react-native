@@ -11,9 +11,10 @@ import MyContacts from './MyContacts'
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onContactPress: (contact: Api.Contact) => void
   onSearchUser: () => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-function ContactsScreen({ onSearchUser, onContactPress }: Props) {
+function ContactsScreen({ onSearchUser, onContactPress, onOpenConversation }: Props) {
   const navigation = useNavigation()
 
   useEffect(() => {
@@ -28,7 +29,7 @@ function ContactsScreen({ onSearchUser, onContactPress }: Props) {
 
   return (
     <Column stretch>
-      <MyContacts onContactPress={onContactPress} />
+      <MyContacts onContactPress={onContactPress} onOpenConversation={onOpenConversation} />
     </Column>
   )
 }

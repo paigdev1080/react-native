@@ -98,12 +98,6 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
               {name}
             </Text>
           </Row>
-
-          {/* {hasStatus && (
-            <Text color="textContrast" mt={2} numberOfLines={1}>
-              {user.profile.statusMessage}
-            </Text>
-          )} */}
         </Column>
 
         <TopContainer ml={5}>{renderBackButton()}</TopContainer>
