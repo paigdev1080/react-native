@@ -63,6 +63,7 @@ import walletUnknownIcon from './icons/wallet/unknown.png'
 import confettiImage from './confetti.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
+import logoBorderlessSmallImage from './logoBorderlessSmall.png'
 import logoTitledImage from './logoTitled.png'
 
 export {
@@ -131,5 +132,6 @@ export {
   confettiImage,
   lockImage,
   logoImage,
+  logoBorderlessSmallImage,
   logoTitledImage,
 }

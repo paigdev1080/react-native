@@ -21,10 +21,11 @@ import { Icon, ScrollView } from 'components/ui'
 import { ProfileCard } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onOpenPrivacy: () => void
+  onAbout?: () => void
+  onPrivacy?: () => void
 }
 
-function SettingsScreen({ onOpenPrivacy }: Props) {
+function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const navigation = useNavigation()
   const s = useScopedI18n('screen.settings')
 
@@ -45,7 +46,7 @@ function SettingsScreen({ onOpenPrivacy }: Props) {
       <SettingItem
         renderIcon={() => <Icon glyph={settingsPrivacyIcon} height={21} width={16} />}
         title={s('button.privacy')}
-        onPress={onOpenPrivacy}
+        onPress={onPrivacy}
       />
 
       <SettingItem
@@ -56,6 +57,7 @@ function SettingsScreen({ onOpenPrivacy }: Props) {
       <SettingItem
         renderIcon={() => <Icon glyph={settingsAboutIcon} size={20} />}
         title={s('button.about')}
+        onPress={onAbout}
       />
 
       <SettingItem
@@ -65,6 +67,11 @@ function SettingsScreen({ onOpenPrivacy }: Props) {
       />
     </ScrollView>
   )
+}
+
+SettingsScreen.defaultProps = {
+  onAbout: undefined,
+  onPrivacy: undefined,
 }
 
 export default SettingsScreen

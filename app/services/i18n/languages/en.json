@@ -265,6 +265,18 @@
         "logOut": "Log out"
       }
     },
+    "about": {
+      "title": "About this app"
+    },
+    "aboutApp": {
+      "title": "About Sappchat"
+    },
+    "termsOfService": {
+      "title": "Terms of Service"
+    },
+    "privacyPolicy": {
+      "title": "Privacy Policy"
+    },
     "privacy": {
       "title": "Security and Privacy",
       "button": {

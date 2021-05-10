@@ -69,6 +69,12 @@ export enum Routes {
 
   SystemMessageNavigator = 'SystemMessageNavigator',
   SystemMessageRoot = 'SystemMessageRoot',
+
+  AboutNavigator = 'AboutNavigator',
+  AboutRoot = 'AboutRoot',
+  AboutApp = 'AboutApp',
+  AboutTermsOfService = 'AboutTermsOfService',
+  AboutPrivacy = 'AboutPrivacy',
 }
 
 export const LINKING = {

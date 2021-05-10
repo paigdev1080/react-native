@@ -21,6 +21,7 @@ import {
 
 import { RichTextHeader, UserGroupProfileHeader, UserProfileHeader } from 'components/headers'
 
+import AboutNavigator from './about'
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
 import RequestCoinsNavigator from './requestCoins'
@@ -108,6 +109,7 @@ function MainNavigator() {
           component={TransactionDetailNavigator}
           name={Routes.TransactionDetailNavigator}
         />
+        <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator} />
 
         <Stack.Screen
           name={Routes.Privacy}

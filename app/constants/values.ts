@@ -30,3 +30,6 @@ export const COIN_SYMBOLS = {
 }
 
 export const ONBOARDING_STEP_LIST = [OnboardingStep.Profile]
+
+export const TERMS_URL = 'https://app.sappchat.com/terms'
+export const PRIVACY_URL = 'https://app.sappchat.com/privacy'
