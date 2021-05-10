@@ -99,6 +99,9 @@ export default {
       unreadCounterValue: {
         color: palette.white,
       },
+      readIndicator: {
+        tintColor: palette.dodgerBlue,
+      },
     },
     indicator: {
       color: palette.dodgerBlue,

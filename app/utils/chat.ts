@@ -7,6 +7,13 @@ import some from 'lodash/some'
 
 import UserUtils from './user'
 
+const getConversationName = (channel: Api.ChatChannel, viewer: Api.Viewer) => {
+  if (channel.name) return channel.name
+
+  const participants = getOtherParticipants(channel, viewer)
+  return getParticipantsName(participants)
+}
+
 const getOtherParticipants = (channel: Api.ChatChannel, viewer: Api.Viewer) =>
   reject(channel.participants || [], { user: { id: viewer.id } })
 
@@ -60,6 +67,7 @@ const isUnread = (channel: Api.ChatChannel, message: Api.ChatMessage) =>
   !channel.lastReadAt || message.insertedAt > channel.lastReadAt
 
 export default {
+  getConversationName,
   getOtherParticipants,
   getParticipantsName,
   getParticipantsOnline,

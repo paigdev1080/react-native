@@ -119,7 +119,7 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
             size={50}
           />
 
-          <Row mt={4} alignCenter>
+          <Row mt={4} px={6} alignCenter>
             <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
               {nickname}
             </Text>

@@ -32,7 +32,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   }
 
   const participants = Utils.Chat.getOtherParticipants(channel, viewer)
-  const name = Utils.Chat.getParticipantsName(participants)
+  const name = Utils.Chat.getConversationName(channel, viewer)
   const hasMessage = !!channel.lastMessage
   const unread = channel.hasUnreadMessages
   const user = head(participants)?.user
@@ -61,7 +61,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
           glyph={checkmarkIcon}
           height={9}
           ml={2}
-          tintColor="chat.userMessageItem.readIndicator.tintColor"
+          tintColor="chat.conversationItem.readIndicator.tintColor"
           width={11}
         />
       )

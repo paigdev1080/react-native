@@ -10,8 +10,6 @@ import merge from 'lodash/merge'
 import reject from 'lodash/reject'
 import some from 'lodash/some'
 
-import { infoIcon } from 'assets/images'
-
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
 import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
@@ -164,16 +162,6 @@ function ConversationScreen({
       removeMessage(client.cache, subscriptionData.data?.messageDeleted, mQuery)
     },
   })
-
-  useEffect(() => {
-    navigation.setOptions({
-      renderAccessory: ({ tintColor }) => (
-        <HeaderButton>
-          <Icon glyph={infoIcon} size={20} tintColor={tintColor} />
-        </HeaderButton>
-      ),
-    })
-  }, [navigation])
 
   useEffect(() => {
     readMessages()
