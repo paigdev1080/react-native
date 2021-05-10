@@ -5,7 +5,6 @@ import { padding } from 'styled-system'
 export const Container = styled.View.attrs({
   pointerEvents: 'none',
 })`
-  flex: 1;
   background-color: transparent;
 `
 

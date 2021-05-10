@@ -9,6 +9,7 @@ import PrivacyScreen from './Privacy'
 import SignUpMemoScreen from './SignUpMemo'
 import TransactionScreen from './Transaction'
 import TransactionSetupScreen from './TransactionSetup'
+import WalletInfoScreen from './WalletInfo'
 import WalletsScreen from './Wallets'
 
 export {
@@ -23,6 +24,7 @@ export {
   SignUpMemoScreen,
   TransactionScreen,
   TransactionSetupScreen,
+  WalletInfoScreen,
   WalletsScreen,
 }
 
