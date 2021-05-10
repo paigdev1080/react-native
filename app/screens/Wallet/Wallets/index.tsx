@@ -23,6 +23,10 @@ import Utils from 'utils'
 import { WalletList } from 'components/blocks'
 import { Button, Column } from 'components/ui'
 
+type Props = {
+  onWalletSelect?: (wallet: App.Wallet) => void
+}
+
 type WalletPayload = {
   twId: App.TWCoin
   coin: App.Coin
@@ -58,7 +62,7 @@ const createWalletsInput = (accounts: string[]): WalletPayload[] => {
   ])
 }
 
-function WalletScreenHeaderWallets() {
+function WalletScreenHeaderWallets({ onWalletSelect }: Props) {
   const { data: walletsData, loading } = useQuery(walletsQuery, {
     fetchPolicy: 'cache-and-network',
   })
@@ -114,10 +118,14 @@ function WalletScreenHeaderWallets() {
       {isEmpty(walletsData?.wallets) ? (
         <Button mt={5} title="Import" onPress={handleImport} />
       ) : (
-        <WalletList wallets={walletsData?.wallets} selectionDisabled />
+        <WalletList wallets={walletsData?.wallets} onSelect={onWalletSelect} />
       )}
     </Column>
   )
+}
+
+WalletScreenHeaderWallets.defaultProps = {
+  onWalletSelect: undefined,
 }
 
 export default WalletScreenHeaderWallets

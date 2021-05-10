@@ -1,12 +1,28 @@
 #import "graphql/fragments/transaction.graphql"
 
-query Transactions($page: Int, $limit: Int, $direction: Direction, $sort: [SortInput!]) {
-  transactions(page: $page, limit: $limit, direction: $direction, sort: $sort) {
-    count
-    pages
-
+query Transactions(
+  $page: Int
+  $limit: Int
+  $from: DateTime
+  $to: DateTime
+  $coin: Coin
+  $direction: Direction
+  $sort: [SortInput!]
+) {
+  transactions(
+    page: $page
+    limit: $limit
+    from: $from
+    to: $to
+    coin: $coin
+    direction: $direction
+    sort: $sort
+  ) {
     rows {
       ...TransactionFields
     }
+
+    count
+    pages
   }
 }

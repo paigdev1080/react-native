@@ -20,6 +20,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> &
     onRequestAccept?: (request: Api.Request) => void
     onSend?: () => void
     onTransactionSelect?: (transaction: Api.Transaction) => void
+    onWalletSelect?: (wallet: App.Wallet) => void
   }
 
 enum Section {
@@ -28,7 +29,14 @@ enum Section {
   requests,
 }
 
-function WalletScreen({ onRequest, onRequestAccept, onSend, onTransactionSelect, ...rest }: Props) {
+function WalletScreen({
+  onRequest,
+  onRequestAccept,
+  onSend,
+  onTransactionSelect,
+  onWalletSelect,
+  ...rest
+}: Props) {
   const [containerHeight, setContainerHeight] = useState(0)
   const [headerOpacity, setHeaderOpacity] = useState(1)
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
@@ -99,7 +107,7 @@ function WalletScreen({ onRequest, onRequestAccept, onSend, onTransactionSelect,
           }}
         >
           <SheetContainer>
-            {currentSection === Section.wallet && <Wallets />}
+            {currentSection === Section.wallet && <Wallets onWalletSelect={onWalletSelect} />}
             {currentSection === Section.transactions && (
               <Transactions onSelect={onTransactionSelect} />
             )}
@@ -118,6 +126,7 @@ WalletScreen.defaultProps = {
   onRequestAccept: undefined,
   onSend: undefined,
   onTransactionSelect: undefined,
+  onWalletSelect: undefined,
 }
 
 export default WalletScreen

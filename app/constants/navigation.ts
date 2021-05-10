@@ -36,6 +36,7 @@ export enum Routes {
 
   WalletNavigator = 'WalletNavigator',
   Wallet = 'Wallet',
+  WalletInfo = 'WalletInfo',
 
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',

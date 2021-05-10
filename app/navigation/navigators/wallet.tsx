@@ -4,12 +4,9 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
-import t from 'services/i18n'
 import { useSafeAreaInsets } from 'services/safeArea'
 
-import { WalletScreen } from 'screens'
-
-import { TitledHeader } from 'components/headers'
+import { WalletInfoScreen, WalletScreen } from 'screens'
 
 const Stack = createStackNavigator()
 
@@ -45,20 +42,31 @@ function WalletNavigator() {
     [navigation],
   )
 
+  const handleWalletWalletSelect = useCallback(
+    (wallet) => {
+      navigation.navigate(Routes.WalletInfo, { walletId: wallet.id })
+    },
+    [navigation],
+  )
+
+  const handleWalletInfoTransactionSelect = useCallback(
+    (transaction) => {
+      navigation.navigate(Routes.TransactionDetailNavigator, {
+        screen: Routes.TransactionDetailRoot,
+        params: { transactionId: transaction.id },
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} colorless />,
+        header: () => null,
       }}
     >
-      <Stack.Screen
-        name={Routes.Wallet}
-        options={{
-          header: () => null,
-          title: t('screen.wallet.title'),
-        }}
-      >
+      <Stack.Screen name={Routes.Wallet}>
         {(props) => (
           <WalletScreen
             {...props}
@@ -67,6 +75,18 @@ function WalletNavigator() {
             onRequestAccept={handleWalletRequestAccept}
             onSend={handleWalletSend}
             onTransactionSelect={handleWalletTransactionSelect}
+            onWalletSelect={handleWalletWalletSelect}
+          />
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen name={Routes.WalletInfo}>
+        {(props) => (
+          <WalletInfoScreen
+            {...props}
+            mt={insets.top}
+            onBack={navigation.goBack}
+            onTransactionSelect={handleWalletInfoTransactionSelect}
           />
         )}
       </Stack.Screen>
