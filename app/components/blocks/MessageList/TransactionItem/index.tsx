@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import { useQuery } from '@apollo/client'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
@@ -93,22 +93,6 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
     )
   }
 
-  const handleAction = useCallback(() => {
-    // NOTE: temp condition to prevent multiple payments for one request or from paying for self request
-    // should be extracted up in hierarchy
-    if (
-      request &&
-      (message?.user?.id === viewer?.id ||
-        !rData?.request ||
-        rData.request?.state !== RequestState.pending)
-    ) {
-      return
-    }
-    // --
-
-    onAction?.()
-  }, [message, rData, request, viewer, onAction])
-
   return (
     <Row
       mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
@@ -150,7 +134,7 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
             </Amount>
           </Row>
 
-          <Button title="Details" secondary small onPress={handleAction} />
+          <Button title="Details" secondary small onPress={onAction} />
         </Bubble>
 
         <Row>

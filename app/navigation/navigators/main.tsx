@@ -24,7 +24,9 @@ import { RichTextHeader, UserGroupProfileHeader, UserProfileHeader } from 'compo
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
 import RequestCoinsNavigator from './requestCoins'
+import RequestDetailNavigator from './requestDetail'
 import SendCoinsNavigator from './sendCoins'
+import SystemMessageNavigator from './systemMessage'
 import TabsNavigator from './tabs'
 import TransactionDetailNavigator from './transactionDetail'
 
@@ -99,7 +101,9 @@ function MainNavigator() {
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
+        <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator} />
         <Stack.Screen component={EditProfileNavigator} name={Routes.EditProfileNavigator} />
+        <Stack.Screen component={SystemMessageNavigator} name={Routes.SystemMessageNavigator} />
         <Stack.Screen
           component={TransactionDetailNavigator}
           name={Routes.TransactionDetailNavigator}

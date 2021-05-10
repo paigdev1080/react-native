@@ -35,22 +35,14 @@ function ConversationNavigator() {
     [navigation],
   )
 
-  const handleConversationRequestAccept = useCallback(
-    (requestId) => {
-      navigation.navigate(Routes.SendCoinsNavigator, {
-        screen: Routes.SendCoinsRoot,
-        params: { requestId },
+  const handleConversationSystemMessageAction = useCallback(
+    (message) => {
+      // NOTE: no chat message by id query at the moment. so passing the object instead of id
+      navigation.navigate(Routes.SystemMessageNavigator, {
+        screen: Routes.SystemMessageRoot,
+        params: { message },
       })
-    },
-    [navigation],
-  )
-
-  const handleConversationTransactionDetail = useCallback(
-    (transactionId) => {
-      navigation.navigate(Routes.TransactionDetailNavigator, {
-        screen: Routes.TransactionDetailRoot,
-        params: { transactionId },
-      })
+      // --
     },
     [navigation],
   )
@@ -71,10 +63,9 @@ function ConversationNavigator() {
         {(props) => (
           <ConversationScreen
             {...props}
-            onRequestAccept={handleConversationRequestAccept}
             onRequestCoins={handleConversationRequestCoins}
             onSendCoins={handleConversationSendCoins}
-            onTransactionDetail={handleConversationTransactionDetail}
+            onSystemMessageAction={handleConversationSystemMessageAction}
           />
         )}
       </Stack.Screen>

@@ -12,7 +12,9 @@ type Props = MarginProps &
     tintColor?: string
   }
 
-const Icon = ({ glyph, ...restProps }: Props) => <Container {...restProps} source={glyph} />
+const Icon = ({ glyph, ...restProps }: Partial<Props>) => (
+  <Container {...restProps} source={glyph} />
+)
 
 Icon.defaultProps = {
   tintColor: undefined,

@@ -52,6 +52,7 @@ import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
 import tabsWalletIcon from './icons/tabs/wallet.png'
+import transactionPendingIcon from './icons/transactionPending.png'
 import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
@@ -119,6 +120,7 @@ export {
   tabsContactIcon,
   tabsSettingsIcon,
   tabsWalletIcon,
+  transactionPendingIcon,
   trashIcon,
   trashBinIcon,
   userAvatarIcon,
