@@ -84,9 +84,12 @@ function MainNavigator() {
     })
   }, [navigation])
 
-  const handleUserGroupProfileShowMembers = useCallback(() => {
-    navigation.navigate(Routes.UserGroupMembers)
-  }, [navigation])
+  const handleUserGroupProfileShowMembers = useCallback(
+    (channelId: string) => {
+      navigation.navigate(Routes.UserGroupMembers, { channelId })
+    },
+    [navigation],
+  )
 
   const handlePrivacyOpenBlocked = useCallback(() => {
     navigation.navigate(Routes.Blocked)

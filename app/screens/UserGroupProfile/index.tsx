@@ -19,7 +19,7 @@ import { Column, Icon, ScrollView, Switch, Text } from 'components/ui'
 import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onShowMembers: () => void
+  onShowMembers: (channelId: string) => void
   onDeleteChannel: () => void
 }
 
@@ -121,6 +121,10 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
     }
   }, [channelId, deleteChannel])
 
+  const handleShowMembers = useCallback(() => {
+    onShowMembers(channelId)
+  }, [channelId])
+
   if (!cData) {
     return null
   }
@@ -136,7 +140,7 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
       <Option
         renderIcon={() => <Icon glyph={peopleIcon} height={14} width={22} />}
         title={s('button.groupMembers')}
-        onPress={onShowMembers}
+        onPress={handleShowMembers}
       />
 
       <Option

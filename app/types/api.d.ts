@@ -75,8 +75,8 @@ declare namespace Api {
 
   type ChatUserProfile = {
     __typename: 'ChatUserProfile'
-    id: string
     nickname: string
+    statusMessage: string
 
     avatar?: {
       url: string

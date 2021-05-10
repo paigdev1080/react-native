@@ -268,7 +268,13 @@
       }
     },
     "userGroupMembers": {
-      "title": "Group members"
+      "title": "Group members",
+      "button": {
+        "members": "Members",
+        "admins": "Admins",
+        "promoteToAdmin": "Promote to admin",
+        "demoteToMember": "Demote to member"
+      }
     },
     "settings": {
       "title": "Settings",
