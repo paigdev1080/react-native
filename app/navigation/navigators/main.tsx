@@ -15,6 +15,7 @@ import {
   BlockedScreen,
   CreateConversationScreen,
   PrivacyScreen,
+  UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
 } from 'screens'
@@ -83,6 +84,10 @@ function MainNavigator() {
     })
   }, [navigation])
 
+  const handleUserGroupProfileShowMembers = useCallback(() => {
+    navigation.navigate(Routes.UserGroupMembers)
+  }, [navigation])
+
   const handlePrivacyOpenBlocked = useCallback(() => {
     navigation.navigate(Routes.Blocked)
   }, [navigation])
@@ -146,8 +151,19 @@ function MainNavigator() {
             <UserGroupProfileScreen
               {...props}
               onDeleteChannel={handleUserGroupProfileDeleteChannel}
+              onShowMembers={handleUserGroupProfileShowMembers}
             />
           )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.UserGroupMembers}
+          options={{
+            title: t('screen.userGroupMembers.title'),
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => <UserGroupMembersScreen {...props} />}
         </Stack.Screen>
 
         <Stack.Screen

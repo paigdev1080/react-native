@@ -256,6 +256,20 @@
         "unblockContact": "Block"
       }
     },
+    "userGroupProfile": {
+      "phrase": {
+        "activities": "Activities"
+      },
+      "button": {
+        "changeName": "Change Name",
+        "notifications": "Notifications",
+        "deleteConversation": "Delete conversation",
+        "groupMembers": "Group Members"
+      }
+    },
+    "userGroupMembers": {
+      "title": "Group members"
+    },
     "settings": {
       "title": "Settings",
       "button": {

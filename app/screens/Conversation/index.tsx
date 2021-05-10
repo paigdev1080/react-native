@@ -30,7 +30,7 @@ import { showError } from 'services/toast'
 import Utils from 'utils'
 
 import { MessageApplications, MessageInput, MessageList } from 'components/blocks'
-import { Column, HeaderButton, Icon } from 'components/ui'
+import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onRequestAccept?: (id: string) => void
