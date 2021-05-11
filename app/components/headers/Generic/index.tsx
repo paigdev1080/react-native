@@ -10,10 +10,13 @@ import { ACCESSORY_WIDTH, BackArrowIcon, BackButton, Container } from './styles'
 type Props = StackHeaderProps & {
   colorless?: boolean
   height?: number
+  // TODO: quick solution for header without back button
+  hideBackButton?: boolean
+  // --
   onBack?: () => void
 }
 
-function GenericHeader({ colorless, height, scene, onBack }: Props) {
+function GenericHeader({ colorless, height, hideBackButton, scene, onBack }: Props) {
   // TODO: add conditions for dark theme
   const barStyle = useMemo(() => (colorless ? 'dark-content' : 'light-content'), [colorless])
   const { options } = scene.descriptor
@@ -24,9 +27,13 @@ function GenericHeader({ colorless, height, scene, onBack }: Props) {
 
       <SafeAreaView top>
         <Row height={height} px={5} alignCenter justifyBetween>
-          <BackButton onPress={onBack}>
-            <BackArrowIcon colorless={colorless} />
-          </BackButton>
+          {hideBackButton ? (
+            <Row width={ACCESSORY_WIDTH} noShrink />
+          ) : (
+            <BackButton onPress={onBack}>
+              <BackArrowIcon colorless={colorless} />
+            </BackButton>
+          )}
           {!!options.title && (
             <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
               {options.title}
@@ -42,6 +49,7 @@ function GenericHeader({ colorless, height, scene, onBack }: Props) {
 GenericHeader.defaultProps = {
   colorless: false,
   height: 50,
+  hideBackButton: false,
   onBack: undefined,
 }
 

@@ -82,6 +82,10 @@ export enum Routes {
   ChangePINRoot = 'ChangePINRoot',
   ChangePINNew = 'ChangePINNew',
   ChangePINConfirm = 'ChangePINConfirm',
+
+  MemoSetupNavigator = 'MemoSetupNavigator',
+  MemoSetupRoot = 'MemoSetupRoot',
+  MemoSetupConfirm = 'MemoSetupConfirm',
 }
 
 export const LINKING = {
