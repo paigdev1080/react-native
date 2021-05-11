@@ -90,7 +90,14 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
 
   const renderAvatar = () => {
     if (isGroup) {
-      return <UserImage label={name} labelColorString={user?.id} size={35} />
+      return (
+        <UserImage
+          image={data?.channel?.avatar?.medium?.url}
+          label={name}
+          labelColorString={channelId}
+          size={35}
+        />
+      )
     }
 
     return (

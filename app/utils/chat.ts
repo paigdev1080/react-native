@@ -66,6 +66,13 @@ const isLastRead = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null)
 const isUnread = (channel: Api.ChatChannel, message: Api.ChatMessage) =>
   !channel.lastReadAt || message.insertedAt > channel.lastReadAt
 
+const isUserAdmin = (channel?: Api.ChatChannel, user?: Api.User) =>
+  some(
+    channel?.participants,
+    (participantItem: Api.ChatParticipant) =>
+      participantItem?.user?.id === user?.id && participantItem.admin,
+  )
+
 export default {
   getConversationName,
   getOtherParticipants,
@@ -77,4 +84,5 @@ export default {
   isSameTime,
   isSameUser,
   isUnread,
+  isUserAdmin,
 }

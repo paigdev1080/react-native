@@ -24,13 +24,15 @@ type Props = ContainerProps & {
   photo?: string
   previewPhoto?: FileUri
   disabled?: boolean
+  size?: number
   onChange: (file: File | null, fileUri?: FileUri) => void
 }
 
-function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: Props) {
+function PhotoPicker({ disabled, photo, previewPhoto, size = 120, onChange, ...restProps }: Props) {
   const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
   const { darkMode } = useApp()
   const s = useScopedI18n('block.photoPicker')
+  const small = size < 70
 
   const hasPhoto = !!photo || !!previewPhoto
 
@@ -43,8 +45,8 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
       return (
         <TouchableWithoutFeedback onPress={handleUploadPress}>
           <Column alignCenter>
-            <Photo image={previewPhoto} />
-            <Button title={s('button.changePhoto')} onPress={handleUploadPress} />
+            <Photo image={previewPhoto} size={size} />
+            <Button small={small} title={s('button.changePhoto')} onPress={handleUploadPress} />
           </Column>
         </TouchableWithoutFeedback>
       )
@@ -54,8 +56,8 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
       return (
         <TouchableWithoutFeedback onPress={handleUploadPress}>
           <Column alignCenter>
-            <Photo image={photo} />
-            <Button title={s('button.changePhoto')} onPress={handleUploadPress} />
+            <Photo image={photo} size={size} />
+            <Button small={small} title={s('button.changePhoto')} onPress={handleUploadPress} />
           </Column>
         </TouchableWithoutFeedback>
       )
@@ -64,15 +66,15 @@ function PhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: 
     return (
       <TouchableWithoutFeedback onPress={handleUploadPress}>
         <Column alignCenter>
-          <FallbackIcon darkMode={darkMode} />
-          <Button title={s('button.uploadPhoto')} onPress={handleUploadPress} />
+          <FallbackIcon darkMode={darkMode} size={size} />
+          <Button small={small} title={s('button.uploadPhoto')} onPress={handleUploadPress} />
         </Column>
       </TouchableWithoutFeedback>
     )
-  }, [photo, previewPhoto, darkMode, s, handleUploadPress])
+  }, [size, photo, previewPhoto, darkMode, s, handleUploadPress])
 
   return (
-    <Container {...pick(restProps)} disabled={disabled} pb={3}>
+    <Container {...pick(restProps)} disabled={disabled}>
       {contentEl}
 
       <ActionSheet

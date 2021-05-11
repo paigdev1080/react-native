@@ -24,12 +24,10 @@ type FallbackIconProps = MarginProps & {
 
 export const FallbackIcon = styled(Icon).attrs((props: FallbackIconProps) => ({
   glyph: props.darkMode ? userAvatarDarkIcon : userAvatarIcon,
-  size: 120,
 }))<FallbackIconProps>``
 
 export const Photo = styled(Image).attrs({
   resizeMode: 'cover',
-  size: 120,
 })`
   border-radius: 60px;
   background-color: ${getColor('backgroundPlate')};

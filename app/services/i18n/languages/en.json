@@ -389,6 +389,14 @@
       "button": {
         "back": "Back"
       }
+    },
+    "userGroupProfile": {
+      "toastMessage": {
+        "channelChanged": {
+          "title": "Success",
+          "message": "Conversation has been updated"
+        }
+      }
     }
   },
   "footer": {

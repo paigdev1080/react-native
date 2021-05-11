@@ -1,3 +1,4 @@
+#import "./image.graphql"
 #import "./message.graphql"
 #import "./participant.graphql"
 
@@ -17,5 +18,9 @@ fragment ChatChannelFields on ChatChannel {
 
   participants {
     ...ChatParticipantFields
+  }
+
+  avatar {
+    ...ChatImageFields
   }
 }
