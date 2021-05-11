@@ -12,4 +12,14 @@ export default {
       tintColor: palette.dodgerBlue,
     },
   },
+
+  __modes: {
+    dark: {
+      communicationPanel: {
+        container: {
+          bg: '#2a3849',
+        },
+      },
+    },
+  },
 }

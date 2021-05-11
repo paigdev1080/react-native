@@ -116,7 +116,7 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
         {name}
       </Text>
 
-      {online && (
+      {!isGroup && online && (
         <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
           online
         </Text>

@@ -292,6 +292,29 @@
         "deleteConversation": "Delete conversation",
         "blockContact": "Block",
         "unblockContact": "Unblock"
+      },
+      "toastMessage": {
+        "nicknameChanged": {
+          "title": "Success",
+          "message": "Nickname has been changed"
+        }
+      },
+      "sheet": {
+        "editNickname": {
+          "title": "Nickname",
+          "form": {
+            "label": {
+              "nickname": "Current Nickname"
+            },
+            "error": {
+              "nicknameRequired": "Nickname is required"
+            }
+          },
+          "button": {
+            "cancel": "Cancel",
+            "update": "Update"
+          }
+        }
       }
     },
     "userGroupProfile": {
@@ -304,6 +327,29 @@
         "deleteConversation": "Delete conversation",
         "leaveConversation": "Leave conversation",
         "groupMembers": "Group Members"
+      },
+      "sheet": {
+        "editName": {
+          "title": "Name",
+          "form": {
+            "label": {
+              "nickname": "Current Name"
+            },
+            "error": {
+              "nicknameRequired": "Name is required"
+            }
+          },
+          "button": {
+            "cancel": "Cancel",
+            "update": "Update"
+          }
+        }
+      },
+      "toastMessage": {
+        "nameChanged": {
+          "title": "Success",
+          "message": "Name has been changed"
+        }
       }
     },
     "userGroupMembers": {
@@ -369,7 +415,16 @@
       },
       "sheet": {
         "editStatusMessage": {
-          "title": "Status message"
+          "title": "Status message",
+          "form": {
+            "label": {
+              "statusMessage": "Current Status"
+            }
+          },
+          "button": {
+            "cancel": "Cancel",
+            "update": "Update"
+          }
         }
       }
     },

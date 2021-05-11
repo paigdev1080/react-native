@@ -5,10 +5,11 @@ import React, {
   useImperativeHandle,
   useMemo,
   useRef,
-  useState,
 } from 'react'
 import { Platform } from 'react-native'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
+
+import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 
 import { BottomSheet, Column } from 'components/ui'
 
@@ -24,16 +25,16 @@ type Props = {
 }
 
 const GenericSheet = forwardRef<Ref, Props>(({ title, renderContent, onClose }, ref) => {
-  const [opened, setOpened] = useState(false)
   const sheetRef = useRef<ElementRef<typeof BottomSheet>>(null)
+  const { bottom } = useSafeAreaInsets()
 
   const spacer = useMemo(() => {
     if (Platform.OS === 'ios') {
-      return <KeyboardSpacer />
+      return <KeyboardSpacer topSpacing={-bottom} />
     }
 
     return <></>
-  }, [])
+  }, [bottom])
 
   const show = useCallback(() => {
     sheetRef?.current?.show()
@@ -43,32 +44,18 @@ const GenericSheet = forwardRef<Ref, Props>(({ title, renderContent, onClose }, 
     sheetRef?.current?.hide()
   }, [])
 
-  const handleBeforeOpen = useCallback(() => {
-    setOpened(true)
-  }, [])
-
-  const handleClose = useCallback(() => {
-    setOpened(false)
-    onClose?.()
-  }, [onClose])
-
   useImperativeHandle(ref, () => ({ show, hide }), [show, hide])
 
   return (
-    <>
-      <BottomSheet
-        ref={sheetRef}
-        title={title}
-        onBeforeOpen={handleBeforeOpen}
-        onClose={handleClose}
-      >
+    <BottomSheet ref={sheetRef} title={title} onClose={onClose}>
+      <SafeAreaView bottom>
         <Column px={6} py={4}>
           {renderContent({ hide })}
         </Column>
+      </SafeAreaView>
 
-        {spacer}
-      </BottomSheet>
-    </>
+      {spacer}
+    </BottomSheet>
   )
 })
 

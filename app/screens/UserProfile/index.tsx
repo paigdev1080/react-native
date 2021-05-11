@@ -1,28 +1,44 @@
-import React, { useCallback } from 'react'
+import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
+import { Field, Form } from 'react-final-form'
+import validate from 'validate.js'
 
 import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
+import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
+import setContactNicknameMutation from 'graphql/mutations/setContactNickname.graphql'
 import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
+import { ChatChannelKind } from 'constants/values'
+
 import t, { useScopedI18n } from 'services/i18n'
-import { showError } from 'services/toast'
+import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Column, Icon, ScrollView, Switch, Text } from 'components/ui'
+import { GenericSheet } from 'components/blocks'
+import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from 'components/ui'
 
 import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onDeleteChannel: () => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
+}
+
+enum FormFields {
+  Nickname = 'nickname',
+}
+
+type FormValues = {
+  [FormFields.Nickname]: string
 }
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
@@ -49,9 +65,10 @@ const updateBlockedAt = (cache: ApolloCache<any>, contactId: string, blockedAt: 
   })
 }
 
-function UserProfileScreen({ route, onDeleteChannel }: Props) {
+function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props) {
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
+  const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
 
   const { data: uData } = useQuery(userQuery, {
     variables: { id: userId },
@@ -64,6 +81,18 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
   const channelId = cData?.directChannel?.id
   const contactId = uData?.user?.contact?.id
   const blocked = uData?.user?.contact ? !!uData?.user?.contact?.blockedAt : true
+
+  const constraints = useMemo(
+    () => ({
+      [FormFields.Nickname]: {
+        presence: {
+          allowEmpty: false,
+          message: `^${s('sheet.editNickname.form.error.nicknameRequired')}`,
+        },
+      },
+    }),
+    [s],
+  )
 
   const [blockContact] = useMutation(blockContactMutation, {
     update: (cache, { data }) => {
@@ -100,6 +129,14 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
       }
     },
   })
+
+  const [createChannel] = useMutation(createChannelMutation, {
+    onCompleted: (data) => {
+      onOpenConversation(data.createChannel)
+    },
+  })
+
+  const [setContactNickname] = useMutation(setContactNicknameMutation)
 
   const handleBlock = useCallback(async () => {
     try {
@@ -177,6 +214,48 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
     }
   }, [channelId, deleteChannel])
 
+  const handleChangeNicknamePress = useCallback(() => {
+    statusRef.current?.show()
+  }, [])
+
+  const handleChangeNickname = useCallback(
+    async (value: string) => {
+      try {
+        await setContactNickname({
+          variables: { userId, nickname: value },
+        })
+
+        showSuccess({
+          title: s('toastMessage.nicknameChanged.title'),
+          message: s('toastMessage.nicknameChanged.message'),
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [userId, s, setContactNickname],
+  )
+
+  const handleCreateGroup = useCallback(async () => {
+    try {
+      await createChannel({
+        variables: {
+          kind: ChatChannelKind.Group,
+          name: null,
+          participants: [{ userId }],
+        },
+      })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [createChannel])
+
   if (!uData || !cData) {
     return null
   }
@@ -185,43 +264,104 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
   const muted = cData?.directChannel?.muted
 
   return (
-    <ScrollView py={11}>
-      <Text color="userProfile.section.color" mb={3} mx={6} semiBold>
-        {s('phrase.activities')}
-      </Text>
+    <>
+      <ScrollView py={11}>
+        <Text color="userProfile.section.color" mb={3} mx={6} semiBold>
+          {s('phrase.activities')}
+        </Text>
 
-      <Option
-        renderIcon={() => <Icon glyph={peopleIcon} height={14} width={22} />}
-        title={s('button.createGroup', { nickname })}
-      />
-
-      <Option
-        renderIcon={() => <Icon glyph={pencilIcon} size={19} />}
-        title={s('button.changeNickname')}
-      />
-
-      <Option
-        renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
-        renderIcon={() => <Icon glyph={bellIcon} size={20} />}
-        title={s('button.notifications')}
-      />
-
-      <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
-
-      {!!channelId && (
         <Option
-          renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-          title={s('button.deleteConversation')}
-          onPress={handleDeleteChannel}
+          renderIcon={() => <Icon glyph={peopleIcon} height={14} width={22} />}
+          title={s('button.createGroup', { nickname })}
+          onPress={handleCreateGroup}
         />
-      )}
 
-      <Option
-        renderIcon={() => <Icon glyph={blockIcon} size={20} />}
-        title={blocked ? s('button.unblockContact') : s('button.blockContact')}
-        onPress={blocked ? handleUnblock : handleBlock}
+        <Option
+          renderIcon={() => <Icon glyph={pencilIcon} size={19} />}
+          title={s('button.changeNickname')}
+          onPress={handleChangeNicknamePress}
+        />
+
+        <Option
+          renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
+          renderIcon={() => <Icon glyph={bellIcon} size={20} />}
+          title={s('button.notifications')}
+        />
+
+        <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
+
+        {!!channelId && (
+          <Option
+            renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
+            title={s('button.deleteConversation')}
+            onPress={handleDeleteChannel}
+          />
+        )}
+
+        <Option
+          renderIcon={() => <Icon glyph={blockIcon} size={20} />}
+          title={blocked ? s('button.unblockContact') : s('button.blockContact')}
+          onPress={blocked ? handleUnblock : handleBlock}
+        />
+      </ScrollView>
+
+      <GenericSheet
+        ref={statusRef}
+        renderContent={({ hide }) => (
+          <Form
+            initialValues={{ [FormFields.Nickname]: nickname }}
+            render={({ form, submitting, handleSubmit }) => {
+              const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
+
+              return (
+                <Column>
+                  <Field name={FormFields.Nickname}>
+                    {({ input: { value, onChange } }) => (
+                      <TextInput
+                        disabled={submitting}
+                        label={s('sheet.editNickname.form.label.nickname')}
+                        value={value}
+                        onChange={onChange}
+                      />
+                    )}
+                  </Field>
+
+                  {!!errors[FormFields.Nickname] && (
+                    <Text color="statusNegative" fontSize={0} mt={3}>
+                      {errors[FormFields.Nickname]}
+                    </Text>
+                  )}
+
+                  <Row mt={6} justifyCenter>
+                    <Button
+                      title={s('sheet.editNickname.button.cancel')}
+                      secondary
+                      small
+                      onPress={hide}
+                    />
+
+                    <Button
+                      disabled={submitting}
+                      ml={4}
+                      title={s('sheet.editNickname.button.update')}
+                      small
+                      tertiary
+                      onPress={handleSubmit}
+                    />
+                  </Row>
+                </Column>
+              )
+            }}
+            validate={(values) => validate(values, constraints)}
+            onSubmit={async (values: FormValues) => {
+              hide()
+              await handleChangeNickname(values[FormFields.Nickname])
+            }}
+          />
+        )}
+        title={s('sheet.editNickname.title')}
       />
-    </ScrollView>
+    </>
   )
 }
 

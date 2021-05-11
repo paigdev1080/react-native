@@ -192,7 +192,11 @@ function MainNavigator() {
           }}
         >
           {(props) => (
-            <UserProfileScreen {...props} onDeleteChannel={handleUserProfileDeleteChannel} />
+            <UserProfileScreen
+              {...props}
+              onDeleteChannel={handleUserProfileDeleteChannel}
+              onOpenConversation={handleOpenConversation}
+            />
           )}
         </Stack.Screen>
 

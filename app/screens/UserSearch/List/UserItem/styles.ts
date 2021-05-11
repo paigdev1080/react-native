@@ -38,7 +38,7 @@ type DetailsProps = MarginProps & {
 const detailsHasStatusCss: styleFn = ({ hasStatus }) =>
   hasStatus
     ? css`
-        justify-content: space-between;
+        justify-content: space-around;
       `
     : css`
         justify-content: center;
