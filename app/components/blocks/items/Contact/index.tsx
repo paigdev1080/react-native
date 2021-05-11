@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react'
+import { pick } from '@styled-system/props'
 
 import Utils from 'utils'
 
@@ -23,8 +24,8 @@ function ContactItem({
   first,
   withLetter,
   onPress,
-  containerProps,
   contentProps,
+  ...restProps
 }: Props) {
   const hasStatus = !!contact.user.profile.statusMessage
   const nickname = Utils.User.getNickname(contact.user)
@@ -34,7 +35,7 @@ function ContactItem({
   }, [contact, onPress])
 
   return (
-    <Container {...containerProps}>
+    <Container {...pick(restProps)}>
       {withLetter && (
         <Column pl={4} pt={3} width={50}>
           {letter ? (
@@ -58,8 +59,6 @@ function ContactItem({
             <Title fontSize={2} numberOfLines={1} bold>
               {nickname}
             </Title>
-
-            {/* <ActivityIndicator ml={2} online /> */}
           </Row>
 
           {hasStatus && (

@@ -20,7 +20,7 @@ export const Container = styled(TouchableOpacity).attrs({
 
 export const ChevronIcon = styled(Icon).attrs({
   glyph: backArrowIcon,
-  tintColor: 'settings.profileCard.chevronIcon.tintColor',
+  tintColor: 'list.chevronIcon.tintColor',
 })`
   width: 8px;
   height: 14px;
