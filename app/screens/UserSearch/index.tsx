@@ -5,6 +5,7 @@ import { DateTime } from 'luxon'
 
 import map from 'lodash/map'
 
+import contactsQuery from 'graphql/queries/contacts.graphql'
 import usersQuery from 'graphql/queries/users.graphql'
 
 import Utils from 'utils'
@@ -23,7 +24,7 @@ function UserSearchScreen() {
       query: usersQuery,
       variables: {
         search: value,
-        limit: 10,
+        limit: 3,
         sort: {
           column: 'login',
           order: 'asc',
@@ -33,11 +34,40 @@ function UserSearchScreen() {
     [value],
   )
 
-  const { data } = useQuery(uQuery.query, {
+  const cQuery = useMemo(
+    () => ({
+      query: contactsQuery,
+      variables: {
+        limit: 20,
+        search: value,
+        sort: {
+          column: 'login',
+          order: 'asc',
+        },
+      },
+    }),
+    [value],
+  )
+
+  const { data: uData } = useQuery(uQuery.query, {
     variables: uQuery.variables,
     fetchPolicy: 'network-only',
     skip: value === '',
   })
+
+  const { data: cData } = useQuery(cQuery.query, {
+    variables: cQuery.variables,
+    fetchPolicy: 'network-only',
+    skip: value === '',
+  })
+
+  const handleContactPress = useCallback((contact: Api.Contact) => {
+    console.log({ contact })
+  }, [])
+
+  const handleUserPress = useCallback((user: Api.User) => {
+    console.log({ user })
+  }, [])
 
   const handleUserInvite = useCallback(
     (userId) => {
@@ -80,7 +110,15 @@ function UserSearchScreen() {
     })
   }, [navigation])
 
-  return <List users={data?.users?.rows || []} onUserInvite={handleUserInvite} />
+  return (
+    <List
+      contacts={cData?.contacts?.rows || []}
+      users={uData?.users?.rows || []}
+      onContactPress={handleContactPress}
+      onUserInvite={handleUserInvite}
+      onUserPress={handleUserPress}
+    />
+  )
 }
 
 export default UserSearchScreen

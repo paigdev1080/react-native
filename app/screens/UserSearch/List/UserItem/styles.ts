@@ -1,23 +1,34 @@
+import { TouchableOpacityProps } from 'react-native'
+import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-system'
 
 import { getColor } from 'services/theme'
 
-type ContainerProps = PaddingProps
+type ContainerProps = PaddingProps &
+  TouchableOpacityProps & {
+    first: boolean
+  }
 
-export const Container = styled.View<ContainerProps>`
+const containerFirstCss: styleFn = ({ first }) =>
+  !first &&
+  css`
+    border-top-width: 1px;
+    border-top-color: ${getColor('list.separator.bg')};
+  `
+
+export const Container = styled(TouchableOpacity).attrs({
+  activeOpacity: 0.7,
+  containerStyle: {
+    flex: 1,
+  },
+})<ContainerProps>`
   flex: 1;
-  align-items: center;
   flex-direction: row;
+  align-items: center;
 
-  ${padding};
-`
-
-export const Avatar = styled.View`
-  background-color: ${getColor('backgroundPlate')};
-  width: 50px;
-  aspect-ratio: 1;
-  border-radius: 25px;
+  ${padding}
+  ${containerFirstCss}
 `
 
 type DetailsProps = MarginProps & {

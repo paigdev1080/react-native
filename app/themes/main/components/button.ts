@@ -136,6 +136,11 @@ export default {
         },
       },
     },
+    title: {
+      color: {
+        default: palette.white,
+      },
+    },
   },
   hasIcon: {
     container: {

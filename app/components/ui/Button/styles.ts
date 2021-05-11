@@ -95,6 +95,12 @@ const titleOutlineCss: styleFn = ({ outline }) =>
     color: ${mapToTheme('components.button.outline.title.color')};
   `
 
+const titleDisabledCss: styleFn = ({ disabled }) =>
+  disabled &&
+  css`
+    color: ${mapToTheme('components.button.disabled.title.color')};
+  `
+
 const titleOutlineDisabledCss: styleFn = ({ outline, disabled }) =>
   outline &&
   disabled &&
@@ -111,6 +117,7 @@ export const Title = styled.Text.attrs({
   flex-shrink: 1;
 
   ${titleOutlineCss}
+  ${titleDisabledCss}
   ${titleOutlineDisabledCss}
   ${titlePressedCss}
   ${styles.fontFamily}
