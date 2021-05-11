@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { margin, MarginProps, padding } from 'styled-system'
+import { margin, MarginProps } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
@@ -19,3 +19,8 @@ export const LoginButton = styled.TouchableOpacity<MarginProps>`
 
   ${margin}
 `
+
+export const ActivityIndicator = styled.ActivityIndicator.attrs((props) => ({
+  color: getColor('background')(props),
+  size: 'large',
+}))``

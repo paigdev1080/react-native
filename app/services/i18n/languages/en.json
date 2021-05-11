@@ -383,6 +383,24 @@
         "request": "Request Crypto",
         "send": "Send Crypto"
       }
+    },
+    "memoRestore": {
+      "form": {
+        "label": {
+          "login": "ID",
+          "pin": "New PIN",
+          "confirmPIN": "Confirm PIN"
+        },
+        "error": {
+          "loginRequired": "Login is required",
+          "pinRequired": "PIN is required",
+          "confirmPINRequired": "PIN confirmation is required",
+          "confirmPINNotEqual": "PINs are not equal"
+        }
+      },
+      "button": {
+        "restore": "Restore"
+      },
     }
   },
   "block": {

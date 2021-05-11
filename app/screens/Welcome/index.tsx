@@ -17,14 +17,15 @@ import Utils from 'utils'
 import { Column, Image, ScreenGradientBackground, StatusBar, Text } from 'components/ui'
 
 import Modal from './SignInModal'
-import { CreateAccountButton, LoginButton } from './styles'
+import { ActivityIndicator, CreateAccountButton, LoginButton } from './styles'
 
 interface Props {
+  onForgotPIN?: () => void
   onSignInFinish?: (result: any) => void
   onSignUp?: () => void
 }
 
-function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
+function WelcomeScreen({ onForgotPIN, onSignInFinish, onSignUp }: Props) {
   const modalRef = useRef<ElementRef<typeof Modal>>(null)
   const [loading, setLoading] = useState(false)
   const [, setFix] = useState(0)
@@ -38,6 +39,11 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
 
   const [signIn] = useMutation(signInMutation)
   const { savePIN } = useUserInfo()
+
+  const handleForgotPIN = useCallback(() => {
+    modalRef.current?.hide()
+    onForgotPIN?.()
+  }, [onForgotPIN])
 
   const handleSignIn = useCallback(
     async (values) => {
@@ -74,22 +80,37 @@ function WelcomeScreen({ onSignInFinish, onSignUp }: Props) {
       <SafeAreaView bottom top>
         <Column alignCenter justifyCenter stretch>
           <Image height={140} source={logoTitledImage} width={155} />
-          <CreateAccountButton mt={11} onPress={onSignUp}>
-            <Text semiBold>{upperCase(s('button.signUp'))}</Text>
-          </CreateAccountButton>
-          <LoginButton mt={5} onPress={modalRef.current?.show}>
-            <Text color="background" semiBold>
-              {upperCase(s('button.signIn'))}
-            </Text>
-          </LoginButton>
+
+          <Column height={108} mt={11} alignCenter>
+            {loading ? (
+              <ActivityIndicator />
+            ) : (
+              <>
+                <CreateAccountButton onPress={onSignUp}>
+                  <Text semiBold>{upperCase(s('button.signUp'))}</Text>
+                </CreateAccountButton>
+                <LoginButton mt={5} onPress={modalRef.current?.show}>
+                  <Text color="background" semiBold>
+                    {upperCase(s('button.signIn'))}
+                  </Text>
+                </LoginButton>
+              </>
+            )}
+          </Column>
         </Column>
       </SafeAreaView>
-      <Modal loading={loading} ref={modalRef} onFinish={handleSignIn} />
+      <Modal
+        loading={loading}
+        ref={modalRef}
+        onFinish={handleSignIn}
+        onForgotPIN={handleForgotPIN}
+      />
     </Column>
   )
 }
 
 WelcomeScreen.defaultProps = {
+  onForgotPIN: undefined,
   onSignInFinish: undefined,
   onSignUp: undefined,
 }

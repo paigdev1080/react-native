@@ -12,6 +12,7 @@ export enum Routes {
   SetupNewPassword = 'SetupNewPassword',
   ResetPassword = 'ResetPassword',
   ResetPasswordDone = 'ResetPasswordDone',
+  MemoRestore = 'MemoRestore',
 
   OnboardingNavigator = 'OnboardingNavigator',
   SetupProfile = 'SetupProfile',
