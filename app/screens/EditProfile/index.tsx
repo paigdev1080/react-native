@@ -4,6 +4,7 @@ import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form } from 'react-final-form'
 
 import assign from 'lodash/assign'
+import isNull from 'lodash/isNull'
 import isString from 'lodash/isString'
 
 import { pencilIcon } from 'assets/images'
@@ -57,15 +58,15 @@ function EditProfileScreen(props: Props) {
         }
       }
 
-      if (!photoUrl && !isString(statusMessage)) {
-        return false
+      if (!isNull(file) && !photoUrl && !isString(statusMessage)) {
+        return
       }
 
       try {
         await updateProfile({
           variables: assign(
             {},
-            photoUrl && { photoUrl },
+            isNull(file) || photoUrl ? { photoUrl } : {},
             isString(statusMessage) && { statusMessage },
           ),
         })
@@ -74,16 +75,12 @@ function EditProfileScreen(props: Props) {
           title: s('toastMessage.profileChanged.title'),
           message: s('toastMessage.profileChanged.message'),
         })
-
-        return true
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
         })
       }
-
-      return false
     },
     [s, updateProfile],
   )
