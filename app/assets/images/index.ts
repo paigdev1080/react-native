@@ -24,6 +24,7 @@ import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
+import doubleTickIcon from './icons/doubleTick.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
@@ -53,6 +54,7 @@ import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
 import tabsWalletIcon from './icons/tabs/wallet.png'
+import tickIcon from './icons/tick.png'
 import transactionPendingIcon from './icons/transactionPending.png'
 import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
@@ -94,6 +96,7 @@ export {
   crossCircledIcon,
   crossCircled2Icon,
   darkAppearanceIcon,
+  doubleTickIcon,
   eyeIcon,
   eyeCrossedIcon,
   eyeFilledIcon,
@@ -123,6 +126,7 @@ export {
   tabsContactIcon,
   tabsSettingsIcon,
   tabsWalletIcon,
+  tickIcon,
   transactionPendingIcon,
   trashIcon,
   trashBinIcon,

@@ -130,7 +130,11 @@ const MessageList = forwardRef<Ref, Props>(
             return (
               <UserMessageItem
                 message={item.data}
-                nextMessage={nextItem?.type === ItemType.UserMessage ? nextItem.data : null}
+                nextMessage={
+                  nextItem?.type === ItemType.UserMessage || nextItem?.type === ItemType.Transaction
+                    ? nextItem.data
+                    : null
+                }
                 showAvatar={item.showAvatar}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={onEditMessage}
@@ -158,7 +162,7 @@ const MessageList = forwardRef<Ref, Props>(
         }
       },
 
-      [data, onDeleteMessage, onSystemMessageAction],
+      [data, onDeleteMessage, onEditMessage, onSystemMessageAction],
     )
 
     return (

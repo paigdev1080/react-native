@@ -1,7 +1,7 @@
 import React, { ElementRef, memo, useCallback, useRef } from 'react'
 import { DateTime } from 'luxon'
 
-import { checkmarkIcon, pencil2Icon } from 'assets/images'
+import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { useApp } from 'services/app'
 import { useScopedI18n } from 'services/i18n'
@@ -33,44 +33,55 @@ function UserMessageItem({
   const s = useScopedI18n('block.messageList')
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-  const sameTime = Utils.Chat.isSameTime(message, nextMessage)
+  // const sameTime = Utils.Chat.isSameTime(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)
-  const lastRead = Utils.Chat.isLastRead(message, nextMessage)
+  // const lastRead = Utils.Chat.isLastRead(message, nextMessage)
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
-  const renderMeta = () => {
-    if (lastRead || !(sameUser && sameTime) || message.edited) {
+  const renderRead = () => {
+    if (incoming) return null
+
+    if (message.read) {
       return (
-        <Row mt={2} alignCenter>
-          <Time fontSize={0}>
-            {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
-          </Time>
-
-          {message.edited && (
-            <Icon
-              glyph={pencil2Icon}
-              ml={2}
-              size={10}
-              tintColor="chat.userMessageItem.editedIndicator.tintColor"
-            />
-          )}
-
-          {!incoming && lastRead && (
-            <Icon
-              glyph={checkmarkIcon}
-              height={9}
-              ml={2}
-              tintColor="chat.userMessageItem.readIndicator.tintColor"
-              width={11}
-            />
-          )}
-        </Row>
+        <Icon
+          glyph={doubleTickIcon}
+          ml={2}
+          size={11}
+          tintColor="chat.userMessageItem.readIndicator.tintColor"
+        />
       )
     }
 
-    return null
+    return (
+      <Icon
+        glyph={tickIcon}
+        ml={2}
+        size={11}
+        tintColor="chat.userMessageItem.readIndicator.tintColor"
+      />
+    )
   }
+
+  const renderMeta = () => (
+    // if (lastRead || !(sameUser && sameTime) || message.edited) {
+    <Row mt={2} alignCenter>
+      <Time fontSize={0}>
+        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+      </Time>
+
+      {message.edited && (
+        <Icon
+          glyph={pencil2Icon}
+          ml={2}
+          size={10}
+          tintColor="chat.userMessageItem.editedIndicator.tintColor"
+        />
+      )}
+
+      {renderRead()}
+    </Row>
+  )
 
   const handleLongPress = useCallback(() => {
     sheetRef.current?.show()
@@ -86,7 +97,7 @@ function UserMessageItem({
 
   return (
     <Row
-      mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
+      mb={sameDate ? (sameUser ? 2 : 3) : 3} // eslint-disable-line no-nested-ternary
       mx={5}
       pl={incoming ? 0 : 8}
       pr={incoming ? 8 : 0}
