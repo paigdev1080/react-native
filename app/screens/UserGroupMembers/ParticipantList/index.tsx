@@ -13,8 +13,9 @@ type Props = {
   isViewerAdmin: boolean
   creatorId: string
   participants: Api.ChatParticipant[]
-  viewerId: string
+  viewerId?: string
   onChangeAccess: (userId: string, admin: boolean) => void
+  onRemove: (userId: string) => void
 }
 
 function ParticipantList({
@@ -23,6 +24,7 @@ function ParticipantList({
   viewerId,
   isViewerAdmin,
   onChangeAccess,
+  onRemove,
 }: Props) {
   const [layout, setLayout] = useState({ width: 0, height: 0 })
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
@@ -47,6 +49,7 @@ function ParticipantList({
       isViewerAdmin={isViewerAdmin}
       participant={item}
       onChangeAccess={onChangeAccess}
+      onRemove={onRemove}
     />
   )
 

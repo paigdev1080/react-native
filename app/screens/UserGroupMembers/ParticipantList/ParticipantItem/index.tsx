@@ -16,6 +16,7 @@ type Props = {
   isViewerAdmin: boolean
   participant: Api.ChatParticipant
   onChangeAccess: (userId: string, admin: boolean) => void
+  onRemove: (userId: string) => void
 }
 
 function ParticipantItem({
@@ -25,6 +26,7 @@ function ParticipantItem({
   isParticipantViewer,
   isViewerAdmin,
   onChangeAccess,
+  onRemove,
 }: Props) {
   const s = useScopedI18n('screen.userGroupMembers')
   const nickname = Utils.User.getNickname(participant.user)
@@ -51,7 +53,15 @@ function ParticipantItem({
           />
         )}
 
-        {!isParticipantViewer && <Button ml={3} title={s('button.remove')} small tertiary />}
+        {!isParticipantViewer && (
+          <Button
+            ml={3}
+            title={s('button.remove')}
+            small
+            tertiary
+            onPress={() => onRemove(participant.user.id)}
+          />
+        )}
       </Row>
     )
   }
