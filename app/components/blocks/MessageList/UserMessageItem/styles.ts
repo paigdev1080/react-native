@@ -21,7 +21,7 @@ export const Bubble = styled(TouchableOpacity).attrs({
 })<BubbleProps>`
   flex-shrink: 1;
   justify-content: center;
-  min-width: 44px;
+  min-width: 22px;
   min-height: 44px;
   border-radius: 8px;
   background-color: ${getColor('chat.userMessageItem.bubble.bg')};

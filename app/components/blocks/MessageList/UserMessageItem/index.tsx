@@ -33,16 +33,16 @@ function UserMessageItem({
   const s = useScopedI18n('block.messageList')
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-  const sameTime = Utils.Chat.isSameTime(message, nextMessage)
+  // const sameTime = Utils.Chat.isSameTime(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)
-  const lastRead = Utils.Chat.isLastRead(message, nextMessage)
+  // const lastRead = Utils.Chat.isLastRead(message, nextMessage)
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
   const renderRead = () => {
     if (incoming) return null
 
-    if (lastRead) {
+    if (message.read) {
       return (
         <Icon
           glyph={doubleTickIcon}
@@ -63,30 +63,25 @@ function UserMessageItem({
     )
   }
 
-  const renderMeta = () => {
-    if (lastRead || !(sameUser && sameTime) || message.edited) {
-      return (
-        <Row mt={2} alignCenter>
-          <Time fontSize={0}>
-            {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
-          </Time>
+  const renderMeta = () => (
+    // if (lastRead || !(sameUser && sameTime) || message.edited) {
+    <Row mt={2} alignCenter>
+      <Time fontSize={0}>
+        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+      </Time>
 
-          {message.edited && (
-            <Icon
-              glyph={pencil2Icon}
-              ml={2}
-              size={10}
-              tintColor="chat.userMessageItem.editedIndicator.tintColor"
-            />
-          )}
+      {message.edited && (
+        <Icon
+          glyph={pencil2Icon}
+          ml={2}
+          size={10}
+          tintColor="chat.userMessageItem.editedIndicator.tintColor"
+        />
+      )}
 
-          {renderRead()}
-        </Row>
-      )
-    }
-
-    return null
-  }
+      {renderRead()}
+    </Row>
+  )
 
   const handleLongPress = useCallback(() => {
     sheetRef.current?.show()
