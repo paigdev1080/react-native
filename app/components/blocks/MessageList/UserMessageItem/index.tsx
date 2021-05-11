@@ -1,7 +1,7 @@
 import React, { ElementRef, memo, useCallback, useRef } from 'react'
 import { DateTime } from 'luxon'
 
-import { checkmarkIcon, pencil2Icon } from 'assets/images'
+import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { useApp } from 'services/app'
 import { useScopedI18n } from 'services/i18n'
@@ -39,6 +39,30 @@ function UserMessageItem({
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
+  const renderRead = () => {
+    if (incoming) return null
+
+    if (lastRead) {
+      return (
+        <Icon
+          glyph={doubleTickIcon}
+          ml={2}
+          size={11}
+          tintColor="chat.userMessageItem.readIndicator.tintColor"
+        />
+      )
+    }
+
+    return (
+      <Icon
+        glyph={tickIcon}
+        ml={2}
+        size={11}
+        tintColor="chat.userMessageItem.readIndicator.tintColor"
+      />
+    )
+  }
+
   const renderMeta = () => {
     if (lastRead || !(sameUser && sameTime) || message.edited) {
       return (
@@ -56,15 +80,7 @@ function UserMessageItem({
             />
           )}
 
-          {!incoming && lastRead && (
-            <Icon
-              glyph={checkmarkIcon}
-              height={9}
-              ml={2}
-              tintColor="chat.userMessageItem.readIndicator.tintColor"
-              width={11}
-            />
-          )}
+          {renderRead()}
         </Row>
       )
     }
@@ -86,7 +102,7 @@ function UserMessageItem({
 
   return (
     <Row
-      mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
+      mb={sameDate ? (sameUser ? 2 : 3) : 3} // eslint-disable-line no-nested-ternary
       mx={5}
       pl={incoming ? 0 : 8}
       pr={incoming ? 8 : 0}
