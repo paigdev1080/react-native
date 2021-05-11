@@ -21,6 +21,7 @@ import {
   UserSearchScreen,
 } from 'screens'
 
+import ChatManager from 'components/blocks/ChatManager'
 import {
   RichTextHeader,
   UserGroupProfileHeader,
@@ -239,6 +240,7 @@ function MainNavigator() {
       </Stack.Navigator>
 
       <LogoutCoordinator />
+      <ChatManager />
     </>
   )
 }
