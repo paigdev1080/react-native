@@ -55,11 +55,20 @@ const GenericSheet = forwardRef<Ref, Props>(({ title, renderContent, onClose }, 
   useImperativeHandle(ref, () => ({ show, hide }), [show, hide])
 
   return (
-    <BottomSheet ref={sheetRef} title={title} onBeforeOpen={handleBeforeOpen} onClose={handleClose}>
-      <Column px={6} py={4}>
-        {renderContent({ hide })}
-      </Column>
-    </BottomSheet>
+    <>
+      <BottomSheet
+        ref={sheetRef}
+        title={title}
+        onBeforeOpen={handleBeforeOpen}
+        onClose={handleClose}
+      >
+        <Column px={6} py={4}>
+          {renderContent({ hide })}
+        </Column>
+
+        {spacer}
+      </BottomSheet>
+    </>
   )
 })
 

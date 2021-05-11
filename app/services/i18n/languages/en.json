@@ -253,7 +253,29 @@
         "notifications": "Notifications",
         "deleteConversation": "Delete conversation",
         "blockContact": "Block",
-        "unblockContact": "Block"
+        "unblockContact": "Unblock"
+      }
+    },
+    "userGroupProfile": {
+      "phrase": {
+        "activities": "Activities"
+      },
+      "button": {
+        "changeName": "Change Name",
+        "notifications": "Notifications",
+        "deleteConversation": "Delete conversation",
+        "leaveConversation": "Leave conversation",
+        "groupMembers": "Group Members"
+      }
+    },
+    "userGroupMembers": {
+      "title": "Group members",
+      "button": {
+        "members": "Members",
+        "admins": "Admins",
+        "promoteToAdmin": "Promote",
+        "demoteToMember": "Demote",
+        "remove": "Remove"
       }
     },
     "settings": {

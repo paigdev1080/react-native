@@ -11,6 +11,7 @@ fragment ChatParticipantFields on ChatParticipant {
 
     profile {
       nickname
+      statusMessage
 
       avatar {
         ...ChatImageFields

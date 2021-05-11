@@ -216,13 +216,11 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
         />
       )}
 
-      {!blocked && (
-        <Option
-          renderIcon={() => <Icon glyph={blockIcon} size={20} />}
-          title={blocked ? s('button.unblockContact') : s('button.blockContact')}
-          onPress={blocked ? handleUnblock : handleBlock}
-        />
-      )}
+      <Option
+        renderIcon={() => <Icon glyph={blockIcon} size={20} />}
+        title={blocked ? s('button.unblockContact') : s('button.blockContact')}
+        onPress={blocked ? handleUnblock : handleBlock}
+      />
     </ScrollView>
   )
 }

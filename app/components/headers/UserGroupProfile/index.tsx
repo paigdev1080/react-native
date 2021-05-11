@@ -98,15 +98,9 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
               {name}
             </Text>
           </Row>
-
-          {/* {hasStatus && (
-            <Text color="textContrast" mt={2} numberOfLines={1}>
-              {user.profile.statusMessage}
-            </Text>
-          )} */}
         </Column>
 
-        <TopContainer ml={6}>{renderBackButton()}</TopContainer>
+        <TopContainer ml={5}>{renderBackButton()}</TopContainer>
 
         <PanelContainer px={6}>
           <CommunicationPanel onChat={handleChat} />

@@ -1,0 +1,5 @@
+mutation ChatLeaveChannel($channelId: UUID4!) {
+  leaveChannel(channelId: $channelId) {
+    ok
+  }
+}

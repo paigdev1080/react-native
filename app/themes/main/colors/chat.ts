@@ -103,6 +103,13 @@ export default {
         tintColor: palette.dodgerBlue,
       },
     },
+
+    participantItem: {
+      separator: {
+        color: palette.gray80,
+      },
+    },
+
     indicator: {
       color: palette.dodgerBlue,
     },

@@ -47,7 +47,7 @@ declare namespace Api {
   type Contact = {
     __typename: 'Contact'
     id: string
-    blockedAt: string
+    blockedAt: string | null
     user: User
   }
 
@@ -75,8 +75,8 @@ declare namespace Api {
 
   type ChatUserProfile = {
     __typename: 'ChatUserProfile'
-    id: string
     nickname: string
+    statusMessage: string
 
     avatar?: {
       url: string

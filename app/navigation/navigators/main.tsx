@@ -15,11 +15,18 @@ import {
   BlockedScreen,
   CreateConversationScreen,
   PrivacyScreen,
+  UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
+  UserSearchScreen,
 } from 'screens'
 
-import { RichTextHeader, UserGroupProfileHeader, UserProfileHeader } from 'components/headers'
+import {
+  RichTextHeader,
+  UserGroupProfileHeader,
+  UserProfileHeader,
+  UtilityHeader,
+} from 'components/headers'
 
 import AboutNavigator from './about'
 import ConversationNavigator from './conversation'
@@ -80,15 +87,41 @@ function MainNavigator() {
     })
   }, [navigation])
 
+  const handleUserGroupProfileLeaveChannel = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator, {
+      screen: Routes.Chat,
+    })
+  }, [navigation])
+
   const handleUserGroupProfileDeleteChannel = useCallback(() => {
     navigation.navigate(Routes.ChatNavigator, {
       screen: Routes.Chat,
     })
   }, [navigation])
 
+  const handleUserGroupProfileShowMembers = useCallback(
+    (channelId: string) => {
+      navigation.navigate(Routes.UserGroupMembers, { channelId })
+    },
+    [navigation],
+  )
+
   const handlePrivacyOpenBlocked = useCallback(() => {
     navigation.navigate(Routes.Blocked)
   }, [navigation])
+
+  const handleUserGroupMembersSearch = useCallback(() => {
+    navigation.navigate(Routes.UserSearch, { referrer: Routes.UserGroupMembers })
+  }, [navigation])
+
+  const handleUserSearchPick = useCallback(
+    (result, referrer?: string) => {
+      if (referrer && result) {
+        navigation.navigate(referrer, result)
+      }
+    },
+    [navigation],
+  )
 
   return (
     <>
@@ -110,6 +143,15 @@ function MainNavigator() {
           name={Routes.TransactionDetailNavigator}
         />
         <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator} />
+
+        <Stack.Screen
+          name={Routes.UserSearch}
+          options={{
+            header: (props) => <UtilityHeader {...props} />,
+          }}
+        >
+          {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick} />}
+        </Stack.Screen>
 
         <Stack.Screen
           name={Routes.Privacy}
@@ -152,8 +194,20 @@ function MainNavigator() {
             <UserGroupProfileScreen
               {...props}
               onDeleteChannel={handleUserGroupProfileDeleteChannel}
+              onLeaveChannel={handleUserGroupProfileLeaveChannel}
+              onShowMembers={handleUserGroupProfileShowMembers}
             />
           )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.UserGroupMembers}
+          options={{
+            title: t('screen.userGroupMembers.title'),
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => <UserGroupMembersScreen {...props} onSearch={handleUserGroupMembersSearch} />}
         </Stack.Screen>
 
         <Stack.Screen

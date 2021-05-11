@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useApolloClient, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
+import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
 import map from 'lodash/map'
 
+import contactsQuery from 'graphql/queries/contacts.graphql'
 import usersQuery from 'graphql/queries/users.graphql'
 
 import Utils from 'utils'
@@ -13,17 +15,27 @@ import { SearchInput } from 'components/blocks'
 
 import List from './List'
 
-function UserSearchScreen() {
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  route?: {
+    params?: {
+      referrer?: string
+    }
+  }
+  onPick?: ({ contact, user }: { contact?: Api.Contact; user?: Api.User }, referrer: string) => void
+}
+
+function UserSearchScreen({ route, onPick }: Props) {
   const [value, setValue] = useState('')
   const client = useApolloClient()
   const navigation = useNavigation()
+  const referrer = route?.params?.referrer
 
   const uQuery = useMemo(
     () => ({
       query: usersQuery,
       variables: {
         search: value,
-        limit: 10,
+        limit: 3,
         sort: {
           column: 'login',
           order: 'asc',
@@ -33,11 +45,46 @@ function UserSearchScreen() {
     [value],
   )
 
-  const { data } = useQuery(uQuery.query, {
+  const cQuery = useMemo(
+    () => ({
+      query: contactsQuery,
+      variables: {
+        limit: 20,
+        search: value,
+        sort: {
+          column: 'login',
+          order: 'asc',
+        },
+      },
+    }),
+    [value],
+  )
+
+  const { data: uData } = useQuery(uQuery.query, {
     variables: uQuery.variables,
     fetchPolicy: 'network-only',
     skip: value === '',
   })
+
+  const { data: cData } = useQuery(cQuery.query, {
+    variables: cQuery.variables,
+    fetchPolicy: 'network-only',
+    skip: value === '',
+  })
+
+  const handleContactPress = useCallback(
+    (contact: Api.Contact) => {
+      onPick?.({ contact }, referrer)
+    },
+    [referrer, onPick],
+  )
+
+  const handleUserPress = useCallback(
+    (user: Api.User) => {
+      onPick?.({ user }, referrer)
+    },
+    [referrer, onPick],
+  )
 
   const handleUserInvite = useCallback(
     (userId) => {
@@ -80,7 +127,15 @@ function UserSearchScreen() {
     })
   }, [navigation])
 
-  return <List users={data?.users?.rows || []} onUserInvite={handleUserInvite} />
+  return (
+    <List
+      contacts={cData?.contacts?.rows || []}
+      users={uData?.users?.rows || []}
+      onContactPress={handleContactPress}
+      onUserInvite={handleUserInvite}
+      onUserPress={handleUserPress}
+    />
+  )
 }
 
 export default UserSearchScreen

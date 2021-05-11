@@ -1,6 +1,5 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
-import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
@@ -75,8 +74,6 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
 
 function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
-
-  const navigation = useNavigation()
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
 

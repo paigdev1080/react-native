@@ -1,0 +1,5 @@
+mutation ChatSetAdminAccess($admin: Boolean!, $channelId: UUID4!, $userId: UUID4!) {
+  setAdminAccess(admin: $admin, channelId: $channelId, userId: $userId) {
+    ok
+  }
+}
