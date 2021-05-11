@@ -34,6 +34,44 @@
         "wallet": "Wallet",
         "settings": "Settings"
       }
+    },
+    "changePIN": {
+      "phrase": {
+        "success": "Success",
+        "pinChanged": "PIN successfully changed"
+      },
+      "screen": {
+        "pin": {
+          "title": "Change PIN",
+          "phrase": {
+            "enterPIN": "Enter Current PIN",
+            "info": "Choosing a new PIN will delete your old one. From now on, use your new PIN"
+          }
+        },
+        "newPIN": {
+          "title": "Change PIN",
+          "phrase": {
+            "enterPIN": "Enter new PIN",
+            "info": "Choosing a new PIN will delete your old one. From now on, use your new PIN"
+          }
+        },
+        "confirmPIN": {
+          "title": "Change PIN",
+          "phrase": {
+            "enterPIN": "Confirm new PIN"
+          }
+        }
+      },
+      "error": {
+        "incorrectPIN": {
+          "title": "Error",
+          "message": "PIN you've entered is not correct"
+        },
+        "incorrectConfirmPIN": {
+          "title": "Error",
+          "message": "PINs do not match"
+        }
+      }
     }
   },
   "screen": {
@@ -302,6 +340,7 @@
     "privacy": {
       "title": "Security and Privacy",
       "button": {
+        "changePIN": "Change PIN",
         "blocked": "Blocked Contacts"
       }
     },

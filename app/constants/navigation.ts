@@ -76,6 +76,11 @@ export enum Routes {
   AboutApp = 'AboutApp',
   AboutTermsOfService = 'AboutTermsOfService',
   AboutPrivacy = 'AboutPrivacy',
+
+  ChangePINNavigator = 'ChangePINNavigator',
+  ChangePINRoot = 'ChangePINRoot',
+  ChangePINNew = 'ChangePINNew',
+  ChangePINConfirm = 'ChangePINConfirm',
 }
 
 export const LINKING = {

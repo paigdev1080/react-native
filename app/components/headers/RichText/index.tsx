@@ -60,7 +60,7 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
       return (
         <Column alignCenter stretch>
           {title && (
-            <Text fontSize={3} numberOfLines={1} semiBold>
+            <Text fontSize={2} numberOfLines={1} semiBold>
               {title}
             </Text>
           )}

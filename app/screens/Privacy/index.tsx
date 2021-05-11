@@ -1,22 +1,29 @@
 import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { settingsBlockedIcon } from 'assets/images'
+import { lockFilledIcon, settingsBlockedIcon } from 'assets/images'
 
 import { useScopedI18n } from 'services/i18n'
 
 import { SettingItem } from 'components/blocks'
-import { Icon, ScrollView } from 'components/ui'
+import { Icon, Row, ScrollView } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onOpenBlocked: () => void
+  onChangePIN?: () => void
+  onOpenBlocked?: () => void
 }
 
-function PrivacyScreen({ onOpenBlocked }: Props) {
+function PrivacyScreen({ onChangePIN, onOpenBlocked }: Props) {
   const s = useScopedI18n('screen.privacy')
 
   return (
     <ScrollView>
+      <SettingItem
+        renderIcon={() => <Icon glyph={lockFilledIcon} size={20} tintColor="genericPrimary" />}
+        title={s('button.changePIN')}
+        onPress={onChangePIN}
+      />
+      <Row mx={6} my={3} borderTop />
       <SettingItem
         renderIcon={() => <Icon glyph={settingsBlockedIcon} size={20} />}
         title={s('button.blocked')}
@@ -24,6 +31,11 @@ function PrivacyScreen({ onOpenBlocked }: Props) {
       />
     </ScrollView>
   )
+}
+
+PrivacyScreen.defaultProps = {
+  onChangePIN: undefined,
+  onOpenBlocked: undefined,
 }
 
 export default PrivacyScreen

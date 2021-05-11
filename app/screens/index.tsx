@@ -3,10 +3,10 @@ import AboutAppScreen from './AboutApp'
 import BlockedScreen from './Blocked'
 import ChatScreen from './Chat'
 import CheckMemoScreen from './CheckMemo'
-import ConfirmPINScreen from './ConfirmPIN'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
+import PINScreen from './PIN'
 import PrivacyScreen from './Privacy'
 import RequestScreen from './Request'
 import SignUpMemoScreen from './SignUpMemo'
@@ -25,10 +25,10 @@ export {
   BlockedScreen,
   ChatScreen,
   CheckMemoScreen,
-  ConfirmPINScreen,
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
+  PINScreen,
   PrivacyScreen,
   RequestScreen,
   SignUpMemoScreen,
