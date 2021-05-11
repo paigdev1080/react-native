@@ -4,7 +4,7 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import {
   settingsAboutIcon,
-  settingsLanguageIcon,
+  // settingsLanguageIcon,
   settingsLogOutIcon,
   settingsPrivacyIcon,
 } from 'assets/images'
@@ -49,10 +49,10 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
         onPress={onPrivacy}
       />
 
-      <SettingItem
+      {/* <SettingItem
         renderIcon={() => <Icon glyph={settingsLanguageIcon} size={20} />}
         title={s('button.language')}
-      />
+      /> */}
 
       <SettingItem
         renderIcon={() => <Icon glyph={settingsAboutIcon} size={20} />}

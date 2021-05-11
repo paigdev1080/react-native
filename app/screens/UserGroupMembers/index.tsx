@@ -100,11 +100,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     [s],
   )
 
-  const isViewerAdmin = some(
-    data?.channel?.participants,
-    (participantItem: Api.ChatParticipant) =>
-      participantItem.user.id === viewer?.id && participantItem.admin,
-  )
+  const isViewerAdmin = Utils.Chat.isUserAdmin(data?.channel, viewer as Api.User)
 
   const handleAdd = useCallback(
     async (userId: string) => {

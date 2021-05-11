@@ -4,6 +4,8 @@ import head from 'lodash/head'
 
 import { checkmarkIcon } from 'assets/images'
 
+import { ChatChannelKind } from 'constants/values'
+
 import { useApp } from 'services/app'
 
 import Utils from 'utils'
@@ -37,6 +39,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   const unread = channel.hasUnreadMessages
   const user = head(participants)?.user
   const incoming = channel.lastMessage?.userId !== viewer?.id
+  const isGroup = channel.kind === ChatChannelKind.Group
 
   const renderTime = () => {
     if (hasMessage) {
@@ -72,12 +75,21 @@ function ConversationItem({ channel, first, onPress }: Props) {
 
   return (
     <Container first={first} px={6} py={4} onPress={handlePress}>
-      <UserImage
-        image={user?.profile?.avatar?.medium?.url}
-        label={name}
-        labelColorString={user?.id}
-        size={50}
-      />
+      {isGroup ? (
+        <UserImage
+          image={channel.avatar?.medium?.url}
+          label={name}
+          labelColorString={channel.id}
+          size={50}
+        />
+      ) : (
+        <UserImage
+          image={user?.profile?.avatar?.medium?.url}
+          label={name}
+          labelColorString={user?.id}
+          size={50}
+        />
+      )}
 
       <Details hasMessage={hasMessage} ml={4}>
         <Row alignCenter justifyBetween>

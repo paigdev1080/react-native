@@ -63,6 +63,16 @@ declare namespace Api {
     lastMessage: ChatMessage | null
     lastReadAt: string
     muted: boolean
+
+    avatar?: {
+      url: string
+
+      xsmall?: ChatImageSize
+      small?: ChatImageSize
+      medium?: ChatImageSize
+      large?: ChatImageSize
+      xlarge?: ChatImageSize
+    }
   }
 
   type ChatUser = {
