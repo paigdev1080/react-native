@@ -1,6 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useMutation } from '@apollo/client'
-import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form } from 'react-final-form'
 
 import assign from 'lodash/assign'
@@ -23,18 +22,24 @@ import { Button, Column, Row, ScrollView, Text, TextInput } from 'components/ui'
 
 import { EditStatusContainer, EditStatusIcon } from './styles'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
-
 type Photo = {
   file: App.File | null
   fileUri: App.File['uri'] | null
 }
 
-function EditProfileScreen(props: Props) {
+enum FormFields {
+  StatusMessage = 'statusMessage',
+}
+
+type FormValues = {
+  [FormFields.StatusMessage]: string
+}
+
+function EditProfileScreen() {
   const { viewer } = useApp()
   const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
   const [updateProfile] = useMutation(updateProfileMutation)
-  const statusRef = useRef(null)
+  const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
   const storedStatus = viewer?.profile?.statusMessage || ''
 
   const s = useScopedI18n('screen.editProfile')
@@ -127,10 +132,10 @@ function EditProfileScreen(props: Props) {
         ref={statusRef}
         renderContent={({ hide }) => (
           <Form
-            initialValues={{ statusMessage: storedStatus }}
+            initialValues={{ [FormFields.StatusMessage]: storedStatus }}
             render={({ submitting, handleSubmit }) => (
               <Column>
-                <Field name="statusMessage">
+                <Field name={FormFields.StatusMessage}>
                   {({ input: { value, onChange } }) => (
                     <TextInput
                       disabled={submitting}
@@ -160,7 +165,7 @@ function EditProfileScreen(props: Props) {
                 </Row>
               </Column>
             )}
-            onSubmit={async (values: { statusMessage: string }) => {
+            onSubmit={async (values: FormValues) => {
               hide()
               await handleUpdate({ statusMessage: values.statusMessage })
             }}

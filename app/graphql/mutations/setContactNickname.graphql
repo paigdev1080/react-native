@@ -1,0 +1,7 @@
+#import "graphql/fragments/contact.graphql"
+
+mutation SetContactNickname($nickname: String!, $userId: ID!) {
+  setContactNickname(nickname: $nickname, userId: $userId) {
+    ...ContactFields
+  }
+}

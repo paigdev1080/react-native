@@ -254,6 +254,29 @@
         "deleteConversation": "Delete conversation",
         "blockContact": "Block",
         "unblockContact": "Unblock"
+      },
+      "toastMessage": {
+        "nicknameChanged": {
+          "title": "Success",
+          "message": "Nickname has been changed"
+        }
+      },
+      "sheet": {
+        "editNickname": {
+          "title": "Nickname",
+          "form": {
+            "label": {
+              "nickname": "Current Nickname"
+            },
+            "error": {
+              "nicknameRequired": "Nickname is required"
+            }
+          },
+          "button": {
+            "cancel": "Cancel",
+            "update": "Update"
+          }
+        }
       }
     },
     "userGroupProfile": {
