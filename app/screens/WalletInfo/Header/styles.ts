@@ -12,7 +12,9 @@ export const BackButton = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })`
   flex-direction: row;
 `
 
-export const WalletAddressContainer = styled.View<MarginProps>`
+export const WalletAddress = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.7,
+})<MarginProps>`
   flex: 1;
   align-items: center;
   justify-content: center;
