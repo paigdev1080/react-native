@@ -18,6 +18,7 @@ function PrivacyScreen({ onOpenBlocked }: Props) {
   return (
     <ScrollView>
       <SettingItem
+        px={6}
         renderIcon={() => <Icon glyph={settingsBlockedIcon} size={20} />}
         title={s('button.blocked')}
         onPress={onOpenBlocked}

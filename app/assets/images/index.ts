@@ -43,6 +43,7 @@ import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
 import settingsBlockedIcon from './icons/settings/blocked.png'
+import settingsDarkModeIcon from './icons/settings/darkMode.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
@@ -112,6 +113,7 @@ export {
   searchIcon,
   settingsAboutIcon,
   settingsBlockedIcon,
+  settingsDarkModeIcon,
   settingsLanguageIcon,
   settingsLogOutIcon,
   settingsPrivacyIcon,
