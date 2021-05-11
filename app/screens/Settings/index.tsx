@@ -11,9 +11,10 @@ import {
 } from 'assets/images'
 
 import { Routes } from 'constants/navigation'
+import { ThemeAppearance } from 'constants/theme'
 
 import { useScopedI18n } from 'services/i18n'
-import { useTheme } from 'services/store/theme'
+import { setAppearance, useTheme } from 'services/store/theme'
 
 import { LogoutCoordinator } from 'coordinators'
 
@@ -38,6 +39,10 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     })
   }, [navigation])
 
+  const handleModeChange = useCallback((nextValue) => {
+    setAppearance(nextValue ? ThemeAppearance.Dark : ThemeAppearance.Light)
+  }, [])
+
   useEffect(() => {
     navigation.setOptions({
       renderBottomContent: () => <ProfileCard mx={4} onPress={handleProfile} />,
@@ -48,12 +53,9 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     <ScrollView py={10}>
       <SettingItem
         px={6}
-        renderAccessory={() => (
-          <Switch value={darkMode} onChange={(nextValue) => console.log(nextValue)} />
-        )}
+        renderAccessory={() => <Switch value={darkMode} onChange={handleModeChange} />}
         renderIcon={() => <Icon glyph={settingsDarkModeIcon} size={20} />}
         title={s('button.darkMode')}
-        onPress={onPrivacy}
       />
 
       <SettingItem
