@@ -123,7 +123,7 @@ const BottomSheet = forwardRef<Ref, Props>(
           onAnimate={handleAnimate}
           onChange={handleChange}
         >
-          <BottomSheetScrollView>{contentEl}</BottomSheetScrollView>
+          {contentEl}
         </BottomSheetModal>
 
         <ContentHolder onLayout={handleContentLayout}>{contentEl}</ContentHolder>

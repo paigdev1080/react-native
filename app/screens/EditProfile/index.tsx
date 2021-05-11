@@ -3,6 +3,9 @@ import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form } from 'react-final-form'
 
+import assign from 'lodash/assign'
+import isString from 'lodash/isString'
+
 import { pencilIcon } from 'assets/images'
 
 import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
@@ -15,7 +18,7 @@ import { showError, showSuccess } from 'services/toast'
 import Utils from 'utils'
 
 import { GenericSheet, PhotoPicker } from 'components/blocks'
-import { Column, Row, ScrollView, Text, TextInput } from 'components/ui'
+import { Button, Column, Row, ScrollView, Text, TextInput } from 'components/ui'
 
 import { EditStatusContainer, EditStatusIcon } from './styles'
 
@@ -31,22 +34,21 @@ function EditProfileScreen(props: Props) {
   const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
   const [updateProfile] = useMutation(updateProfileMutation)
   const statusRef = useRef(null)
+  const storedStatus = viewer?.profile?.statusMessage || ''
 
   const s = useScopedI18n('screen.editProfile')
 
   const nickname = Utils.User.getNickname(viewer)
 
-  const updatePhoto = useCallback(
-    async (file?: Photo['file']) => {
-      const variables = {
-        photoUrl: null,
-      }
+  const handleUpdate = useCallback(
+    async ({ file, statusMessage }: { file?: Photo['file']; statusMessage?: string }) => {
+      let photoUrl = null
 
       if (file) {
         const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
 
         if (response.ok) {
-          variables.photoUrl = response.url
+          photoUrl = response.url
         } else {
           showError({
             title: t('common.toastMessage.error.title'),
@@ -55,19 +57,33 @@ function EditProfileScreen(props: Props) {
         }
       }
 
+      if (!photoUrl && !isString(statusMessage)) {
+        return false
+      }
+
       try {
-        await updateProfile({ variables })
+        await updateProfile({
+          variables: assign(
+            {},
+            photoUrl && { photoUrl },
+            isString(statusMessage) && { statusMessage },
+          ),
+        })
 
         showSuccess({
           title: s('toastMessage.profileChanged.title'),
           message: s('toastMessage.profileChanged.message'),
         })
+
+        return true
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
         })
       }
+
+      return false
     },
     [s, updateProfile],
   )
@@ -75,9 +91,9 @@ function EditProfileScreen(props: Props) {
   const handlePhotoChange = useCallback(
     (file: Photo['file'], fileUri?: Photo['fileUri']) => {
       setPhoto({ file, fileUri: fileUri || null })
-      updatePhoto(file)
+      handleUpdate({ file })
     },
-    [updatePhoto],
+    [handleUpdate],
   )
 
   const handleEditStatus = useCallback(() => {
@@ -98,15 +114,15 @@ function EditProfileScreen(props: Props) {
             {nickname}
           </Text>
 
-          {/* <Row alignCenter>
-            <Text mr={3} numberOfLines={1}>
-              Your status here
+          <Row height={24} mx={6} alignCenter>
+            <Text mr={storedStatus ? 3 : 0} numberOfLines={1}>
+              {storedStatus}
             </Text>
 
-            <EditStatusContainer onPress={handleEditStatus}>
+            <EditStatusContainer hasStatus={!!storedStatus} onPress={handleEditStatus}>
               <EditStatusIcon glyph={pencilIcon} size={12} />
             </EditStatusContainer>
-          </Row> */}
+          </Row>
         </Column>
       </ScrollView>
 
@@ -114,20 +130,43 @@ function EditProfileScreen(props: Props) {
         ref={statusRef}
         renderContent={({ hide }) => (
           <Form
-            initialValues={{ status: 'Kek' }}
-            render={({ submitting }) => (
-              <Field name="statusMessage">
-                {({ input: { value, onChange } }) => (
-                  <TextInput
-                    disabled={submitting}
-                    label="Current Status"
-                    value={value}
-                    onChange={onChange}
+            initialValues={{ statusMessage: storedStatus }}
+            render={({ submitting, handleSubmit }) => (
+              <Column>
+                <Field name="statusMessage">
+                  {({ input: { value, onChange } }) => (
+                    <TextInput
+                      disabled={submitting}
+                      label={s('sheet.editStatusMessage.form.label.statusMessage')}
+                      value={value}
+                      onChange={onChange}
+                    />
+                  )}
+                </Field>
+
+                <Row mt={6} justifyCenter>
+                  <Button
+                    title={s('sheet.editStatusMessage.button.cancel')}
+                    secondary
+                    small
+                    onPress={hide}
                   />
-                )}
-              </Field>
+
+                  <Button
+                    disabled={submitting}
+                    ml={4}
+                    title={s('sheet.editStatusMessage.button.update')}
+                    small
+                    tertiary
+                    onPress={handleSubmit}
+                  />
+                </Row>
+              </Column>
             )}
-            onSubmit={() => console.log('submit')}
+            onSubmit={async (values: { statusMessage: string }) => {
+              hide()
+              await handleUpdate({ statusMessage: values.statusMessage })
+            }}
           />
         )}
         title={s('sheet.editStatusMessage.title')}

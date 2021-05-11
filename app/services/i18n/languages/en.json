@@ -330,7 +330,16 @@
       },
       "sheet": {
         "editStatusMessage": {
-          "title": "Status message"
+          "title": "Status message",
+          "form": {
+            "label": {
+              "statusMessage": "Current Status"
+            }
+          },
+          "button": {
+            "cancel": "Cancel",
+            "update": "Update"
+          }
         }
       }
     },
