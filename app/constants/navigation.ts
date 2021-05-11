@@ -53,6 +53,7 @@ export enum Routes {
 
   SendCoinsNavigator = 'SendCoinsNavigator',
   SendCoinsRoot = 'SendCoinsRoot',
+  SendCoinsTransactionSetup = 'SendCoinsTransactionSetup',
   SendCoinsWallets = 'SendCoinsWallets',
   SendCoinsContacts = 'SendCoinsContacts',
   SendCoinsConfirmPIN = 'SendCoinsConfirmPIN',
