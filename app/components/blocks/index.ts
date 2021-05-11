@@ -8,7 +8,6 @@ import MessageList from './MessageList'
 import PhotoPicker from './PhotoPicker'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
-import SettingItem from './SettingItem'
 import UserImage from './UserImage'
 import WalletList from './WalletList'
 
@@ -27,7 +26,6 @@ export {
   PhotoPicker,
   SearchInput,
   SectionControl,
-  SettingItem,
   UserImage,
   WalletList,
 }

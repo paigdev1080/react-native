@@ -25,6 +25,7 @@ import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
 import crossMediumIcon from './icons/crossMedium.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
+import doubleTickIcon from './icons/doubleTick.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
@@ -45,6 +46,7 @@ import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
 import settingsBlockedIcon from './icons/settings/blocked.png'
+import settingsDarkModeIcon from './icons/settings/darkMode.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
@@ -55,6 +57,7 @@ import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
 import tabsWalletIcon from './icons/tabs/wallet.png'
+import tickIcon from './icons/tick.png'
 import transactionPendingIcon from './icons/transactionPending.png'
 import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
@@ -94,6 +97,7 @@ export {
   crossCircled2Icon,
   crossMediumIcon,
   darkAppearanceIcon,
+  doubleTickIcon,
   eyeIcon,
   eyeCrossedIcon,
   eyeFilledIcon,
@@ -114,6 +118,7 @@ export {
   searchIcon,
   settingsAboutIcon,
   settingsBlockedIcon,
+  settingsDarkModeIcon,
   settingsLanguageIcon,
   settingsLogOutIcon,
   settingsPrivacyIcon,
@@ -124,6 +129,7 @@ export {
   tabsContactIcon,
   tabsSettingsIcon,
   tabsWalletIcon,
+  tickIcon,
   transactionPendingIcon,
   trashIcon,
   trashBinIcon,

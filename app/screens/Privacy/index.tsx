@@ -19,12 +19,14 @@ function PrivacyScreen({ onChangePIN, onOpenBlocked }: Props) {
   return (
     <ScrollView>
       <SettingItem
+        px={6}
         renderIcon={() => <Icon glyph={lockFilledIcon} size={20} tintColor="genericPrimary" />}
         title={s('button.changePIN')}
         onPress={onChangePIN}
       />
       <Row mx={6} my={3} borderTop />
       <SettingItem
+        px={6}
         renderIcon={() => <Icon glyph={settingsBlockedIcon} size={20} />}
         title={s('button.blocked')}
         onPress={onOpenBlocked}

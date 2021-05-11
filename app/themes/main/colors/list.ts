@@ -26,6 +26,9 @@ export default {
         color: palette.gray100,
       },
     },
+    chevronIcon: {
+      tintColor: palette.gray100,
+    },
   },
 
   __modes: {

@@ -320,6 +320,7 @@
       "title": "Settings",
       "button": {
         "about": "About this app",
+        "darkMode": "Dark mode",
         "privacy": "Security and Privacy",
         "language": "Language",
         "logOut": "Log out"

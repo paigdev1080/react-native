@@ -3,6 +3,8 @@ import { useQuery } from '@apollo/client'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
 
+import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
+
 import requestQuery from 'graphql/queries/request.graphql'
 import transactionQuery from 'graphql/queries/transaction.graphql'
 
@@ -14,7 +16,7 @@ import { useTransactionValue } from 'services/wallet/value'
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
-import { Button, Column, CurrencyIcon, Row, Text } from 'components/ui'
+import { Button, Column, CurrencyIcon, Icon, Row, Text } from 'components/ui'
 
 import {
   Amount,
@@ -58,7 +60,7 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
   const transactionValue = useTransactionValue(amount, coin)
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-  const sameTime = Utils.Chat.isSameTime(message, nextMessage)
+  // const sameTime = Utils.Chat.isSameTime(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)
   const nickname = Utils.User.getNickname(message.user)
   const incoming = message.userId !== viewer?.id
@@ -75,15 +77,48 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
     )
   }
 
-  const renderTime = () => {
-    if (sameUser && sameTime) return null
+  const renderRead = () => {
+    if (incoming) return null
+
+    if (message.read) {
+      return (
+        <Icon
+          glyph={doubleTickIcon}
+          ml={2}
+          size={11}
+          tintColor="chat.userMessageItem.readIndicator.tintColor"
+        />
+      )
+    }
 
     return (
-      <Time fontSize={0} mt={2}>
-        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
-      </Time>
+      <Icon
+        glyph={tickIcon}
+        ml={2}
+        size={11}
+        tintColor="chat.userMessageItem.readIndicator.tintColor"
+      />
     )
   }
+
+  const renderMeta = () => (
+    <Row mt={2} alignCenter>
+      <Time fontSize={0}>
+        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+      </Time>
+
+      {message.edited && (
+        <Icon
+          glyph={pencil2Icon}
+          ml={2}
+          size={10}
+          tintColor="chat.transactionItem.editedIndicator.tintColor"
+        />
+      )}
+
+      {renderRead()}
+    </Row>
+  )
 
   return (
     <Row
@@ -134,7 +169,7 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}
-          {renderTime()}
+          {renderMeta()}
         </Row>
       </Column>
     </Row>
