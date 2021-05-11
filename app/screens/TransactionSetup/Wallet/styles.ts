@@ -6,9 +6,12 @@ export type ContainerProps = PaddingProps & {
   coin: App.Coin
 }
 
-export const Container = styled.TouchableOpacity<ContainerProps>`
+export const Container = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.7,
+})<ContainerProps>`
   flex: 1;
-  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
   height: 96px;
   border-radius: 4px;
   overflow: hidden;

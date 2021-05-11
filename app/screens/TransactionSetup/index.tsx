@@ -59,7 +59,9 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
       if (!requestData) return
 
       setCurrentContact(requestData.contact)
-      setCurrentWallet(requestData.wallet)
+      if (requestData.wallet) {
+        setCurrentWallet(requestData.wallet)
+      }
       setCurrentAmount(requestData.amount)
     }, [requestData])
 

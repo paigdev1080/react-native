@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@apollo/client'
 import axios from 'axios'
+import useSWR from 'swr'
 
 import keyBy from 'lodash/keyBy'
 import toNumber from 'lodash/toNumber'
@@ -56,4 +57,14 @@ function useWalletValue() {
   return { value, refresh: loadValue }
 }
 
+// TODO: find a better name
+function useTransactionValue(amount?: number, coin?: App.Coin) {
+  // NOTE: passing array here to prevent SWR storage pollution
+  const { data: price } = useSWR(coin ? [coin, 'useTransactionValue'] : null, fetchPrice)
+  // --
+
+  return useMemo(() => (!amount || !price ? undefined : amount * price), [amount, price])
+}
+
 export default useWalletValue
+export { useTransactionValue }

@@ -23,6 +23,7 @@ import companyLinkedInIcon from './icons/company/linkedIn.png'
 import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
+import crossMediumIcon from './icons/crossMedium.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
@@ -57,9 +58,6 @@ import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
-import walletBitcoinIcon from './icons/wallet/bitcoin.png'
-import walletEthereumIcon from './icons/wallet/ethereum.png'
-import walletUnknownIcon from './icons/wallet/unknown.png'
 import confettiImage from './confetti.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
@@ -92,6 +90,7 @@ export {
   crossIcon,
   crossCircledIcon,
   crossCircled2Icon,
+  crossMediumIcon,
   darkAppearanceIcon,
   eyeIcon,
   eyeCrossedIcon,
@@ -126,9 +125,6 @@ export {
   trashBinIcon,
   userAvatarIcon,
   userAvatarDarkIcon,
-  walletBitcoinIcon,
-  walletEthereumIcon,
-  walletUnknownIcon,
   confettiImage,
   lockImage,
   logoImage,

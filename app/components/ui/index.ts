@@ -2,6 +2,7 @@ import ActivityIndicator from './ActivityIndicator'
 import BillCutLine from './BillCutLine'
 import BottomSheet from './BottomSheet'
 import Checkbox from './Checkbox'
+import CurrencyIcon from './CurrencyIcon'
 import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
@@ -15,6 +16,7 @@ export {
   BillCutLine,
   BottomSheet,
   Checkbox,
+  CurrencyIcon,
   Dot,
   FlatList,
   GradientButton,

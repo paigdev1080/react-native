@@ -10,8 +10,9 @@ import { COIN_SYMBOLS } from 'constants/values'
 
 import { showSuccess } from 'services/toast'
 import useWalletBalance from 'services/wallet/balance'
+import { useTransactionValue } from 'services/wallet/value'
 
-import { Icon, Row, Text } from 'components/ui'
+import { CurrencyIcon, Icon, Row, Text } from 'components/ui'
 
 import { BackButton, Container, WalletAddress } from './styles'
 
@@ -22,6 +23,7 @@ type Props = {
 
 function WalletInfoScreenHeader({ wallet, onBack }: Props) {
   const { balance } = useWalletBalance(wallet)
+  const value = useTransactionValue(balance, wallet?.coin)
 
   const handleWalletAddressPress = useCallback(() => {
     if (!wallet?.address) return
@@ -37,6 +39,7 @@ function WalletInfoScreenHeader({ wallet, onBack }: Props) {
       <Row>
         <BackButton onPress={onBack}>
           <Icon glyph={chevronLeftIcon} height={14} tintColor="background" width={8} />
+          <CurrencyIcon coin={wallet?.coin} ml={3} size={20} />
           <Text color="textContrast" fontSize={2} ml={3} semiBold>
             {capitalize(wallet?.coin)}
           </Text>
@@ -47,12 +50,17 @@ function WalletInfoScreenHeader({ wallet, onBack }: Props) {
           </Text>
         </WalletAddress>
       </Row>
-      <Row ml={5} mt={3} alignCenter>
-        <Text color="textContrast" fontSize={5} numberOfLines={1} semiBold>
-          {numeral(balance).format('0,0.00[00000000]')}
-        </Text>
-        <Text color="textContrast" ml={2} medium>
-          {COIN_SYMBOLS[wallet?.coin]}
+      <Row ml={5} mt={3} alignCenter justifyBetween>
+        <Row alignCenter>
+          <Text color="textContrast" fontSize={5} numberOfLines={1} semiBold>
+            {numeral(balance).format('0,0.00[00000000]')}
+          </Text>
+          <Text color="textContrast" ml={2} medium>
+            {COIN_SYMBOLS[wallet?.coin]}
+          </Text>
+        </Row>
+        <Text color="textContrast" ml={3} medium>
+          ~{numeral(value).format('0,0.00')} USD
         </Text>
       </Row>
     </Container>

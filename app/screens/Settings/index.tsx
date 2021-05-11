@@ -12,6 +12,7 @@ import {
 import { Routes } from 'constants/navigation'
 
 import { useScopedI18n } from 'services/i18n'
+import { useTransactionValue } from 'services/wallet/value'
 
 import { LogoutCoordinator } from 'coordinators'
 
@@ -28,6 +29,8 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const navigation = useNavigation()
   const s = useScopedI18n('screen.settings')
+
+  useTransactionValue(100, 'bitcoin')
 
   const handleProfile = useCallback(() => {
     navigation.navigate(Routes.EditProfileNavigator, {
