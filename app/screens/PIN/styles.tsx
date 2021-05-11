@@ -25,6 +25,8 @@ const Mask = styled(Dot)`
 `
 
 export const PinInputContainer = styled.View<MarginProps>`
+  justify-content: center;
+  height: ${INPUT_CELL_SIZE}px;
   padding: 0 20px;
   background-color: ${getColor('backgroundControl')};
   border-radius: ${INPUT_CELL_SIZE / 2}px;

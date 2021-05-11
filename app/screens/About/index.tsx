@@ -1,7 +1,11 @@
-import React from 'react'
+import React, { useCallback } from 'react'
+import { Linking } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
+import Rate from 'react-native-rate'
 
-import { logoBorderlessSmallImage } from 'assets/images'
+import { feedbackIcon, logoBorderlessSmallImage, supportIcon } from 'assets/images'
+
+import { APPSTORE_APP_ID, GOOGLE_PACKAGE_NAME, SUPPORT_EMAIL } from 'constants/values'
 
 import { SettingItem } from 'components/blocks'
 import { Column, Icon } from 'components/ui'
@@ -12,12 +16,40 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: localize
 function AboutScreen({ onAboutApp }: Props) {
+  const handleRate = useCallback(() => {
+    const options = {
+      AppleAppID: APPSTORE_APP_ID,
+      GooglePackageName: GOOGLE_PACKAGE_NAME,
+      openAppStoreIfInAppFails: true,
+      preferInApp: true,
+    }
+
+    Rate.rate(options, () => {})
+  }, [])
+
+  const handleSupportEmail = useCallback(async () => {
+    const url = `mailto:${SUPPORT_EMAIL}`
+    if (await Linking.canOpenURL(url)) {
+      await Linking.openURL(url)
+    }
+  }, [])
+
   return (
-    <Column>
+    <Column py={3}>
       <SettingItem
         renderIcon={() => <Icon glyph={logoBorderlessSmallImage} height={25} width={24} />}
         title="About Sappchat"
         onPress={onAboutApp}
+      />
+      <SettingItem
+        renderIcon={() => <Icon glyph={feedbackIcon} height={25} width={24} />}
+        title="Feedback"
+        onPress={handleRate}
+      />
+      <SettingItem
+        renderIcon={() => <Icon glyph={supportIcon} height={25} width={24} />}
+        title="Help / Contact"
+        onPress={handleSupportEmail}
       />
     </Column>
   )

@@ -25,9 +25,9 @@ export const TextInput = styled.TextInput<MarginProps>`
 `
 
 export const AccessoryContainer = styled.View<LeftProps>`
+  position: absolute;
   align-items: center;
   justify-content: center;
-  position: absolute;
   height: 100%;
   width: 30px;
 

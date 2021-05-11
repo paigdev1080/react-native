@@ -29,6 +29,7 @@ import {
 } from 'components/headers'
 
 import AboutNavigator from './about'
+import ChangePINNavigator from './changePIN'
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
 import RequestCoinsNavigator from './requestCoins'
@@ -106,6 +107,10 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handlePrivacyChangePIN = useCallback(() => {
+    navigation.navigate(Routes.ChangePINNavigator)
+  }, [navigation])
+
   const handlePrivacyOpenBlocked = useCallback(() => {
     navigation.navigate(Routes.Blocked)
   }, [navigation])
@@ -143,6 +148,7 @@ function MainNavigator() {
           name={Routes.TransactionDetailNavigator}
         />
         <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator} />
+        <Stack.Screen component={ChangePINNavigator} name={Routes.ChangePINNavigator} />
 
         <Stack.Screen
           name={Routes.UserSearch}
@@ -160,7 +166,13 @@ function MainNavigator() {
             header: (props) => <RichTextHeader {...props} />,
           }}
         >
-          {(props) => <PrivacyScreen {...props} onOpenBlocked={handlePrivacyOpenBlocked} />}
+          {(props) => (
+            <PrivacyScreen
+              {...props}
+              onChangePIN={handlePrivacyChangePIN}
+              onOpenBlocked={handlePrivacyOpenBlocked}
+            />
+          )}
         </Stack.Screen>
 
         <Stack.Screen

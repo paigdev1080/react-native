@@ -85,7 +85,9 @@ function WalletNavigator() {
           <WalletInfoScreen
             {...props}
             mt={insets.top}
-            onBack={navigation.goBack}
+            onBack={() => {
+              navigation.navigate(Routes.Wallet)
+            }}
             onTransactionSelect={handleWalletInfoTransactionSelect}
           />
         )}

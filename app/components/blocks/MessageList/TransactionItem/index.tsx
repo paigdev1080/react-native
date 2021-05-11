@@ -3,27 +3,20 @@ import { useQuery } from '@apollo/client'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
 
-import {
-  doubleTickIcon,
-  pencil2Icon,
-  tickIcon,
-  walletBitcoinIcon,
-  walletEthereumIcon,
-  walletUnknownIcon,
-} from 'assets/images'
+import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import requestQuery from 'graphql/queries/request.graphql'
 import transactionQuery from 'graphql/queries/transaction.graphql'
 
 import { RequestState } from 'constants/enums'
-import { COIN } from 'constants/wallet'
 
 import { useApp } from 'services/app'
+import { useTransactionValue } from 'services/wallet/value'
 
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
-import { Button, Column, Icon, Row } from 'components/ui'
+import { Button, Column, CurrencyIcon, Icon, Row, Text } from 'components/ui'
 
 import {
   Amount,
@@ -40,12 +33,6 @@ type Props = {
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
   onAction?: () => void
-}
-
-const COIN_ICON_HASH = {
-  [COIN.bitcoin]: walletBitcoinIcon,
-  [COIN.ethereum]: walletEthereumIcon,
-  [COIN.tron]: walletUnknownIcon,
 }
 
 const REQUEST_STATE_TEXT_HASH = {
@@ -70,7 +57,7 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
 
   const coin = tData?.transaction?.coin || rData?.request?.coin
   const amount = tData?.transaction?.amount || rData?.request?.amount
-  const icon = COIN_ICON_HASH[coin] || walletUnknownIcon
+  const transactionValue = useTransactionValue(amount, coin)
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
   // const sameTime = Utils.Chat.isSameTime(message, nextMessage)
@@ -166,13 +153,16 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
             {renderState()}
           </Row>
 
-          <Row mb={4} alignCenter>
-            <Icon glyph={icon} mr={2} size={24} />
-
-            <Amount coin={coin} fontSize={5} medium>
+          <Row mb={2} alignCenter>
+            <CurrencyIcon coin={coin} size={24} />
+            <Amount coin={coin} fontSize={5} ml={1} medium>
               {numeral(amount).format('0,0.00[0000]')}
             </Amount>
           </Row>
+
+          <Text mb={4} numberOfLines={1}>
+            ~{numeral(transactionValue).format('0,0.00')} USD
+          </Text>
 
           <Button title="Details" secondary small onPress={onAction} />
         </Bubble>

@@ -33,3 +33,10 @@ export const ONBOARDING_STEP_LIST = [OnboardingStep.Profile]
 
 export const TERMS_URL = 'https://app.sappchat.com/terms'
 export const PRIVACY_URL = 'https://app.sappchat.com/privacy'
+
+export const SUPPORT_EMAIL = 'support@sappchain.co'
+
+// TODO: update to correct values when app is released
+export const APPSTORE_APP_ID = '1563800137'
+export const GOOGLE_PACKAGE_NAME = ''
+// --

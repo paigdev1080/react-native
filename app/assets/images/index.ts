@@ -23,12 +23,14 @@ import companyLinkedInIcon from './icons/company/linkedIn.png'
 import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
+import crossMediumIcon from './icons/crossMedium.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
 import doubleTickIcon from './icons/doubleTick.png'
 import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
+import feedbackIcon from './icons/feedback.png'
 import infoIcon from './icons/info.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
@@ -50,6 +52,7 @@ import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
 import smartphoneIcon from './icons/smartphone.png'
 import sortIcon from './icons/sort.png'
+import supportIcon from './icons/support.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
@@ -60,9 +63,6 @@ import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
-import walletBitcoinIcon from './icons/wallet/bitcoin.png'
-import walletEthereumIcon from './icons/wallet/ethereum.png'
-import walletUnknownIcon from './icons/wallet/unknown.png'
 import confettiImage from './confetti.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
@@ -95,12 +95,14 @@ export {
   crossIcon,
   crossCircledIcon,
   crossCircled2Icon,
+  crossMediumIcon,
   darkAppearanceIcon,
   doubleTickIcon,
   eyeIcon,
   eyeCrossedIcon,
   eyeFilledIcon,
   eyeFilledSmallIcon,
+  feedbackIcon,
   infoIcon,
   lightAppearanceIcon,
   listSelectionIcon,
@@ -122,6 +124,7 @@ export {
   settingsPrivacyIcon,
   smartphoneIcon,
   sortIcon,
+  supportIcon,
   tabsChatIcon,
   tabsContactIcon,
   tabsSettingsIcon,
@@ -132,9 +135,6 @@ export {
   trashBinIcon,
   userAvatarIcon,
   userAvatarDarkIcon,
-  walletBitcoinIcon,
-  walletEthereumIcon,
-  walletUnknownIcon,
   confettiImage,
   lockImage,
   logoImage,

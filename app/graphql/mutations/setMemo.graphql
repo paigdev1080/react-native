@@ -1,0 +1,5 @@
+mutation SetMemo($memo: String!) {
+  setMemo(memo: $memo) {
+    ok
+  }
+}

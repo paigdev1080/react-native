@@ -34,6 +34,44 @@
         "wallet": "Wallet",
         "settings": "Settings"
       }
+    },
+    "changePIN": {
+      "phrase": {
+        "success": "Success",
+        "pinChanged": "PIN successfully changed"
+      },
+      "screen": {
+        "pin": {
+          "title": "Change PIN",
+          "phrase": {
+            "enterPIN": "Enter Current PIN",
+            "info": "Choosing a new PIN will delete your old one. From now on, use your new PIN"
+          }
+        },
+        "newPIN": {
+          "title": "Change PIN",
+          "phrase": {
+            "enterPIN": "Enter new PIN",
+            "info": "Choosing a new PIN will delete your old one. From now on, use your new PIN"
+          }
+        },
+        "confirmPIN": {
+          "title": "Change PIN",
+          "phrase": {
+            "enterPIN": "Confirm new PIN"
+          }
+        }
+      },
+      "error": {
+        "incorrectPIN": {
+          "title": "Error",
+          "message": "PIN you've entered is not correct"
+        },
+        "incorrectConfirmPIN": {
+          "title": "Error",
+          "message": "PINs do not match"
+        }
+      }
     }
   },
   "screen": {
@@ -349,6 +387,7 @@
     "privacy": {
       "title": "Security and Privacy",
       "button": {
+        "changePIN": "Change PIN",
         "blocked": "Blocked Contacts"
       }
     },
@@ -400,6 +439,24 @@
         "request": "Request Crypto",
         "send": "Send Crypto"
       }
+    },
+    "memoRestore": {
+      "form": {
+        "label": {
+          "login": "ID",
+          "pin": "New PIN",
+          "confirmPIN": "Confirm PIN"
+        },
+        "error": {
+          "loginRequired": "Login is required",
+          "pinRequired": "PIN is required",
+          "confirmPINRequired": "PIN confirmation is required",
+          "confirmPINNotEqual": "PINs are not equal"
+        }
+      },
+      "button": {
+        "restore": "Restore"
+      },
     }
   },
   "block": {

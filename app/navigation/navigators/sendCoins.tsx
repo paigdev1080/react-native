@@ -14,14 +14,15 @@ import { COIN, TW_COIN } from 'constants/wallet'
 
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+import { useUserInfo } from 'services/store/userInfo'
 import { showError } from 'services/toast'
 import WalletService from 'services/wallet'
 
 import Utils from 'utils'
 
 import {
-  ConfirmPINScreen,
   ContactsWalletsScreen,
+  PINScreen,
   TransactionScreen,
   TransactionSetupScreen,
   WalletsScreen,
@@ -39,12 +40,13 @@ const COIN_IDS = {
 // TODO: localize
 function SendCoinsNavigator() {
   const transactionSetupScreenRef = useRef<ElementRef<typeof TransactionSetupScreen>>(null)
-  const confirmPINScreenRef = useRef<ElementRef<typeof ConfirmPINScreen>>(null)
+  const pinScreenRef = useRef<ElementRef<typeof PINScreen>>(null)
   const [transactionParams, setTransactionParams] = useState<any>(undefined)
 
   const navigation = useNavigation()
   const [acceptRequest] = useMutation(acceptRequestMutation)
   const [createTransaction] = useMutation(createTransactionMutation)
+  const { checkPIN } = useUserInfo()
 
   const navigateToRoot = useCallback(() => {
     navigation.navigate(Routes.SendCoinsRoot)
@@ -69,60 +71,70 @@ function SendCoinsNavigator() {
     [navigation],
   )
 
-  const handleConfirmPINSuccess = useCallback(async () => {
-    try {
-      const { amount, contact, wallet, requestId, channelId } = transactionParams
+  const handleConfirmPINFinish = useCallback(
+    async (pin) => {
+      try {
+        pinScreenRef.current?.setLoading(true)
 
-      confirmPINScreenRef.current?.setLoading(true)
+        const correct = await checkPIN(pin)
+        if (!correct) {
+          pinScreenRef.current?.reset()
+          pinScreenRef.current?.setLoading(false)
+          showError({ title: 'Oops', message: 'Incorrect PIN' })
+          return
+        }
 
-      if (!(await WalletService.installed())) {
-        Alert.alert('Info', 'Trust Wallet is not installed')
-        confirmPINScreenRef.current?.setLoading(false)
-        return
-      }
+        if (!(await WalletService.installed())) {
+          Alert.alert('Info', 'Trust Wallet is not installed')
+          pinScreenRef.current?.setLoading(false)
+          return
+        }
 
-      const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
-      const response = await WalletService.signTransaction(
-        {
-          toAddress: address,
-          amount: toNumber(amount),
-          feeLimit: 1,
-        },
-        COIN_IDS[wallet.coin],
-        true,
-      )
-
-      if (requestId) {
-        const result = await acceptRequest({ variables: { id: requestId, hash: response } })
-
-        confirmPINScreenRef.current?.setLoading(false)
-        navigation.navigate(Routes.SendCoinsTransaction, {
-          transactionId: result?.data?.acceptRequest?.transactionId,
-        })
-      } else {
-        const result = await createTransaction({
-          variables: {
-            toUserId: contact.user.id,
-            coin: wallet.coin,
-            amount,
-            hash: response,
-            channelId,
+        const { amount, contact, wallet, requestId, channelId } = transactionParams
+        const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
+        const response = await WalletService.signTransaction(
+          {
+            toAddress: address,
+            amount: toNumber(amount),
+            feeLimit: 1,
           },
-        })
+          COIN_IDS[wallet.coin],
+          true,
+        )
 
-        confirmPINScreenRef.current?.setLoading(false)
-        navigation.navigate(Routes.SendCoinsTransaction, {
-          transactionId: result?.data?.createTransaction?.id,
+        if (requestId) {
+          const result = await acceptRequest({ variables: { id: requestId, hash: response } })
+
+          pinScreenRef.current?.setLoading(false)
+          navigation.navigate(Routes.SendCoinsTransaction, {
+            transactionId: result?.data?.acceptRequest?.transactionId,
+          })
+        } else {
+          const result = await createTransaction({
+            variables: {
+              toUserId: contact.user.id,
+              coin: wallet.coin,
+              amount,
+              hash: response,
+              channelId,
+            },
+          })
+
+          pinScreenRef.current?.setLoading(false)
+          navigation.navigate(Routes.SendCoinsTransaction, {
+            transactionId: result?.data?.createTransaction?.id,
+          })
+        }
+      } catch (error) {
+        pinScreenRef.current?.setLoading(false)
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
         })
       }
-    } catch (error) {
-      confirmPINScreenRef.current?.setLoading(false)
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [acceptRequest, createTransaction, navigation, transactionParams])
+    },
+    [acceptRequest, checkPIN, createTransaction, navigation, transactionParams],
+  )
 
   const handleWalletsWalletSelect = useCallback(
     (wallet) => {
@@ -203,11 +215,7 @@ function SendCoinsNavigator() {
       >
         {(props) => (
           <SafeAreaView bottom>
-            <ConfirmPINScreen
-              {...props}
-              ref={confirmPINScreenRef}
-              onSuccess={handleConfirmPINSuccess}
-            />
+            <PINScreen {...props} ref={pinScreenRef} onFinish={handleConfirmPINFinish} />
           </SafeAreaView>
         )}
       </Stack.Screen>

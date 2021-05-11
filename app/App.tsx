@@ -6,6 +6,7 @@ import { StoreContext } from 'storeon/react'
 
 import createApi from 'services/api'
 import createClient from 'services/apollo'
+import { initialize as initializeCryptography } from 'services/cryptography'
 import { getLocale, isLocaleSupported, setup } from 'services/i18n'
 import Shared from 'services/shared'
 import createStore from 'services/store'
@@ -14,6 +15,7 @@ import { notifyLinks, selectAccessToken } from 'services/store/session'
 
 import Navigation from 'navigation'
 
+initializeCryptography()
 const store = createStore()
 
 const { client, persistor } = createClient()

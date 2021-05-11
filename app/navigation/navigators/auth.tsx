@@ -19,10 +19,7 @@ import Utils from 'utils'
 
 import {
   CheckMemoScreen,
-  ResetPasswordDoneScreen,
-  ResetPasswordScreen,
-  SetupNewPasswordScreen,
-  SetupPasswordScreen,
+  MemoRestoreScreen,
   SignInScreen,
   SignUpDoneScreen,
   SignUpMemoScreen,
@@ -67,24 +64,6 @@ function AuthNavigator() {
     set(result)
   }, [])
 
-  const handleResetPasswordScreenFinish = useCallback(
-    (ok: boolean) => {
-      if (ok) navigation.navigate(Routes.ResetPasswordDone)
-    },
-    [navigation],
-  )
-
-  const handleResetPasswordScreenSignIn = useCallback(() => {
-    navigation.navigate(Routes.SignIn)
-  }, [navigation])
-
-  const handleSetupNewPasswordScreenFinish = useCallback(
-    (ok: boolean) => {
-      if (ok) navigation.navigate(Routes.SignIn)
-    },
-    [navigation],
-  )
-
   const handleSignUpMemoFinish = useCallback(
     (newMemo) => {
       setMemo(newMemo)
@@ -128,7 +107,14 @@ function AuthNavigator() {
       >
         <Stack.Screen name={Routes.Welcome} options={{ headerShown: false }}>
           {(props) => (
-            <WelcomeScreen {...props} onSignInFinish={set} onSignUp={handleWelcomeScreenSignUp} />
+            <WelcomeScreen
+              {...props}
+              onForgotPIN={() => {
+                navigation.navigate(Routes.MemoRestore)
+              }}
+              onSignInFinish={set}
+              onSignUp={handleWelcomeScreenSignUp}
+            />
           )}
         </Stack.Screen>
 
@@ -222,27 +208,29 @@ function AuthNavigator() {
           {(props) => <SignInScreen {...props} onFinish={handleSignInScreenFinish} />}
         </Stack.Screen>
 
-        <Stack.Screen name={Routes.SetupPassword}>
-          {(props) => <SetupPasswordScreen {...props} />}
-        </Stack.Screen>
-
-        <Stack.Screen name={Routes.ResetPassword}>
+        <Stack.Screen
+          name={Routes.MemoRestore}
+          options={{
+            title: 'Forgot PIN',
+            header: (props) => (
+              <GenericHeader
+                {...props}
+                onBack={() => {
+                  navigation.navigate(Routes.Welcome)
+                }}
+              />
+            ),
+          }}
+        >
           {(props) => (
-            <ResetPasswordScreen
-              {...props}
-              onFinish={handleResetPasswordScreenFinish}
-              onSignIn={handleResetPasswordScreenSignIn}
-            />
-          )}
-        </Stack.Screen>
-
-        <Stack.Screen name={Routes.ResetPasswordDone}>
-          {() => <ResetPasswordDoneScreen />}
-        </Stack.Screen>
-
-        <Stack.Screen name={Routes.SetupNewPassword}>
-          {(props) => (
-            <SetupNewPasswordScreen {...props} onFinish={handleSetupNewPasswordScreenFinish} />
+            <SafeAreaView bottom>
+              <MemoRestoreScreen
+                {...props}
+                onFinish={() => {
+                  navigation.navigate(Routes.Welcome)
+                }}
+              />
+            </SafeAreaView>
           )}
         </Stack.Screen>
       </Stack.Navigator>

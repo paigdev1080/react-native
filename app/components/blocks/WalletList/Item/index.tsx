@@ -2,13 +2,11 @@ import React from 'react'
 import numeral from 'numeral'
 import { WidthProps } from 'styled-system'
 
-import { walletBitcoinIcon, walletEthereumIcon, walletUnknownIcon } from 'assets/images'
-
 import { COIN } from 'constants/wallet'
 
 import useWalletBalance from 'services/wallet/balance'
 
-import { Icon, Row, Text } from 'components/ui'
+import { CurrencyIcon, Row, Text } from 'components/ui'
 
 import { Circle, Container } from './styles'
 
@@ -16,12 +14,6 @@ type Props = WidthProps & {
   disabled?: boolean
   wallet: Api.Wallet
   onPress?: () => void
-}
-
-const COIN_ICON_HASH = {
-  [COIN.bitcoin]: walletBitcoinIcon,
-  [COIN.ethereum]: walletEthereumIcon,
-  [COIN.tron]: walletUnknownIcon,
 }
 
 // TODO: localize
@@ -42,7 +34,6 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
 
   if (!wallet) return null
 
-  const icon = COIN_ICON_HASH[wallet.coin] || walletUnknownIcon
   const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
   const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
 
@@ -52,8 +43,7 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
       <Circle bottom />
 
       <Row alignCenter>
-        <Icon glyph={icon} size={16} />
-
+        <CurrencyIcon coin={wallet.coin} size={16} />
         <Text color="textContrast" ml={3} numberOfLines={1} bold stretch>
           {name}
         </Text>

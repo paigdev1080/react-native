@@ -1,0 +1,13 @@
+mutation ForgotPin(
+  $login: String!
+  $pin: String!
+  $memo: String!
+) {
+  forgotPin(
+    login: $login
+    pin: $pin
+    memo: $memo
+  ) {
+    ok
+  }
+}
