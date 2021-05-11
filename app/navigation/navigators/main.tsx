@@ -95,6 +95,10 @@ function MainNavigator() {
     navigation.navigate(Routes.Blocked)
   }, [navigation])
 
+  const handleUserGroupMembersSearch = useCallback(() => {
+    navigation.navigate(Routes.UserSearch)
+  }, [navigation])
+
   return (
     <>
       <Stack.Navigator
@@ -166,7 +170,7 @@ function MainNavigator() {
             header: (props) => <RichTextHeader {...props} />,
           }}
         >
-          {(props) => <UserGroupMembersScreen {...props} />}
+          {(props) => <UserGroupMembersScreen {...props} onSearch={handleUserGroupMembersSearch} />}
         </Stack.Screen>
 
         <Stack.Screen

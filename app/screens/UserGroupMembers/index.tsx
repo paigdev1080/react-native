@@ -6,19 +6,23 @@ import filter from 'lodash/filter'
 import map from 'lodash/map'
 import some from 'lodash/some'
 
+import { plusIcon } from 'assets/images'
+
 import setAdminAccessMutation from 'graphql/mutations/chat/setAdminAccess.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
 import { SectionControl } from 'components/blocks'
-import { Column } from 'components/ui'
+import { Column, GradientButton, Icon } from 'components/ui'
 
 import ParticipantList from './ParticipantList'
+import { FABContainer } from './styles'
 
 enum Section {
   members = 1,
@@ -31,6 +35,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
       channelId?: string
     }
   }
+  onSearch: () => void
 }
 
 const updateAdmin = (client: ApolloClient<any>, userId: string, admin: boolean, query: any) => {
@@ -50,7 +55,7 @@ const updateAdmin = (client: ApolloClient<any>, userId: string, admin: boolean, 
   })
 }
 
-function UserGroupMembersScreen({ route }: Props) {
+function UserGroupMembersScreen({ route, onSearch }: Props) {
   const [currentSection, setCurrentSection] = useState<Section>(Section.members)
   const s = useScopedI18n('screen.userGroupMembers')
   const client = useApolloClient()
@@ -123,6 +128,15 @@ function UserGroupMembersScreen({ route }: Props) {
         }
         onChangeAccess={handleChangeAccess}
       />
+
+      <FABContainer bottom={6} right={5}>
+        <SafeAreaView bottom>
+          <GradientButton
+            icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
+            onPress={onSearch}
+          />
+        </SafeAreaView>
+      </FABContainer>
     </Column>
   )
 }
