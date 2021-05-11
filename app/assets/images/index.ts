@@ -29,6 +29,7 @@ import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
+import feedbackIcon from './icons/feedback.png'
 import infoIcon from './icons/info.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
@@ -49,6 +50,7 @@ import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
 import smartphoneIcon from './icons/smartphone.png'
 import sortIcon from './icons/sort.png'
+import supportIcon from './icons/support.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
@@ -96,6 +98,7 @@ export {
   eyeCrossedIcon,
   eyeFilledIcon,
   eyeFilledSmallIcon,
+  feedbackIcon,
   infoIcon,
   lightAppearanceIcon,
   listSelectionIcon,
@@ -116,6 +119,7 @@ export {
   settingsPrivacyIcon,
   smartphoneIcon,
   sortIcon,
+  supportIcon,
   tabsChatIcon,
   tabsContactIcon,
   tabsSettingsIcon,
