@@ -28,7 +28,7 @@ function ConversationNavigator() {
   const handleConversationSendCoins = useCallback(
     (channelId) => {
       navigation.navigate(Routes.SendCoinsNavigator, {
-        screen: Routes.SendCoinsRoot,
+        screen: Routes.SendCoinsTransactionSetup,
         params: { channelId },
       })
     },

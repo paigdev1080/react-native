@@ -26,7 +26,9 @@ export function useRouteParams(params?: any) {
     variables: { id: params?.requestId },
     skip: !params?.requestId,
   })
-  const { data: walletsData } = useQuery(walletsQuery, { skip: !params?.requestId })
+  const { data: walletsData } = useQuery(walletsQuery, {
+    skip: !params?.requestId && /* TODO: hotfix for flow update */ !params?.walletId /* -- */,
+  })
 
   return useMemo(() => {
     if (params?.requestId) {
@@ -60,6 +62,16 @@ export function useRouteParams(params?: any) {
         contact: userData.user.contact,
       }
     }
+
+    // TODO: hotfix for flow update
+    if (params?.walletId) {
+      if (!walletsData?.wallets) return undefined
+
+      return {
+        wallet: find(walletsData.wallets, (wallet) => wallet.id === params.walletId),
+      }
+    }
+    // --
 
     return undefined
   }, [params, viewer, channelData, requestData, userData, walletsData])
