@@ -18,9 +18,15 @@ import {
   UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
+  UserSearchScreen,
 } from 'screens'
 
-import { RichTextHeader, UserGroupProfileHeader, UserProfileHeader } from 'components/headers'
+import {
+  RichTextHeader,
+  UserGroupProfileHeader,
+  UserProfileHeader,
+  UtilityHeader,
+} from 'components/headers'
 
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
@@ -96,8 +102,17 @@ function MainNavigator() {
   }, [navigation])
 
   const handleUserGroupMembersSearch = useCallback(() => {
-    navigation.navigate(Routes.UserSearch)
+    navigation.navigate(Routes.UserSearch, { referrer: Routes.UserGroupMembers })
   }, [navigation])
+
+  const handleUserSearchPick = useCallback(
+    (result, referrer?: string) => {
+      if (referrer && result) {
+        navigation.navigate(referrer, result)
+      }
+    },
+    [navigation],
+  )
 
   return (
     <>
@@ -116,6 +131,15 @@ function MainNavigator() {
           component={TransactionDetailNavigator}
           name={Routes.TransactionDetailNavigator}
         />
+
+        <Stack.Screen
+          name={Routes.UserSearch}
+          options={{
+            header: (props) => <UtilityHeader {...props} />,
+          }}
+        >
+          {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick} />}
+        </Stack.Screen>
 
         <Stack.Screen
           name={Routes.Privacy}

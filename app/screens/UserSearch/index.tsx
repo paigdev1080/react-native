@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useApolloClient, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
+import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
 import map from 'lodash/map'
@@ -14,10 +15,20 @@ import { SearchInput } from 'components/blocks'
 
 import List from './List'
 
-function UserSearchScreen() {
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  route?: {
+    params?: {
+      referrer?: string
+    }
+  }
+  onPick?: ({ contact, user }: { contact?: Api.Contact; user?: Api.User }, referrer: string) => void
+}
+
+function UserSearchScreen({ route, onPick }: Props) {
   const [value, setValue] = useState('')
   const client = useApolloClient()
   const navigation = useNavigation()
+  const referrer = route?.params?.referrer
 
   const uQuery = useMemo(
     () => ({
@@ -61,13 +72,19 @@ function UserSearchScreen() {
     skip: value === '',
   })
 
-  const handleContactPress = useCallback((contact: Api.Contact) => {
-    console.log({ contact })
-  }, [])
+  const handleContactPress = useCallback(
+    (contact: Api.Contact) => {
+      onPick?.({ contact }, referrer)
+    },
+    [referrer, onPick],
+  )
 
-  const handleUserPress = useCallback((user: Api.User) => {
-    console.log({ user })
-  }, [])
+  const handleUserPress = useCallback(
+    (user: Api.User) => {
+      onPick?.({ user }, referrer)
+    },
+    [referrer, onPick],
+  )
 
   const handleUserInvite = useCallback(
     (userId) => {

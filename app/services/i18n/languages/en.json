@@ -272,8 +272,8 @@
       "button": {
         "members": "Members",
         "admins": "Admins",
-        "promoteToAdmin": "Promote to admin",
-        "demoteToMember": "Demote to member"
+        "promoteToAdmin": "Promote",
+        "demoteToMember": "Demote"
       }
     },
     "settings": {

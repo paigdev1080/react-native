@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { ApolloClient, useApolloClient, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -8,6 +8,7 @@ import some from 'lodash/some'
 
 import { plusIcon } from 'assets/images'
 
+import addParticipantsMutation from 'graphql/mutations/chat/addParticipants.graphql'
 import setAdminAccessMutation from 'graphql/mutations/chat/setAdminAccess.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -32,6 +33,7 @@ enum Section {
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   route?: {
     params?: {
+      user?: Api.User
       channelId?: string
     }
   }
@@ -60,7 +62,8 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
   const s = useScopedI18n('screen.userGroupMembers')
   const client = useApolloClient()
   const channelId = route?.params?.channelId
-
+  const user = route?.params?.user
+  const contact = route?.params?.contact
   const { viewer } = useApp()
 
   const cQuery = useMemo(
@@ -76,13 +79,19 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     fetchPolicy: 'cache-and-network',
   })
 
-  const canSetAccess = some(
-    data?.channel?.participants,
-    (participantItem: Api.ChatParticipant) =>
-      participantItem.user.id === viewer?.id && participantItem.admin,
-  )
-
   const [setAdminAccess] = useMutation(setAdminAccessMutation)
+  const [addParticipants] = useMutation(addParticipantsMutation)
+
+  useEffect(() => {
+    if (user) handleAddParticipant(user.id)
+  }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (contact) {
+      console.log({ contact })
+      handleAddParticipant(contact.user.id)
+    }
+  }, [contact]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const sections = useMemo(
     () => [
@@ -90,6 +99,28 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
       { value: Section.admins, label: s('button.admins') },
     ],
     [s],
+  )
+
+  const isAdmin = some(
+    data?.channel?.participants,
+    (participantItem: Api.ChatParticipant) =>
+      participantItem.user.id === viewer?.id && participantItem.admin,
+  )
+
+  const handleAddParticipant = useCallback(
+    async (userId: string) => {
+      try {
+        await addParticipants({
+          variables: { channelId, participants: [{ userId }] },
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [channelId, addParticipants],
   )
 
   const handleChangeAccess = useCallback(
@@ -119,8 +150,8 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
       />
 
       <ParticipantList
-        canSetAccess={canSetAccess}
         creatorId={data?.channel?.creatorId}
+        isAdmin={isAdmin}
         participants={
           filter(data?.channel?.participants, {
             admin: currentSection === Section.admins,
@@ -129,14 +160,16 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         onChangeAccess={handleChangeAccess}
       />
 
-      <FABContainer bottom={6} right={5}>
-        <SafeAreaView bottom>
-          <GradientButton
-            icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
-            onPress={onSearch}
-          />
-        </SafeAreaView>
-      </FABContainer>
+      {isAdmin && (
+        <FABContainer bottom={6} right={5}>
+          <SafeAreaView bottom>
+            <GradientButton
+              icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
+              onPress={onSearch}
+            />
+          </SafeAreaView>
+        </FABContainer>
+      )}
     </Column>
   )
 }

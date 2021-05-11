@@ -10,20 +10,20 @@ import { Button, Row } from 'components/ui'
 import { Container, Description, Details, Title } from './styles'
 
 type Props = {
-  canSetAccess: boolean
+  isAdmin: boolean
   first: boolean
   isCreator: boolean
   participant: Api.ChatParticipant
   onChangeAccess: (userId: string, admin: boolean) => void
 }
 
-function ParticipantItem({ participant, first, isCreator, canSetAccess, onChangeAccess }: Props) {
+function ParticipantItem({ participant, first, isCreator, isAdmin, onChangeAccess }: Props) {
   const s = useScopedI18n('screen.userGroupMembers')
   const nickname = Utils.User.getNickname(participant.user)
   const hasStatus = !!participant.user.profile.statusMessage
 
   const renderButton = () => {
-    if (isCreator || !canSetAccess) return null
+    if (isCreator || !isAdmin) return null
 
     return participant.admin ? (
       <Button
