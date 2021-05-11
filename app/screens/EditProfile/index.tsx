@@ -98,15 +98,15 @@ function EditProfileScreen(props: Props) {
             {nickname}
           </Text>
 
-          <Row alignCenter>
-            {/* <Text mr={3} numberOfLines={1}>
+          {/* <Row alignCenter>
+            <Text mr={3} numberOfLines={1}>
               Your status here
-            </Text> */}
+            </Text>
 
             <EditStatusContainer onPress={handleEditStatus}>
               <EditStatusIcon glyph={pencilIcon} size={12} />
             </EditStatusContainer>
-          </Row>
+          </Row> */}
         </Column>
       </ScrollView>
 
