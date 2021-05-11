@@ -3,6 +3,7 @@ declare namespace Api {
     id: string
     login: string
     state: string
+    hasMemo: boolean
     profile: UserProfile
   }
 

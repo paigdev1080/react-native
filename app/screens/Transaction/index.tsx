@@ -9,6 +9,8 @@ import transactionQuery from 'graphql/queries/transaction.graphql'
 
 import { COIN_SYMBOLS } from 'constants/values'
 
+import { useTransactionValue } from 'services/wallet/value'
+
 import Utils from 'utils'
 
 import { BillCutLine, Button, Column, Row, Text, TransactionStatusImage } from 'components/ui'
@@ -26,6 +28,7 @@ function TransactionScreen({ route, onBack }: Props) {
     skip: !route?.params?.transactionId,
   })
   const transaction = data?.transaction as Api.Transaction
+  const transactionValue = useTransactionValue(transaction?.amount, transaction?.coin)
 
   if (loading) {
     return null
@@ -88,6 +91,11 @@ function TransactionScreen({ route, onBack }: Props) {
                 {numeral(transaction?.amount).format('0.00[000000]')}{' '}
                 {COIN_SYMBOLS[transaction?.coin]}
               </Text>
+              {!!transactionValue && (
+                <Text color="textDescription" mt={2} numberOfLines={1}>
+                  ~{numeral(transactionValue).format('0,0.00')} USD
+                </Text>
+              )}
             </Column>
           </Row>
 

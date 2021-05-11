@@ -10,6 +10,7 @@ import requestQuery from 'graphql/queries/request.graphql'
 import { COIN_SYMBOLS } from 'constants/values'
 
 import { useApp } from 'services/app'
+import { useTransactionValue } from 'services/wallet/value'
 
 import Utils from 'utils'
 
@@ -28,11 +29,17 @@ function RequestScreen({ route, onBack }: Props) {
     skip: !route?.params?.requestId,
   })
   const { viewer } = useApp()
+
   const request = data?.request as Api.Request
+  const transactionValue = useTransactionValue(request?.amount, request?.coin)
 
   const { title, imageType } = useMemo(() => {
     if (request.state === 'pending') {
       return { title: 'Pending request!', imageType: TransactionStatusImage.Type.Pending }
+    }
+
+    if (request.state === 'declined') {
+      return { title: 'Request declined!', imageType: TransactionStatusImage.Type.Declined }
     }
 
     return {
@@ -101,9 +108,14 @@ function RequestScreen({ route, onBack }: Props) {
               </Text>
             </Item>
             <Column stretch>
-              <Text color="textSuccess" numberOfLines={1} medium semiBold>
-                {numeral(request?.amount).format('0.00[000000]')} {COIN_SYMBOLS[request?.coin]}
+              <Text color="textSuccess" numberOfLines={1} semiBold>
+                {numeral(request?.amount).format('0,0.00[000000]')} {COIN_SYMBOLS[request?.coin]}
               </Text>
+              {!!transactionValue && (
+                <Text color="textDescription" mt={2} numberOfLines={1}>
+                  ~{numeral(transactionValue).format('0,0.00')} USD
+                </Text>
+              )}
             </Column>
           </Row>
 

@@ -3,7 +3,7 @@ import { margin, MarginProps } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
-export const RefreshButton = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<MarginProps>`
+export const ActionButton = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<MarginProps>`
   flex-direction: row;
   padding: ${getSpace(3)}px ${getSpace(4)}px;
 

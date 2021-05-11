@@ -18,7 +18,7 @@ import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
-import { BottomSheet, Column, Icon, Link, Text } from 'components/ui'
+import { BottomSheet, Column, Icon, Link, Row, Text } from 'components/ui'
 
 import { AccessoryContainer, EyeButton, FieldContainer, PinInput, TextInput } from './styles'
 
@@ -36,12 +36,13 @@ type Props = {
   loading?: boolean
   onClose?: () => void
   onFinish?: (values: FormValues) => void
+  onForgotPIN?: () => void
 }
 
 type Ref = ElementRef<typeof BottomSheet>
 
 const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
-  ({ loading, onClose, onFinish }: Props, ref) => {
+  ({ loading, onClose, onFinish, onForgotPIN }: Props, ref) => {
     const sheetRef = useRef<any>(null)
     const [pinHidden, setPinHidden] = useState(true)
 
@@ -175,6 +176,9 @@ const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
             validate={(values) => validate(values, constraints)}
             onSubmit={(values) => onFinish?.(values as FormValues)}
           />
+          <Row px={6}>
+            <Link style={{ height: 40 }} title="Forgot PIN" onPress={onForgotPIN} />
+          </Row>
         </Column>
         {spacer}
       </BottomSheet>
@@ -186,6 +190,7 @@ WelcomeScreenSignInModal.defaultProps = {
   loading: false,
   onClose: undefined,
   onFinish: undefined,
+  onForgotPIN: undefined,
 }
 
 export default WelcomeScreenSignInModal

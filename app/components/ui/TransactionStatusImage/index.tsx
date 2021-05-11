@@ -2,7 +2,12 @@ import React, { useMemo } from 'react'
 import { pick } from '@styled-system/props'
 import { MarginProps } from 'styled-system'
 
-import { arrowIncomingIcon, arrowOutgoingIcon, transactionPendingIcon } from 'assets/images'
+import {
+  arrowIncomingIcon,
+  arrowOutgoingIcon,
+  crossMediumIcon,
+  transactionPendingIcon,
+} from 'assets/images'
 
 import { Icon } from 'components/ui'
 
@@ -12,13 +17,13 @@ enum Type {
   SuccessOutgoing = 1,
   SuccessIncoming,
   Pending,
+  Declined,
 }
 
 type Props = MarginProps & {
   type?: Type
 }
 
-// TODO: extract for reuse in exchange result screen
 function TransactionStatusImage({ type, ...rest }: Props) {
   const iconProps = useMemo(() => {
     switch (type) {
@@ -28,14 +33,17 @@ function TransactionStatusImage({ type, ...rest }: Props) {
         return { glyph: arrowIncomingIcon, size: 25 }
       case Type.Pending:
         return { glyph: transactionPendingIcon, size: 32 }
+      case Type.Declined:
+        return { glyph: crossMediumIcon, size: 20, tintColor: 'background' }
       default:
         return undefined
     }
   }, [type])
+  const confettiHidden = type === Type.Pending || type === Type.Declined
 
   return (
     <Container {...pick(rest)}>
-      {type !== Type.Pending && <ConfettiImage />}
+      {!confettiHidden && <ConfettiImage />}
       <CirclesContainer>
         <Circle color="screen.transaction.circle.0.color" size={64} />
         <Circle color="screen.transaction.circle.1.color" size={52} />

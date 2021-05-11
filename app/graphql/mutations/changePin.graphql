@@ -1,0 +1,5 @@
+mutation ChangePin($pin: String!, $newPin: String!) {
+  changePin(pin: $pin, newPin: $newPin) {
+    ok
+  }
+}

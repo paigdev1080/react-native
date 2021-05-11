@@ -1,0 +1,40 @@
+import React, { useMemo } from 'react'
+import { pick } from '@styled-system/props'
+import { MarginProps } from 'styled-system'
+
+import { COIN } from 'constants/wallet'
+
+import { Column } from 'components/ui/View'
+
+import BitcoinIcon from './Bitcoin'
+import EthereumIcon from './Ethereum'
+import TronIcon from './Tron'
+import { SizeProps } from './utils'
+
+type Props = MarginProps &
+  SizeProps & {
+    coin?: App.Coin
+  }
+
+function CurrencyIcon({ coin, size, ...rest }: Props) {
+  const content = useMemo(() => {
+    switch (coin) {
+      case COIN.bitcoin:
+        return <BitcoinIcon size={size} />
+      case COIN.ethereum:
+        return <EthereumIcon size={size} />
+      case COIN.tron:
+        return <TronIcon size={size} />
+      default:
+        return null
+    }
+  }, [coin, size])
+
+  return <Column {...pick(rest)}>{content}</Column>
+}
+
+CurrencyIcon.defaultProps = {
+  coin: COIN.bitcoin,
+}
+
+export default CurrencyIcon
