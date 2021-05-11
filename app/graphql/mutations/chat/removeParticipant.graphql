@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/participant.graphql"
+
+mutation ChatRemoveParticipant($channelId: UUID4!, $participant: ChatParticipantInput) {
+  removeParticipant(channelId: $channelId, participant: $participant) {
+    ...ChatParticipantFields
+  }
+}

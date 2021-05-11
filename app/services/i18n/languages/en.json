@@ -273,7 +273,8 @@
         "members": "Members",
         "admins": "Admins",
         "promoteToAdmin": "Promote",
-        "demoteToMember": "Demote"
+        "demoteToMember": "Demote",
+        "remove": "Remove"
       }
     },
     "settings": {

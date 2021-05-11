@@ -9,6 +9,7 @@ import some from 'lodash/some'
 import { plusIcon } from 'assets/images'
 
 import addParticipantsMutation from 'graphql/mutations/chat/addParticipants.graphql'
+import removeParticipantMutation from 'graphql/mutations/chat/removeParticipant.graphql'
 import setAdminAccessMutation from 'graphql/mutations/chat/setAdminAccess.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -81,16 +82,14 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
 
   const [setAdminAccess] = useMutation(setAdminAccessMutation)
   const [addParticipants] = useMutation(addParticipantsMutation)
+  const [removeParticipant] = useMutation(removeParticipantMutation)
 
   useEffect(() => {
-    if (user) handleAddParticipant(user.id)
+    if (user) handleAdd(user.id)
   }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (contact) {
-      console.log({ contact })
-      handleAddParticipant(contact.user.id)
-    }
+    if (contact) handleAdd(contact.user.id)
   }, [contact]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const sections = useMemo(
@@ -101,13 +100,13 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     [s],
   )
 
-  const isAdmin = some(
+  const isViewerAdmin = some(
     data?.channel?.participants,
     (participantItem: Api.ChatParticipant) =>
       participantItem.user.id === viewer?.id && participantItem.admin,
   )
 
-  const handleAddParticipant = useCallback(
+  const handleAdd = useCallback(
     async (userId: string) => {
       try {
         await addParticipants({
@@ -121,6 +120,22 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
       }
     },
     [channelId, addParticipants],
+  )
+
+  const handleRemove = useCallback(
+    async (userId: string) => {
+      try {
+        await removeParticipant({
+          variables: { channelId, participant: { userId } },
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [channelId, removeParticipant],
   )
 
   const handleChangeAccess = useCallback(
@@ -151,16 +166,18 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
 
       <ParticipantList
         creatorId={data?.channel?.creatorId}
-        isAdmin={isAdmin}
+        isViewerAdmin={isViewerAdmin}
         participants={
           filter(data?.channel?.participants, {
             admin: currentSection === Section.admins,
           }) || []
         }
+        viewerId={viewer?.id}
         onChangeAccess={handleChangeAccess}
+        onRemove={handleRemove}
       />
 
-      {isAdmin && (
+      {isViewerAdmin && (
         <FABContainer bottom={6} right={5}>
           <SafeAreaView bottom>
             <GradientButton

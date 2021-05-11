@@ -10,13 +10,20 @@ import { Column } from 'components/ui'
 import ParticipantItem from './ParticipantItem'
 
 type Props = {
-  isAdmin: boolean
+  isViewerAdmin: boolean
   creatorId: string
   participants: Api.ChatParticipant[]
+  viewerId: string
   onChangeAccess: (userId: string, admin: boolean) => void
 }
 
-function ParticipantList({ participants, creatorId, isAdmin, onChangeAccess }: Props) {
+function ParticipantList({
+  participants,
+  creatorId,
+  viewerId,
+  isViewerAdmin,
+  onChangeAccess,
+}: Props) {
   const [layout, setLayout] = useState({ width: 0, height: 0 })
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
 
@@ -35,8 +42,9 @@ function ParticipantList({ participants, creatorId, isAdmin, onChangeAccess }: P
   const rowRenderer = (type: any, item: Api.ChatParticipant, index: number) => (
     <ParticipantItem
       first={index === 0}
-      isAdmin={isAdmin}
-      isCreator={item.user.id === creatorId}
+      isParticipantCreator={item.user.id === creatorId}
+      isParticipantViewer={item.user.id === viewerId}
+      isViewerAdmin={isViewerAdmin}
       participant={item}
       onChangeAccess={onChangeAccess}
     />

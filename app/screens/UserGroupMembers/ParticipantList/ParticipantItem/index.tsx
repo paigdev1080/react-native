@@ -10,35 +10,49 @@ import { Button, Row } from 'components/ui'
 import { Container, Description, Details, Title } from './styles'
 
 type Props = {
-  isAdmin: boolean
   first: boolean
-  isCreator: boolean
+  isParticipantCreator: boolean
+  isParticipantViewer: boolean
+  isViewerAdmin: boolean
   participant: Api.ChatParticipant
   onChangeAccess: (userId: string, admin: boolean) => void
 }
 
-function ParticipantItem({ participant, first, isCreator, isAdmin, onChangeAccess }: Props) {
+function ParticipantItem({
+  participant,
+  first,
+  isParticipantCreator,
+  isParticipantViewer,
+  isViewerAdmin,
+  onChangeAccess,
+}: Props) {
   const s = useScopedI18n('screen.userGroupMembers')
   const nickname = Utils.User.getNickname(participant.user)
   const hasStatus = !!participant.user.profile.statusMessage
 
-  const renderButton = () => {
-    if (isCreator || !isAdmin) return null
+  const renderButtons = () => {
+    if (isParticipantCreator || !isViewerAdmin) return null
 
-    return participant.admin ? (
-      <Button
-        title={s('button.demoteToMember')}
-        secondary
-        small
-        onPress={() => onChangeAccess(participant.user.id, false)}
-      />
-    ) : (
-      <Button
-        title={s('button.promoteToAdmin')}
-        secondary
-        small
-        onPress={() => onChangeAccess(participant.user.id, true)}
-      />
+    return (
+      <Row>
+        {participant.admin ? (
+          <Button
+            title={s('button.demoteToMember')}
+            secondary
+            small
+            onPress={() => onChangeAccess(participant.user.id, false)}
+          />
+        ) : (
+          <Button
+            title={s('button.promoteToAdmin')}
+            secondary
+            small
+            onPress={() => onChangeAccess(participant.user.id, true)}
+          />
+        )}
+
+        {!isParticipantViewer && <Button ml={3} title={s('button.remove')} small tertiary />}
+      </Row>
     )
   }
 
@@ -63,7 +77,7 @@ function ParticipantItem({ participant, first, isCreator, isAdmin, onChangeAcces
         )}
       </Details>
 
-      {renderButton()}
+      {renderButtons()}
     </Container>
   )
 }
