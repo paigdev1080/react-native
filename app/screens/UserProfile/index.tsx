@@ -7,6 +7,7 @@ import validate from 'validate.js'
 import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
+import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
@@ -14,6 +15,8 @@ import setContactNicknameMutation from 'graphql/mutations/setContactNickname.gra
 import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
+
+import { ChatChannelKind } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { showError, showSuccess } from 'services/toast'
@@ -27,6 +30,7 @@ import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onDeleteChannel: () => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
 enum FormFields {
@@ -61,7 +65,7 @@ const updateBlockedAt = (cache: ApolloCache<any>, contactId: string, blockedAt: 
   })
 }
 
-function UserProfileScreen({ route, onDeleteChannel }: Props) {
+function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props) {
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
   const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
@@ -123,6 +127,12 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
       if (data.deleteChannel.ok) {
         onDeleteChannel()
       }
+    },
+  })
+
+  const [createChannel] = useMutation(createChannelMutation, {
+    onCompleted: (data) => {
+      onOpenConversation(data.createChannel)
     },
   })
 
@@ -229,6 +239,23 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
     [userId, s, setContactNickname],
   )
 
+  const handleCreateGroup = useCallback(async () => {
+    try {
+      await createChannel({
+        variables: {
+          kind: ChatChannelKind.Group,
+          name: null,
+          participants: [{ userId }],
+        },
+      })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [createChannel])
+
   if (!uData || !cData) {
     return null
   }
@@ -246,6 +273,7 @@ function UserProfileScreen({ route, onDeleteChannel }: Props) {
         <Option
           renderIcon={() => <Icon glyph={peopleIcon} height={14} width={22} />}
           title={s('button.createGroup', { nickname })}
+          onPress={handleCreateGroup}
         />
 
         <Option

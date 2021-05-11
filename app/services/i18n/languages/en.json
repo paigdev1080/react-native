@@ -289,6 +289,29 @@
         "deleteConversation": "Delete conversation",
         "leaveConversation": "Leave conversation",
         "groupMembers": "Group Members"
+      },
+      "sheet": {
+        "editName": {
+          "title": "Name",
+          "form": {
+            "label": {
+              "nickname": "Current Name"
+            },
+            "error": {
+              "nicknameRequired": "Name is required"
+            }
+          },
+          "button": {
+            "cancel": "Cancel",
+            "update": "Update"
+          }
+        }
+      },
+      "toastMessage": {
+        "nameChanged": {
+          "title": "Success",
+          "message": "Name has been changed"
+        }
       }
     },
     "userGroupMembers": {
