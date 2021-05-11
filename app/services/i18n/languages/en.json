@@ -264,6 +264,7 @@
         "changeName": "Change Name",
         "notifications": "Notifications",
         "deleteConversation": "Delete conversation",
+        "leaveConversation": "Leave conversation",
         "groupMembers": "Group Members"
       }
     },

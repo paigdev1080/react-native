@@ -5,6 +5,7 @@ import { StackScreenProps } from '@react-navigation/stack'
 import { bellIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
+import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
@@ -22,6 +23,7 @@ import Option from './Option'
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onShowMembers: (channelId: string) => void
   onDeleteChannel: () => void
+  onLeaveChannel: () => void
 }
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
@@ -36,7 +38,7 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
   })
 }
 
-function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props) {
+function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShowMembers }: Props) {
   const s = useScopedI18n('screen.userGroupProfile')
   const { viewer } = useApp()
   const channelId = route?.params?.channelId
@@ -65,6 +67,14 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
     update: (cache, { data }) => {
       if (data.deleteChannel.ok) {
         onDeleteChannel()
+      }
+    },
+  })
+
+  const [leaveChannel] = useMutation(leaveChannelMutation, {
+    update: (cache, { data }) => {
+      if (data.leaveChannel.ok) {
+        onLeaveChannel()
       }
     },
   })
@@ -123,6 +133,17 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
     }
   }, [channelId, deleteChannel])
 
+  const handleLeaveChannel = useCallback(async () => {
+    try {
+      await leaveChannel({ variables: { channelId } })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, leaveChannel])
+
   const handleShowMembers = useCallback(() => {
     onShowMembers(channelId)
   }, [channelId, onShowMembers])
@@ -135,17 +156,25 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onShowMembers }: Props
   const isCreator = viewer?.id === cData?.channel?.creatorId
 
   const renderSubsection = () => {
-    if (!channelId || !isCreator) return null
+    if (!channelId) return null
 
     return (
       <>
         <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
 
-        <Option
-          renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-          title={s('button.deleteConversation')}
-          onPress={handleDeleteChannel}
-        />
+        {isCreator ? (
+          <Option
+            renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
+            title={s('button.deleteConversation')}
+            onPress={handleDeleteChannel}
+          />
+        ) : (
+          <Option
+            renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
+            title={s('button.leaveConversation')}
+            onPress={handleLeaveChannel}
+          />
+        )}
       </>
     )
   }

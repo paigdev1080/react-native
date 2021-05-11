@@ -84,6 +84,12 @@ function MainNavigator() {
     })
   }, [navigation])
 
+  const handleUserGroupProfileLeaveChannel = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator, {
+      screen: Routes.Chat,
+    })
+  }, [navigation])
+
   const handleUserGroupProfileDeleteChannel = useCallback(() => {
     navigation.navigate(Routes.ChatNavigator, {
       screen: Routes.Chat,
@@ -182,6 +188,7 @@ function MainNavigator() {
             <UserGroupProfileScreen
               {...props}
               onDeleteChannel={handleUserGroupProfileDeleteChannel}
+              onLeaveChannel={handleUserGroupProfileLeaveChannel}
               onShowMembers={handleUserGroupProfileShowMembers}
             />
           )}
