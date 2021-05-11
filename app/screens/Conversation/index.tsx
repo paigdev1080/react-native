@@ -32,10 +32,9 @@ import { MessageApplications, MessageInput, MessageList } from 'components/block
 import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onRequestAccept?: (id: string) => void
   onRequestCoins?: (channelId: string) => void
   onSendCoins?: (channelId: string) => void
-  onTransactionDetail?: (id: string) => void
+  onSystemMessageAction?: (message: Api.ChatMessage) => void
 }
 
 const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
@@ -73,13 +72,7 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
-function ConversationScreen({
-  onRequestAccept,
-  onRequestCoins,
-  onSendCoins,
-  onTransactionDetail,
-  route,
-}: Props) {
+function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
@@ -269,8 +262,7 @@ function ConversationScreen({
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
         onLoadMore={handleLoadMore}
-        onRequestAccept={onRequestAccept}
-        onTransactionDetail={onTransactionDetail}
+        onSystemMessageAction={onSystemMessageAction}
       />
 
       <Column backgroundColor="backgroundAccent">
@@ -282,7 +274,6 @@ function ConversationScreen({
               onCancelInput={handleCancelInput}
               onSendMessage={handleSendMessage}
             />
-
             {isDM && <MessageApplications onAction={handleApplicationsAction} />}
           </Column>
         </SafeAreaView>

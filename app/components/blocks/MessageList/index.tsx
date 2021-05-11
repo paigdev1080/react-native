@@ -19,8 +19,7 @@ type Props = {
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
   onLoadMore: () => void
-  onRequestAccept?: (id: string) => void
-  onTransactionDetail?: (id: string) => void
+  onSystemMessageAction?: (message: Api.ChatMessage) => void
 }
 
 type Ref = {
@@ -45,13 +44,12 @@ const MessageList = forwardRef<Ref, Props>(
   (
     {
       loadingMore,
-      showAvatar,
       messages,
-      onLoadMore,
-      onRequestAccept,
-      onTransactionDetail,
+      showAvatar,
       onDeleteMessage,
       onEditMessage,
+      onLoadMore,
+      onSystemMessageAction,
     },
     ref,
   ) => {
@@ -111,18 +109,6 @@ const MessageList = forwardRef<Ref, Props>(
 
     useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
 
-    const handleTransactionItemAction = useCallback(
-      (item) => {
-        if (item.systemKind === 'REQUEST_CRYPTO' && item.requestCryptoId) {
-          onRequestAccept?.(item.requestCryptoId)
-        }
-        if (item.systemKind === 'SEND_CRYPTO' && item.transactionId) {
-          onTransactionDetail?.(item.transactionId)
-        }
-      },
-      [onRequestAccept, onTransactionDetail],
-    )
-
     const renderFooter = useCallback(() => {
       if (loadingMore) {
         return (
@@ -161,7 +147,7 @@ const MessageList = forwardRef<Ref, Props>(
                 }
                 showAvatar={item.showAvatar}
                 onAction={() => {
-                  handleTransactionItemAction(item.data)
+                  onSystemMessageAction?.(item.data)
                 }}
               />
             )
@@ -171,7 +157,8 @@ const MessageList = forwardRef<Ref, Props>(
             return null
         }
       },
-      [data, handleTransactionItemAction, onDeleteMessage],
+
+      [data, onDeleteMessage, onSystemMessageAction],
     )
 
     return (

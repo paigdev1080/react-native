@@ -6,21 +6,24 @@ import { confettiImage } from 'assets/images'
 
 import { Image } from 'components/ui'
 
+const CONTAINER_EXTRA_HEIGHT = 5
+const IMAGE_WIDTH = 149
+const IMAGE_HEIGHT = 91
 export const CIRCLES_CONTAINER_SIZE = 64
 
 export const Container = styled.View`
   align-items: center;
+  width: ${IMAGE_WIDTH}px;
+  height: ${IMAGE_HEIGHT + CONTAINER_EXTRA_HEIGHT}px;
 
   ${margin}
 `
 
 export const ConfettiImage = styled(Image).attrs({
   source: confettiImage,
-  width: 149,
-  height: 91,
-})`
-  ${margin}
-`
+  width: IMAGE_WIDTH,
+  height: IMAGE_HEIGHT,
+})``
 
 export const CirclesContainer = styled.View`
   position: absolute;
@@ -29,6 +32,8 @@ export const CirclesContainer = styled.View`
   width: ${CIRCLES_CONTAINER_SIZE}px;
   height: ${CIRCLES_CONTAINER_SIZE}px;
   bottom: 0;
+
+  ${margin}
 `
 
 type CircleProps = {

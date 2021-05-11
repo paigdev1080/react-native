@@ -64,6 +64,18 @@ export enum Routes {
 
   TransactionDetailNavigator = 'TransactionDetailNavigator',
   TransactionDetailRoot = 'TransactionDetailRoot',
+
+  RequestDetailNavigator = 'RequestDetailNavigator',
+  RequestDetailRoot = 'RequestDetailRoot',
+
+  SystemMessageNavigator = 'SystemMessageNavigator',
+  SystemMessageRoot = 'SystemMessageRoot',
+
+  AboutNavigator = 'AboutNavigator',
+  AboutRoot = 'AboutRoot',
+  AboutApp = 'AboutApp',
+  AboutTermsOfService = 'AboutTermsOfService',
+  AboutPrivacy = 'AboutPrivacy',
 }
 
 export const LINKING = {
