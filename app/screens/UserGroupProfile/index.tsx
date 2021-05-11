@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { bellIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
+import { bellIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
@@ -191,10 +191,10 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
         onPress={handleShowMembers}
       />
 
-      <Option
+      {/* <Option
         renderIcon={() => <Icon glyph={pencilIcon} size={19} />}
         title={s('button.changeName')}
-      />
+      /> */}
 
       <Option
         renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
