@@ -42,26 +42,31 @@ type FormValues = {
 }
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
-  const id = cache.identify({
-    __typename: 'ChatChannel',
-    id: channelId,
-  })
+  const entity = { __typename: 'ChatChannel', id: channelId }
 
   cache.modify({
-    id,
+    id: cache.identify(entity),
     fields: { muted: () => muted },
   })
 }
 
 const updateBlockedAt = (cache: ApolloCache<any>, contactId: string, blockedAt: string | null) => {
-  const id = cache.identify({
-    __typename: 'Contact',
-    id: contactId,
-  })
+  const entity = { __typename: 'Contact', id: contactId }
 
   cache.modify({
-    id,
+    id: cache.identify(entity),
     fields: { blockedAt: () => blockedAt },
+  })
+}
+
+const updateNickname = (cache: ApolloCache<any>, contact: Api.Contact) => {
+  const entity = { __typename: 'ChatContact', id: contact.id }
+
+  cache.modify({
+    id: cache.identify(entity),
+    fields: {
+      nickname: () => contact.nickname,
+    },
   })
 }
 
@@ -123,7 +128,7 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
   })
 
   const [deleteChannel] = useMutation(deleteChannelMutation, {
-    update: (cache, { data }) => {
+    onCompleted: (data) => {
       if (data.deleteChannel.ok) {
         onDeleteChannel()
       }
@@ -136,7 +141,11 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
     },
   })
 
-  const [setContactNickname] = useMutation(setContactNicknameMutation)
+  const [setContactNickname] = useMutation(setContactNicknameMutation, {
+    update: (cache, { data }) => {
+      updateNickname(cache, data.setContactNickname)
+    },
+  })
 
   const handleBlock = useCallback(async () => {
     try {

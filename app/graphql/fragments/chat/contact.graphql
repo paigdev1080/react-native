@@ -1,0 +1,7 @@
+#import "./image.graphql"
+
+fragment ChatContactFields on ChatContact {
+  id
+  nickname
+  blockedAt
+}

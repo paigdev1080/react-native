@@ -65,6 +65,7 @@ const messageUnreadCss: styleFn = ({ unread }) =>
   `
 
 export const Message = styled(Text)<MessageProps>`
+  line-height: 21px;
   color: ${getColor('chat.conversationItem.message.color')};
 
   ${messageUnreadCss}

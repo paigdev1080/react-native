@@ -1,3 +1,4 @@
+#import "./contact.graphql"
 #import "./image.graphql"
 
 fragment ChatParticipantFields on ChatParticipant {
@@ -8,6 +9,10 @@ fragment ChatParticipantFields on ChatParticipant {
     id
     login
     online
+
+    contact {
+      ...ChatContactFields
+    }
 
     profile {
       nickname
