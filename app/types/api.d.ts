@@ -49,6 +49,7 @@ declare namespace Api {
     __typename: 'Contact'
     id: string
     blockedAt: string | null
+    nickname: string | null
     user: User
   }
 
@@ -105,6 +106,13 @@ declare namespace Api {
     id: string
     admin: boolean
     user: ChatUser
+  }
+
+  type ChatContact = {
+    __typename: 'Contact'
+    id: string
+    blockedAt: string | null
+    nickname: string | null
   }
 
   type ChatMessage = {

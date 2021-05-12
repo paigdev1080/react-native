@@ -37,16 +37,21 @@ function AboutScreen({ onAboutApp }: Props) {
   return (
     <Column py={3}>
       <SettingItem
+        px={6}
         renderIcon={() => <Icon glyph={logoBorderlessSmallImage} height={25} width={24} />}
         title="About Sappchat"
         onPress={onAboutApp}
       />
+
       <SettingItem
+        px={6}
         renderIcon={() => <Icon glyph={feedbackIcon} height={25} width={24} />}
         title="Feedback"
         onPress={handleRate}
       />
+
       <SettingItem
+        px={6}
         renderIcon={() => <Icon glyph={supportIcon} height={25} width={24} />}
         title="Help / Contact"
         onPress={handleSupportEmail}
