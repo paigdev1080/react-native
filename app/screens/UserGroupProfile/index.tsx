@@ -210,6 +210,7 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
 
   const muted = cData?.channel?.muted
   const isCreator = viewer?.id === cData?.channel?.creatorId
+  const name = Utils.Chat.getConversationName(cData.channel, viewer)
 
   const renderSubsection = () => {
     if (!channelId) return null
@@ -267,7 +268,7 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
         ref={statusRef}
         renderContent={({ hide }) => (
           <Form
-            initialValues={{ [FormFields.Name]: '' }}
+            initialValues={{ [FormFields.Name]: name }}
             render={({ form, submitting, handleSubmit }) => {
               const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
 

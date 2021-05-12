@@ -4,6 +4,7 @@ import concat from 'lodash/concat'
 import map from 'lodash/map'
 import reject from 'lodash/reject'
 
+import messageFragment from 'graphql/fragments/chat/message.graphql'
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
@@ -12,49 +13,33 @@ import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDelete
 import messageEditedSubscription from 'graphql/subscriptions/chat/messageEdited.graphql'
 import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
-const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
-  const data: any = cache.readQuery(query)
+const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, erase = false) => {
+  const entity = { __typename: 'ChatChannel', id: message.channelId }
+  const lastMessageRef = erase
+    ? null
+    : cache.writeFragment({
+        data: message,
+        fragment: messageFragment,
+        fragmentName: 'ChatMessageFields',
+      })
 
-  if (!data) {
-    return
-  }
-
-  const channels = map(data.channels.channels, (channel: Api.ChatChannel) =>
-    channel.id === message.channelId ? { ...channel, lastMessage: null } : channel,
-  )
-
-  cache.writeQuery({
-    ...query,
-    data: { channels: { ...data.channels, channels } },
+  cache.modify({
+    id: cache.identify(entity),
+    fields: {
+      lastMessage: () => lastMessageRef,
+    },
   })
 }
 
-const updateUnreadCounter = (
-  cache: ApolloCache<any>,
-  unreadCounter: Api.ChatUnreadCounter,
-  query: any,
-) => {
-  const data: any = cache.readQuery(query)
+const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnreadCounter) => {
+  const entity = { __typename: 'ChatChannel', id: unreadCounter.channelId }
 
-  if (!data) {
-    return
-  }
-
-  const channels = map(data.channels.channels, (channel: Api.ChatChannel) => {
-    if (channel.id !== unreadCounter.channelId) {
-      return channel
-    }
-
-    return {
-      ...channel,
-      unreadCount: unreadCounter.unreadCount || 0,
-      hasUnreadMessages: unreadCounter.hasUnreadMessages || false,
-    }
-  })
-
-  cache.writeQuery({
-    ...query,
-    data: { channels: { ...data.channels, channels } },
+  cache.modify({
+    id: cache.identify(entity),
+    fields: {
+      unreadCount: () => unreadCounter.unreadCount || 0,
+      hasUnreadMessages: () => unreadCounter.hasUnreadMessages || false,
+    },
   })
 }
 
@@ -85,25 +70,25 @@ const cQuery = { query: channelsQuery, variables: { first: 20 } }
 function ChatManager() {
   useSubscription(messageCreatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
-      updateLastMessage(client.cache, subscriptionData.data?.messageCreated, cQuery)
+      updateLastMessage(client.cache, subscriptionData.data?.messageCreated)
     },
   })
 
   useSubscription(messageEditedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
-      updateLastMessage(client.cache, subscriptionData.data?.messageEdited, cQuery)
+      updateLastMessage(client.cache, subscriptionData.data?.messageEdited)
     },
   })
 
   useSubscription(messageDeletedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
-      updateLastMessage(client.cache, subscriptionData.data?.messageDeleted, cQuery)
+      updateLastMessage(client.cache, subscriptionData.data?.messageDeleted, true)
     },
   })
 
   useSubscription(unreadCountersUpdatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
-      updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated, cQuery)
+      updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated)
     },
   })
 

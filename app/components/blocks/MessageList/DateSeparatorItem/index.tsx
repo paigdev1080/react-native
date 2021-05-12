@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { DateTime } from 'luxon'
 
 import { Container, Content, Date, Line } from './styles'
@@ -21,4 +21,4 @@ function DateSeparatorItem({ date }: Props) {
   )
 }
 
-export default DateSeparatorItem
+export default memo(DateSeparatorItem)
