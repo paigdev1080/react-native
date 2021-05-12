@@ -26,6 +26,25 @@ export default {
       },
     },
 
+    participantItem: {
+      bubble: {
+        bg: palette.whiteSmoke,
+
+        incoming: {
+          bg: palette.pattensBlue,
+        },
+      },
+      content: {
+        color: palette.black,
+      },
+      time: {
+        color: palette.gray100,
+      },
+      readIndicator: {
+        tintColor: palette.dodgerBlue,
+      },
+    },
+
     dateSeparatorItem: {
       content: {
         bg: palette.white,
@@ -76,9 +95,6 @@ export default {
     },
 
     conversationItem: {
-      separator: {
-        color: palette.gray80,
-      },
       message: {
         color: palette.gray100,
 
@@ -104,10 +120,8 @@ export default {
       },
     },
 
-    participantItem: {
-      separator: {
-        color: palette.gray80,
-      },
+    separator: {
+      color: palette.gray80,
     },
 
     indicator: {
@@ -130,6 +144,7 @@ export default {
             color: palette.white,
           },
         },
+
         dateSeparatorItem: {
           content: {
             bg: palette.outerSpace,
@@ -142,6 +157,7 @@ export default {
             color: chroma(palette.white).alpha(0.6).css(),
           },
         },
+
         transactionItem: {
           bubble: {
             bg: chroma(palette.alto).alpha(0.12).css(),
@@ -150,9 +166,6 @@ export default {
         },
 
         conversationItem: {
-          separator: {
-            color: chroma(palette.gray80).alpha(0.08).css(),
-          },
           message: {
             color: chroma(palette.white).alpha(0.6).css(),
 
@@ -167,6 +180,10 @@ export default {
               color: palette.white,
             },
           },
+        },
+
+        separator: {
+          color: chroma(palette.gray80).alpha(0.08).css(),
         },
       },
     },

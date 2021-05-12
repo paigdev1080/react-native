@@ -16,7 +16,7 @@ const containerFirstCss: styleFn = ({ first }) =>
   !first &&
   css`
     border-top-width: 1px;
-    border-top-color: ${getColor('chat.conversationItem.separator.color')};
+    border-top-color: ${getColor('chat.separator.color')};
   `
 
 export const Container = styled(TouchableOpacity).attrs({
