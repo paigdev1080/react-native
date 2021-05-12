@@ -48,6 +48,10 @@ function SendCoinsNavigator() {
   const [createTransaction] = useMutation(createTransactionMutation)
   const { checkPIN } = useUserInfo()
 
+  const navigateToRoot = useCallback(() => {
+    navigation.navigate(Routes.SendCoinsRoot)
+  }, [navigation])
+
   const handleTransactionSetupWalletSelect = useCallback(() => {
     navigation.navigate(Routes.SendCoinsWallets)
   }, [navigation])
@@ -135,9 +139,7 @@ function SendCoinsNavigator() {
   const handleWalletsWalletSelect = useCallback(
     (wallet) => {
       transactionSetupScreenRef.current?.setWallet(wallet)
-      // TODO: hotfix for flow update
-      navigation.navigate(Routes.SendCoinsTransactionSetup, { walletId: wallet.id })
-      // --
+      navigation.navigate(Routes.SendCoinsRoot)
     },
     [navigation],
   )
@@ -145,7 +147,7 @@ function SendCoinsNavigator() {
   const handleContactsWalletsContactSelect = useCallback(
     (contact) => {
       transactionSetupScreenRef.current?.setContact(contact)
-      navigation.navigate(Routes.SendCoinsTransactionSetup)
+      navigation.navigate(Routes.SendCoinsRoot)
     },
     [navigation],
   )
@@ -159,16 +161,6 @@ function SendCoinsNavigator() {
     >
       <Stack.Screen
         name={Routes.SendCoinsRoot}
-        options={{
-          header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
-          title: 'Choose an Asset',
-        }}
-      >
-        {(props) => <WalletsScreen {...props} onWalletSelect={handleWalletsWalletSelect} />}
-      </Stack.Screen>
-
-      <Stack.Screen
-        name={Routes.SendCoinsTransactionSetup}
         options={{
           title: t('screen.transactionSetup.title.send'),
         }}
@@ -190,14 +182,7 @@ function SendCoinsNavigator() {
       <Stack.Screen
         name={Routes.SendCoinsWallets}
         options={{
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.SendCoinsTransactionSetup)
-              }}
-            />
-          ),
+          header: (props) => <GenericHeader {...props} onBack={navigateToRoot} />,
           title: 'Choose an Asset',
         }}
       >
@@ -207,14 +192,7 @@ function SendCoinsNavigator() {
       <Stack.Screen
         name={Routes.SendCoinsContacts}
         options={{
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.SendCoinsTransactionSetup)
-              }}
-            />
-          ),
+          header: (props) => <GenericHeader {...props} onBack={navigateToRoot} />,
           title: 'Choose a Contact',
         }}
       >
@@ -231,14 +209,7 @@ function SendCoinsNavigator() {
       <Stack.Screen
         name={Routes.SendCoinsConfirmPIN}
         options={{
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.SendCoinsTransactionSetup)
-              }}
-            />
-          ),
+          header: (props) => <GenericHeader {...props} onBack={navigateToRoot} />,
           title: 'Confirm PIN',
         }}
       >
