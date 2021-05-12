@@ -1,8 +1,8 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 
 import head from 'lodash/head'
 
-import { checkmarkIcon, doubleTickIcon, tickIcon } from 'assets/images'
+import { doubleTickIcon, tickIcon } from 'assets/images'
 
 import { ChatChannelKind } from 'constants/values'
 
@@ -24,10 +24,6 @@ type Props = {
 
 function ConversationItem({ channel, first, onPress }: Props) {
   const { viewer } = useApp()
-
-  const handlePress = useCallback(() => {
-    onPress(channel) // HOW MANY MORE TIMES IT'S GOING TO BE LIKE THIS ??!?!?!?!
-  }, [channel, onPress])
 
   if (!viewer) {
     return null
@@ -84,7 +80,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
   }
 
   return (
-    <Container first={first} px={6} py={4} onPress={handlePress}>
+    <Container first={first} px={6} py={4} onPress={() => onPress(channel)}>
       {isGroup ? (
         <UserImage
           image={channel.avatar?.medium?.url}

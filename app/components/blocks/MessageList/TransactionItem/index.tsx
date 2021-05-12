@@ -85,7 +85,7 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
         <Icon
           glyph={doubleTickIcon}
           ml={2}
-          size={11}
+          size={13}
           tintColor="chat.userMessageItem.readIndicator.tintColor"
         />
       )

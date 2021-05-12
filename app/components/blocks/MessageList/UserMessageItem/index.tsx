@@ -47,7 +47,7 @@ function UserMessageItem({
         <Icon
           glyph={doubleTickIcon}
           ml={2}
-          size={11}
+          size={13}
           tintColor="chat.userMessageItem.readIndicator.tintColor"
         />
       )

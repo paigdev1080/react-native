@@ -259,6 +259,7 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
           renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
           renderIcon={() => <Icon glyph={bellIcon} size={20} />}
           title={s('button.notifications')}
+          onPress={() => handleNotificationsChange(muted)}
         />
 
         {renderSubsection()}
