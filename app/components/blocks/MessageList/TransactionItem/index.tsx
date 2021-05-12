@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { useQuery } from '@apollo/client'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
@@ -85,7 +85,7 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
         <Icon
           glyph={doubleTickIcon}
           ml={2}
-          size={11}
+          size={13}
           tintColor="chat.userMessageItem.readIndicator.tintColor"
         />
       )
@@ -176,4 +176,4 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
   )
 }
 
-export default TransactionItem
+export default memo(TransactionItem)

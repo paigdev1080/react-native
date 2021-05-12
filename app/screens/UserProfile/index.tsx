@@ -254,7 +254,7 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [createChannel])
+  }, [userId, createChannel])
 
   if (!uData || !cData) {
     return null
@@ -286,6 +286,7 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
           renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
           renderIcon={() => <Icon glyph={bellIcon} size={20} />}
           title={s('button.notifications')}
+          onPress={() => handleNotificationsChange(muted)}
         />
 
         <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />

@@ -17,5 +17,11 @@ fragment ContactFields on Contact {
     wallets {
       ...WalletFields
     }
+
+    contact {
+      id
+      nickname
+      blockedAt
+    }
   }
 }

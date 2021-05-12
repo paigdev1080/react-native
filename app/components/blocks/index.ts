@@ -1,3 +1,4 @@
+import ChatManager from './ChatManager'
 import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
 import EyeButton from './EyeButton'
@@ -16,6 +17,7 @@ export * from './sheets'
 export * from './storybook'
 
 export {
+  ChatManager,
   CommunicationPanel,
   ConversationList,
   EyeButton,

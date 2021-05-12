@@ -1,8 +1,8 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 
 import head from 'lodash/head'
 
-import { checkmarkIcon } from 'assets/images'
+import { doubleTickIcon, tickIcon } from 'assets/images'
 
 import { ChatChannelKind } from 'constants/values'
 
@@ -24,10 +24,6 @@ type Props = {
 
 function ConversationItem({ channel, first, onPress }: Props) {
   const { viewer } = useApp()
-
-  const handlePress = useCallback(() => {
-    onPress(channel) // HOW MANY MORE TIMES IT'S GOING TO BE LIKE THIS ??!?!?!?!
-  }, [channel, onPress])
 
   if (!viewer) {
     return null
@@ -58,23 +54,33 @@ function ConversationItem({ channel, first, onPress }: Props) {
       return <UnreadCounter count={channel.unreadCount} ml={3} />
     }
 
-    if (!incoming && channel.lastMessage?.read) {
+    if (incoming) {
+      return null
+    }
+
+    if (channel.lastMessage?.read) {
       return (
         <Icon
-          glyph={checkmarkIcon}
-          height={9}
+          glyph={doubleTickIcon}
           ml={2}
+          size={15}
           tintColor="chat.conversationItem.readIndicator.tintColor"
-          width={11}
         />
       )
     }
 
-    return null
+    return (
+      <Icon
+        glyph={tickIcon}
+        ml={2}
+        size={13}
+        tintColor="chat.conversationItem.readIndicator.tintColor"
+      />
+    )
   }
 
   return (
-    <Container first={first} px={6} py={4} onPress={handlePress}>
+    <Container first={first} px={6} py={4} onPress={() => onPress(channel)}>
       {isGroup ? (
         <UserImage
           image={channel.avatar?.medium?.url}

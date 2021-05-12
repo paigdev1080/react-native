@@ -1,6 +1,6 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Keyboard, useWindowDimensions } from 'react-native'
-import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet'
+import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet'
 
 import { crossCircled2Icon } from 'assets/images'
 
@@ -123,7 +123,7 @@ const BottomSheet = forwardRef<Ref, Props>(
           onAnimate={handleAnimate}
           onChange={handleChange}
         >
-          {contentEl}
+          <BottomSheetScrollView>{contentEl}</BottomSheetScrollView>
         </BottomSheetModal>
 
         <ContentHolder onLayout={handleContentLayout}>{contentEl}</ContentHolder>

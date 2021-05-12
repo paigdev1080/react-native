@@ -94,7 +94,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   const { data: mData, networkStatus, fetchMore } = useQuery(mQuery.query, {
     variables: mQuery.variables,
     notifyOnNetworkStatusChange: true,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
   })
 
   const cursor = mData?.messages?.lastCursor

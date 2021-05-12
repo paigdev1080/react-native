@@ -59,6 +59,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
         renderAccessory={() => <Switch value={darkMode} onChange={handleModeChange} />}
         renderIcon={() => <Icon glyph={settingsDarkModeIcon} size={20} />}
         title={s('button.darkMode')}
+        onPress={() => handleModeChange(!darkMode)}
       />
 
       <SettingItem
