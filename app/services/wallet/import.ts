@@ -63,7 +63,6 @@ async function importWallets() {
       const prevWalletsData = cache.readQuery<any>({
         query: walletsQuery,
       })
-      console.log({ prevWalletsData })
       if (!prevWalletsData) return
 
       cache.writeQuery({
