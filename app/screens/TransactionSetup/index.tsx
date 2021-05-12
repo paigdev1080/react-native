@@ -1,8 +1,9 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react'
-import { Keyboard } from 'react-native'
+import { Alert, Keyboard } from 'react-native'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import isEmpty from 'lodash/isEmpty'
 import toNumber from 'lodash/toNumber'
 
 import walletsQuery from 'graphql/queries/wallets.graphql'
@@ -10,7 +11,14 @@ import walletsQuery from 'graphql/queries/wallets.graphql'
 import { COIN_SYMBOLS } from 'constants/values'
 import { COIN } from 'constants/wallet'
 
-import { Button, Column, Row } from 'components/ui'
+import t from 'services/i18n'
+import { showError } from 'services/toast'
+import WalletService from 'services/wallet'
+import importWallets from 'services/wallet/import'
+
+import Utils from 'utils'
+
+import { Button, Column, Row, Text } from 'components/ui'
 
 import ChooseContactButton from './ChooseContactButton'
 import { AmountField } from './Fields'
@@ -96,8 +104,38 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
       })
     }, [currentAmount, currentContact, currentWallet, route, onFinish])
 
+    const handleImport = useCallback(async () => {
+      try {
+        if (!(await WalletService.installed())) {
+          Alert.alert('Info', 'Trust Wallet is not installed') // TODO: localize
+        }
+      } catch (e) {
+        //
+      }
+
+      try {
+        await importWallets()
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    }, [])
+
     if (walletsLoading) {
       return null
+    }
+
+    if (isEmpty(walletsData?.wallets)) {
+      return (
+        <Column p={5} alignCenter stretch>
+          <Text color="textDescription">You don&apos;t have wallets yet</Text>
+          <Row>
+            <Button mt={5} title="Import" onPress={handleImport} />
+          </Row>
+        </Column>
+      )
     }
 
     return (
