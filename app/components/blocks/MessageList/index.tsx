@@ -8,6 +8,7 @@ import Utils from 'utils'
 import { Column, FlatList } from 'components/ui'
 
 import DateSeparatorItem from './DateSeparatorItem'
+import ParticipantItem from './ParticipantItem'
 import { Indicator } from './styles'
 import TransactionItem from './TransactionItem'
 import UserMessageItem from './UserMessageItem'
@@ -36,6 +37,7 @@ type Item = {
 
 enum ItemType {
   DateSeparator = 'DateSeparator',
+  Participant = 'Participant',
   Transaction = 'Transaction',
   UserMessage = 'UserMessage',
 }
@@ -68,6 +70,16 @@ const MessageList = forwardRef<Ref, Props>(
                 showAvatar,
                 id: `${ItemType.Transaction}-${message.transactionId || message.requestCryptoId}`,
                 type: ItemType.Transaction,
+                data: message,
+              })
+            } else if (
+              message.systemKind === 'PARTICIPANT_JOINED' ||
+              message.systemKind === 'PARTICIPANT_LEFT'
+            ) {
+              acc.push({
+                showAvatar,
+                id: `${ItemType.Participant}-${message.id}`,
+                type: ItemType.Participant,
                 data: message,
               })
             } else {
@@ -124,31 +136,35 @@ const MessageList = forwardRef<Ref, Props>(
     const renderItem = useCallback(
       ({ item, index }) => {
         const nextItem = data[index - 1] || null
+        const nextItemUserBased =
+          nextItem?.type === ItemType.UserMessage ||
+          nextItem?.type === ItemType.Transaction ||
+          nextItem?.type === ItemType.Participant
 
         switch (item.type) {
           case ItemType.UserMessage:
             return (
               <UserMessageItem
                 message={item.data}
-                nextMessage={
-                  nextItem?.type === ItemType.UserMessage || nextItem?.type === ItemType.Transaction
-                    ? nextItem.data
-                    : null
-                }
+                nextMessage={nextItemUserBased ? nextItem.data : null}
                 showAvatar={item.showAvatar}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={onEditMessage}
+              />
+            )
+          case ItemType.Participant:
+            return (
+              <ParticipantItem
+                message={item.data}
+                nextMessage={nextItemUserBased ? nextItem.data : null}
+                showAvatar={item.showAvatar}
               />
             )
           case ItemType.Transaction:
             return (
               <TransactionItem
                 message={item.data}
-                nextMessage={
-                  nextItem?.type === ItemType.UserMessage || nextItem?.type === ItemType.Transaction
-                    ? nextItem.data
-                    : null
-                }
+                nextMessage={nextItemUserBased ? nextItem.data : null}
                 showAvatar={item.showAvatar}
                 onAction={() => {
                   onSystemMessageAction?.(item.data)

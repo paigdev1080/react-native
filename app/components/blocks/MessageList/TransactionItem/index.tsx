@@ -60,7 +60,6 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
   const transactionValue = useTransactionValue(amount, coin)
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-  // const sameTime = Utils.Chat.isSameTime(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)
   const nickname = Utils.User.getNickname(message.user)
   const incoming = message.userId !== viewer?.id

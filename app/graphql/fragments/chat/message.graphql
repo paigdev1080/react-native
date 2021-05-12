@@ -1,3 +1,4 @@
+#import "./contact.graphql"
 #import "./image.graphql"
 
 fragment ChatMessageFields on ChatMessage {
@@ -17,6 +18,10 @@ fragment ChatMessageFields on ChatMessage {
     id
     login
     online
+
+    contact {
+      ...ChatContactFields
+    }
 
     profile {
       nickname
