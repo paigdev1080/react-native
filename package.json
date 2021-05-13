@@ -69,7 +69,7 @@
     "react-gateway": "^3.0.0",
     "react-native": "0.64.0",
     "react-native-bcrypt": "2.4.0",
-    "react-native-config": "1.4.2",
+    "react-native-config": "1.4.1",
     "react-native-dynamic": "^1.0.0",
     "react-native-email-link": "^1.11.0",
     "react-native-fast-image": "^8.3.4",
