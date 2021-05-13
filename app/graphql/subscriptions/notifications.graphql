@@ -1,0 +1,7 @@
+subscription Notifications {
+  notifications {
+    kind
+    text
+    payload
+  }
+}
