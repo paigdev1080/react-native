@@ -22,6 +22,7 @@ import {
 } from 'screens'
 
 import ChatManager from 'components/blocks/ChatManager'
+import NotificationManager from 'components/blocks/NotificationManager'
 import {
   RichTextHeader,
   UserGroupProfileHeader,
@@ -241,6 +242,7 @@ function MainNavigator() {
 
       <LogoutCoordinator />
       <ChatManager />
+      <NotificationManager />
     </>
   )
 }

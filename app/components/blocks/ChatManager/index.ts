@@ -1,11 +1,11 @@
-import { ApolloCache, useSubscription } from '@apollo/client'
+import { ApolloCache, ApolloClient, useSubscription } from '@apollo/client'
 
 import concat from 'lodash/concat'
-import map from 'lodash/map'
 import reject from 'lodash/reject'
 
 import messageFragment from 'graphql/fragments/chat/message.graphql'
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
+import requestQuery from 'graphql/queries/request.graphql'
 import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
@@ -29,6 +29,16 @@ const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, er
       lastMessage: () => lastMessageRef,
     },
   })
+}
+
+function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.ChatMessage) {
+  if (message.systemKind === 'REQUEST_CRYPTO' && message.requestCryptoId) {
+    client.query({
+      query: requestQuery,
+      variables: { id: message.requestCryptoId },
+      fetchPolicy: 'network-only',
+    })
+  }
 }
 
 const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnreadCounter) => {
@@ -77,6 +87,7 @@ function ChatManager() {
   useSubscription(messageEditedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateLastMessage(client.cache, subscriptionData.data?.messageEdited)
+      updateSystemMessageReferences(client, subscriptionData.data?.messageEdited)
     },
   })
 
