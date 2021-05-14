@@ -1,0 +1,21 @@
+#import "./contact.graphql"
+#import "./image.graphql"
+
+fragment ChatUserFields on ChatUser {
+  id
+  login
+  online
+
+  contact {
+    ...ChatContactFields
+  }
+
+  profile {
+    nickname
+    statusMessage
+
+    avatar {
+      ...ChatImageFields
+    }
+  }
+}

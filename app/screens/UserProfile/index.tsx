@@ -77,6 +77,7 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
 
   const { data: uData } = useQuery(userQuery, {
     variables: { id: userId },
+    fetchPolicy: 'cache-and-network',
   })
 
   const { data: cData } = useQuery(directChannelQuery, {
