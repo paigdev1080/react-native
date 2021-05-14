@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/user.graphql"
+
+query ChatUser($id: UUID4!) {
+  user(id: $id) {
+    ...ChatUserFields
+  }
+}

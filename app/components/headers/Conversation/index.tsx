@@ -139,10 +139,12 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
+            {/* FUCKING HELL ?!??!?! */}
             {renderBackButton()}
             {renderAvatar()}
             {renderDetails()}
             {renderActions()}
+            {/*  */}
           </Row>
         </Column>
       </SafeAreaView>

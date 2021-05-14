@@ -1,26 +1,10 @@
-#import "./contact.graphql"
-#import "./image.graphql"
+#import "./user.graphql"
 
 fragment ChatParticipantFields on ChatParticipant {
   id
   admin
 
   user {
-    id
-    login
-    online
-
-    contact {
-      ...ChatContactFields
-    }
-
-    profile {
-      nickname
-      statusMessage
-
-      avatar {
-        ...ChatImageFields
-      }
-    }
+    ...ChatUserFields
   }
 }
