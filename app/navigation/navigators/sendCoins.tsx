@@ -102,6 +102,16 @@ function SendCoinsNavigator() {
           true,
         )
 
+        if (!response) {
+          pinScreenRef.current?.reset()
+          pinScreenRef.current?.setLoading(false)
+          showError({
+            title: t('common.toastMessage.error.title'),
+            message: t('common.toastMessage.error.message'),
+          })
+          return
+        }
+
         if (requestId) {
           const result = await acceptRequest({ variables: { id: requestId, hash: response } })
 
