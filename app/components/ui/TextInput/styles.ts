@@ -1,4 +1,3 @@
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
@@ -6,7 +5,7 @@ import { getColor, mapToTheme, styles, ThemeProps } from 'services/theme'
 
 export type ContainerProps = MarginProps
 
-export const Container = styled.TouchableWithoutFeedback<ContainerProps>`
+export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 1 })<ContainerProps>`
   ${margin}
 `
 
