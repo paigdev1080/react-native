@@ -87,6 +87,8 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
   const channelId = cData?.directChannel?.id
   const contactId = uData?.user?.contact?.id
   const blocked = uData?.user?.contact ? !!uData?.user?.contact?.blockedAt : true
+  const nickname = Utils.User.getNickname(uData?.user)
+  const muted = cData?.directChannel?.muted
 
   const constraints = useMemo(
     () => ({
@@ -254,7 +256,7 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
       await createChannel({
         variables: {
           kind: ChatChannelKind.Group,
-          name: null,
+          name: t('data.chatChannel.misc.singleUserGroupName', { nickname }),
           participants: [{ userId }],
         },
       })
@@ -264,14 +266,11 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [userId, createChannel])
+  }, [userId, createChannel, nickname])
 
   if (!uData || !cData) {
     return null
   }
-
-  const nickname = Utils.User.getNickname(uData.user)
-  const muted = cData?.directChannel?.muted
 
   return (
     <>
@@ -299,7 +298,7 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
           onPress={() => handleNotificationsChange(muted)}
         />
 
-        <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
+        <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
 
         {!!channelId && (
           <Option

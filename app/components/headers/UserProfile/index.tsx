@@ -1,4 +1,5 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
+import { TouchableOpacity } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
@@ -16,8 +17,8 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { CommunicationPanel, UserImage } from 'components/blocks'
-import { Column, Row, Text } from 'components/ui'
+import { CommunicationPanel, ImageModal, UserImage } from 'components/blocks'
+import { Column, Text } from 'components/ui'
 
 import {
   ActionButton,
@@ -40,6 +41,8 @@ type Props = StackHeaderProps & {
 }
 
 function UserProfileHeader({ scene, previous, navigation }: Props) {
+  const [imageModalVisible, setImageModalVisible] = useState(false)
+
   const userId = scene?.route?.params?.userId
   const channelId = scene?.route?.params?.channelId
 
@@ -107,29 +110,38 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
 
     const nickname = Utils.User.getNickname(uData.user)
     const { user } = uData
-    const hasStatus = !!user.profile.statusMessage
 
     return (
       <Column stretch>
         <Column mt={6} alignCenter stretch>
-          <UserImage
-            image={user.profile?.avatar?.medium?.url}
-            label={nickname}
-            labelColorString={user.id}
-            size={50}
-          />
+          <TouchableOpacity
+            activeOpacity={0.7}
+            disabled={!user.profile?.avatar?.medium?.url}
+            onPress={() => {
+              setImageModalVisible(true)
+            }}
+          >
+            <UserImage
+              image={user.profile?.avatar?.medium?.url}
+              label={nickname}
+              labelColorString={user.id}
+              size={50}
+            />
+          </TouchableOpacity>
 
-          <Row mt={4} px={6} alignCenter>
-            <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
-              {nickname}
-            </Text>
-          </Row>
+          <Text color="textContrast" fontSize={2} mt={4} numberOfLines={1} px={6} bold>
+            {nickname}
+          </Text>
 
-          {hasStatus && (
+          {!!user.profile.statusMessage && (
             <Text color="textContrast" mt={2} numberOfLines={1}>
               {user.profile.statusMessage}
             </Text>
           )}
+
+          <Text color="textContrast" mt={2} numberOfLines={1} px={6}>
+            {user.login}
+          </Text>
         </Column>
 
         <TopContainer ml={5}>{renderBackButton()}</TopContainer>
@@ -146,8 +158,16 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
       <StatusBar />
 
       <SafeAreaView top>
-        <Column height={180}>{renderContent()}</Column>
+        <Column height={200}>{renderContent()}</Column>
       </SafeAreaView>
+
+      <ImageModal
+        url={uData?.user?.profile?.avatar?.url}
+        visible={imageModalVisible}
+        onHide={() => {
+          setImageModalVisible(false)
+        }}
+      />
     </Container>
   )
 }

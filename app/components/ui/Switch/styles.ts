@@ -1,19 +1,16 @@
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { mapToTheme } from 'styled-map'
 
 import { ThemeProps } from 'services/theme'
 
 export const BUBBLE_INACTIVE_LEFT = 0
-export const BUBBLE_ACTIVE_LEFT = 15
+export const BUBBLE_ACTIVE_LEFT = 16
 
 export const bubbleColor = (props: ThemeProps) =>
   mapToTheme('components.switch.bubble.bg')(props)(props)
 
 export const contentColor = (props: ThemeProps) =>
   mapToTheme('components.switch.content.bg')(props)(props)
-
-export const Container = styled(TouchableWithoutFeedback)``
 
 export const Content = styled.View`
   flex-direction: row;

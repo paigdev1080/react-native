@@ -1,4 +1,3 @@
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
@@ -6,7 +5,7 @@ import { getColor, mapToTheme, styles, ThemeProps } from 'services/theme'
 
 export type ContainerProps = MarginProps
 
-export const Container = styled(TouchableWithoutFeedback)<ContainerProps>`
+export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 1 })<ContainerProps>`
   ${margin}
 `
 
@@ -52,6 +51,7 @@ export const Inner = styled.View`
   border-color: ${mapToTheme('components.textInput.inner.border.color')};
   border-radius: ${mapToTheme('components.textInput.inner.border.radius')};
   background-color: ${mapToTheme('components.textInput.inner.backgroundColor')};
+  overflow: visible;
 
   ${innerFocusedCss}
   ${innerErrorCss}
@@ -64,6 +64,7 @@ export const Stack = styled.View`
   flex: 1;
   margin-top: ${mapToTheme('components.textInput.stack.marginTop')};
   margin-horizontal: ${mapToTheme('components.textInput.stack.marginHorizontal')};
+  overflow: visible;
 `
 
 const inputDisabledCss: styleFn = ({ disabled }) =>
