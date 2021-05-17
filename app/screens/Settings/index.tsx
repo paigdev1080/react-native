@@ -15,7 +15,6 @@ import { ThemeAppearance } from 'constants/theme'
 
 import { useScopedI18n } from 'services/i18n'
 import { setAppearance, useTheme } from 'services/store/theme'
-import { useTransactionValue } from 'services/wallet/value'
 
 import { LogoutCoordinator } from 'coordinators'
 
@@ -33,8 +32,6 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const navigation = useNavigation()
   const s = useScopedI18n('screen.settings')
   const { darkMode } = useTheme()
-
-  useTransactionValue(100, 'bitcoin')
 
   const handleProfile = useCallback(() => {
     navigation.navigate(Routes.EditProfileNavigator, {
@@ -59,7 +56,9 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
         renderAccessory={() => <Switch value={darkMode} onChange={handleModeChange} />}
         renderIcon={() => <Icon glyph={settingsDarkModeIcon} size={20} />}
         title={s('button.darkMode')}
-        onPress={() => handleModeChange(!darkMode)}
+        onPress={() => {
+          handleModeChange(!darkMode)
+        }}
       />
 
       <SettingItem

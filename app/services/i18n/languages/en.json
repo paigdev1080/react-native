@@ -23,6 +23,14 @@
       },
       "user": {
         "alreadyInvited": "You have already sent invitation to this user"
+      },
+      "trustWallet": {
+        "noTransactionResponse": "There's something wrong with TrustWallet. Check your balance please"
+      }
+    },
+    "chatChannel": {
+      "misc": {
+        "singleUserGroupName": "New group with %{nickname}"
       }
     }
   },

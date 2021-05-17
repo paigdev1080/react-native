@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components/native'
-import { margin, styleFn } from 'styled-system'
+import { styleFn } from 'styled-system'
 
 import { mapToTheme, ThemeProps } from 'services/theme'
 

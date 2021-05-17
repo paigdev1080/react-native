@@ -2,6 +2,7 @@ import ChatManager from './ChatManager'
 import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
 import EyeButton from './EyeButton'
+import ImageModal from './ImageModal'
 import MemoPhrase from './MemoPhrase'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
@@ -21,6 +22,7 @@ export {
   CommunicationPanel,
   ConversationList,
   EyeButton,
+  ImageModal,
   MemoPhrase,
   MessageApplications,
   MessageInput,

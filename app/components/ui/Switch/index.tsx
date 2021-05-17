@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { TouchableWithoutFeedback } from 'react-native'
 import Animated, {
   Easing,
   interpolate,
@@ -16,7 +17,6 @@ import {
   BUBBLE_ACTIVE_LEFT,
   BUBBLE_INACTIVE_LEFT,
   bubbleColor,
-  Container,
   Content,
   contentColor,
 } from './styles'
@@ -32,6 +32,7 @@ const ANIMATION_CONFIG = {
 }
 
 function Switch({ value = true, onChange }: Props) {
+  const [, setCurrentValue] = useState(value)
   const theme = useTheme()
   const animation = useSharedValue(value ? 1 : 0)
 
@@ -65,18 +66,22 @@ function Switch({ value = true, onChange }: Props) {
 
   useEffect(() => {
     animation.value = value ? 1 : 0
+    setCurrentValue(value)
   }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handlePress = () => {
-    onChange?.(!value)
-  }
+  const handlePress = useCallback(() => {
+    setCurrentValue((prev) => {
+      onChange?.(!prev)
+      return !prev
+    })
+  }, [onChange])
 
   return (
-    <Container onPress={handlePress}>
+    <TouchableWithoutFeedback onPress={handlePress}>
       <Content as={Animated.View} style={cStyle}>
         <Bubble as={Animated.View} style={bStyle} />
       </Content>
-    </Container>
+    </TouchableWithoutFeedback>
   )
 }
 

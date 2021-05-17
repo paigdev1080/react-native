@@ -20,9 +20,11 @@ export type ContainerProps = BorderProps &
   LayoutProps &
   TintColorProps &
   SpaceProps & {
+    // WTF?!?!
     bold?: boolean
     light?: boolean
     secondary?: boolean
+    // --
   }
 
 export const Container = styled(FastImage).attrs((props: ContainerProps) => ({

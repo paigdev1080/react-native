@@ -107,7 +107,7 @@ function SendCoinsNavigator() {
           pinScreenRef.current?.setLoading(false)
           showError({
             title: t('common.toastMessage.error.title'),
-            message: t('common.toastMessage.error.message'),
+            message: t('data.error.trustWallet.noTransactionResponse'),
           })
           return
         }
