@@ -114,7 +114,6 @@ function EditProfileScreen() {
             <Text mr={storedStatus ? 3 : 0} numberOfLines={1}>
               {storedStatus}
             </Text>
-
             <EditStatusContainer
               hasStatus={!!storedStatus}
               onPress={() => {
