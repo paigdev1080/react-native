@@ -2,6 +2,18 @@ import palette from 'themes/main/palette'
 
 export default {
   screen: {
+    editProfile: {
+      statusForm: {
+        button: {
+          primary: {
+            background: palette.dodgerBlue,
+          },
+          secondary: {
+            background: '#cee5ff',
+          },
+        },
+      },
+    },
     transaction: {
       title: palette.dodgerBlue,
     },
