@@ -5,6 +5,10 @@ export default {
     transaction: {
       title: palette.dodgerBlue,
     },
+    transactionSetup: {
+      contactButtonBackground: palette.deepBlue100,
+      amountFieldTextColor: palette.black,
+    },
     signUpMemo: {
       info: {
         background: palette.pattensBlue,
@@ -23,6 +27,15 @@ export default {
             default: '#ebeef2',
             selected: '#00aae4',
           },
+        },
+      },
+    },
+  },
+  __modes: {
+    dark: {
+      screen: {
+        transactionSetup: {
+          amountFieldTextColor: palette.white,
         },
       },
     },
