@@ -140,7 +140,7 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
 
     return (
       <Column stretch>
-        <Row backgroundColor="genericPrimary" p={5}>
+        <Row backgroundColor="screen.transactionSetup.contactButtonBackground" p={5}>
           <Wallet disabled={editingDisabled} wallet={currentWallet} onPress={onWalletSelect} />
         </Row>
         <Content pb={5} pt={6} px={5} onPress={Keyboard.dismiss}>

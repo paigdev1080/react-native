@@ -2,13 +2,32 @@ import palette from 'themes/main/palette'
 
 export default {
   screen: {
+    editProfile: {
+      statusForm: {
+        button: {
+          primary: {
+            background: palette.dodgerBlue,
+          },
+          secondary: {
+            background: '#cee5ff',
+          },
+        },
+      },
+    },
     transaction: {
       title: palette.dodgerBlue,
+    },
+    transactionSetup: {
+      contactButtonBackground: palette.deepBlue100,
+      amountFieldTextColor: palette.black,
     },
     signUpMemo: {
       info: {
         background: palette.pattensBlue,
       },
+    },
+    checkMemo: {
+      textInputColor: palette.black,
     },
     walletInfo: {
       header: {
@@ -23,6 +42,18 @@ export default {
             default: '#ebeef2',
             selected: '#00aae4',
           },
+        },
+      },
+    },
+  },
+  __modes: {
+    dark: {
+      screen: {
+        transactionSetup: {
+          amountFieldTextColor: palette.white,
+        },
+        checkMemo: {
+          textInputColor: palette.white,
         },
       },
     },

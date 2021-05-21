@@ -60,6 +60,7 @@ const Text = styled.Text<Props>`
 Text.defaultProps = {
   color: 'textPrimary',
   fontSize: 1,
+  lineHeight: 18,
 }
 
 export default Text

@@ -133,7 +133,7 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
             {nickname}
           </Text>
 
-          {!!user.profile.statusMessage && (
+          {!!user?.profile?.statusMessage && (
             <Text color="textContrast" mt={2} numberOfLines={1}>
               {user.profile.statusMessage}
             </Text>

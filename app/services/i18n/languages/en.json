@@ -15,11 +15,12 @@
     "error": {
       "generic": "Something went wrong {{info}}",
       "auth": {
-        "userAlreadyExists": "There is already user with this email address",
+        "userAlreadyExists": "There is already user with this login",
         "emailNotFound": "Email not found",
         "emailNotVerified": "Please verify your email",
         "incorrectEmailOrPassword": "Incorrect email or password",
-        "confirmationTokenInvalid": "Your confirmation token has expired"
+        "confirmationTokenInvalid": "Your confirmation token has expired",
+        "incorrectLoginOrPin": "Incorrect login or PIN"
       },
       "user": {
         "alreadyInvited": "You have already sent invitation to this user"

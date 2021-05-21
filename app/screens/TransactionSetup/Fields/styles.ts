@@ -17,9 +17,12 @@ export const Container = styled.View<ContainerProps>`
   ${padding}
 `
 
-export const TextInput = styled.TextInput<MarginProps>`
+export const TextInput = styled.TextInput.attrs((props) => ({
+  placeholderTextColor: getColor('textDescription')(props),
+}))<MarginProps>`
   width: 100%;
   height: 44px;
+  color: ${getColor('screen.transactionSetup.amountFieldTextColor')};
 
   ${margin}
 `
