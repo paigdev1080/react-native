@@ -79,6 +79,7 @@ function EditProfileScreenStatusForm({ loading, status, visible, onHide, onSubmi
       isVisible={visible}
       style={{ justifyContent: 'flex-end', margin: 0 }}
       swipeDirection="down"
+      avoidKeyboard
       onBackdropPress={onHide}
       onSwipeComplete={onHide}
     >
