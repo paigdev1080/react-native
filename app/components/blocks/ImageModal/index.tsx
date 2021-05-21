@@ -15,7 +15,13 @@ type Props = {
 
 function ImageModal({ url, visible, onHide }: Props) {
   return (
-    <Modal isVisible={visible} style={{ margin: 0 }} swipeDirection="down" onSwipeComplete={onHide}>
+    <Modal
+      isVisible={visible}
+      style={{ margin: 0 }}
+      swipeDirection="down"
+      onBackButtonPress={onHide}
+      onSwipeComplete={onHide}
+    >
       <SafeAreaView bottom top>
         <Column stretch>
           <Image image={url} resizeMode={Image.resizeMode.contain} />
