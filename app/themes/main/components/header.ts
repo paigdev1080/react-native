@@ -11,4 +11,13 @@ export default {
       colorless: palette.black,
     },
   },
+  __modes: {
+    dark: {
+      generic: {
+        background: {
+          colorless: palette.mirageDark,
+        },
+      },
+    },
+  },
 }

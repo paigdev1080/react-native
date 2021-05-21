@@ -66,7 +66,7 @@ const isLastRead = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null)
 const isUnread = (channel: Api.ChatChannel, message: Api.ChatMessage) =>
   !channel.lastReadAt || message.insertedAt > channel.lastReadAt
 
-const isUserAdmin = (channel?: Api.ChatChannel, user?: Api.User) =>
+const isUserAdmin = (channel?: Api.ChatChannel, user?: Api.User | Api.Viewer) =>
   some(
     channel?.participants,
     (participantItem: Api.ChatParticipant) =>

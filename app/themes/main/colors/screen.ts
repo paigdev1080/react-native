@@ -14,6 +14,9 @@ export default {
         background: palette.pattensBlue,
       },
     },
+    checkMemo: {
+      textInputColor: palette.black,
+    },
     walletInfo: {
       header: {
         walletAddressBackground: '#ebebeb33',
@@ -36,6 +39,9 @@ export default {
       screen: {
         transactionSetup: {
           amountFieldTextColor: palette.white,
+        },
+        checkMemo: {
+          textInputColor: palette.white,
         },
       },
     },
