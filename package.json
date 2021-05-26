@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -39,7 +39,6 @@
     "@storeon/localstorage": "1.4.0",
     "@styled-system/props": "5.1.5",
     "@styled-system/theme-get": "5.1.2",
-    "@trustwallet/wallet-core": "2.6.6",
     "@types/isaac": "0.0.0",
     "@types/react-native-bcrypt": "2.4.0",
     "@types/url-parse": "1.4.3",

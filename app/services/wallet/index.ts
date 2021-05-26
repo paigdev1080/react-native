@@ -1,5 +1,7 @@
 import { Linking } from 'react-native'
 
+import ServicesConfig from 'config/services'
+
 import Utils from 'utils'
 
 import {
@@ -14,8 +16,8 @@ import { toString as errorToString, WalletError } from './errors'
 
 class Wallet {
   scheme = {
-    app: 'sapps',
-    wallet: 'trust',
+    app: ServicesConfig.linkingScheme.deep,
+    wallet: ServicesConfig.linkingScheme.wallet,
   }
 
   resolvers: { [key: string]: (value: string) => void } = {}
