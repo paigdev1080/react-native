@@ -1,5 +1,3 @@
-import * as TWCore from '@trustwallet/wallet-core'
-
 export const COIN = {
   bitcoin: 'bitcoin',
   ethereum: 'ethereum',
@@ -7,7 +5,7 @@ export const COIN = {
 }
 
 export const TW_COIN = {
-  bitcoin: TWCore.CoinType.bitcoin.toString(),
-  ethereum: TWCore.CoinType.ethereum.toString(),
-  tron: TWCore.CoinType.tron.toString(),
+  bitcoin: '0',
+  ethereum: '60',
+  tron: '195',
 }

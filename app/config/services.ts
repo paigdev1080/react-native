@@ -14,6 +14,12 @@ const app = {
   url: `${httpProtocol}://${Secrets.APP_URL}`,
 }
 
+const linkingScheme = {
+  deep: Secrets.LINKING_DEEP_SCHEME,
+  universal: Secrets.LINKING_UNIVERSAL_SCHEME,
+  wallet: 'trust',
+}
+
 const linkingPrefixes = [
   `${Secrets.LINKING_UNIVERSAL_SCHEME}://${Secrets.LINKING_UNIVERSAL_HOST}`,
   `${Secrets.LINKING_DEEP_SCHEME}://`,
@@ -26,6 +32,7 @@ const oneSignal = {
 export default {
   api,
   app,
+  linkingScheme,
   linkingPrefixes,
   oneSignal,
 }
