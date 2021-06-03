@@ -8,6 +8,7 @@ import { clear, useSession } from 'services/store/session'
 import { useUserInfo } from 'services/store/userInfo'
 
 import AuthNavigator from './auth'
+import GuideNavigator from './guide'
 import MainNavigator from './main'
 import MemoSetupNavigator from './memoSetup'
 
@@ -31,6 +32,10 @@ function RootNavigator() {
 
     if (authenticated && viewer && !viewer.hasMemo) {
       return <Stack.Screen component={MemoSetupNavigator} name={Routes.MemoSetupNavigator} />
+    }
+
+    if (viewer && !viewer.onBoardingCompleted) {
+      return <Stack.Screen component={GuideNavigator} name={Routes.GuideNavigator} />
     }
 
     return <Stack.Screen component={MainNavigator} name={Routes.MainNavigator} />

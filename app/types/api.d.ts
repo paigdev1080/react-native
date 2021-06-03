@@ -5,6 +5,7 @@ declare namespace Api {
     state: string
     hasMemo: boolean
     profile: UserProfile
+    onBoardingCompleted: boolean
   }
 
   type User = {

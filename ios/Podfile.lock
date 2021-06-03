@@ -620,7 +620,7 @@ SPEC CHECKSUMS:
   CocoaLibEvent: 2fab71b8bd46dd33ddb959f7928ec5909f838e3f
   DoubleConversion: cf9b38bf0b2d048436d9a82ad2abe1404f11e7de
   FBLazyVector: 7b423f9e248eae65987838148c36eec1dbfe0b53
-  FBReactNativeSpec: 6ab3c7456faa8f80c8cc3f950e15d5f02dd5042f
+  FBReactNativeSpec: 8742245de069c84cffba93383fea16b20e3134be
   Flipper: f33894a113c7ddfc55477fa0c4472711b6004ae0
   Flipper-DoubleConversion: 38631e41ef4f9b12861c67d17cb5518d06badc41
   Flipper-Folly: e4493b013c02d9347d5e0cb4d128680239f6c78a
