@@ -1,25 +1,30 @@
-import React, { useCallback } from 'react'
-import { useNavigation } from '@react-navigation/native'
+import React from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
-import { useSafeAreaInsets } from 'services/safeArea'
+import t from 'services/i18n'
+
+import { GenericHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
 function GuideNavigator() {
-  const navigation = useNavigation()
-  const insets = useSafeAreaInsets()
-
   return (
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: () => null,
+        header: (props) => <GenericHeader {...props} hideBackButton />,
       }}
     >
-      <Stack.Screen name={Routes.Guide}>{() => <></>}</Stack.Screen>
+      <Stack.Screen
+        name={Routes.Guide}
+        options={{
+          title: t('screen.appGuide.title'),
+        }}
+      >
+        {() => <></>}
+      </Stack.Screen>
     </Stack.Navigator>
   )
 }

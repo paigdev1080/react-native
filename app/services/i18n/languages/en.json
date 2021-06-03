@@ -466,6 +466,9 @@
       "button": {
         "restore": "Restore"
       }
+    },
+    "appGuide": {
+      "title": "App Guide"
     }
   },
   "block": {
