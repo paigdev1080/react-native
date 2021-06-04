@@ -9,6 +9,7 @@ export default {
   textDescription: palette.gray90,
   textSection: palette.gray100,
   textPlaceholder: palette.gray100,
+  textGuide: palette.charcoal,
 
   textSuccess: palette.dodgerBlue,
   textDanger: palette.hardRed,
