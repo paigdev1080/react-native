@@ -1,32 +1,53 @@
-import React, { useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 
-import { arrowForwardIcon, backArrowIcon } from 'assets/images'
+import padStart from 'lodash/padStart'
+
+import { arrowBackIcon, arrowForwardIcon } from 'assets/images'
+
+import t from 'services/i18n'
 
 import { ProgressBar, Row, Text } from 'components/ui'
 
-import { StepIcon } from './styles'
+import { Button, StepIcon } from './styles'
+
+const maxSteps = 7
+const formatValue = (value) => padStart(value, 2, '0')
 
 function GuideScreen() {
   const [step, setStep] = useState(1)
 
+  const barOffset = useMemo(() => 100 - (step / maxSteps) * 100, [step])
+
+  const handlePressStepIcon = useCallback(() => {
+    setStep(2) // for test
+  }, [])
+
   return (
     <>
-      <Row height={50} px={5} alignCenter justifyBetween>
-        <StepIcon
-          glyph={backArrowIcon}
-          size={12}
-          tintColor="screen.guide.progressBarSection.rightIcon.tintColor"
-        />
-        <Text color="#434343" fontSize={12} alignCenter bold>
-          Step: {`0${step}`.slice(-2)}
+      <Row height={43} px={5} alignCenter justifyBetween>
+        <Button onPress={handlePressStepIcon}>
+          <StepIcon
+            glyph={arrowBackIcon}
+            size={12}
+            tintColor={`screen.guide.progressBarSection.rightIcon.${
+              step === 1 ? 'tintColorInvisible' : 'tintColor'
+            }`}
+          />
+        </Button>
+        <Text color="textGuide" fontSize={12} alignCenter bold>
+          {`${t('screen.appGuide.stepLabel')}: ${formatValue(step)}/${formatValue(maxSteps)} `}
         </Text>
-        <StepIcon
-          glyph={arrowForwardIcon}
-          size={12}
-          tintColor="screen.guide.progressBarSection.rightIcon.tintColor"
-        />
+        <Button onPress={handlePressStepIcon}>
+          <StepIcon
+            glyph={arrowForwardIcon}
+            size={12}
+            tintColor={`screen.guide.progressBarSection.rightIcon.${
+              step === maxSteps ? 'tintColorInvisible' : 'tintColor'
+            }`}
+          />
+        </Button>
       </Row>
-      <ProgressBar px={5} right={100 - (step / 7) * 100} />
+      <ProgressBar px={5} right={barOffset} />
     </>
   )
 }
