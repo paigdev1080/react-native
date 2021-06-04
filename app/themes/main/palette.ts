@@ -31,6 +31,8 @@ const palette = {
   deepBlue60: '#0A4B77',
   deepBlue40: '#68727F',
 
+  darkBlue: '#083657',
+
   alto: '#d7d7d7',
   azureRadiance: '#009fff',
   blueRibbon: '#0057ff',
@@ -55,6 +57,7 @@ const palette = {
   whisper: '#eeeeee',
   whiteSmoke: '#f3f3f3',
   hardRed: '#f00000',
+  gainsboro: '#d8d8d8',
 }
 
 export type Palette = Record<keyof typeof palette, string>
