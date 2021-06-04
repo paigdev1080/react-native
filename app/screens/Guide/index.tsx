@@ -6,7 +6,7 @@ import { arrowBackIcon, arrowForwardIcon } from 'assets/images'
 
 import t from 'services/i18n'
 
-import { ProgressBar, Row, Text } from 'components/ui'
+import { ProgressBar, Row, Column, Text } from 'components/ui'
 
 import { Button, StepIcon } from './styles'
 
@@ -23,7 +23,7 @@ function GuideScreen() {
   }, [])
 
   return (
-    <>
+    <Column>
       <Row height={43} px={5} alignCenter justifyBetween>
         <Button onPress={handlePressStepIcon}>
           <StepIcon
@@ -48,7 +48,7 @@ function GuideScreen() {
         </Button>
       </Row>
       <ProgressBar px={5} right={barOffset} />
-    </>
+    </Column>
   )
 }
 
