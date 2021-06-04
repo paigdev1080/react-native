@@ -468,7 +468,8 @@
       }
     },
     "appGuide": {
-      "title": "App Guide"
+      "title": "App Guide",
+      "stepLabel": "Step"
     }
   },
   "block": {
