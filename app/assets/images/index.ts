@@ -1,5 +1,6 @@
 import arrowIcon from './icons/arrow.png'
 import arrowForwardIcon from './icons/arrowForward.png'
+import arrowBackIcon from './icons/arrowBack.png'
 import arrowIncomingIcon from './icons/arrowIncoming.png'
 import arrowOutgoingIcon from './icons/arrowOutgoing.png'
 import arrowRightIcon from './icons/arrowRight.png'
@@ -72,6 +73,7 @@ import logoTitledImage from './logoTitled.png'
 export {
   arrowIcon,
   arrowForwardIcon,
+  arrowBackIcon,
   arrowIncomingIcon,
   arrowOutgoingIcon,
   arrowRightIcon,
