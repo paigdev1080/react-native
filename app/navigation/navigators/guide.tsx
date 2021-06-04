@@ -5,6 +5,8 @@ import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
 
+import Guide from 'screens/Guide'
+
 import { GenericHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
@@ -23,7 +25,7 @@ function GuideNavigator() {
           title: t('screen.appGuide.title'),
         }}
       >
-        {() => <></>}
+        {Guide}
       </Stack.Screen>
     </Stack.Navigator>
   )
