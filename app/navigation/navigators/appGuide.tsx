@@ -5,13 +5,13 @@ import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
 
-import Guide from 'screens/Guide'
+import { AppGuideScreen } from 'screens'
 
 import { GenericHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
-function GuideNavigator() {
+function AppGuideNavigator() {
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -20,7 +20,7 @@ function GuideNavigator() {
       }}
     >
       <Stack.Screen
-        name={Routes.Guide}
+        name={Routes.AppGuide}
         options={{
           title: t('screen.appGuide.title'),
         }}
@@ -31,4 +31,4 @@ function GuideNavigator() {
   )
 }
 
-export default GuideNavigator
+export default AppGuideNavigator
