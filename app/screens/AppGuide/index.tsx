@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import padStart from 'lodash/padStart'
 
@@ -10,10 +11,12 @@ import { Column, ProgressBar, Row, Text } from 'components/ui'
 
 import { Button, StepIcon } from './styles'
 
+type Props = StackScreenProps<Record<string, any | undefined>, string>
+
 const maxSteps = 7
 const formatValue = (value) => padStart(value, 2, '0')
 
-function AppGuideScreen() {
+function AppGuideScreen(props: Props) {
   const [step, setStep] = useState(1)
 
   const barOffset = useMemo(() => 100 - (step / maxSteps) * 100, [step])

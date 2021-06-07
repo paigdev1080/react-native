@@ -25,7 +25,7 @@ function AppGuideNavigator() {
           title: t('screen.appGuide.title'),
         }}
       >
-        {Guide}
+        {(props) => <AppGuideScreen {...props} />}
       </Stack.Screen>
     </Stack.Navigator>
   )
