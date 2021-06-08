@@ -4,6 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
 
 import { AppGuideScreen } from 'screens'
 
@@ -25,7 +26,11 @@ function AppGuideNavigator() {
           title: t('screen.appGuide.title'),
         }}
       >
-        {(props) => <AppGuideScreen {...props} />}
+        {(props) => (
+          <SafeAreaView backgroundColor="backgroundTertiary" bottom>
+            <AppGuideScreen {...props} />
+          </SafeAreaView>
+        )}
       </Stack.Screen>
     </Stack.Navigator>
   )
