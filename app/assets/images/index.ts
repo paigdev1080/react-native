@@ -1,6 +1,14 @@
+import appGuideJourneyImage from './appGuide/journey.png'
+import appGuideMoneyImage from './appGuide/money.png'
+import appGuideOvalImage from './appGuide/oval.png'
+import appGuidePossibilitiesImage from './appGuide/possibilities.png'
+import appGuideSecureImage from './appGuide/secure.png'
+import appGuideSolutionsImage from './appGuide/solutions.png'
+import appGuideStayAlwaysImage from './appGuide/stayAlways.png'
+import appGuideWelcomeImage from './appGuide/welcome.png'
 import arrowIcon from './icons/arrow.png'
-import arrowForwardIcon from './icons/arrowForward.png'
 import arrowBackIcon from './icons/arrowBack.png'
+import arrowForwardIcon from './icons/arrowForward.png'
 import arrowIncomingIcon from './icons/arrowIncoming.png'
 import arrowOutgoingIcon from './icons/arrowOutgoing.png'
 import arrowRightIcon from './icons/arrowRight.png'
@@ -71,6 +79,14 @@ import logoBorderlessSmallImage from './logoBorderlessSmall.png'
 import logoTitledImage from './logoTitled.png'
 
 export {
+  appGuideJourneyImage,
+  appGuideMoneyImage,
+  appGuideOvalImage,
+  appGuidePossibilitiesImage,
+  appGuideSecureImage,
+  appGuideSolutionsImage,
+  appGuideStayAlwaysImage,
+  appGuideWelcomeImage,
   arrowIcon,
   arrowForwardIcon,
   arrowBackIcon,
