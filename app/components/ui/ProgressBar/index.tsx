@@ -4,7 +4,7 @@ import { pick } from '@styled-system/props'
 import { Bar, BarBackground, Container } from './styles'
 
 type Props = {
-  px: number
+  px?: number
   right: number
 }
 
