@@ -469,7 +469,42 @@
     },
     "appGuide": {
       "title": "App Guide",
-      "stepLabel": "Step"
+      "stepLabel": "Step",
+      "button": {
+        "nextStep": "Next",
+        "finishGuide": "I'm Ready!",
+        "downloadTrustWalletApp": 'Download TrustWallet App'
+      },
+      "screen": {
+        "welcome": {
+          "title": "Welcome to SappChat!",
+          "description": "The world’s first all-in-one decentralized end-to-end encrypted, anonymous, and secure messaging app with a secure mobile wallet for peer-to-peer transfer of money, and cryptocurrencies powered by Blockchain technology and revolutionized by Artificial Intelligence."
+        },
+        "secure": {
+          "title": "Secure & Annonymous!",
+          "description": "SappChat alows you to use Blockchain, a promising technology that is set to add a layer of privacy to messaging applications and to make it fully decentralized."
+        },
+        "solutions": {
+          "title": "Using best solutions!",
+          "description": "SappChat brings you direct access to crypto-related\nservices such as sending and receiving cryptocurrency payments."
+        },
+        "journey": {
+          "title": "Start your journey!",
+          "description": "Begin you experience by creating unique ID and mnemonic phrase that will keep you safe always."
+        },
+        "stayAlways": {
+          "title": "Stay always in touch!",
+          "description": "Use the chats to contact with your friend and be able to send and receive crypto currency quick and safely."
+        },
+        "possibilities": {
+          "title": "Extend your possibilities!",
+          "description": "Use contacts to get new chats for communication to make you business more efficient."
+        },
+        "money": {
+          "title": "Your money is always in your pocket!",
+          "description": "Get TrustWallet connected to the Sappchat to start sending and receiving crypto over the globe."
+        }
+      }
     }
   },
   "block": {
