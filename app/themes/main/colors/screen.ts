@@ -45,6 +45,13 @@ export default {
         },
       },
     },
+    appGuide: {
+      progressBarSection: {
+        arrowIcon: {
+          tintColor: palette.dodgerBlue,
+        },
+      },
+    },
   },
   __modes: {
     dark: {

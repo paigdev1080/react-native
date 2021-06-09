@@ -1,6 +1,5 @@
 import appGuideJourneyImage from './appGuide/journey.png'
 import appGuideMoneyImage from './appGuide/money.png'
-import appGuideOvalImage from './appGuide/oval.png'
 import appGuidePossibilitiesImage from './appGuide/possibilities.png'
 import appGuideSecureImage from './appGuide/secure.png'
 import appGuideSolutionsImage from './appGuide/solutions.png'
@@ -81,7 +80,6 @@ import logoTitledImage from './logoTitled.png'
 export {
   appGuideJourneyImage,
   appGuideMoneyImage,
-  appGuideOvalImage,
   appGuidePossibilitiesImage,
   appGuideSecureImage,
   appGuideSolutionsImage,

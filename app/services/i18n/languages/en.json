@@ -473,7 +473,7 @@
       "button": {
         "nextStep": "Next",
         "finishGuide": "I'm Ready!",
-        "downloadTrustWalletApp": 'Download TrustWallet App'
+        "downloadTrustWalletApp": "Download TrustWallet App"
       },
       "screen": {
         "welcome": {

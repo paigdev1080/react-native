@@ -1,4 +1,3 @@
-import { View } from 'react-native'
 import styled from 'styled-components/native'
 import { padding } from 'styled-system'
 
@@ -12,12 +11,10 @@ export const BarBackground = styled.View`
 `
 
 type BarProps = {
-  right: number
+  right: string
 }
 
-export const Bar = styled(View).attrs(({ right }: BarProps) => ({
-  right: `${right}%`,
-}))`
+export const Bar = styled.View<BarProps>`
   height: 2px;
   position: absolute;
   top: 0;

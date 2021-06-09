@@ -1,15 +1,11 @@
-import React, { forwardRef, useCallback } from 'react'
+import React, { forwardRef, useCallback, useRef } from 'react'
 import { Linking, Platform } from 'react-native'
-
-import { appGuideOvalImage } from 'assets/images'
 
 import { APPSTORE_APP_URL, GOOGLE_APP_URL } from 'constants/values'
 
-import t from 'services/i18n'
+import { FlatList } from 'components/ui'
 
-import { Description, OpacityButton, OverlayImage } from 'screens/AppGuide/styles'
-
-import { Column, FlatList, Image, Text } from 'components/ui'
+import Item from './Item'
 
 type Props = {
   data: {
@@ -20,74 +16,54 @@ type Props = {
   columnWidth: number
   isWalletInstalled: boolean
   onLayout: (event: any) => void
-  onScroll: (event: any) => void
-  onTouchEnd: () => void
-  onTouchStart: () => void
+  onViewableItemsChanged: ({ viewableItems: [{ index: number }] }) => void
 }
 
+const VIEWABILITY_CONFIG = { viewAreaCoveragePercentThreshold: 50 }
+
 const AppGuideList = forwardRef<any, Props>(
-  ({ data, columnWidth, isWalletInstalled, ...restProps }, ref) => {
+  ({ data, columnWidth, isWalletInstalled, onViewableItemsChanged, ...props }, ref) => {
     const handleOpenUrl = useCallback(async () => {
-      await Linking.openURL(Platform.OS === 'android' ? GOOGLE_APP_URL : APPSTORE_APP_URL)
+      await Linking.openURL(
+        Platform.select({
+          ios: APPSTORE_APP_URL,
+          android: GOOGLE_APP_URL,
+        }) as string,
+      )
     }, [])
+
+    // incorrect naming
+    const wrappedOnViewableItemsChanged = useRef(onViewableItemsChanged)
 
     return (
       <FlatList
-        ItemSeparatorComponent={() => (
-          <Column alignCenter justifyCenter>
-            <OverlayImage size={103} source={appGuideOvalImage} />
-          </Column>
-        )}
+        {...props}
+        bounces={false}
         data={data}
         ref={ref}
         renderItem={({ item, index }) => {
           const { id, title, description, image } = item
 
           return (
-            <Column key={id} width={columnWidth} justifyBetween stretch>
-              <Column px={5} stretch>
-                <Text
-                  color="textAppGuide"
-                  fontSize={24}
-                  mt={32}
-                  numberOfLines={2}
-                  alignCenter
-                  semiBold
-                >
-                  {title}
-                </Text>
-              </Column>
-
-              <Column mb={50} mt={50} alignCenter justifyCenter>
-                <Image size={207} source={appGuideOvalImage} />
-                <OverlayImage height={242} source={image} width={120} />
-              </Column>
-
-              <Column justifyBetween={!isWalletInstalled} mb={!isWalletInstalled ? 28 : 32} stretch>
-                <Description
-                  color="textAppGuide"
-                  fontSize={12}
-                  numberOfLines={5}
-                  px={5}
-                  alignCenter
-                >
-                  {description}
-                </Description>
-
-                {!isWalletInstalled && index === data.length - 1 && (
-                  <OpacityButton onPress={handleOpenUrl}>
-                    <Text color="textTertiary" fontSize={16} alignCenter semiBold>
-                      {t('screen.appGuide.button.downloadTrustWalletApp')}
-                    </Text>
-                  </OpacityButton>
-                )}
-              </Column>
-            </Column>
+            <Item
+              columnWidth={columnWidth}
+              description={description}
+              image={image}
+              index={index}
+              isWalletInstalled={isWalletInstalled}
+              key={id}
+              listLength={data.length}
+              title={title}
+              onOpenUrl={handleOpenUrl}
+            />
           )
         }}
+        scrollEventThrottle={32}
         showsHorizontalScrollIndicator={false}
+        viewabilityConfig={VIEWABILITY_CONFIG}
         horizontal
-        {...restProps}
+        pagingEnabled
+        onViewableItemsChanged={wrappedOnViewableItemsChanged.current}
       />
     )
   },
