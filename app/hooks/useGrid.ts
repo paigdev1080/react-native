@@ -4,15 +4,7 @@ import { getSpace, useTheme } from 'services/theme'
 
 import Utils from 'utils'
 
-function useGrid({
-  gap = 0,
-  edge = 0,
-  numColumns,
-}: {
-  gap?: number
-  edge?: number
-  numColumns: number
-}) {
+function useGrid({ gap, edge, numColumns }: { gap: number; edge: number; numColumns: number }) {
   const [columnWidth, setColumnWidth] = useState(0)
   const theme = useTheme()
 
