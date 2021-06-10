@@ -1,20 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { FlatList, Linking } from 'react-native'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import padStart from 'lodash/padStart'
 
-import {
-  appGuideJourneyImage,
-  appGuideMoneyImage,
-  appGuidePossibilitiesImage,
-  appGuideSecureImage,
-  appGuideSolutionsImage,
-  appGuideStayAlwaysImage,
-  appGuideWelcomeImage,
-  arrowBackIcon,
-  arrowForwardIcon,
-} from 'assets/images'
+import { arrowBackIcon, arrowForwardIcon } from 'assets/images'
 
 import completeOnboardingStepMutation from 'graphql/mutations/completeOnboardingStep.graphql'
 import meQuery from 'graphql/queries/me.graphql'
@@ -29,78 +20,35 @@ import Utils from 'utils'
 
 import { Button, Column, Icon, ProgressBar, Row, Text } from 'components/ui'
 
-import AppGuideList from './List'
+import { SCREENS } from './constants'
+import Item from './Item'
 import { OpacityButton } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-const FORMAT_VALUE = (value) => padStart(value, 2, '0')
-
-const SCREENS = [
-  {
-    id: 1,
-    title: t('screen.appGuide.screen.welcome.title'),
-    description: t('screen.appGuide.screen.welcome.description'),
-    image: appGuideWelcomeImage,
-  },
-  {
-    id: 2,
-    title: t('screen.appGuide.screen.secure.title'),
-    description: t('screen.appGuide.screen.secure.description'),
-    image: appGuideSecureImage,
-  },
-  {
-    id: 3,
-    title: t('screen.appGuide.screen.solutions.title'),
-    description: t('screen.appGuide.screen.solutions.description'),
-    image: appGuideSolutionsImage,
-  },
-  {
-    id: 4,
-    title: t('screen.appGuide.screen.journey.title'),
-    description: t('screen.appGuide.screen.journey.description'),
-    image: appGuideJourneyImage,
-  },
-  {
-    id: 5,
-    title: t('screen.appGuide.screen.stayAlways.title'),
-    description: t('screen.appGuide.screen.stayAlways.description'),
-    image: appGuideStayAlwaysImage,
-  },
-  {
-    id: 6,
-    title: t('screen.appGuide.screen.possibilities.title'),
-    description: t('screen.appGuide.screen.possibilities.description'),
-    image: appGuidePossibilitiesImage,
-  },
-  {
-    id: 7,
-    title: t('screen.appGuide.screen.money.title'),
-    description: t('screen.appGuide.screen.money.description'),
-    image: appGuideMoneyImage,
-  },
-]
+const formatValue = (value) => padStart(value, 2, '0')
 
 function AppGuideScreen(props: Props) {
-  const [completeOnboardingStep] = useMutation(completeOnboardingStepMutation, {
-    refetchQueries: [{ query: meQuery }],
-  })
-
-  const listRef = useRef(null)
+  const listRef = useRef<ElementRef<typeof FlatList>>(null)
 
   const [stepId, setStepId] = useState(1)
   const [isWalletInstalled, setWalletInstalled] = useState(false)
   const [columnWidth, setColumnWidth] = useState(0)
   const [isScrolling, setScrolling] = useState(false)
 
+  const [completeOnboardingStep] = useMutation(completeOnboardingStepMutation, {
+    refetchQueries: [{ query: meQuery }],
+  })
+
   const barOffset = useMemo(() => 100 - (stepId / SCREENS.length) * 100, [stepId])
 
   const handleUpdateStep = useCallback(
     (shift) => () => {
-      const newStep = Math.min(7, Math.max(1, stepId + shift))
+      const newStep = Math.min(SCREENS.length, Math.max(1, stepId + shift))
       setStepId(newStep)
       listRef.current?.scrollToIndex({ index: newStep - 1 })
     },
+
     [stepId],
   )
 
@@ -124,7 +72,7 @@ function AppGuideScreen(props: Props) {
     }
   }, [completeOnboardingStep])
 
-  const handleLayout = useCallback((event) => {
+  const handleListLayout = useCallback((event) => {
     setColumnWidth(event.nativeEvent.layout.width)
   }, [])
 
@@ -144,54 +92,67 @@ function AppGuideScreen(props: Props) {
     [columnWidth, isScrolling],
   )
 
+  const handleItemOpenUrl = useCallback(
+    (item) => async () => {
+      await Linking.openURL(item?.url)
+    },
+    [],
+  )
+
+  const renderItem = useCallback(
+    ({ item }) => (
+      <Item
+        item={item}
+        urlHidden={isWalletInstalled}
+        width={columnWidth}
+        onOpenUrl={handleItemOpenUrl(item)}
+      />
+    ),
+    [columnWidth, handleItemOpenUrl, isWalletInstalled],
+  )
+
   return (
-    <>
+    <Column pb={5} stretch>
       <Column px={5}>
         <Row height={43} alignCenter justifyBetween>
-          <OpacityButton disabled={stepId === 1} right={16} onPress={handleUpdateStep(-1)}>
-            <Icon
-              glyph={arrowBackIcon}
-              size={12}
-              tintColor={
-                stepId !== 1 ? 'screen.appGuide.progressBarSection.arrowIcon.tintColor' : 'white'
-              }
-              width={44}
-            />
+          <OpacityButton disabled={stepId === 1} onPress={handleUpdateStep(-1)}>
+            {stepId !== 1 && (
+              <Icon
+                glyph={arrowBackIcon}
+                size={14}
+                tintColor="screen.appGuide.progressBarSection.arrowIcon.tintColor"
+              />
+            )}
           </OpacityButton>
 
           <Text color="textAppGuide" fontSize={12} alignCenter semiBold>
-            {`${t('screen.appGuide.stepLabel')}: ${FORMAT_VALUE(stepId)}/${FORMAT_VALUE(
+            {`${t('screen.appGuide.stepLabel')}: ${formatValue(stepId)}/${formatValue(
               SCREENS.length,
             )} `}
           </Text>
 
-          <OpacityButton
-            disabled={stepId === SCREENS.length}
-            left={16}
-            onPress={handleUpdateStep(1)}
-          >
-            <Icon
-              glyph={arrowForwardIcon}
-              size={12}
-              tintColor={
-                stepId !== SCREENS.length
-                  ? 'screen.appGuide.progressBarSection.arrowIcon.tintColor'
-                  : 'white'
-              }
-              width={44}
-            />
+          <OpacityButton disabled={stepId === SCREENS.length} right onPress={handleUpdateStep(1)}>
+            {stepId !== SCREENS.length && (
+              <Icon
+                glyph={arrowForwardIcon}
+                size={14}
+                tintColor="screen.appGuide.progressBarSection.arrowIcon.tintColor"
+              />
+            )}
           </OpacityButton>
         </Row>
 
         <ProgressBar right={barOffset} />
       </Column>
 
-      <AppGuideList
-        columnWidth={columnWidth}
+      <FlatList
         data={SCREENS}
-        isWalletInstalled={isWalletInstalled}
         ref={listRef}
-        onLayout={handleLayout}
+        renderItem={renderItem}
+        showsHorizontalScrollIndicator={false}
+        horizontal
+        pagingEnabled
+        onLayout={handleListLayout}
         onMomentumScrollEnd={handleScroll(false)}
         onScroll={handleListPosition}
         onScrollBeginDrag={handleScroll(true)}
@@ -199,7 +160,6 @@ function AppGuideScreen(props: Props) {
 
       <Column px={5}>
         <Button
-          mb={14}
           title={
             stepId !== SCREENS.length
               ? t('screen.appGuide.button.nextStep')
@@ -208,7 +168,7 @@ function AppGuideScreen(props: Props) {
           onPress={stepId !== SCREENS.length ? handleUpdateStep(1) : handleFinishGuide}
         />
       </Column>
-    </>
+    </Column>
   )
 }
 

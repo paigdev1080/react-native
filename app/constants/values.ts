@@ -42,7 +42,7 @@ export const APPSTORE_APP_ID = '1563800137'
 export const GOOGLE_PACKAGE_NAME = ''
 // --
 
-export const APPSTORE_APP_URL =
+export const TRUSTWALLET_APPSTORE_APP_URL =
   'https://apps.apple.com/us/app/trust-crypto-bitcoin-wallet/id1288339409'
-export const GOOGLE_APP_URL =
+export const TRUSTWALLET_GOOGLE_APP_URL =
   'https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp'

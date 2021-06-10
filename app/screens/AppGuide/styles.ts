@@ -1,15 +1,21 @@
-import styled from 'styled-components/native'
-import { left, LeftProps, right, RightProps } from 'styled-system'
+import styled, { css } from 'styled-components/native'
+import { styleFn } from 'styled-system'
 
-type OpacityButtonProps = LeftProps & RightProps
+type OpacityButtonProps = {
+  right?: boolean
+}
+const opacityButtonRightCss: styleFn = ({ right: rightProp }) =>
+  rightProp &&
+  css`
+    align-items: flex-end;
+  `
 
 export const OpacityButton = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<OpacityButtonProps>`
-  height: 100%;
-  position: relative;
   justify-content: center;
-  align-items: flex-end;
-  ${right}
-  ${left}
+  width: 44px;
+  height: 100%;
+
+  ${opacityButtonRightCss}
 `
