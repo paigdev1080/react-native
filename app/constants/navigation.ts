@@ -87,6 +87,9 @@ export enum Routes {
   MemoSetupNavigator = 'MemoSetupNavigator',
   MemoSetupRoot = 'MemoSetupRoot',
   MemoSetupConfirm = 'MemoSetupConfirm',
+
+  AppGuideNavigator = 'AppGuideNavigator',
+  AppGuide = 'AppGuide',
 }
 
 export const LINKING = {
