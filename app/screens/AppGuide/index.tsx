@@ -91,6 +91,7 @@ function AppGuideScreen(props: Props) {
   const [stepId, setStepId] = useState(1)
   const [isWalletInstalled, setWalletInstalled] = useState(false)
   const [columnWidth, setColumnWidth] = useState(0)
+  const [isScrolling, setScrolling] = useState(false)
 
   const barOffset = useMemo(() => 100 - (stepId / SCREENS.length) * 100, [stepId])
 
@@ -103,8 +104,10 @@ function AppGuideScreen(props: Props) {
     [stepId],
   )
 
-  const handleViewableItemsChange = useCallback(
-    ({ viewableItems }) => setStepId(viewableItems[0].index + 1),
+  const handleScroll = useCallback(
+    (status) => () => {
+      setScrolling(status)
+    },
     [],
   )
 
@@ -130,6 +133,16 @@ function AppGuideScreen(props: Props) {
       setWalletInstalled(status)
     })
   }, [])
+
+  const handleListPosition = useCallback(
+    (event) => {
+      if (isScrolling) {
+        const currentItemIndex = (event.nativeEvent.contentOffset.x + columnWidth) / columnWidth
+        setStepId(+currentItemIndex.toFixed(0))
+      }
+    },
+    [columnWidth, isScrolling],
+  )
 
   return (
     <>
@@ -179,7 +192,9 @@ function AppGuideScreen(props: Props) {
         isWalletInstalled={isWalletInstalled}
         ref={listRef}
         onLayout={handleLayout}
-        onViewableItemsChanged={handleViewableItemsChange}
+        onMomentumScrollEnd={handleScroll(false)}
+        onScroll={handleListPosition}
+        onScrollBeginDrag={handleScroll(true)}
       />
 
       <Column px={5}>

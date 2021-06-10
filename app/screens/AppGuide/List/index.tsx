@@ -16,13 +16,13 @@ type Props = {
   columnWidth: number
   isWalletInstalled: boolean
   onLayout: (event: any) => void
-  onViewableItemsChanged: ({ viewableItems: [{ index: number }] }) => void
+  onMomentumScrollEnd: () => void
+  onScroll: (event: any) => void
+  onScrollBeginDrag: () => void
 }
 
-const VIEWABILITY_CONFIG = { viewAreaCoveragePercentThreshold: 50 }
-
 const AppGuideList = forwardRef<any, Props>(
-  ({ data, columnWidth, isWalletInstalled, onViewableItemsChanged, ...props }, ref) => {
+  ({ data, columnWidth, isWalletInstalled, ...props }, ref) => {
     const handleOpenUrl = useCallback(async () => {
       await Linking.openURL(
         Platform.select({
@@ -31,9 +31,6 @@ const AppGuideList = forwardRef<any, Props>(
         }) as string,
       )
     }, [])
-
-    // incorrect naming
-    const wrappedOnViewableItemsChanged = useRef(onViewableItemsChanged)
 
     return (
       <FlatList
@@ -58,12 +55,9 @@ const AppGuideList = forwardRef<any, Props>(
             />
           )
         }}
-        scrollEventThrottle={32}
         showsHorizontalScrollIndicator={false}
-        viewabilityConfig={VIEWABILITY_CONFIG}
         horizontal
         pagingEnabled
-        onViewableItemsChanged={wrappedOnViewableItemsChanged.current}
       />
     )
   },
