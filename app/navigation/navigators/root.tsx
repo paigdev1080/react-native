@@ -34,7 +34,7 @@ function RootNavigator() {
       return <Stack.Screen component={MemoSetupNavigator} name={Routes.MemoSetupNavigator} />
     }
 
-    if (viewer && !viewer.onBoardingCompleted) {
+    if (viewer && !viewer.onboardingCompleted) {
       return <Stack.Screen component={AppGuideNavigator} name={Routes.AppGuideNavigator} />
     }
 

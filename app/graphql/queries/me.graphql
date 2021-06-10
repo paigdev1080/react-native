@@ -7,6 +7,7 @@ query Me {
     state
     login
     hasMemo
+    onboardingCompleted
 
     profile {
       ...UserProfileFields
