@@ -7,6 +7,10 @@ import { FlatList } from 'components/ui'
 
 import Item from './Item'
 
+type Ref = {
+  scrollToIndex: ({ index }: { index: number }) => void
+}
+
 type Props = {
   data: {
     title: string
@@ -14,14 +18,14 @@ type Props = {
     image: string
   }[]
   columnWidth: number
-  isWalletInstalled: boolean
-  onLayout: (event: any) => void
-  onMomentumScrollEnd: () => void
-  onScroll: (event: any) => void
-  onScrollBeginDrag: () => void
+  isWalletInstalled?: boolean
+  onLayout?: (event: any) => void
+  onMomentumScrollEnd?: () => void
+  onScroll?: (event: any) => void
+  onScrollBeginDrag?: () => void
 }
 
-const AppGuideList = forwardRef<any, Props>(
+const AppGuideList = forwardRef<Ref, Props>(
   ({ data, columnWidth, isWalletInstalled, ...props }, ref) => {
     const handleOpenUrl = useCallback(async () => {
       await Linking.openURL(
