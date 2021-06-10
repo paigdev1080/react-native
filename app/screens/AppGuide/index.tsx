@@ -94,17 +94,14 @@ function AppGuideScreen(props: Props) {
 
   const barOffset = useMemo(() => 100 - (stepId / SCREENS.length) * 100, [stepId])
 
-  const handleIncreaseStep = useCallback(() => {
-    if (stepId < SCREENS.length) {
-      setStepId(stepId + 1)
-    }
-  }, [stepId])
-
-  const handleDecreaseStep = useCallback(() => {
-    if (stepId > 1) {
-      setStepId(stepId - 1)
-    }
-  }, [stepId])
+  const handleUpdateStep = useCallback(
+    (shift) => () => {
+      const newStep = Math.min(7, Math.max(1, stepId + shift))
+      setStepId(newStep)
+      listRef.current?.scrollToIndex({ index: newStep - 1 })
+    },
+    [stepId],
+  )
 
   const handleViewableItemsChange = useCallback(
     ({ viewableItems }) => setStepId(viewableItems[0].index + 1),
@@ -129,12 +126,6 @@ function AppGuideScreen(props: Props) {
   }, [])
 
   useEffect(() => {
-    if (listRef.current) {
-      listRef.current.scrollToIndex({ index: stepId - 1 })
-    }
-  }, [stepId, listRef, columnWidth])
-
-  useEffect(() => {
     WalletService.installed().then((status) => {
       setWalletInstalled(status)
     })
@@ -144,7 +135,7 @@ function AppGuideScreen(props: Props) {
     <>
       <Column px={5}>
         <Row height={43} alignCenter justifyBetween>
-          <OpacityButton disabled={stepId === 1} right={16} onPress={handleDecreaseStep}>
+          <OpacityButton disabled={stepId === 1} right={16} onPress={handleUpdateStep(-1)}>
             <Icon
               glyph={arrowBackIcon}
               size={12}
@@ -164,7 +155,7 @@ function AppGuideScreen(props: Props) {
           <OpacityButton
             disabled={stepId === SCREENS.length}
             left={16}
-            onPress={handleIncreaseStep}
+            onPress={handleUpdateStep(1)}
           >
             <Icon
               glyph={arrowForwardIcon}
@@ -199,7 +190,7 @@ function AppGuideScreen(props: Props) {
               ? t('screen.appGuide.button.nextStep')
               : t('screen.appGuide.button.finishGuide')
           }
-          onPress={stepId !== SCREENS.length ? handleIncreaseStep : handleFinishGuide}
+          onPress={stepId !== SCREENS.length ? handleUpdateStep(1) : handleFinishGuide}
         />
       </Column>
     </>
