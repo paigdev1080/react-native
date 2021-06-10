@@ -24,7 +24,7 @@ const AppGuideScreenListItem = ({
     </Column>
 
     <Column mb={50} mt={50} alignCenter justifyCenter>
-      <OverlayImage height={242} source={image} width={120} />
+      <OverlayImage source={image} />
       <PreviewCircle />
     </Column>
 

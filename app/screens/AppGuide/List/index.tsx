@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useRef } from 'react'
+import React, { forwardRef, useCallback } from 'react'
 import { Linking, Platform } from 'react-native'
 
 import { APPSTORE_APP_URL, GOOGLE_APP_URL } from 'constants/values'
@@ -38,23 +38,17 @@ const AppGuideList = forwardRef<any, Props>(
         bounces={false}
         data={data}
         ref={ref}
-        renderItem={({ item, index }) => {
-          const { id, title, description, image } = item
-
-          return (
-            <Item
-              columnWidth={columnWidth}
-              description={description}
-              image={image}
-              index={index}
-              isWalletInstalled={isWalletInstalled}
-              key={id}
-              listLength={data.length}
-              title={title}
-              onOpenUrl={handleOpenUrl}
-            />
-          )
-        }}
+        renderItem={({ item, index }) => (
+          <Item
+            {...item}
+            columnWidth={columnWidth}
+            index={index}
+            isWalletInstalled={isWalletInstalled}
+            key={item.id}
+            listLength={data.length}
+            onOpenUrl={handleOpenUrl}
+          />
+        )}
         showsHorizontalScrollIndicator={false}
         horizontal
         pagingEnabled

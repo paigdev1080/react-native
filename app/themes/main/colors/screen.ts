@@ -51,6 +51,10 @@ export default {
           tintColor: palette.dodgerBlue,
         },
       },
+      previewCircle: {
+        from: '#f0f0f0',
+        to: '#f9f9f9',
+      },
     },
   },
   __modes: {
