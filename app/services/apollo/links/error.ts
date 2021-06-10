@@ -13,7 +13,9 @@ export default function createErrorLink() {
         if (message === 'PersistedQueryNotFound') return
 
         console.log(
-          `[GraphQL error]: Message: ${message}, Path: ${path} Rest: ${JSON.stringify(rest)}`,
+          `[GraphQL error]: Operation: ${
+            operation?.operationName
+          }, Message: ${message}, Path: ${path} Rest: ${JSON.stringify(rest)}`,
         )
       })
     }
