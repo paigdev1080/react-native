@@ -13,11 +13,14 @@ let INSTANCES_COUNT = 0
 const ACTION_HASH = {
   START: 'imagePickerCoordinator/start',
 }
-const SOURCE_HASH = {
-  CAMERA: 'camera',
-  IMAGE_LIBRARY: 'imageLibrary',
+type PERMISSIONS_VALUES =
+  | typeof PERMISSIONS.ANDROID[keyof typeof PERMISSIONS.ANDROID]
+  | typeof PERMISSIONS.IOS[keyof typeof PERMISSIONS.IOS]
+enum SOURCE_HASH {
+  CAMERA = 'camera',
+  IMAGE_LIBRARY = 'imageLibrary',
 }
-const PERMISSIONS_HASH = {
+const PERMISSIONS_HASH: Record<SOURCE_HASH, PERMISSIONS_VALUES | undefined> = {
   [SOURCE_HASH.CAMERA]: Platform.select({
     android: PERMISSIONS.ANDROID.CAMERA,
     ios: PERMISSIONS.IOS.CAMERA,
@@ -40,10 +43,8 @@ function ImagePickerCoordinator() {
   const [popupVisible, setPopupVisible] = useState(false)
 
   const finish = useCallback((result?: boolean) => {
-    if (callbackRef && isFunction(callbackRef.current)) {
-      if (result) {
-        callbackRef.current(result)
-      }
+    if (callbackRef && isFunction(callbackRef.current) && result) {
+      callbackRef.current(result)
     }
 
     setCurrentSource(undefined)
@@ -96,21 +97,23 @@ function ImagePickerCoordinator() {
     async (confirmation) => {
       setPopupVisible(false)
 
-      if (!confirmation) {
+      if (!confirmation && !currentSource) {
         finish()
         return
       }
 
-      if (currentSource) {
-        const result = await request(PERMISSIONS_HASH[currentSource])
-        switch (result) {
-          case RESULTS.GRANTED:
-            launchSource(currentSource)
-            break
-          default:
-            finish()
-            break
-        }
+      if (!currentSource) {
+        return
+      }
+
+      const result = await request(PERMISSIONS_HASH[currentSource])
+      switch (result) {
+        case RESULTS.GRANTED:
+          launchSource(currentSource)
+          break
+        default:
+          finish()
+          break
       }
     },
     [currentSource, finish, launchSource],
