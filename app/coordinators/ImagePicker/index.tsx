@@ -139,15 +139,13 @@ function ImagePickerCoordinator() {
     }
   }, [start])
 
-  return (
-    currentSource && (
-      <PermissionPopup
-        type={POPUP_HASH[currentSource]}
-        visible={popupVisible}
-        onClose={handlePopupClose}
-      />
-    )
-  )
+  return currentSource ? (
+    <PermissionPopup
+      type={POPUP_HASH[currentSource]}
+      visible={popupVisible}
+      onClose={handlePopupClose}
+    />
+  ) : null
 }
 
 ImagePickerCoordinator.SOURCE = SOURCE_HASH

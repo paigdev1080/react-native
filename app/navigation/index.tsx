@@ -13,12 +13,14 @@ import { useSession } from 'services/store/session'
 import { useTheme } from 'services/store/theme'
 import { setRef, ToastManager } from 'services/toast'
 
+import { ImagePickerCoordinator } from 'coordinators'
+
 import { ProgressScreen } from 'screens'
 
 import RootNavigator from './navigators/root'
 
 function Navigation() {
-  const { authenticated, accessToken } = useSession()
+  const { authenticated } = useSession()
   const { theme, darkMode } = useTheme()
 
   const { data, loading } = useQuery(meQuery, {
@@ -34,6 +36,7 @@ function Navigation() {
         <BottomSheetModalProvider>
           <NavigationContainer linking={LINKING} theme={theme}>
             {loading ? <ProgressScreen /> : <RootNavigator />}
+            <ImagePickerCoordinator />
           </NavigationContainer>
         </BottomSheetModalProvider>
 

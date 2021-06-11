@@ -1,1 +1,4 @@
-export { default as LogoutCoordinator } from './Logout'
+import ImagePickerCoordinator from './ImagePicker'
+import LogoutCoordinator from './Logout'
+
+export { ImagePickerCoordinator, LogoutCoordinator }
