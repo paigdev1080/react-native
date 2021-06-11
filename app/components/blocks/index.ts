@@ -7,6 +7,7 @@ import MemoPhrase from './MemoPhrase'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
 import MessageList from './MessageList'
+import PermissionPopup from './PermissionPopup'
 import PhotoPicker from './PhotoPicker'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
@@ -32,4 +33,5 @@ export {
   SectionControl,
   UserImage,
   WalletList,
+  PermissionPopup,
 }

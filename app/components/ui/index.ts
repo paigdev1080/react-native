@@ -8,6 +8,7 @@ import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
 import PinInput from './PinInput'
+import Popup from './Popup'
 import Switch from './Switch'
 import TransactionStatusImage from './TransactionStatusImage'
 
@@ -24,6 +25,7 @@ export {
   PinInput,
   Switch,
   TransactionStatusImage,
+  Popup,
 }
 
 export { default as ActionSheet } from './ActionSheet'
