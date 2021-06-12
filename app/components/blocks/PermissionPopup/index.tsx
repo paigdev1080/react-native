@@ -38,7 +38,7 @@ function PermissionPopup({ type, visible, onClose }: Props) {
       </Text>
       <ConfirmButton mt={8} title={s(CONFIRM_HASH[type])} onPress={handleButtonPress(true)} />
       <CancelButton mt={2} onPress={handleButtonPress(false)}>
-        <Text color="control.primary" fontSize={1} numberOfLines={1} bold secondary>
+        <Text fontSize={1} numberOfLines={1} bold secondary>
           {s('button.later')}
         </Text>
       </CancelButton>

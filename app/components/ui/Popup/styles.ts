@@ -24,6 +24,6 @@ export const Content = styled.View`
 
 export const Backdrop = styled.Pressable`
   flex: 1;
-  background-color: ${getColor('modal.overlay.background')};
+  background-color: ${getColor('genericPrimaryDark')};
   opacity: 0.4;
 `
