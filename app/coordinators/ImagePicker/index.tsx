@@ -31,8 +31,8 @@ const PLATFORM_PERMISSIONS: Record<SOURCE, PERMISSIONS_VALUES | undefined> = {
   }),
 }
 const POPUP = {
-  [SOURCE.camera]: PermissionPopup.PERMISSION_TYPE.camera,
-  [SOURCE.imageLibrary]: PermissionPopup.PERMISSION_TYPE.imageLibrary,
+  [SOURCE.camera]: PermissionPopup.PermissionType.camera,
+  [SOURCE.imageLibrary]: PermissionPopup.PermissionType.imageLibrary,
 }
 
 type Ref = (result: boolean) => void
@@ -42,7 +42,7 @@ function ImagePickerCoordinator() {
   const [currentSource, setCurrentSource] = useState<string | undefined>(undefined)
   const [popupVisible, setPopupVisible] = useState(false)
 
-  const finish = useCallback((result?: boolean) => {
+  const finish = useCallback((result?) => {
     if (callbackRef && isFunction(callbackRef.current) && result) {
       callbackRef.current(result)
     }
@@ -55,10 +55,10 @@ function ImagePickerCoordinator() {
     (source) => {
       switch (source) {
         case SOURCE.camera:
-          launchCamera({ mediaType: 'photo' }, () => finish())
+          launchCamera({ mediaType: 'photo' }, finish)
           break
         case SOURCE.imageLibrary:
-          launchImageLibrary({ mediaType: 'photo' }, () => finish())
+          launchImageLibrary({ mediaType: 'photo' }, finish)
           break
         default:
           break

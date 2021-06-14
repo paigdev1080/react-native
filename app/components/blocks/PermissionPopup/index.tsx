@@ -8,11 +8,11 @@ import { useScopedI18n } from 'services/i18n'
 
 import { Icon, Popup, Row, Text } from 'components/ui'
 
-import { CONFIRM, DECLINE, INFO, PERMISSION_TYPE, TITLE } from './constants'
+import { CONFIRM, DECLINE, INFO, PermissionType, TITLE } from './constants'
 import { ActionButton, CloseButton } from './styles'
 
 type Props = {
-  type: PERMISSION_TYPE.camera | PERMISSION_TYPE.imageLibrary | PERMISSION_TYPE.microphone
+  type: PermissionType.camera | PermissionType.imageLibrary | PermissionType.microphone
   visible?: boolean
   onClose?: (result?: boolean) => void
 }
@@ -58,6 +58,6 @@ PermissionPopup.defaultProps = {
   onClose: noop,
 }
 
-PermissionPopup.PERMISSION_TYPE = PERMISSION_TYPE
+PermissionPopup.PermissionType = PermissionType
 
 export default PermissionPopup
