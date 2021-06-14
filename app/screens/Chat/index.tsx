@@ -69,7 +69,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
           onPress={() => {
-            ImagePickerCoordinator.start({ source: ImagePickerCoordinator.SOURCE.IMAGE_LIBRARY })
+            ImagePickerCoordinator.start({ source: ImagePickerCoordinator.SOURCE.imageLibrary })
           }}
         />
       </FABContainer>

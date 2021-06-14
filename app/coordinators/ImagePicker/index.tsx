@@ -10,29 +10,29 @@ import EventBus from 'services/eventBus'
 import PermissionPopup from 'components/blocks/PermissionPopup'
 
 let INSTANCES_COUNT = 0
-const ACTION_HASH = {
+const ACTION = {
   START: 'imagePickerCoordinator/start',
 }
 type PERMISSIONS_VALUES =
   | typeof PERMISSIONS.ANDROID[keyof typeof PERMISSIONS.ANDROID]
   | typeof PERMISSIONS.IOS[keyof typeof PERMISSIONS.IOS]
-enum SOURCE_HASH {
-  CAMERA = 'camera',
-  IMAGE_LIBRARY = 'imageLibrary',
+enum SOURCE {
+  camera = 'camera',
+  imageLibrary = 'imageLibrary',
 }
-const PERMISSIONS_HASH: Record<SOURCE_HASH, PERMISSIONS_VALUES | undefined> = {
-  [SOURCE_HASH.CAMERA]: Platform.select({
+const PLATFORM_PERMISSIONS: Record<SOURCE, PERMISSIONS_VALUES | undefined> = {
+  [SOURCE.camera]: Platform.select({
     android: PERMISSIONS.ANDROID.CAMERA,
     ios: PERMISSIONS.IOS.CAMERA,
   }),
-  [SOURCE_HASH.IMAGE_LIBRARY]: Platform.select({
+  [SOURCE.imageLibrary]: Platform.select({
     android: PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
     ios: PERMISSIONS.IOS.PHOTO_LIBRARY,
   }),
 }
-const POPUP_HASH = {
-  [SOURCE_HASH.CAMERA]: PermissionPopup.TYPE.CAMERA,
-  [SOURCE_HASH.IMAGE_LIBRARY]: PermissionPopup.TYPE.IMAGE_LIBRARY,
+const POPUP = {
+  [SOURCE.camera]: PermissionPopup.PERMISSION_TYPE.camera,
+  [SOURCE.imageLibrary]: PermissionPopup.PERMISSION_TYPE.imageLibrary,
 }
 
 type Ref = (result: boolean) => void
@@ -54,10 +54,10 @@ function ImagePickerCoordinator() {
   const launchSource = useCallback(
     (source) => {
       switch (source) {
-        case SOURCE_HASH.CAMERA:
+        case SOURCE.camera:
           launchCamera({ mediaType: 'photo' }, () => finish())
           break
-        case SOURCE_HASH.IMAGE_LIBRARY:
+        case SOURCE.imageLibrary:
           launchImageLibrary({ mediaType: 'photo' }, () => finish())
           break
         default:
@@ -70,14 +70,14 @@ function ImagePickerCoordinator() {
   const start = useCallback(
     async (options) => {
       const source = options?.source
-      if (!source || !PERMISSIONS_HASH[source]) {
+      if (!source || !PLATFORM_PERMISSIONS[source]) {
         throw new Error('Invalid source')
       }
 
       setCurrentSource(source)
       callbackRef.current = options?.onFinish
 
-      const result = await check(PERMISSIONS_HASH[source])
+      const result = await check(PLATFORM_PERMISSIONS[source])
       switch (result) {
         case RESULTS.DENIED:
           setPopupVisible(true)
@@ -97,7 +97,7 @@ function ImagePickerCoordinator() {
     async (confirmation) => {
       setPopupVisible(false)
 
-      if (!confirmation && !currentSource) {
+      if (!confirmation || !currentSource) {
         finish()
         return
       }
@@ -106,7 +106,7 @@ function ImagePickerCoordinator() {
         return
       }
 
-      const result = await request(PERMISSIONS_HASH[currentSource])
+      const result = await request(PLATFORM_PERMISSIONS[currentSource])
       switch (result) {
         case RESULTS.GRANTED:
           launchSource(currentSource)
@@ -132,23 +132,23 @@ function ImagePickerCoordinator() {
   }, [])
 
   useEffect(() => {
-    EventBus.on(ACTION_HASH.START, start)
+    EventBus.on(ACTION.START, start)
 
     return () => {
-      EventBus.off(ACTION_HASH.START)
+      EventBus.off(ACTION.START)
     }
   }, [start])
 
   return currentSource ? (
     <PermissionPopup
-      type={POPUP_HASH[currentSource]}
+      type={POPUP[currentSource]}
       visible={popupVisible}
       onClose={handlePopupClose}
     />
   ) : null
 }
 
-ImagePickerCoordinator.SOURCE = SOURCE_HASH
-ImagePickerCoordinator.start = (options) => EventBus.trigger(ACTION_HASH.START, options)
+ImagePickerCoordinator.SOURCE = SOURCE
+ImagePickerCoordinator.start = (options) => EventBus.trigger(ACTION.START, options)
 
 export default ImagePickerCoordinator

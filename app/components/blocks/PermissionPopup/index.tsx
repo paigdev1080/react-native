@@ -2,15 +2,17 @@ import React, { useCallback } from 'react'
 
 import noop from 'lodash/noop'
 
+import { crossMediumIcon } from 'assets/images'
+
 import { useScopedI18n } from 'services/i18n'
 
-import { Image, Popup, Text } from 'components/ui'
+import { Icon, Popup, Row, Text } from 'components/ui'
 
-import { CONFIRM_HASH, IMAGE_HASH, INFO_HASH, TITLE_HASH, TYPE_HASH } from './constants'
-import { CancelButton, ConfirmButton } from './styles'
+import { CONFIRM, DECLINE, INFO, PERMISSION_TYPE, TITLE } from './constants'
+import { ActionButton, CloseButton } from './styles'
 
 type Props = {
-  type: TYPE_HASH.CAMERA | TYPE_HASH.IMAGE_LIBRARY | TYPE_HASH.MICROPHONE
+  type: PERMISSION_TYPE.camera | PERMISSION_TYPE.imageLibrary | PERMISSION_TYPE.microphone
   visible?: boolean
   onClose?: (result?: boolean) => void
 }
@@ -19,7 +21,7 @@ function PermissionPopup({ type, visible, onClose }: Props) {
   const s = useScopedI18n('block.permissionPopup')
 
   const handleButtonPress = useCallback(
-    (result) => () => {
+    (result: boolean) => () => {
       if (onClose) {
         onClose(result)
       }
@@ -28,20 +30,25 @@ function PermissionPopup({ type, visible, onClose }: Props) {
   )
 
   return (
-    <Popup pb={6} pt={8} px={6} visible={visible} width={320} onClose={onClose}>
-      {IMAGE_HASH[type] && <Image {...IMAGE_HASH[type]} mb={6} />}
-      <Text fontSize={2} numberOfLines={1}>
-        {s(TITLE_HASH[type])}
+    <Popup pb={6} pt={6} px={6} visible={visible} width={320} onClose={handleButtonPress(false)}>
+      <CloseButton p={2} onPress={handleButtonPress(false)}>
+        <Icon glyph={crossMediumIcon} size={8} tintColor="white" />
+      </CloseButton>
+      <Text fontSize={2} numberOfLines={1} semiBold>
+        {s(TITLE[type])}
       </Text>
       <Text mt={3} numberOfLines={3} alignCenter secondary>
-        {s(INFO_HASH[type])}
+        {s(INFO[type])}
       </Text>
-      <ConfirmButton mt={8} title={s(CONFIRM_HASH[type])} onPress={handleButtonPress(true)} />
-      <CancelButton mt={2} onPress={handleButtonPress(false)}>
-        <Text fontSize={1} numberOfLines={1} bold secondary>
-          {s('button.later')}
-        </Text>
-      </CancelButton>
+      <Row mt={8} alignCenter>
+        <ActionButton
+          mr={5}
+          title={s(DECLINE[type])}
+          secondary
+          onPress={handleButtonPress(false)}
+        />
+        <ActionButton title={s(CONFIRM[type])} tertiary onPress={handleButtonPress(true)} />
+      </Row>
     </Popup>
   )
 }
@@ -51,6 +58,6 @@ PermissionPopup.defaultProps = {
   onClose: noop,
 }
 
-PermissionPopup.TYPE = TYPE_HASH
+PermissionPopup.PERMISSION_TYPE = PERMISSION_TYPE
 
 export default PermissionPopup

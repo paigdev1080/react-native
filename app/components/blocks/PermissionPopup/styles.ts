@@ -1,21 +1,26 @@
 import styled from 'styled-components/native'
-import { margin, SpaceProps } from 'styled-system'
+import { margin, padding, PaddingProps, SpaceProps, width } from 'styled-system'
 
-export const CancelButton = styled.TouchableOpacity<SpaceProps>`
-  height: 44px;
-  min-width: 150px;
-  align-items: center;
-  justify-content: center;
-
-  ${margin}
-`
+import { Button } from 'components/ui'
 
 type ConfirmButtonProps = SpaceProps & {
   title: string
 }
 
-export const ConfirmButton = styled.TouchableOpacity<ConfirmButtonProps>`
-  width: 200px;
+export const ActionButton = styled(Button)<ConfirmButtonProps>`
+  height: 40px;
+  border-radius: 10px;
 
+  ${width}
   ${margin}
+`
+
+export const CloseButton = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.7,
+})<PaddingProps>`
+  align-self: flex-end;
+  background-color: #a0a0a0;
+  border-radius: 13px;
+
+  ${padding}
 `
