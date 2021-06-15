@@ -14,6 +14,12 @@ fragment ChatMessageFields on ChatMessage {
   read
   edited
 
+  attachments {
+    id
+    content
+    kind
+  }
+
   user {
     id
     login

@@ -11,6 +11,7 @@ import { Button } from './styles'
 enum Action {
   SendCoins = 1,
   RequestCoins,
+  SendAttachment,
 }
 
 type Props = MarginProps &
@@ -21,6 +22,14 @@ type Props = MarginProps &
 function MessageApplications({ onAction, ...rest }: Props) {
   return (
     <Row {...pick(rest)} height={58}>
+      <Button
+        onPress={() => {
+          onAction?.(Action.SendAttachment)
+        }}
+      >
+        <Icon glyph={arrowOutgoingIcon} size={25} tintColor="genericPrimary" />
+      </Button>
+
       <Button
         onPress={() => {
           onAction?.(Action.SendCoins)

@@ -21,12 +21,15 @@ import messageEditedChannelSubscription from 'graphql/subscriptions/chat/message
 
 import { ChatChannelKind } from 'constants/values'
 
+import { uploadFile } from 'services/file'
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
+
+import { ImagePickerCoordinator } from 'coordinators'
 
 import { MessageApplications, MessageInput, MessageList } from 'components/blocks'
 import { Column } from 'components/ui'
@@ -180,7 +183,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   }, [cursor, loadingMore, fetchMore])
 
   const handleSendMessage = useCallback(
-    async (content) => {
+    async (content, attachments?) => {
       if (eMessage) {
         setEMessage(null)
 
@@ -194,7 +197,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         }
       } else {
         try {
-          await createMessage({ variables: { channelId, content } })
+          await createMessage({ variables: { channelId, content, attachments } })
           listRef.current?.scrollToBottom()
         } catch (error) {
           showError({
@@ -229,6 +232,16 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     setEMessage(null)
   }, [])
 
+  const handleSendAttachment = () => {
+    ImagePickerCoordinator.start({
+      source: ImagePickerCoordinator.SOURCE.imageLibrary,
+      onFinish: async ({ fileName, type, uri }) => {
+        const signedUrl = await uploadFile('image', uri, { name: fileName, type }, channelId)
+        await handleSendMessage('Test', { url: signedUrl, kind: 'IMAGE' })
+      },
+    })
+  }
+
   const handleApplicationsAction = useCallback(
     (action) => {
       if (!channelId) return
@@ -239,6 +252,9 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
           break
         case MessageApplications.Action.SendCoins:
           onSendCoins?.(channelId)
+          break
+        case MessageApplications.Action.SendAttachment:
+          handleSendAttachment()
           break
         default:
           break

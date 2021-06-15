@@ -4,7 +4,7 @@ import { padding, PaddingProps, styleFn } from 'styled-system'
 
 import { getColor } from 'services/theme'
 
-import { Text } from 'components/ui'
+import { Image, Text } from 'components/ui'
 
 type BubbleProps = PaddingProps & {
   incoming: boolean
@@ -38,3 +38,5 @@ export const Content = styled(Text)`
 export const Time = styled(Text)`
   color: ${getColor('chat.userMessageItem.time.color')};
 `
+
+export const ImageAttachment = styled(Image)``

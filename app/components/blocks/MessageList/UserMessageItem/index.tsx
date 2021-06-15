@@ -11,7 +11,7 @@ import Utils from 'utils'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
-import { Bubble, Content, Time } from './styles'
+import { Bubble, Content, ImageAttachment, Time } from './styles'
 
 type Props = {
   message: Api.ChatMessage
@@ -83,6 +83,14 @@ function UserMessageItem({
     </Row>
   )
 
+  const renderAttachments = () => (
+    <Row>
+      {message.attachments.map(({ id, content }) => (
+        <ImageAttachment height={100} key={id} source={content.url} width={100} />
+      ))}
+    </Row>
+  )
+
   const handleLongPress = useCallback(() => {
     sheetRef.current?.show()
   }, [])
@@ -120,6 +128,8 @@ function UserMessageItem({
             </Content>
           </Bubble>
         </Row>
+
+        {message.attachments.length ? renderAttachments() : null}
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}

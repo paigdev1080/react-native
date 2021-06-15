@@ -9,8 +9,6 @@ import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 
-import { ImagePickerCoordinator } from 'coordinators'
-
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
@@ -68,9 +66,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
       <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
-          onPress={() => {
-            ImagePickerCoordinator.start({ source: ImagePickerCoordinator.SOURCE.imageLibrary })
-          }}
+          onPress={onCreateConversation}
         />
       </FABContainer>
     </Column>

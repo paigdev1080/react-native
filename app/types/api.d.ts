@@ -115,12 +115,22 @@ declare namespace Api {
     nickname: string | null
   }
 
+  type ChatAttachment = {
+    __typename: 'ChatAttachment'
+    id: string
+    content: {
+      url: string
+    }
+    kind: any
+  }[]
+
   type ChatMessage = {
     __typename: 'ChatMessage'
     id: string
     channelId: string
     userId: string
     content: string
+    attachments: ChatAttachment | []
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
     transactionId: string | null
