@@ -20,7 +20,7 @@ async function uploadFile(contentType, uri, file, channelId): Promise<string | u
       mutation: generateAttachmentUploadLink,
       variables: {
         type: 'image',
-        file: { name: filename, path: filename, type: 'image/png' },
+        file: { name: filename, path: '', type: 'image/png' },
         channelId,
       },
     })
@@ -43,6 +43,8 @@ async function uploadFile(contentType, uri, file, channelId): Promise<string | u
   } catch (error) {
     console.log('error', error)
   }
+
+  console.log('url', result)
 
   return result
 }
