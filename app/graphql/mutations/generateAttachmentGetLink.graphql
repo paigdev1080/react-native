@@ -1,0 +1,7 @@
+#import "graphql/fragments/signedUrl.graphql"
+
+mutation GenerateAttachmentGetLink($type: AttachmentType!, $fileName: String!, $channelId: ID!) {
+  generateAttachmentGetLink(type: $type, fileName: $fileName, channelId: $channelId) {
+    ...SignedUrlFields
+  }
+}
