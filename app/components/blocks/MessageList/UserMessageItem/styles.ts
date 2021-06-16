@@ -2,7 +2,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
 
-import { getColor } from 'services/theme'
+import { getColor, getSpace } from 'services/theme'
 
 import { Image, Text } from 'components/ui'
 
@@ -39,4 +39,10 @@ export const Time = styled(Text)`
   color: ${getColor('chat.userMessageItem.time.color')};
 `
 
-export const ImageAttachment = styled(Image)``
+export const ImageAttachment = styled(Image)`
+  border-radius: ${getSpace(3)}px;
+`
+
+export const ButtonAttachment = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.7,
+})``

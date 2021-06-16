@@ -2,7 +2,7 @@ import React from 'react'
 import { pick } from '@styled-system/props'
 import { MarginProps, PaddingProps } from 'styled-system'
 
-import { arrowIncomingIcon, arrowOutgoingIcon } from 'assets/images'
+import { arrowIncomingIcon, arrowOutgoingIcon, galleryIcon } from 'assets/images'
 
 import { Icon, Row } from 'components/ui'
 
@@ -27,7 +27,7 @@ function MessageApplications({ onAction, ...rest }: Props) {
           onAction?.(Action.SendAttachment)
         }}
       >
-        <Icon glyph={arrowOutgoingIcon} size={25} tintColor="genericPrimary" />
+        <Icon glyph={galleryIcon} size={18} tintColor="genericControlPale" />
       </Button>
 
       <Button

@@ -1,4 +1,4 @@
-import React, { ElementRef, memo, useCallback, useRef } from 'react'
+import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
 import { DateTime } from 'luxon'
 
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
@@ -8,10 +8,11 @@ import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
+import { ImageModal } from 'components/blocks'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
-import { Bubble, Content, ImageAttachment, Time } from './styles'
+import { Bubble, Content, ImageAttachment, Time, ButtonAttachment } from './styles'
 
 type Props = {
   message: Api.ChatMessage
@@ -38,6 +39,11 @@ function UserMessageItem({
   // const lastRead = Utils.Chat.isLastRead(message, nextMessage)
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
+
+  const [imageModalState, setImageModalState] = useState({
+    visibility: false,
+    index: 0,
+  })
 
   const renderRead = () => {
     if (incoming) return null
@@ -83,12 +89,22 @@ function UserMessageItem({
     </Row>
   )
 
-  const renderAttachments = () => (
-    <Row>
-      {message.attachments.map(({ id, content }) => (
-        <ImageAttachment height={100} key={id} source={content.url} width={100} />
+  const renderAttachments = (attachments) => (
+    <Column mt={2}>
+      {attachments.map(({ id, content }, index) => (
+        <ButtonAttachment
+          key={id}
+          onPress={() =>
+            setImageModalState({
+              visibility: true,
+              index,
+            })
+          }
+        >
+          <ImageAttachment height={160} image={content.url} width={160} />
+        </ButtonAttachment>
       ))}
-    </Row>
+    </Column>
   )
 
   const handleLongPress = useCallback(() => {
@@ -129,7 +145,7 @@ function UserMessageItem({
           </Bubble>
         </Row>
 
-        {message.attachments.length ? renderAttachments() : null}
+        {message.attachments.length ? renderAttachments(message.attachments) : null}
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}
@@ -153,6 +169,17 @@ function UserMessageItem({
           title={s('action.message.title')}
         />
       )}
+
+      <ImageModal
+        url={message.attachments[0]?.content?.url}
+        visible={imageModalState.visibility}
+        onHide={() => {
+          setImageModalState({
+            visibility: false,
+            index: 0,
+          })
+        }}
+      />
     </Row>
   )
 }

@@ -77,6 +77,7 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
 
 function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
+  const [attachments, setAttachments] = useState([])
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
 
@@ -183,7 +184,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   }, [cursor, loadingMore, fetchMore])
 
   const handleSendMessage = useCallback(
-    async (content, attachments?) => {
+    async (content) => {
       if (eMessage) {
         setEMessage(null)
 
@@ -199,6 +200,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         try {
           await createMessage({ variables: { channelId, content, attachments } })
           listRef.current?.scrollToBottom()
+          setAttachments([])
         } catch (error) {
           showError({
             title: t('common.toastMessage.error.title'),
@@ -207,7 +209,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         }
       }
     },
-    [channelId, eMessage, createMessage, editMessage],
+    [channelId, eMessage, createMessage, editMessage, attachments],
   )
 
   const handleDeleteMessage = useCallback(
@@ -238,7 +240,8 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
       onFinish: async ({ fileName, type, uri }) => {
         const signedUrl = await uploadFile('image', uri, { name: fileName, type }, channelId)
         // TODO: attachments should be an array !!
-        await handleSendMessage('Test', { url: signedUrl, kind: 'IMAGE' })
+        // TODO: local saving message and attachments
+        setAttachments([...attachments, { url: signedUrl, kind: 'IMAGE' }])
       },
     })
   }
