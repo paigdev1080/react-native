@@ -101,7 +101,7 @@ function UserMessageItem({
             })
           }
         >
-          <ImageAttachment height={160} image={content.url} width={160} />
+          <ImageAttachment height={160} image={content.url} mt={2} width={160} />
         </ButtonAttachment>
       ))}
     </Column>
