@@ -236,9 +236,11 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     ImagePickerCoordinator.start({
       source: ImagePickerCoordinator.SOURCE.imageLibrary,
       onFinish: async ({ fileName, type, uri }) => {
-        const signedUrl = await uploadFile('image', uri, { name: fileName, type }, channelId)
-        // TODO: attachments should be an array !!
-        await handleSendMessage('Test', { url: signedUrl, kind: 'IMAGE' })
+        if (uri) {
+          const signedUrl = await uploadFile('image', uri, { name: fileName, type }, channelId)
+          // TODO: attachments should be an array !!
+          await handleSendMessage('Test', { url: signedUrl, kind: 'IMAGE' })
+        }
       },
     })
   }
