@@ -7,12 +7,8 @@ import generateAttachmentUploadLink from 'graphql/mutations/generateAttachmentUp
 
 import Shared from 'services/shared'
 
-import Utils from 'utils'
-
-// TODO: temp implementation due to backend stupidity !!!
 async function uploadFile(contentType, uri, file, channelId): Promise<string | undefined> {
   const client = Shared.getClient()
-  const filename = Utils.String.uuidv4()
   let result
 
   try {
@@ -20,28 +16,31 @@ async function uploadFile(contentType, uri, file, channelId): Promise<string | u
       mutation: generateAttachmentUploadLink,
       variables: {
         type: 'image',
-        file: { name: filename, path: '', type: 'image/png' },
+        contentType: file.type,
+        name: file.name,
         channelId,
       },
     })
 
     const signedUrl = signResult?.data?.generateAttachmentUploadLink.url
     const fileContent = await FS.readFile(uri, 'base64')
+
     await axios.put(signedUrl, decode(fileContent))
 
+    // TODO: use URL here
     const newFilename = signedUrl.split('/').pop().split('?')[0]
     const getLinkResult = await client.mutate({
       mutation: generateAttachmentGetLink,
       variables: {
         type: 'image',
-        fileName: newFilename,
+        name: newFilename,
         channelId,
       },
     })
 
     result = getLinkResult?.data?.generateAttachmentGetLink?.url
   } catch (error) {
-    console.log('error', error)
+    console.log('upload error', error)
   }
 
   console.log('url', result)

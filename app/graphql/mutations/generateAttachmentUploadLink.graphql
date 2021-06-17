@@ -1,7 +1,17 @@
 #import "graphql/fragments/signedUrl.graphql"
 
-mutation GenerateAttachmentUploadLink($type: AttachmentType!, $file: FileToSign!, $channelId: ID!) {
-  generateAttachmentUploadLink(type: $type, file: $file, channelId: $channelId) {
+mutation GenerateAttachmentUploadLink(
+  $type: AttachmentType!
+  $contentType: String!
+  $name: String!
+  $channelId: ID!
+) {
+  generateAttachmentUploadLink(
+    type: $type,
+    contentType: $contentType
+    name: $name
+    channelId: $channelId
+  ) {
     ...SignedUrlFields
   }
 }
