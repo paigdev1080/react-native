@@ -8,8 +8,6 @@ import generateAttachmentUploadLink from 'graphql/mutations/generateAttachmentUp
 
 import Shared from 'services/shared'
 
-import Utils from 'utils'
-
 enum AttachmentType {
   VoiceMessage = 'voiceMessage',
   Image = 'image',
@@ -25,6 +23,7 @@ enum AttachmentKind {
 type UploadFileType = {
   uri: string
   type?: string
+  fileName: string
 }
 
 export type SignFileType = {
@@ -32,7 +31,6 @@ export type SignFileType = {
   kind: AttachmentKind
 }
 
-// TODO: temp implementation due to backend stupidity !!!
 async function uploadFiles(files: UploadFileType[], channelId: string): Promise<SignFileType[]> {
   const getAttachmentInfo = (type, typeRes) => {
     // incorrect naming "typeRes"
@@ -54,8 +52,7 @@ async function uploadFiles(files: UploadFileType[], channelId: string): Promise<
   const results: SignFileType[] = []
 
   for (const file of files) {
-    const { type, uri } = file
-    const fileName = Utils.String.uuidv4()
+    const { type, uri, fileName } = file
     const fileType = type || mime.getType(uri)
 
     try {
@@ -95,7 +92,7 @@ async function uploadFiles(files: UploadFileType[], channelId: string): Promise<
         })
       }
     } catch (error) {
-      console.log('error', error)
+      console.log('upload error', error)
     }
   }
 
