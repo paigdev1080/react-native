@@ -138,7 +138,7 @@ declare namespace Api {
     read: boolean
     edited: boolean
     user: ChatUser
-    attachments?: ChatAttachment[]
+    attachments: ChatAttachment[] | []
   }
 
   type ChatUnreadCounter = {

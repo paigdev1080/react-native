@@ -42,7 +42,3 @@ export const Time = styled(Text)`
 export const ImageAttachment = styled(Image)`
   border-radius: ${getSpace(3)}px;
 `
-
-export const ButtonAttachment = styled.TouchableOpacity.attrs({
-  activeOpacity: 0.7,
-})``

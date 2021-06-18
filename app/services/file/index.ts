@@ -14,7 +14,7 @@ enum AttachmentType {
   Video = 'video',
 }
 
-enum AttachmentKind {
+export enum AttachmentKind {
   Image = 'IMAGE',
   Video = 'VIDEO',
   Audio = 'AUDIO',

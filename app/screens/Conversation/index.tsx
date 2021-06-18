@@ -21,7 +21,7 @@ import messageEditedChannelSubscription from 'graphql/subscriptions/chat/message
 
 import { ChatChannelKind } from 'constants/values'
 
-import { SignFileType,uploadFiles } from 'services/file'
+import { SignFileType, uploadFiles } from 'services/file'
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'

@@ -12,6 +12,7 @@ import PhotoPicker from './PhotoPicker'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
 import UserImage from './UserImage'
+import VideoModal from './VideoModal'
 import WalletList from './WalletList'
 
 export * from './items'
@@ -28,10 +29,11 @@ export {
   MessageApplications,
   MessageInput,
   MessageList,
+  PermissionPopup,
   PhotoPicker,
   SearchInput,
   SectionControl,
   UserImage,
+  VideoModal,
   WalletList,
-  PermissionPopup,
 }

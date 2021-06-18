@@ -1,18 +1,20 @@
 import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
+import { TouchableOpacity } from 'react-native'
 import { DateTime } from 'luxon'
 
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { useApp } from 'services/app'
+import { AttachmentKind } from 'services/file'
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
-import { ImageModal } from 'components/blocks'
+import { ImageModal, VideoModal } from 'components/blocks'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
-import { Bubble, ButtonAttachment, Content, ImageAttachment, Time } from './styles'
+import { Bubble, Content, ImageAttachment, Time } from './styles'
 
 type Props = {
   message: Api.ChatMessage
@@ -92,7 +94,8 @@ function UserMessageItem({
   const renderAttachments = (attachments) => (
     <Column mt={2}>
       {attachments.map(({ id, content }, index) => (
-        <ButtonAttachment
+        <TouchableOpacity
+          activeOpacity={0.7}
           key={id}
           onPress={() =>
             setImageModalState({
@@ -102,7 +105,7 @@ function UserMessageItem({
           }
         >
           <ImageAttachment height={160} image={content.url} mt={2} width={160} />
-        </ButtonAttachment>
+        </TouchableOpacity>
       ))}
     </Column>
   )
@@ -147,9 +150,7 @@ function UserMessageItem({
           )}
         </Row>
 
-        {message.attachments && message.attachments.length
-          ? renderAttachments(message.attachments)
-          : null}
+        {message.attachments.length ? renderAttachments(message.attachments) : null}
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}
@@ -174,16 +175,33 @@ function UserMessageItem({
         />
       )}
 
-      <ImageModal
-        url={message.attachments[0]?.content?.url}
-        visible={imageModalState.visibility}
-        onHide={() => {
-          setImageModalState({
-            visibility: false,
-            index: 0,
-          })
-        }}
-      />
+      {message.attachments.length &&
+      message.attachments[imageModalState.index].kind === AttachmentKind.Image ? (
+        <ImageModal
+          url={message.attachments[imageModalState.index].content.url}
+          visible={imageModalState.visibility}
+          onHide={() => {
+            setImageModalState({
+              visibility: false,
+              index: 0,
+            })
+          }}
+        />
+      ) : null}
+
+      {message.attachments.length &&
+      message.attachments[imageModalState.index].kind === AttachmentKind.Video ? (
+        <VideoModal
+          url={message.attachments[imageModalState.index].content.url}
+          visible={imageModalState.visibility}
+          onHide={() => {
+            setImageModalState({
+              visibility: false,
+              index: 0,
+            })
+          }}
+        />
+      ) : null}
     </Row>
   )
 }
