@@ -2,52 +2,58 @@ import React, { useCallback } from 'react'
 
 import noop from 'lodash/noop'
 
-import { crossMediumIcon } from 'assets/images'
+import { galleryPermissionIcon } from 'assets/images'
 
 import { useScopedI18n } from 'services/i18n'
 
-import { Icon, Popup, Row, Text } from 'components/ui'
+import { ConfirmButton, OverlayCircles, Popup, Row, Text } from 'components/ui'
 
 import { CONFIRM, DECLINE, INFO, PermissionType, TITLE } from './constants'
-import { ActionButton, CloseButton } from './styles'
+import { CircleContainer } from './styles'
 
 type Props = {
-  type: PermissionType.camera | PermissionType.imageLibrary | PermissionType.microphone
+  type: PermissionType
   visible?: boolean
-  onClose?: (result?: boolean) => void
+  onClose?: (result: boolean) => void
 }
+
+const GALLERY_ICON = { glyph: galleryPermissionIcon, size: 33 }
 
 function PermissionPopup({ type, visible, onClose }: Props) {
   const s = useScopedI18n('block.permissionPopup')
 
   const handleButtonPress = useCallback(
     (result: boolean) => () => {
-      if (onClose) {
-        onClose(result)
-      }
+      onClose?.(result)
     },
     [onClose],
   )
 
   return (
     <Popup pb={6} pt={6} px={6} visible={visible} width={320} onClose={handleButtonPress(false)}>
-      <CloseButton p={2} onPress={handleButtonPress(false)}>
-        <Icon glyph={crossMediumIcon} size={8} tintColor="white" />
-      </CloseButton>
-      <Text fontSize={2} numberOfLines={1} semiBold>
+      <CircleContainer mb={22} mt={3}>
+        <OverlayCircles iconProps={GALLERY_ICON} top={4} />
+      </CircleContainer>
+      <Text fontSize={3} mb={20} numberOfLines={1} semiBold>
         {s(TITLE[type])}
       </Text>
-      <Text mt={3} numberOfLines={3} alignCenter secondary>
+      <Text fontSize={2} mb={7} numberOfLines={3} alignCenter>
         {s(INFO[type])}
       </Text>
-      <Row mt={8} alignCenter>
-        <ActionButton
-          mr={5}
+      <Row alignCenter>
+        <ConfirmButton
+          color="genericControlSecondary"
+          mr={4}
           title={s(DECLINE[type])}
           secondary
           onPress={handleButtonPress(false)}
         />
-        <ActionButton title={s(CONFIRM[type])} tertiary onPress={handleButtonPress(true)} />
+        <ConfirmButton
+          color="textContrast"
+          title={s(CONFIRM[type])}
+          tertiary
+          onPress={handleButtonPress(true)}
+        />
       </Row>
     </Popup>
   )

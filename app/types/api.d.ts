@@ -121,8 +121,8 @@ declare namespace Api {
     content: {
       url: string
     }
-    kind: any
-  }[]
+    kind: 'AUDIO' | 'IMAGE' | 'VIDEO'
+  }
 
   type ChatMessage = {
     __typename: 'ChatMessage'
@@ -130,7 +130,6 @@ declare namespace Api {
     channelId: string
     userId: string
     content: string
-    attachments: ChatAttachment | []
     contentType: 'TEXT' | 'ATTACHMENT'
     insertedAt: string
     transactionId: string | null
@@ -139,6 +138,7 @@ declare namespace Api {
     read: boolean
     edited: boolean
     user: ChatUser
+    attachments?: ChatAttachment[]
   }
 
   type ChatUnreadCounter = {

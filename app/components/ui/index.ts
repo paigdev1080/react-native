@@ -2,11 +2,13 @@ import ActivityIndicator from './ActivityIndicator'
 import BillCutLine from './BillCutLine'
 import BottomSheet from './BottomSheet'
 import Checkbox from './Checkbox'
+import ConfirmButton from './ConfirmButton'
 import CurrencyIcon from './CurrencyIcon'
 import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
+import OverlayCircles from './OverlayCircles'
 import PinInput from './PinInput'
 import Popup from './Popup'
 import Switch from './Switch'
@@ -17,15 +19,17 @@ export {
   BillCutLine,
   BottomSheet,
   Checkbox,
+  ConfirmButton,
   CurrencyIcon,
   Dot,
   FlatList,
   GradientButton,
   HeaderButton,
+  OverlayCircles,
   PinInput,
+  Popup,
   Switch,
   TransactionStatusImage,
-  Popup,
 }
 
 export { default as ActionSheet } from './ActionSheet'

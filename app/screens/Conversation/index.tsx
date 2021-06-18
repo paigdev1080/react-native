@@ -21,7 +21,7 @@ import messageEditedChannelSubscription from 'graphql/subscriptions/chat/message
 
 import { ChatChannelKind } from 'constants/values'
 
-import { uploadFile } from 'services/file'
+import { SignFileType,uploadFiles } from 'services/file'
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
@@ -33,6 +33,11 @@ import { ImagePickerCoordinator } from 'coordinators'
 
 import { MessageApplications, MessageInput, MessageList } from 'components/blocks'
 import { Column } from 'components/ui'
+
+enum ContentType {
+  Attachment = 'ATTACHMENT',
+  Text = 'TEXT',
+}
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onRequestCoins?: (channelId: string) => void
@@ -183,7 +188,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   }, [cursor, loadingMore, fetchMore])
 
   const handleSendMessage = useCallback(
-    async (content, attachments) => {
+    async (content, attachments?: SignFileType[], contentType?: ContentType) => {
       if (eMessage) {
         setEMessage(null)
 
@@ -197,7 +202,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         }
       } else {
         try {
-          await createMessage({ variables: { channelId, content, attachments } })
+          await createMessage({ variables: { channelId, content, attachments, contentType } })
           listRef.current?.scrollToBottom()
         } catch (error) {
           showError({
@@ -232,18 +237,19 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     setEMessage(null)
   }, [])
 
-  const handleSendAttachment = () => {
+  const handleSendAttachment = useCallback(() => {
     ImagePickerCoordinator.start({
-      source: ImagePickerCoordinator.SOURCE.imageLibrary,
-      onFinish: async ({ fileName, type, uri }) => {
-        if (uri) {
-          const signedUrl = await uploadFile('image', uri, { name: fileName, type }, channelId)
-          // TODO: attachments should be an array !!
-          await handleSendMessage('Test', { url: signedUrl, kind: 'IMAGE' })
+      source: ImagePickerCoordinator.Source.ImageLibrary,
+      onFinish: async ({ assets, didCancel }) => {
+        if (!didCancel) {
+          const signedFiles = await uploadFiles(assets, channelId)
+          if (signedFiles.length) {
+            await handleSendMessage(null, signedFiles, ContentType.Attachment)
+          }
         }
       },
     })
-  }
+  }, [channelId, handleSendMessage])
 
   const handleApplicationsAction = useCallback(
     (action) => {
@@ -263,7 +269,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
           break
       }
     },
-    [channelId, onRequestCoins, onSendCoins],
+    [channelId, onRequestCoins, onSendCoins, handleSendAttachment],
   )
 
   const renderSpacer = () =>

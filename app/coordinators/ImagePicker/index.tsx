@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Platform } from 'react-native'
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker'
-import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
+import { ImagePickerResponse, launchCamera, launchImageLibrary } from 'react-native-image-picker'
+import { check, request, RESULTS } from 'react-native-permissions'
 
 import isFunction from 'lodash/isFunction'
 
@@ -9,36 +8,17 @@ import EventBus from 'services/eventBus'
 
 import PermissionPopup from 'components/blocks/PermissionPopup'
 
-let INSTANCES_COUNT = 0
-const ACTION = {
-  START: 'imagePickerCoordinator/start',
-}
-type PERMISSIONS_VALUES =
-  | typeof PERMISSIONS.ANDROID[keyof typeof PERMISSIONS.ANDROID]
-  | typeof PERMISSIONS.IOS[keyof typeof PERMISSIONS.IOS]
-enum SOURCE {
-  camera = 'camera',
-  imageLibrary = 'imageLibrary',
-}
-const PLATFORM_PERMISSIONS: Record<SOURCE, PERMISSIONS_VALUES | undefined> = {
-  [SOURCE.camera]: Platform.select({
-    android: PERMISSIONS.ANDROID.CAMERA,
-    ios: PERMISSIONS.IOS.CAMERA,
-  }),
-  [SOURCE.imageLibrary]: Platform.select({
-    android: PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
-    ios: PERMISSIONS.IOS.PHOTO_LIBRARY,
-  }),
-}
-const POPUP = {
-  [SOURCE.camera]: PermissionPopup.PermissionType.camera,
-  [SOURCE.imageLibrary]: PermissionPopup.PermissionType.imageLibrary,
-}
+import { Action, OnFinishCallbackRef, PLATFORM_PERMISSIONS, POPUP, Source } from './constants'
 
-type Ref = (result: boolean) => void
+let INSTANCES_COUNT = 0
+
+type ImagePickerOptions = {
+  source: Source
+  onFinish: (response: ImagePickerResponse) => void
+}
 
 function ImagePickerCoordinator() {
-  const callbackRef = useRef<Ref | null>(null)
+  const callbackRef = useRef<OnFinishCallbackRef | undefined>(undefined)
   const [currentSource, setCurrentSource] = useState<string | undefined>(undefined)
   const [popupVisible, setPopupVisible] = useState(false)
 
@@ -54,11 +34,11 @@ function ImagePickerCoordinator() {
   const launchSource = useCallback(
     (source) => {
       switch (source) {
-        case SOURCE.camera:
+        case Source.Camera:
           launchCamera({ mediaType: 'photo' }, finish)
           break
-        case SOURCE.imageLibrary:
-          launchImageLibrary({ mediaType: 'photo' }, finish)
+        case Source.ImageLibrary:
+          launchImageLibrary({ mediaType: 'mixed', selectionLimit: 0 }, finish)
           break
         default:
           break
@@ -132,10 +112,10 @@ function ImagePickerCoordinator() {
   }, [])
 
   useEffect(() => {
-    EventBus.on(ACTION.START, start)
+    EventBus.on(Action.Start, start)
 
     return () => {
-      EventBus.off(ACTION.START)
+      EventBus.off(Action.Start)
     }
   }, [start])
 
@@ -148,7 +128,8 @@ function ImagePickerCoordinator() {
   ) : null
 }
 
-ImagePickerCoordinator.SOURCE = SOURCE
-ImagePickerCoordinator.start = (options) => EventBus.trigger(ACTION.START, options)
+ImagePickerCoordinator.Source = Source
+ImagePickerCoordinator.start = (options: ImagePickerOptions) =>
+  EventBus.trigger(Action.Start, options)
 
 export default ImagePickerCoordinator

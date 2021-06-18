@@ -32,6 +32,7 @@ import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
 import feedbackIcon from './icons/feedback.png'
 import galleryIcon from './icons/gallery.png'
+import galleryPermissionIcon from './icons/galleryPermission.png'
 import infoIcon from './icons/info.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
@@ -105,6 +106,7 @@ export {
   eyeFilledSmallIcon,
   feedbackIcon,
   galleryIcon,
+  galleryPermissionIcon,
   infoIcon,
   lightAppearanceIcon,
   listSelectionIcon,

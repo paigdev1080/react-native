@@ -12,7 +12,7 @@ import { ImageModal } from 'components/blocks'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
-import { Bubble, Content, ImageAttachment, Time, ButtonAttachment } from './styles'
+import { Bubble, ButtonAttachment, Content, ImageAttachment, Time } from './styles'
 
 type Props = {
   message: Api.ChatMessage
@@ -138,14 +138,18 @@ function UserMessageItem({
             />
           )}
 
-          <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
-            <Content fontSize={2} lineHeight={1}>
-              {message.content}
-            </Content>
-          </Bubble>
+          {message.content && (
+            <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
+              <Content fontSize={2} lineHeight={1}>
+                {message.content}
+              </Content>
+            </Bubble>
+          )}
         </Row>
 
-        {message.attachments.length ? renderAttachments(message.attachments) : null}
+        {message.attachments && message.attachments.length
+          ? renderAttachments(message.attachments)
+          : null}
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}

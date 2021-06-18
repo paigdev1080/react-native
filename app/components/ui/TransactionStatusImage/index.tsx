@@ -9,9 +9,9 @@ import {
   transactionPendingIcon,
 } from 'assets/images'
 
-import { Icon } from 'components/ui'
+import { OverlayCircles } from 'components/ui'
 
-import { Circle, CirclesContainer, ConfettiImage, Container } from './styles'
+import { ConfettiImage, Container } from './styles'
 
 enum Type {
   SuccessOutgoing = 1,
@@ -21,6 +21,7 @@ enum Type {
 }
 
 type Props = MarginProps & {
+  big?: boolean
   type?: Type
 }
 
@@ -44,12 +45,7 @@ function TransactionStatusImage({ type, ...rest }: Props) {
   return (
     <Container {...pick(rest)}>
       {!confettiHidden && <ConfettiImage />}
-      <CirclesContainer>
-        <Circle color="screen.transaction.circle.0.color" size={64} />
-        <Circle color="screen.transaction.circle.1.color" size={52} />
-        <Circle color="screen.transaction.circle.2.color" size={40} />
-        <Icon {...iconProps} />
-      </CirclesContainer>
+      <OverlayCircles bottom={0} iconProps={iconProps} small />
     </Container>
   )
 }

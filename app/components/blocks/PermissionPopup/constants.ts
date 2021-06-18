@@ -1,29 +1,29 @@
 export enum PermissionType {
-  camera = 'camera',
-  imageLibrary = 'imageLibrary',
-  microphone = 'microphone',
+  Camera = 'Camera',
+  ImageLibrary = 'ImageLibrary',
+  Microphone = 'Microphone',
 }
 
 export const TITLE = {
-  [PermissionType.camera]: 'phrase.title.camera',
-  [PermissionType.imageLibrary]: 'phrase.title.imageLibrary',
-  [PermissionType.microphone]: 'phrase.title.microphone',
+  [PermissionType.Camera]: 'phrase.title.camera',
+  [PermissionType.ImageLibrary]: 'phrase.title.imageLibrary',
+  [PermissionType.Microphone]: 'phrase.title.microphone',
 }
 
 export const INFO = {
-  [PermissionType.camera]: 'phrase.info.camera',
-  [PermissionType.imageLibrary]: 'phrase.info.imageLibrary',
-  [PermissionType.microphone]: 'phrase.info.microphone',
+  [PermissionType.Camera]: 'phrase.info.camera',
+  [PermissionType.ImageLibrary]: 'phrase.info.imageLibrary',
+  [PermissionType.Microphone]: 'phrase.info.microphone',
 }
 
 export const CONFIRM = {
-  [PermissionType.camera]: 'button.confirm.camera',
-  [PermissionType.imageLibrary]: 'button.confirm.imageLibrary',
-  [PermissionType.microphone]: 'button.confirm.microphone',
+  [PermissionType.Camera]: 'button.confirm.camera',
+  [PermissionType.ImageLibrary]: 'button.confirm.imageLibrary',
+  [PermissionType.Microphone]: 'button.confirm.microphone',
 }
 
 export const DECLINE = {
-  [PermissionType.camera]: 'button.decline.camera',
-  [PermissionType.imageLibrary]: 'button.decline.imageLibrary',
-  [PermissionType.microphone]: 'button.decline.microphone',
+  [PermissionType.Camera]: 'button.decline.camera',
+  [PermissionType.ImageLibrary]: 'button.decline.imageLibrary',
+  [PermissionType.Microphone]: 'button.decline.microphone',
 }
