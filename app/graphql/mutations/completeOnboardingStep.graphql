@@ -1,7 +1,7 @@
-#import "graphql/fragments/userProfile.graphql"
+#import "graphql/fragments/user.graphql"
 
 mutation CompleteOnboardingStep($step: OnboardingStep!) {
   completeOnboardingStep(step: $step) {
-    ...UserProfileFields
+    ...UserFields
   }
 }

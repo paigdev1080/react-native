@@ -11,6 +11,7 @@ import HeaderButton from './HeaderButton'
 import OverlayCircles from './OverlayCircles'
 import PinInput from './PinInput'
 import Popup from './Popup'
+import ProgressBar from './ProgressBar'
 import Switch from './Switch'
 import TransactionStatusImage from './TransactionStatusImage'
 
@@ -28,6 +29,7 @@ export {
   OverlayCircles,
   PinInput,
   Popup,
+  ProgressBar,
   Switch,
   TransactionStatusImage,
 }

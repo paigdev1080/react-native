@@ -3,6 +3,7 @@ import palette from '../palette'
 export default {
   background: palette.white,
   backgroundSecondary: palette.night20,
+  backgroundTertiary: palette.snow,
   backgroundAccent: palette.white,
   backgroundPlate: palette.night40,
   statusBarBackground: palette.clear,
