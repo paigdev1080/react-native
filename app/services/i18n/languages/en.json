@@ -549,6 +549,24 @@
       "phrase": {
         "editMessage": "Edit message"
       }
+    },
+    "permissionPopup": {
+      "phrase": {
+        "title": {
+          "imageLibrary": "Allow your gallery"
+        },
+        "info": {
+          "imageLibrary": "We need an access to the gallery on your phone in order to attach the media files"
+        }
+      },
+      "button": {
+        "decline": {
+          "imageLibrary": "Now now"
+        },
+        "confirm": {
+          "imageLibrary": "Allow"
+        }
+      }
     }
   },
   "header": {

@@ -116,6 +116,15 @@ declare namespace Api {
     nickname: string | null
   }
 
+  type ChatAttachment = {
+    __typename: 'ChatAttachment'
+    id: string
+    content: {
+      url: string
+    }
+    kind: 'AUDIO' | 'IMAGE' | 'VIDEO'
+  }
+
   type ChatMessage = {
     __typename: 'ChatMessage'
     id: string
@@ -130,6 +139,7 @@ declare namespace Api {
     read: boolean
     edited: boolean
     user: ChatUser
+    attachments: ChatAttachment[] | []
   }
 
   type ChatUnreadCounter = {

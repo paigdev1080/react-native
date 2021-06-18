@@ -1,7 +1,7 @@
 #import "graphql/fragments/chat/message.graphql"
 
-mutation ChatCreateMessage($channelId: UUID4!, $content: String!) {
-  createMessage(channelId: $channelId, content: $content) {
+mutation ChatCreateMessage($channelId: UUID4!, $content: String, $contentType: ChatMessageContentType, $attachments: [ChatAttachmentInput!]) {
+  createMessage(channelId: $channelId, content: $content, contentType: $contentType, attachments: $attachments) {
     ...ChatMessageFields
   }
 }

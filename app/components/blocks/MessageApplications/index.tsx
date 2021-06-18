@@ -2,7 +2,7 @@ import React from 'react'
 import { pick } from '@styled-system/props'
 import { MarginProps, PaddingProps } from 'styled-system'
 
-import { arrowIncomingIcon, arrowOutgoingIcon } from 'assets/images'
+import { arrowIncomingIcon, arrowOutgoingIcon, galleryIcon } from 'assets/images'
 
 import { Icon, Row } from 'components/ui'
 
@@ -11,6 +11,7 @@ import { Button } from './styles'
 enum Action {
   SendCoins = 1,
   RequestCoins,
+  SendAttachment,
 }
 
 type Props = MarginProps &
@@ -21,6 +22,14 @@ type Props = MarginProps &
 function MessageApplications({ onAction, ...rest }: Props) {
   return (
     <Row {...pick(rest)} height={58}>
+      <Button
+        onPress={() => {
+          onAction?.(Action.SendAttachment)
+        }}
+      >
+        <Icon glyph={galleryIcon} size={18} tintColor="genericControlPale" />
+      </Button>
+
       <Button
         onPress={() => {
           onAction?.(Action.SendCoins)

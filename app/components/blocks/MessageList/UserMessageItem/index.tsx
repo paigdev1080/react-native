@@ -1,17 +1,20 @@
-import React, { ElementRef, memo, useCallback, useRef } from 'react'
+import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
+import { TouchableOpacity } from 'react-native'
 import { DateTime } from 'luxon'
 
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { useApp } from 'services/app'
+import { AttachmentKind } from 'services/file'
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
+import { ImageModal, VideoModal } from 'components/blocks'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
-import { Bubble, Content, Time } from './styles'
+import { Bubble, Content, ImageAttachment, Time } from './styles'
 
 type Props = {
   message: Api.ChatMessage
@@ -38,6 +41,11 @@ function UserMessageItem({
   // const lastRead = Utils.Chat.isLastRead(message, nextMessage)
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
+
+  const [imageModalState, setImageModalState] = useState({
+    visibility: false,
+    index: 0,
+  })
 
   const renderRead = () => {
     if (incoming) return null
@@ -83,6 +91,25 @@ function UserMessageItem({
     </Row>
   )
 
+  const renderAttachments = (attachments) => (
+    <Column mt={2}>
+      {attachments.map(({ id, content }, index) => (
+        <TouchableOpacity
+          activeOpacity={0.7}
+          key={id}
+          onPress={() =>
+            setImageModalState({
+              visibility: true,
+              index,
+            })
+          }
+        >
+          <ImageAttachment height={160} image={content.url} mt={2} width={160} />
+        </TouchableOpacity>
+      ))}
+    </Column>
+  )
+
   const handleLongPress = useCallback(() => {
     sheetRef.current?.show()
   }, [])
@@ -114,12 +141,16 @@ function UserMessageItem({
             />
           )}
 
-          <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
-            <Content fontSize={2} lineHeight={1}>
-              {message.content}
-            </Content>
-          </Bubble>
+          {message.content && (
+            <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
+              <Content fontSize={2} lineHeight={1}>
+                {message.content}
+              </Content>
+            </Bubble>
+          )}
         </Row>
+
+        {message.attachments.length ? renderAttachments(message.attachments) : null}
 
         <Row>
           {incoming && showAvatar && <Row mr={3} width={32} />}
@@ -143,6 +174,34 @@ function UserMessageItem({
           title={s('action.message.title')}
         />
       )}
+
+      {message.attachments.length &&
+      message.attachments[imageModalState.index].kind === AttachmentKind.Image ? (
+        <ImageModal
+          url={message.attachments[imageModalState.index].content.url}
+          visible={imageModalState.visibility}
+          onHide={() => {
+            setImageModalState({
+              visibility: false,
+              index: 0,
+            })
+          }}
+        />
+      ) : null}
+
+      {message.attachments.length &&
+      message.attachments[imageModalState.index].kind === AttachmentKind.Video ? (
+        <VideoModal
+          url={message.attachments[imageModalState.index].content.url}
+          visible={imageModalState.visibility}
+          onHide={() => {
+            setImageModalState({
+              visibility: false,
+              index: 0,
+            })
+          }}
+        />
+      ) : null}
     </Row>
   )
 }

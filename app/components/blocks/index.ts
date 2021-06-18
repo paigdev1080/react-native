@@ -7,10 +7,12 @@ import MemoPhrase from './MemoPhrase'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
 import MessageList from './MessageList'
+import PermissionPopup from './PermissionPopup'
 import PhotoPicker from './PhotoPicker'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
 import UserImage from './UserImage'
+import VideoModal from './VideoModal'
 import WalletList from './WalletList'
 
 export * from './items'
@@ -27,9 +29,11 @@ export {
   MessageApplications,
   MessageInput,
   MessageList,
+  PermissionPopup,
   PhotoPicker,
   SearchInput,
   SectionControl,
   UserImage,
+  VideoModal,
   WalletList,
 }

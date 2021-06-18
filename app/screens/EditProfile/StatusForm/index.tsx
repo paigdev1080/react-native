@@ -5,9 +5,9 @@ import Modal from 'react-native-modal'
 import { useScopedI18n } from 'services/i18n'
 import { useSafeAreaInsets } from 'services/safeArea'
 
-import { Column, Row, Text, TextInput } from 'components/ui'
+import { Column, ConfirmButton, Row, TextInput } from 'components/ui'
 
-import { ActivityIndicator, Button, BUTTON_HEIGHT, Content, Header } from './styles'
+import { ActivityIndicator, Content, Header } from './styles'
 
 enum FormFields {
   StatusMessage = 'statusMessage',
@@ -45,19 +45,23 @@ function EditProfileScreenStatusForm({ loading, status, visible, onHide, onSubmi
           )}
         </Field>
 
-        <Row height={BUTTON_HEIGHT} mt={6} justifyCenter>
+        <Row height={ConfirmButton.Height} mt={6} justifyCenter>
           {loading ? (
             <ActivityIndicator />
           ) : (
             <>
-              <Button secondary onPress={onHide}>
-                <Text color="genericControlSecondary">
-                  {s('sheet.editStatusMessage.button.cancel')}
-                </Text>
-              </Button>
-              <Button ml={4} onPress={handleSubmit}>
-                <Text color="textContrast">{s('sheet.editStatusMessage.button.update')}</Text>
-              </Button>
+              <ConfirmButton
+                color="genericControlSecondary"
+                title={s('sheet.editStatusMessage.button.cancel')}
+                secondary
+                onPress={onHide}
+              />
+              <ConfirmButton
+                color="textContrast"
+                ml={4}
+                title={s('sheet.editStatusMessage.button.update')}
+                onPress={handleSubmit}
+              />
             </>
           )}
         </Row>

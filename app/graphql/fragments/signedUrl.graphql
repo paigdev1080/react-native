@@ -1,0 +1,4 @@
+fragment SignedUrlFields on SignedUrl {
+  url
+  expiresAt
+}
