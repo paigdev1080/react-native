@@ -13,9 +13,11 @@ type Props = MarginProps &
     iconProps: any
   }
 
-function OverlayCircles({ small, iconProps, ...restProps }: Props) {
+// TODO: container size is always 64 pixels
+// TODO: move circle sizes to styles
+function OverlayCircles({ small, iconProps, ...rest }: Props) {
   return (
-    <Container {...pick(restProps)}>
+    <Container {...pick(rest)}>
       <Circle color="screen.transaction.circle.0.color" size={small ? 64 : 89} />
       <Circle color="screen.transaction.circle.1.color" size={small ? 52 : 71} />
       <Circle color="screen.transaction.circle.2.color" size={small ? 40 : 54} />

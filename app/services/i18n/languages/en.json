@@ -553,18 +553,22 @@
     "permissionPopup": {
       "phrase": {
         "title": {
-          "imageLibrary": "Allow your gallery"
+          "imageLibrary": "Allow your gallery",
+          "microphone": "Allow your microphone"
         },
         "info": {
-          "imageLibrary": "We need an access to the gallery on your phone in order to attach the media files"
+          "imageLibrary": "We need an access to the gallery on your phone in order to attach the media files",
+          "microphone": "We need an access to the microphone on your phone record audio messages"
         }
       },
       "button": {
         "decline": {
-          "imageLibrary": "Now now"
+          "imageLibrary": "Now now",
+          "microphone": "Now now"
         },
         "confirm": {
-          "imageLibrary": "Allow"
+          "imageLibrary": "Allow",
+          "microphone": "Allow"
         }
       }
     }

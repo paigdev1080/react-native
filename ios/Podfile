@@ -18,6 +18,7 @@ def pods()
 end
 
 target 'Staging' do
+  platform :ios, 11.0
   pods()
 end
 
@@ -34,17 +35,19 @@ end
 #   'Flipper-RSocket' => '1.1',
 #   'Flipper-Folly' => '2.3.0'
 # })
-# use_flipper!()
+use_flipper!()
 
 post_install do |installer|
   react_native_post_install(installer)
 
-  # Fix for Flipper-Folly on iOS 14.5
-  find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
-    "atomic_notify_one(state)", "folly::atomic_notify_one(state)")
+  fix_deployment_target(installer)
 
-  find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
-    "atomic_wait_until(&state, previous | data, deadline)", "folly::atomic_wait_until(&state, previous | data, deadline)")
+  # Fix for Flipper-Folly on iOS 14.5
+  # find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
+  #   "atomic_notify_one(state)", "folly::atomic_notify_one(state)")
+
+  # find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
+  #   "atomic_wait_until(&state, previous | data, deadline)", "folly::atomic_wait_until(&state, previous | data, deadline)")
 end
 
 def find_and_replace(dir, findstr, replacestr)
@@ -58,4 +61,12 @@ def find_and_replace(dir, findstr, replacestr)
       end
   end
   Dir[dir + '*/'].each(&method(:find_and_replace))
+end
+
+def fix_deployment_target(installer)
+  installer.pods_project.targets.each do |t|
+    t.build_configurations.each do |config|
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '11.0'
+    end
+  end
 end

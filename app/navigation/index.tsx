@@ -13,7 +13,7 @@ import { useSession } from 'services/store/session'
 import { useTheme } from 'services/store/theme'
 import { setRef, ToastManager } from 'services/toast'
 
-import { ImagePickerCoordinator } from 'coordinators'
+import { AudioRecorderCoordinator, ImagePickerCoordinator } from 'coordinators'
 
 import { ProgressScreen } from 'screens'
 
@@ -36,6 +36,8 @@ function Navigation() {
         <BottomSheetModalProvider>
           <NavigationContainer linking={LINKING} theme={theme}>
             {loading ? <ProgressScreen /> : <RootNavigator />}
+
+            <AudioRecorderCoordinator />
             <ImagePickerCoordinator />
           </NavigationContainer>
         </BottomSheetModalProvider>

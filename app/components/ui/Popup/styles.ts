@@ -1,7 +1,16 @@
+import { StyleSheet } from 'react-native'
 import styled, { css } from 'styled-components/native'
 import { padding, width } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
+
+export const styles = StyleSheet.create({
+  modal: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: 0,
+  },
+})
 
 const contentFullSizeCss = ({ fullSize }) =>
   fullSize &&
@@ -24,6 +33,6 @@ export const Content = styled.View`
 
 export const Backdrop = styled.Pressable`
   flex: 1;
-  background-color: ${getColor('genericPrimaryDark')};
-  opacity: 0.4;
+  background-color: ${getColor('backgroundOverlay')};
+  opacity: 0.3;
 `

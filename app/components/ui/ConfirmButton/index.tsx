@@ -6,9 +6,9 @@ import { Button } from './styles'
 
 const HEIGHT = 32
 
-function ConfirmButton({ title, color, ...restProps }) {
+function ConfirmButton({ title, color, ...rest }) {
   return (
-    <Button height={HEIGHT} {...restProps}>
+    <Button {...rest} height={HEIGHT}>
       <Text color={color}>{title}</Text>
     </Button>
   )

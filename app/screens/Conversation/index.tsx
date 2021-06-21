@@ -19,9 +19,10 @@ import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messag
 import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
 import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
+import { AttachmentType, ChatMessageContentType } from 'constants/enums'
 import { ChatChannelKind } from 'constants/values'
 
-import { SignFileType, uploadFiles } from 'services/file'
+import { uploadAttachments } from 'services/file'
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
@@ -33,11 +34,6 @@ import { ImagePickerCoordinator } from 'coordinators'
 
 import { MessageApplications, MessageInput, MessageList } from 'components/blocks'
 import { Column } from 'components/ui'
-
-enum ContentType {
-  Attachment = 'ATTACHMENT',
-  Text = 'TEXT',
-}
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onRequestCoins?: (channelId: string) => void
@@ -118,24 +114,9 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     return some(messages, (message) => Utils.Chat.isUnread(channel, message))
   }, [channel, messages])
 
-  const [createMessage] = useMutation(createMessageMutation, {
-    // update: (cache, response: any) => {
-    //   addMessage(cache, response.data.createMessage, mQuery)
-    // },
-  })
-
-  const [editMessage] = useMutation(editMessageMutation, {
-    // update: (cache, response: any) => {
-    //   addMessage(cache, response.data.createMessage, mQuery)
-    // },
-  })
-
-  const [deleteMessage] = useMutation(deleteMessageMutation, {
-    // update: (cache, response: any) => {
-    //   removeMessage(cache, response.data.deleteMessage, mQuery)
-    // },
-  })
-
+  const [createMessage] = useMutation(createMessageMutation)
+  const [editMessage] = useMutation(editMessageMutation)
+  const [deleteMessage] = useMutation(deleteMessageMutation)
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
   })
@@ -188,7 +169,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   }, [cursor, loadingMore, fetchMore])
 
   const handleSendMessage = useCallback(
-    async (content, attachments?: SignFileType[], contentType?: ContentType) => {
+    async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
       if (eMessage) {
         setEMessage(null)
 
@@ -241,15 +222,41 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     ImagePickerCoordinator.start({
       source: ImagePickerCoordinator.Source.ImageLibrary,
       onFinish: async ({ assets, didCancel }) => {
-        if (!didCancel) {
-          const signedFiles = await uploadFiles(assets, channelId)
-          if (signedFiles.length) {
-            await handleSendMessage(null, signedFiles, ContentType.Attachment)
-          }
-        }
+        if (!assets.length || didCancel) return
+
+        const attachments = await uploadAttachments(
+          assets.map((asset) => ({
+            uri: asset.uri ?? '',
+            // TODO: hotfix for attachment type for videos
+            type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
+            // --
+          })),
+          channelId,
+        )
+        if (!attachments.length) return
+
+        await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
       },
     })
   }, [channelId, handleSendMessage])
+
+  const handleRecordingFinish = useCallback(
+    async (filepath) => {
+      const attachments = await uploadAttachments(
+        [
+          {
+            uri: filepath,
+            type: AttachmentType.VoiceMessage,
+          },
+        ],
+        channelId,
+      )
+      if (!attachments.length) return
+
+      await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+    },
+    [handleSendMessage, channelId],
+  )
 
   const handleApplicationsAction = useCallback(
     (action) => {
@@ -297,6 +304,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
               editing={!!eMessage}
               value={inputValue}
               onCancelInput={handleCancelInput}
+              onRecordingFinish={handleRecordingFinish}
               onSendMessage={handleSendMessage}
             />
             {isDM && <MessageApplications onAction={handleApplicationsAction} />}

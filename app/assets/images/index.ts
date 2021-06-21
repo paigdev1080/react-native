@@ -46,6 +46,8 @@ import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
 import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
+import microphonePermissionIcon from './icons/microphonePermission.png'
+import microphoneSmallIcon from './icons/microphoneSmall.png'
 import pencilIcon from './icons/pencil.png'
 import pencil2Icon from './icons/pencil2.png'
 import peopleIcon from './icons/people.png'
@@ -128,6 +130,8 @@ export {
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,
+  microphonePermissionIcon,
+  microphoneSmallIcon,
   pencilIcon,
   pencil2Icon,
   peopleIcon,

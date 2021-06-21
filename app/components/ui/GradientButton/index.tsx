@@ -11,7 +11,9 @@ type Props = MarginProps & {
   secondary?: boolean
   small?: boolean
   square?: boolean
-  onPress: () => void
+  onPress?: () => void
+  onPressIn?: () => void
+  onPressOut?: () => void
 }
 
 function GradientButton({
@@ -21,12 +23,14 @@ function GradientButton({
   small = false,
   square = false,
   onPress,
+  onPressIn,
+  onPressOut,
   ...restProps
 }: Props) {
   const theme = useTheme()
 
   return (
-    <Container {...pick(restProps)} onPress={onPress}>
+    <Container {...pick(restProps)} onPress={onPress} onPressIn={onPressIn} onPressOut={onPressOut}>
       <Content secondary={secondary} small={small} square={square}>
         {icon({ tintColor: iconTintColor({ disabled, theme }) })}
       </Content>

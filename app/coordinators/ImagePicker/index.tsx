@@ -14,16 +14,16 @@ let INSTANCES_COUNT = 0
 
 type ImagePickerOptions = {
   source: Source
-  onFinish: (response: ImagePickerResponse) => void
+  onFinish?: (response: ImagePickerResponse) => void
 }
 
 function ImagePickerCoordinator() {
   const callbackRef = useRef<OnFinishCallbackRef | undefined>(undefined)
-  const [currentSource, setCurrentSource] = useState<string | undefined>(undefined)
+  const [currentSource, setCurrentSource] = useState<Source | undefined>(undefined)
   const [popupVisible, setPopupVisible] = useState(false)
 
   const finish = useCallback((result?) => {
-    if (callbackRef && isFunction(callbackRef.current) && result) {
+    if (isFunction(callbackRef.current) && result) {
       callbackRef.current(result)
     }
 
@@ -82,11 +82,12 @@ function ImagePickerCoordinator() {
         return
       }
 
-      if (!currentSource) {
+      const permission = PLATFORM_PERMISSIONS[currentSource]
+      if (!currentSource || !permission) {
         return
       }
 
-      const result = await request(PLATFORM_PERMISSIONS[currentSource])
+      const result = await request(permission)
       switch (result) {
         case RESULTS.GRANTED:
           launchSource(currentSource)
@@ -129,7 +130,7 @@ function ImagePickerCoordinator() {
 }
 
 ImagePickerCoordinator.Source = Source
-ImagePickerCoordinator.start = (options: ImagePickerOptions) =>
+ImagePickerCoordinator.start = (options?: ImagePickerOptions) =>
   EventBus.trigger(Action.Start, options)
 
 export default ImagePickerCoordinator

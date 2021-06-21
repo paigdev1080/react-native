@@ -1,12 +1,10 @@
 import React from 'react'
 import Modal from 'react-native-modal'
+import Video from 'react-native-video'
 
 import { SafeAreaView } from 'services/safeArea'
 
 import { Column } from 'components/ui'
-
-// import { VideoPlayer } from './styles'
-import Video from 'react-native-video'
 
 type Props = {
   url?: string
@@ -27,7 +25,14 @@ function VideoModal({ url, visible, onHide }: Props) {
         <Column stretch>
           <Video
             source={{ uri: url }}
-            style={{ position: 'absolute', top: 0, left: 0, bottom: 0, right: 0 }}
+            style={{
+              backgroundColor: 'transparent',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              bottom: 0,
+              right: 0,
+            }}
             controls
           />
         </Column>
