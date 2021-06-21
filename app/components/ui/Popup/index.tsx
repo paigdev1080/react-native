@@ -6,7 +6,7 @@ import { LayoutProps, SpaceProps } from 'styled-system'
 
 import noop from 'lodash/noop'
 
-import { Backdrop, Content } from './styles'
+import { Backdrop, Content, styles } from './styles'
 
 const WINDOW_WIDTH = Dimensions.get('window').width
 
@@ -39,7 +39,7 @@ function Popup({ contentFullSizeThreshold, children, visible, onClose, ...rest }
       backdropOpacity={1.0}
       customBackdrop={<Backdrop onPress={onClose} />}
       isVisible={visible}
-      style={{ alignItems: 'center', justifyContent: 'center', margin: 0 }}
+      style={styles.modal}
     >
       <Content {...pick(rest)} fullSize={contentFullSize} onLayout={handleContentLayout}>
         {children}

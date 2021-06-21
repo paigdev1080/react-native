@@ -1,12 +1,9 @@
 import { Platform } from 'react-native'
-import { PERMISSIONS } from 'react-native-permissions'
+import { Permission, PERMISSIONS } from 'react-native-permissions'
 
-import PermissionPopup from '../../components/blocks/PermissionPopup'
+import PermissionPopup from 'components/blocks/PermissionPopup'
 
 type OnFinishCallbackRef = (result: boolean) => void
-type PermissionsValues =
-  | typeof PERMISSIONS.ANDROID[keyof typeof PERMISSIONS.ANDROID]
-  | typeof PERMISSIONS.IOS[keyof typeof PERMISSIONS.IOS]
 
 enum Source {
   Camera = 'Camera',
@@ -16,7 +13,7 @@ enum Action {
   Start = 'imagePickerCoordinator/start',
 }
 
-const PLATFORM_PERMISSIONS: Record<Source, PermissionsValues | undefined> = {
+const PLATFORM_PERMISSIONS: Record<Source, Permission | undefined> = {
   [Source.Camera]: Platform.select({
     android: PERMISSIONS.ANDROID.CAMERA,
     ios: PERMISSIONS.IOS.CAMERA,
@@ -26,9 +23,10 @@ const PLATFORM_PERMISSIONS: Record<Source, PermissionsValues | undefined> = {
     ios: PERMISSIONS.IOS.PHOTO_LIBRARY,
   }),
 }
+
 const POPUP = {
-  [Source.Camera]: PermissionPopup.PermissionType.Camera,
-  [Source.ImageLibrary]: PermissionPopup.PermissionType.ImageLibrary,
+  [Source.Camera]: PermissionPopup.Type.Camera,
+  [Source.ImageLibrary]: PermissionPopup.Type.ImageLibrary,
 }
 
 export { OnFinishCallbackRef, Action, PLATFORM_PERMISSIONS, POPUP, Source }

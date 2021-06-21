@@ -1,29 +1,42 @@
-export enum PermissionType {
+import { galleryPermissionIcon, microphonePermissionIcon } from 'assets/images'
+
+export enum Type {
   Camera = 'Camera',
   ImageLibrary = 'ImageLibrary',
   Microphone = 'Microphone',
 }
 
 export const TITLE = {
-  [PermissionType.Camera]: 'phrase.title.camera',
-  [PermissionType.ImageLibrary]: 'phrase.title.imageLibrary',
-  [PermissionType.Microphone]: 'phrase.title.microphone',
+  [Type.Camera]: 'phrase.title.camera',
+  [Type.ImageLibrary]: 'phrase.title.imageLibrary',
+  [Type.Microphone]: 'phrase.title.microphone',
 }
 
 export const INFO = {
-  [PermissionType.Camera]: 'phrase.info.camera',
-  [PermissionType.ImageLibrary]: 'phrase.info.imageLibrary',
-  [PermissionType.Microphone]: 'phrase.info.microphone',
+  [Type.Camera]: 'phrase.info.camera',
+  [Type.ImageLibrary]: 'phrase.info.imageLibrary',
+  [Type.Microphone]: 'phrase.info.microphone',
 }
 
 export const CONFIRM = {
-  [PermissionType.Camera]: 'button.confirm.camera',
-  [PermissionType.ImageLibrary]: 'button.confirm.imageLibrary',
-  [PermissionType.Microphone]: 'button.confirm.microphone',
+  [Type.Camera]: 'button.confirm.camera',
+  [Type.ImageLibrary]: 'button.confirm.imageLibrary',
+  [Type.Microphone]: 'button.confirm.microphone',
 }
 
 export const DECLINE = {
-  [PermissionType.Camera]: 'button.decline.camera',
-  [PermissionType.ImageLibrary]: 'button.decline.imageLibrary',
-  [PermissionType.Microphone]: 'button.decline.microphone',
+  [Type.Camera]: 'button.decline.camera',
+  [Type.ImageLibrary]: 'button.decline.imageLibrary',
+  [Type.Microphone]: 'button.decline.microphone',
+}
+
+export const ICON = {
+  [Type.Camera]: { glyph: galleryPermissionIcon, size: 33 },
+  [Type.ImageLibrary]: { glyph: galleryPermissionIcon, size: 33 },
+  [Type.Microphone]: {
+    glyph: microphonePermissionIcon,
+    width: 22,
+    height: 33,
+    tintColor: 'background',
+  },
 }

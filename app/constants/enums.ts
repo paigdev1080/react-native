@@ -9,3 +9,20 @@ export enum Direction {
   incoming = 'incoming',
   outgoing = 'outgoing',
 }
+
+export enum AttachmentType {
+  VoiceMessage = 'voiceMessage',
+  Image = 'image',
+  Video = 'video',
+}
+
+export enum ChatAttachmentKind {
+  Image = 'IMAGE',
+  Video = 'VIDEO',
+  Audio = 'AUDIO',
+}
+
+export enum ChatMessageContentType {
+  Attachment = 'ATTACHMENT',
+  Text = 'TEXT',
+}

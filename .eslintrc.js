@@ -122,10 +122,9 @@ module.exports = {
             '^components/tabBars(/.*|$)',
             '^components/ui(/.*|$)',
           ],
-          // Other relative imports. Put same-folder imports and `.` last
-          ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
-          // Parent imports. Put `..` last
-          ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
+
+          // Other relative imports
+          ['^\\.\\.(?!/?$)', '^\\.\\./?$', '^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
         ],
       },
     ],

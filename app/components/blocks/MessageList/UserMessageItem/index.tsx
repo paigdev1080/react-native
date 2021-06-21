@@ -4,8 +4,9 @@ import { DateTime } from 'luxon'
 
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
+import { ChatAttachmentKind } from 'constants/enums'
+
 import { useApp } from 'services/app'
-import { AttachmentKind } from 'services/file'
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
@@ -14,7 +15,9 @@ import { ImageModal, VideoModal } from 'components/blocks'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Icon, Row } from 'components/ui'
 
-import { Bubble, Content, ImageAttachment, Time } from './styles'
+import Audio from './Audio'
+import { ATTACHMENT_SIZE, Bubble, Content, ImageAttachment, Time } from './styles'
+import Video from './Video'
 
 type Props = {
   message: Api.ChatMessage
@@ -72,7 +75,6 @@ function UserMessageItem({
   }
 
   const renderMeta = () => (
-    // if (lastRead || !(sameUser && sameTime) || message.edited) {
     <Row mt={2} alignCenter>
       <Time fontSize={0}>
         {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
@@ -93,7 +95,7 @@ function UserMessageItem({
 
   const renderAttachments = (attachments) => (
     <Column mt={2}>
-      {attachments.map(({ id, content }, index) => (
+      {attachments.map(({ id, content, kind }, index) => (
         <TouchableOpacity
           activeOpacity={0.7}
           key={id}
@@ -104,7 +106,11 @@ function UserMessageItem({
             })
           }
         >
-          <ImageAttachment height={160} image={content.url} mt={2} width={160} />
+          {kind === ChatAttachmentKind.Image && (
+            <ImageAttachment height={ATTACHMENT_SIZE} image={content.url} width={ATTACHMENT_SIZE} />
+          )}
+          {kind === ChatAttachmentKind.Video && <Video url={content.url} />}
+          {kind === ChatAttachmentKind.Audio && <Audio incoming={incoming} url={content.url} />}
         </TouchableOpacity>
       ))}
     </Column>
@@ -176,7 +182,7 @@ function UserMessageItem({
       )}
 
       {message.attachments.length &&
-      message.attachments[imageModalState.index].kind === AttachmentKind.Image ? (
+      message.attachments[imageModalState.index].kind === ChatAttachmentKind.Image ? (
         <ImageModal
           url={message.attachments[imageModalState.index].content.url}
           visible={imageModalState.visibility}
@@ -190,7 +196,7 @@ function UserMessageItem({
       ) : null}
 
       {message.attachments.length &&
-      message.attachments[imageModalState.index].kind === AttachmentKind.Video ? (
+      message.attachments[imageModalState.index].kind === ChatAttachmentKind.Video ? (
         <VideoModal
           url={message.attachments[imageModalState.index].content.url}
           visible={imageModalState.visibility}

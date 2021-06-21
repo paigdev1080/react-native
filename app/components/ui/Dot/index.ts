@@ -1,8 +1,17 @@
 import styled, { css } from 'styled-components/native'
-import { ColorProps, margin, MarginProps, styleFn, system } from 'styled-system'
+import {
+  ColorProps,
+  margin,
+  MarginProps,
+  opacity,
+  OpacityProps,
+  styleFn,
+  system,
+} from 'styled-system'
 
 type Props = ColorProps &
-  MarginProps & {
+  MarginProps &
+  OpacityProps & {
     size?: number
   }
 
@@ -25,6 +34,7 @@ const Dot = styled.View<Props>`
   flex-shrink: 0;
 
   ${margin}
+  ${opacity}
   ${color}
   ${dotSizeCss}
 `

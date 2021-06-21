@@ -1,3 +1,4 @@
+import { TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
@@ -6,9 +7,12 @@ import { getColor, getSpace } from 'services/theme'
 
 import { Image, Text } from 'components/ui'
 
-type BubbleProps = PaddingProps & {
-  incoming: boolean
-}
+type BubbleProps = PaddingProps &
+  TouchableOpacityProps & {
+    incoming?: boolean
+  }
+
+export const ATTACHMENT_SIZE = 160
 
 const bubbleIncomingCss: styleFn = ({ incoming }) =>
   incoming &&

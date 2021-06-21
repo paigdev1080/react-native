@@ -6,97 +6,85 @@ import FS from 'react-native-fs'
 import generateAttachmentGetLink from 'graphql/mutations/generateAttachmentGetLink.graphql'
 import generateAttachmentUploadLink from 'graphql/mutations/generateAttachmentUploadLink.graphql'
 
+import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
+
 import Shared from 'services/shared'
 
-enum AttachmentType {
-  VoiceMessage = 'voiceMessage',
-  Image = 'image',
-  Video = 'video',
-}
+import Utils from 'utils'
 
-export enum AttachmentKind {
-  Image = 'IMAGE',
-  Video = 'VIDEO',
-  Audio = 'AUDIO',
-}
-
-type UploadFileType = {
+type Attachment = {
+  type: AttachmentType
   uri: string
-  type?: string
-  fileName: string
 }
 
-export type SignFileType = {
+export type SignedFile = {
   url: string
-  kind: AttachmentKind
+  kind: ChatAttachmentKind
 }
 
-async function uploadFiles(files: UploadFileType[], channelId: string): Promise<SignFileType[]> {
-  const getAttachmentInfo = (type, typeRes) => {
-    // incorrect naming "typeRes"
-    const matched = type.match(/image|video|audio/)
-    switch (matched && matched[0]) {
-      case 'image':
-        return typeRes ? AttachmentType.Image : AttachmentKind.Image
-      case 'video':
-        return typeRes ? AttachmentType.Video : AttachmentKind.Video
-      case 'audio':
-        return typeRes ? AttachmentType.VoiceMessage : AttachmentKind.Audio
-      default:
-        return undefined
-    }
-  }
+const ATTACHMENT_KIND = {
+  [AttachmentType.Image]: ChatAttachmentKind.Image,
+  [AttachmentType.Video]: ChatAttachmentKind.Video,
+  [AttachmentType.VoiceMessage]: ChatAttachmentKind.Audio,
+}
 
+async function uploadAttachments(
+  attachments: Attachment[],
+  channelId: string,
+): Promise<SignedFile[]> {
   const client = Shared.getClient()
+  const result: SignedFile[] = []
 
-  const results: SignFileType[] = []
-
-  for (const file of files) {
-    const { type, uri, fileName } = file
-    const fileType = type || mime.getType(uri)
+  await Utils.Promise.forEachPromise(attachments, async (attachment) => {
+    const { type, uri } = attachment
+    const contentType = mime.getType(uri)
 
     try {
-      const attachmentType = getAttachmentInfo(fileType, true)
-
-      const signResult = await client.mutate({
+      const uploadLinkResult = await client.mutate({
         mutation: generateAttachmentUploadLink,
         variables: {
-          type: attachmentType,
-          name: fileName,
-          contentType: fileType,
+          type,
+          name: Utils.Files.filename(uri) ?? '',
+          contentType,
           channelId,
         },
       })
 
-      const signedUrl = signResult?.data?.generateAttachmentUploadLink.url
-      const fileContent = await FS.readFile(uri, 'base64')
-      await axios.put(signedUrl, decode(fileContent))
+      const signedUploadUrl: string | undefined =
+        uploadLinkResult?.data?.generateAttachmentUploadLink?.url
+      if (!signedUploadUrl) {
+        return
+      }
 
-      const newFilename = signedUrl.split('/').pop().split('?')[0]
+      const fileContent = await FS.readFile(uri, 'base64')
+      await axios.put(signedUploadUrl, decode(fileContent))
+
+      const newFilename = Utils.Files.filename(signedUploadUrl)
       const getLinkResult = await client.mutate({
         mutation: generateAttachmentGetLink,
         variables: {
-          type: attachmentType,
+          type,
           name: newFilename,
           channelId,
         },
       })
 
-      const attachmentKind = getAttachmentInfo(fileType, false)
-      const resultLink = getLinkResult?.data?.generateAttachmentGetLink?.url
+      const contentUrl = getLinkResult?.data?.generateAttachmentGetLink?.url
+      const attachmentKind = ATTACHMENT_KIND[type]
+      if (!contentUrl || !attachmentKind) return
 
-      if (attachmentKind && resultLink) {
-        results.push({
-          url: resultLink,
-          kind: attachmentKind,
-        })
-      }
+      result.push({
+        url: contentUrl,
+        kind: attachmentKind,
+      })
     } catch (error) {
-      console.log('upload error', error)
+      //
     }
-  }
+  })
 
-  return results
+  console.log({ result })
+
+  return result
 }
 
-export { uploadFiles }
+export { uploadAttachments }

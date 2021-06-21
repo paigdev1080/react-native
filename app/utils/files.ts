@@ -3,6 +3,14 @@ import { lookup } from 'react-native-mime-types'
 
 import { forPlatform } from 'services/picking'
 
+function extension(name: string) {
+  return name.split('.')?.pop()
+}
+
+function filename(url: string) {
+  return url.split('/')?.pop()?.split('?')?.[0]
+}
+
 function pickerResponseToFile(response: ImagePickerResponse): App.File {
   const name = response.fileName || response.uri?.split('/').pop()
   const type = response.type || lookup(name)
@@ -18,5 +26,7 @@ function pickerResponseToFile(response: ImagePickerResponse): App.File {
 }
 
 export default {
+  extension,
+  filename,
   pickerResponseToFile,
 }

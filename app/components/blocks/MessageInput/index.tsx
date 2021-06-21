@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 
 import delay from 'lodash/delay'
 
-import { arrowForwardIcon, crossCircledIcon } from 'assets/images'
+import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon } from 'assets/images'
 
 import { CHAT_INPUT_MAX_HEIGHT, CHAT_INPUT_MIN_HEIGHT } from 'constants/values'
 
@@ -10,8 +10,11 @@ import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
+import { AudioRecorderCoordinator } from 'coordinators'
+
 import { GradientButton, Icon, Row, Text } from 'components/ui'
 
+import Audio from './Audio'
 import Composer from './Composer'
 import { EditMessage } from './styles'
 
@@ -20,8 +23,9 @@ type Props = {
   maxHeight?: number
   minHeight?: number
   value?: string
-  onCancelInput: () => void
-  onSendMessage: (message: string) => void
+  onCancelInput?: () => void
+  onRecordingFinish?: (filepath: string) => void
+  onSendMessage?: (message: string) => void
 }
 
 function MessageInput({
@@ -30,19 +34,31 @@ function MessageInput({
   maxHeight = CHAT_INPUT_MAX_HEIGHT,
   editing,
   onCancelInput,
+  onRecordingFinish,
   onSendMessage,
 }: Props) {
   const [inputHeight, setInputHeight] = useState(minHeight)
   const [value, setValue] = useState(propValue)
+  const [recordingAudio, setRecordingAudio] = useState(false)
+  const [recordingDuration, setRecordingDuration] = useState(0)
   const s = useScopedI18n('block.messageInput')
+
+  const message = Utils.String.clean(value)
 
   useEffect(() => {
     setValue(propValue)
   }, [propValue])
 
-  const handleComposerChangeValue = useCallback((nextValue) => {
-    setValue(nextValue)
-  }, [])
+  const renderButtonIcon = useCallback(
+    ({ tintColor }) => {
+      if (value || editing) {
+        return <Icon glyph={arrowForwardIcon} size={14} tintColor={tintColor} />
+      }
+
+      return <Icon glyph={microphoneSmallIcon} height={18} tintColor={tintColor} width={14} />
+    },
+    [editing, value],
+  )
 
   const handleInputHeightChanged = useCallback(
     (height) => {
@@ -52,14 +68,37 @@ function MessageInput({
     [minHeight, maxHeight],
   )
 
-  const handleSendPress = useCallback(() => {
-    const message = Utils.String.clean(value)
+  const handleAction = useCallback(() => {
+    // TODO: send voice message
 
     if (message) {
-      onSendMessage(message)
+      onSendMessage?.(message)
       delay(setValue, 50, '')
     }
-  }, [value, onSendMessage])
+  }, [message, onSendMessage])
+
+  const handleButtonPressIn = useCallback(() => {
+    if (message || editing) return
+
+    AudioRecorderCoordinator.start({
+      onRecordingStart: () => {
+        setRecordingAudio(true)
+      },
+      onProgress: (progress) => {
+        setRecordingDuration(progress.duration)
+      },
+      onFinish: (filepath) => {
+        setRecordingAudio(false)
+        onRecordingFinish?.(filepath)
+      },
+    })
+  }, [editing, message, onRecordingFinish])
+
+  const handleButtonPressOut = useCallback(() => {
+    if (message || editing || !recordingAudio) return
+
+    AudioRecorderCoordinator.stop()
+  }, [editing, message, recordingAudio])
 
   return (
     <>
@@ -71,22 +110,26 @@ function MessageInput({
       )}
 
       <Row>
-        <Composer
-          inputHeight={inputHeight}
-          value={value}
-          onChangeValue={handleComposerChangeValue}
-          onInputHeightChanged={handleInputHeightChanged}
-        />
+        {recordingAudio ? (
+          <Audio duration={recordingDuration} />
+        ) : (
+          <Composer
+            inputHeight={inputHeight}
+            value={value}
+            onChangeValue={setValue}
+            onInputHeightChanged={handleInputHeightChanged}
+          />
+        )}
 
         <GradientButton
-          icon={({ tintColor }) => (
-            <Icon glyph={arrowForwardIcon} size={13} tintColor={tintColor} />
-          )}
+          icon={renderButtonIcon}
           ml={4}
           secondary
           small
           square
-          onPress={handleSendPress}
+          onPress={handleAction}
+          onPressIn={handleButtonPressIn}
+          onPressOut={handleButtonPressOut}
         />
       </Row>
     </>

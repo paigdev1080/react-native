@@ -9,6 +9,7 @@ export default {
   statusBarBackground: palette.clear,
   backgroundSection: palette.gray20,
   backgroundControl: palette.gray20,
+  backgroundOverlay: palette.black,
 
   __modes: {
     dark: {
