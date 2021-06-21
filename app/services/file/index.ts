@@ -82,8 +82,6 @@ async function uploadAttachments(
     }
   })
 
-  console.log({ result })
-
   return result
 }
 
