@@ -25,6 +25,11 @@ type Photo = {
   fileUri: App.File['uri'] | null
 }
 
+enum UrlType {
+  PhotoUrl = 'photoUrl',
+  BackgroundUrl = 'backgroundUrl',
+}
+
 function EditProfileScreen() {
   const [profilePhoto, setProfilePhoto] = useState<Photo>({ file: null, fileUri: null })
   const [backgroundPhoto, setBackgroundPhoto] = useState<Photo>({ file: null, fileUri: null })
@@ -46,36 +51,44 @@ function EditProfileScreen() {
     }: {
       file?: Photo['file']
       statusMessage?: string
-      urlType?: 'photoUrl' | 'backgroundUrl'
+      urlType?: UrlType
     }) => {
-      let imageUrl = null
-      const variables: any = {}
+      const variables: {
+        photoUrl?: string | null
+        backgroundUrl?: string | null
+        statusMessage?: string
+      } = {}
 
       if (file) {
-        if (urlType === 'photoUrl') {
-          const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
+        try {
+          if (urlType === UrlType.PhotoUrl) {
+            const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
 
-          if (response.ok) {
-            imageUrl = response.url
-            variables[urlType] = imageUrl
-          } else {
-            showError({
-              title: t('common.toastMessage.error.title'),
-              message: response.message,
-            })
-          }
-        } else if (urlType === 'backgroundUrl') {
-          const response = await Shared.getApi().uploader.uploadBackgroundPhoto(file)
+            if (response.ok) {
+              variables[urlType] = response.url
+            } else {
+              showError({
+                title: t('common.toastMessage.error.title'),
+                message: response.message,
+              })
+            }
+          } else if (urlType === UrlType.BackgroundUrl) {
+            const response = await Shared.getApi().uploader.uploadBackgroundPhoto(file)
 
-          if (response.ok) {
-            imageUrl = response.url
-            variables[urlType] = imageUrl
-          } else {
-            showError({
-              title: t('common.toastMessage.error.title'),
-              message: response.message,
-            })
+            if (response.ok) {
+              variables[urlType] = response.url
+            } else {
+              showError({
+                title: t('common.toastMessage.error.title'),
+                message: response.message,
+              })
+            }
           }
+        } catch (error) {
+          showError({
+            title: t('common.toastMessage.error.title'),
+            message: Utils.Error.formatMessage(error.message),
+          })
         }
       }
 
@@ -112,17 +125,17 @@ function EditProfileScreen() {
   )
 
   const handleAvatarChange = useCallback(
-    (file: Photo['file'], fileUri?: Photo['fileUri']) => {
+    async (file: Photo['file'], fileUri?: Photo['fileUri']) => {
       setProfilePhoto({ file, fileUri: fileUri || null })
-      handleUpdate({ file, urlType: 'photoUrl' })
+      await handleUpdate({ file, urlType: UrlType.PhotoUrl })
     },
     [handleUpdate],
   )
 
   const handleBackgroundChange = useCallback(
-    (file: Photo['file'], fileUri?: Photo['fileUri']) => {
+    async (file: Photo['file'], fileUri?: Photo['fileUri']) => {
       setBackgroundPhoto({ file, fileUri: fileUri || null })
-      handleUpdate({ file, urlType: 'backgroundUrl' })
+      await handleUpdate({ file, urlType: UrlType.BackgroundUrl })
     },
     [handleUpdate],
   )

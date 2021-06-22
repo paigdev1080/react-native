@@ -1,9 +1,14 @@
 const ENDPOINT = '/v1/private/uploadFile'
 const HEADERS = { 'Content-Type': 'multipart/form-data' }
 
+type UploadPhotoResponse = {
+  ok: boolean
+  url: string
+}
+
 export default function uploader(apiCall) {
   return {
-    uploadProfilePhoto(image) {
+    uploadProfilePhoto(image: App.File): Promise<UploadPhotoResponse> {
       return apiCall({
         authorizationRequired: true,
         endpoint: ENDPOINT,
@@ -15,7 +20,7 @@ export default function uploader(apiCall) {
         },
       })
     },
-    uploadBackgroundPhoto(image) {
+    uploadBackgroundPhoto(image: App.File): Promise<UploadPhotoResponse> {
       return apiCall({
         authorizationRequired: true,
         endpoint: ENDPOINT,

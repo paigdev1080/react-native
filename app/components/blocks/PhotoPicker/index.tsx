@@ -71,7 +71,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, size = 120, onChange, ...r
         </Column>
       </TouchableWithoutFeedback>
     )
-  }, [size, photo, previewPhoto, darkMode, s, handleUploadPress])
+  }, [previewPhoto, photo, handleUploadPress, darkMode, size, small, s])
 
   return (
     <Container {...pick(restProps)} disabled={disabled}>
