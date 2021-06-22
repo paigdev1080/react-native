@@ -15,5 +15,17 @@ export default function uploader(apiCall) {
         },
       })
     },
+    uploadBackgroundPhoto(image) {
+      return apiCall({
+        authorizationRequired: true,
+        endpoint: ENDPOINT,
+        headers: HEADERS,
+        method: 'POST',
+        file: image,
+        data: {
+          type: 'profileBackground',
+        },
+      })
+    },
   }
 }
