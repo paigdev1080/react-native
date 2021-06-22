@@ -1,4 +1,4 @@
-import { ImagePickerResponse } from 'react-native-image-picker'
+import { Asset } from 'react-native-image-picker'
 import { lookup } from 'react-native-mime-types'
 
 import { forPlatform } from 'services/picking'
@@ -11,7 +11,7 @@ function filename(url: string) {
   return url.split('/')?.pop()?.split('?')?.[0]
 }
 
-function pickerResponseToFile(response: ImagePickerResponse): App.File {
+function pickerResponseToFile(response: Asset): App.File {
   const name = response.fileName || response.uri?.split('/').pop()
   const type = response.type || lookup(name)
 
