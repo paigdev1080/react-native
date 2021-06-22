@@ -26,7 +26,8 @@ type Photo = {
 }
 
 function EditProfileScreen() {
-  const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
+  const [profilePhoto, setProfilePhoto] = useState<Photo>({ file: null, fileUri: null })
+  const [backgroundPhoto, setBackgroundPhoto] = useState<Photo>({ file: null, fileUri: null })
   const [statusFormVisible, setStatusFormVisible] = useState(false)
   const [updatingProfile, setUpdatingProfile] = useState(false)
 
@@ -38,21 +39,43 @@ function EditProfileScreen() {
   const storedStatus = viewer?.profile?.statusMessage || ''
 
   const handleUpdate = useCallback(
-    async ({ file, statusMessage }: { file?: Photo['file']; statusMessage?: string }) => {
-      let photoUrl = null
+    async ({
+      file,
+      statusMessage,
+      urlType,
+    }: {
+      file?: Photo['file']
+      statusMessage?: string
+      urlType?: 'photoUrl' | 'backgroundUrl'
+    }) => {
+      let imageUrl = null
       const variables: any = {}
 
       if (file) {
-        const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
+        if (urlType === 'photoUrl') {
+          const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
 
-        if (response.ok) {
-          photoUrl = response.url
-          variables.photoUrl = photoUrl
-        } else {
-          showError({
-            title: t('common.toastMessage.error.title'),
-            message: response.message,
-          })
+          if (response.ok) {
+            imageUrl = response.url
+            variables[urlType] = imageUrl
+          } else {
+            showError({
+              title: t('common.toastMessage.error.title'),
+              message: response.message,
+            })
+          }
+        } else if (urlType === 'backgroundUrl') {
+          const response = await Shared.getApi().uploader.uploadBackgroundPhoto(file)
+
+          if (response.ok) {
+            imageUrl = response.url
+            variables[urlType] = imageUrl
+          } else {
+            showError({
+              title: t('common.toastMessage.error.title'),
+              message: response.message,
+            })
+          }
         }
       }
 
@@ -88,10 +111,18 @@ function EditProfileScreen() {
     [s, updateProfile],
   )
 
-  const handlePhotoChange = useCallback(
+  const handleAvatarChange = useCallback(
     (file: Photo['file'], fileUri?: Photo['fileUri']) => {
-      setPhoto({ file, fileUri: fileUri || null })
-      handleUpdate({ file })
+      setProfilePhoto({ file, fileUri: fileUri || null })
+      handleUpdate({ file, urlType: 'photoUrl' })
+    },
+    [handleUpdate],
+  )
+
+  const handleBackgroundChange = useCallback(
+    (file: Photo['file'], fileUri?: Photo['fileUri']) => {
+      setBackgroundPhoto({ file, fileUri: fileUri || null })
+      handleUpdate({ file, urlType: 'backgroundUrl' })
     },
     [handleUpdate],
   )
@@ -101,8 +132,13 @@ function EditProfileScreen() {
       <ScrollView p={6}>
         <PhotoPicker
           photo={viewer?.profile?.avatar?.medium?.url}
-          previewPhoto={photo.fileUri}
-          onChange={handlePhotoChange}
+          previewPhoto={profilePhoto.fileUri}
+          onChange={handleAvatarChange}
+        />
+        <PhotoPicker
+          photo={viewer?.profile?.background?.url}
+          previewPhoto={backgroundPhoto.fileUri}
+          onChange={handleBackgroundChange}
         />
 
         <Column mt={4} alignCenter>
