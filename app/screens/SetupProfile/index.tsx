@@ -8,6 +8,7 @@ import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
 
 import { Routes } from 'constants/navigation'
 
+import { UploadPhotoType } from 'services/api/handlers/uploader'
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
@@ -87,7 +88,10 @@ function SetupProfileScreen({ onFinish }: Props) {
       }
 
       if (photo.file) {
-        const response = await Shared.getApi().uploader.uploadProfilePhoto(photo.file)
+        const response = await Shared.getApi().uploader.uploadPhoto({
+          image: photo.file,
+          type: UploadPhotoType.ProfilePhoto,
+        })
 
         if (response.ok) {
           variables.photoUrl = response.url

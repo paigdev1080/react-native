@@ -7,6 +7,7 @@ import { pencilIcon } from 'assets/images'
 
 import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
 
+import { UploadPhotoType } from 'services/api/handlers/uploader'
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import Shared from 'services/shared'
@@ -49,7 +50,7 @@ function EditProfileScreen() {
       statusMessage,
       urlType,
     }: {
-      file?: Photo['file']
+      file?: Photo['file'] | null
       statusMessage?: string
       urlType?: UrlType
     }) => {
@@ -62,7 +63,10 @@ function EditProfileScreen() {
       if (file) {
         try {
           if (urlType === UrlType.PhotoUrl) {
-            const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
+            const response = await Shared.getApi().uploader.uploadPhoto({
+              image: file,
+              type: UploadPhotoType.ProfilePhoto,
+            })
 
             if (response.ok) {
               variables[urlType] = response.url
@@ -73,7 +77,10 @@ function EditProfileScreen() {
               })
             }
           } else if (urlType === UrlType.BackgroundUrl) {
-            const response = await Shared.getApi().uploader.uploadBackgroundPhoto(file)
+            const response = await Shared.getApi().uploader.uploadPhoto({
+              image: file,
+              type: UploadPhotoType.ProfileBackground,
+            })
 
             if (response.ok) {
               variables[urlType] = response.url
@@ -90,6 +97,8 @@ function EditProfileScreen() {
             message: Utils.Error.formatMessage(error.message),
           })
         }
+      } else if (urlType) {
+        variables[urlType] = null
       }
 
       if (statusMessage) {

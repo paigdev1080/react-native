@@ -6,9 +6,23 @@ type UploadPhotoResponse = {
   url: string
 }
 
+export enum UploadPhotoType {
+  ProfilePhoto = 'profilePhoto',
+  ChannelBackground = 'channelBackground',
+  ProfileBackground = 'profileBackground',
+}
+
 export default function uploader(apiCall) {
   return {
-    uploadProfilePhoto(image: App.File): Promise<UploadPhotoResponse> {
+    uploadPhoto({
+      image,
+      type,
+      entityId,
+    }: {
+      image: App.File | null
+      type: UploadPhotoType
+      entityId?: string
+    }): Promise<UploadPhotoResponse> {
       return apiCall({
         authorizationRequired: true,
         endpoint: ENDPOINT,
@@ -16,19 +30,8 @@ export default function uploader(apiCall) {
         method: 'POST',
         file: image,
         data: {
-          type: 'profilePhoto',
-        },
-      })
-    },
-    uploadBackgroundPhoto(image: App.File): Promise<UploadPhotoResponse> {
-      return apiCall({
-        authorizationRequired: true,
-        endpoint: ENDPOINT,
-        headers: HEADERS,
-        method: 'POST',
-        file: image,
-        data: {
-          type: 'profileBackground',
+          type,
+          entityId,
         },
       })
     },

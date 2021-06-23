@@ -4,11 +4,14 @@ import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
+import isEmpty from 'lodash/isEmpty'
+
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
 import { Routes } from 'constants/navigation'
 
+import { UploadPhotoType } from 'services/api/handlers/uploader'
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
@@ -39,6 +42,11 @@ type Props = StackHeaderProps & {
   }
 }
 
+enum UrlType {
+  AvatarUrl = 'avatarUrl',
+  BackgroundUrl = 'backgroundUrl',
+}
+
 type Photo = {
   file: App.File | null
   fileUri: App.File['uri'] | null
@@ -46,6 +54,7 @@ type Photo = {
 
 function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
   const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
+  const [backgroundPhoto, setBackgroundPhoto] = useState<Photo>({ file: null, fileUri: null })
   const { viewer } = useApp()
   const channelId = scene?.route?.params?.channelId
 
@@ -93,21 +102,58 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
     [navigation],
   )
 
-  const updatePhoto = useCallback(
-    async (file?: Photo['file']) => {
-      const variables = { channelId, avatarUrl: null }
+  const handleUpdate = useCallback(
+    async ({ file, urlType }: { file: Photo['file'] | null; urlType?: UrlType }) => {
+      const variables: {
+        channelId: string | undefined
+        avatarUrl?: string | null
+        backgroundUrl?: string | null
+      } = { channelId }
 
-      if (file) {
-        const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
+      if (file && channelId) {
+        try {
+          if (urlType === UrlType.AvatarUrl) {
+            const response = await Shared.getApi().uploader.uploadPhoto({
+              image: file,
+              type: UploadPhotoType.ProfilePhoto,
+            })
 
-        if (response.ok) {
-          variables.avatarUrl = response.url
-        } else {
+            if (response.ok) {
+              variables[urlType] = response.url
+            } else {
+              showError({
+                title: t('common.toastMessage.error.title'),
+                message: response.message,
+              })
+            }
+          } else if (urlType === UrlType.BackgroundUrl) {
+            const response = await Shared.getApi().uploader.uploadPhoto({
+              image: file,
+              entityId: channelId,
+              type: UploadPhotoType.ChannelBackground,
+            })
+
+            if (response.ok) {
+              variables[urlType] = response.url
+            } else {
+              showError({
+                title: t('common.toastMessage.error.title'),
+                message: response.message,
+              })
+            }
+          }
+        } catch (error) {
           showError({
             title: t('common.toastMessage.error.title'),
-            message: response.message,
+            message: Utils.Error.formatMessage(error.message),
           })
         }
+      } else if (urlType) {
+        variables[urlType] = null
+      }
+
+      if (isEmpty(variables)) {
+        return
       }
 
       try {
@@ -134,11 +180,19 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
   }, [channelId, openConversation])
 
   const handlePhotoChange = useCallback(
-    (file: Photo['file'], fileUri?: Photo['fileUri']) => {
+    async (file: Photo['file'], fileUri?: Photo['fileUri']) => {
       setPhoto({ file, fileUri: fileUri || null })
-      updatePhoto(file)
+      await handleUpdate({ file, urlType: UrlType.AvatarUrl })
     },
-    [updatePhoto],
+    [handleUpdate],
+  )
+
+  const handleBackgroundChange = useCallback(
+    async (file: Photo['file'], fileUri?: Photo['fileUri']) => {
+      setBackgroundPhoto({ file, fileUri: fileUri || null })
+      await handleUpdate({ file, urlType: UrlType.BackgroundUrl })
+    },
+    [handleUpdate],
   )
 
   const renderContent = () => {
@@ -162,6 +216,14 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
               label={name}
               labelColorString={channelId}
               size={50}
+            />
+          )}
+
+          {isViewerAdmin && (
+            <PhotoPicker
+              photo={cData?.channel?.background?.url}
+              previewPhoto={backgroundPhoto.fileUri}
+              onChange={handleBackgroundChange}
             />
           )}
 
