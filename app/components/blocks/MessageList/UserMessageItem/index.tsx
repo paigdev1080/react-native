@@ -13,7 +13,7 @@ import Utils from 'utils'
 
 import { ImageModal, VideoModal } from 'components/blocks'
 import UserImage from 'components/blocks/UserImage'
-import { ActionSheet, Column, Icon, Row } from 'components/ui'
+import { ActionSheet, Column, Hyperlink, Icon, Row } from 'components/ui'
 
 import Audio from './Audio'
 import { ATTACHMENT_SIZE, Bubble, Content, ImageAttachment, Time } from './styles'
@@ -148,9 +148,9 @@ function UserMessageItem({
           )}
 
           {message.content && (
-            <Bubble incoming={incoming} px={3} py={4} onLongPress={handleLongPress}>
-              <Content fontSize={2} lineHeight={1}>
-                {message.content}
+            <Bubble incoming={incoming} px={3} py={4}>
+              <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress}>
+                <Hyperlink>{message.content}</Hyperlink>
               </Content>
             </Bubble>
           )}
