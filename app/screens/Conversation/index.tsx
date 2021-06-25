@@ -21,7 +21,7 @@ import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messag
 import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
 import { AttachmentType, ChatMessageContentType } from 'constants/enums'
-import { Routes } from "constants/navigation";
+import { Routes } from 'constants/navigation'
 import { ChatChannelKind } from 'constants/values'
 
 import { uploadAttachments } from 'services/file'

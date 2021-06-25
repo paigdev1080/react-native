@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import debounce from 'lodash/debounce'
 
@@ -14,8 +15,12 @@ import { Column, FlatList, TextInput } from 'components/ui'
 
 import Item from './Item'
 
-function GifsSearchScreen({ route }) {
-  const [gifs, setGifs] = useState<any>(null)
+type Props = StackScreenProps<Record<string, any | undefined>>
+
+function GifsSearchScreen({ route }: Props) {
+  const [gifs, setGifs] = useState<null | { id: string; images: { original: { url: string } } }[]>(
+    null,
+  )
   const [searchQuery, setSearchQuery] = useState('')
 
   const navigation = useNavigation()
@@ -26,14 +31,15 @@ function GifsSearchScreen({ route }) {
     setSearchQuery(value)
   }, [])
 
-  const updateQuery = async () => {
-    if (searchQuery) {
-      const { data } = await searchGifs(searchQuery)
-      setGifs(data.data)
-    }
-  }
-
-  const delayedQuery = useCallback(debounce(updateQuery, 1000), [searchQuery])
+  const delayedQuery = useCallback(
+    debounce(async () => {
+      if (searchQuery) {
+        const data = await searchGifs(searchQuery)
+        setGifs(data)
+      }
+    }, 1000),
+    [searchQuery],
+  )
 
   useEffect(() => {
     delayedQuery()
@@ -42,16 +48,18 @@ function GifsSearchScreen({ route }) {
 
   const handlePressItem = useCallback(
     (url) => async () => {
-      await createMessage({
-        variables: {
-          channelId: route.params.channelId,
-          attachments: [{ url, kind: ChatAttachmentKind.Image }],
-          contentType: ChatMessageContentType.Attachment,
-        },
-      })
-      navigation.goBack()
+      if (route.params?.channelId) {
+        await createMessage({
+          variables: {
+            channelId: route.params.channelId,
+            attachments: [{ url, kind: ChatAttachmentKind.Image }],
+            contentType: ChatMessageContentType.Attachment,
+          },
+        })
+        navigation.goBack()
+      }
     },
-    [createMessage, navigation, route.params.channelId],
+    [createMessage, navigation, route.params?.channelId],
   )
 
   return (
