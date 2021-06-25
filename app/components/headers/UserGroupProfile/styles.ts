@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
-import { backArrowIcon } from 'assets/images'
+import { backArrowIcon, editIcon } from 'assets/images'
 
 import { getColor, ThemeProps } from 'services/theme'
 
@@ -11,8 +11,13 @@ import Utils from 'utils'
 
 import { Icon, StatusBar as StatusBarUI, Text as TextUI } from 'components/ui'
 
-export const Container = styled.View`
+export const BlankContainer = styled.View`
   background-color: ${getColor('header.container.bg')};
+`
+
+export const ImageContainer = styled.ImageBackground`
+  background-color: ${getColor('header.container.bg')};
+  width: 100%;
 `
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
@@ -47,6 +52,14 @@ export const ChevronIcon = styled(Icon).attrs({
 })`
   width: 8px;
   height: 14px;
+`
+
+export const EditIcon = styled(Icon).attrs({
+  glyph: editIcon,
+  tintColor: 'header.chevronIcon.tintColor',
+})`
+  width: 16px;
+  height: 16px;
 `
 
 export const Text = styled(TextUI)`

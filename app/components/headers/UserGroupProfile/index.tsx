@@ -1,10 +1,14 @@
-import React, { useCallback, useState } from 'react'
+import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
+import { compact } from 'lodash'
 import isEmpty from 'lodash/isEmpty'
+
+import { cameraIcon, photoLibraryIcon, trashIcon } from 'assets/images'
 
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
@@ -21,12 +25,14 @@ import { showError, showSuccess } from 'services/toast'
 import Utils from 'utils'
 
 import { CommunicationPanel, PhotoPicker, UserImage } from 'components/blocks'
-import { Column, Row, Text } from 'components/ui'
+import { ActionSheet, Column, Row, Text } from 'components/ui'
 
 import {
   ActionButton,
   ChevronIcon,
-  Container,
+  BlankContainer,
+  ImageContainer,
+  EditIcon,
   PanelContainer,
   StatusBar,
   TopContainer,
@@ -55,6 +61,9 @@ type Photo = {
 function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
   const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
   const [backgroundPhoto, setBackgroundPhoto] = useState<Photo>({ file: null, fileUri: null })
+
+  const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
+
   const { viewer } = useApp()
   const channelId = scene?.route?.params?.channelId
 
@@ -67,6 +76,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
   })
 
   const isViewerAdmin = Utils.Chat.isUserAdmin(cData?.channel, viewer)
+  const availableBackground = backgroundPhoto.fileUri || cData?.channel?.background?.url
 
   const [updateChannel] = useMutation(updateChannelMutation, {
     // onCompleted: (data) => {
@@ -80,12 +90,23 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
     }
   }, 50)
 
+  const handleUploadPress = useCallback(() => {
+    actionSheetRef.current?.show()
+  }, [])
+
   const renderBackButton = () => {
     if (previous) {
       return (
-        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
-          <ChevronIcon />
-        </ActionButton>
+        <Row width="100%" justifyBetween>
+          <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+            <ChevronIcon />
+          </ActionButton>
+          {isViewerAdmin && (
+            <ActionButton mr={4} onPress={handleUploadPress}>
+              <EditIcon />
+            </ActionButton>
+          )}
+        </Row>
       )
     }
 
@@ -219,14 +240,6 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
             />
           )}
 
-          {isViewerAdmin && (
-            <PhotoPicker
-              photo={cData?.channel?.background?.url}
-              previewPhoto={backgroundPhoto.fileUri}
-              onChange={handleBackgroundChange}
-            />
-          )}
-
           <Row mt={4} px={6} alignCenter>
             <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
               {name}
@@ -243,14 +256,73 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
     )
   }
 
-  return (
-    <Container>
-      <StatusBar />
+  const renderActions = () => (
+    <ActionSheet
+      options={compact([
+        {
+          label: t('block.photoPicker.action.upload'),
+          iconGlyph: photoLibraryIcon,
+          iconProps: { size: 14 },
+          onPress: () => {
+            launchImageLibrary({ mediaType: 'photo' }, ({ didCancel, assets }) => {
+              if (!didCancel) {
+                handleBackgroundChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
+              }
+            })
+          },
+        },
+        {
+          label: t('block.photoPicker.action.take'),
+          iconGlyph: cameraIcon,
+          iconProps: { width: 19, height: 16 },
+          onPress: () => {
+            launchCamera({ mediaType: 'photo' }, ({ didCancel, assets }) => {
+              // TODO: test camera on real device
+              if (!didCancel && assets) {
+                handleBackgroundChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
+              }
+            })
+          },
+        },
+        availableBackground && {
+          label: t('block.photoPicker.action.delete'),
+          style: 'destructive',
+          iconGlyph: trashIcon,
+          iconProps: { width: 17, height: 18 },
+          onPress: () => {
+            handleBackgroundChange(null, null)
+          },
+        },
+      ])}
+      ref={actionSheetRef}
+      title={availableBackground ? t('block.photoPicker.phrase.changePhoto') : t('block.photoPicker.phrase.uploadPhoto')}
+    />
+  )
 
-      <SafeAreaView top>
-        <Column height={180}>{renderContent()}</Column>
-      </SafeAreaView>
-    </Container>
+  return (
+    <>
+      {!availableBackground ? (
+        <BlankContainer>
+          <StatusBar />
+
+          <SafeAreaView top>
+            <Column height={180}>{renderContent()}</Column>
+          </SafeAreaView>
+
+          {renderActions()}
+        </BlankContainer>
+      ) : (
+        <ImageContainer source={{ uri: availableBackground }}>
+          <StatusBar />
+
+          <SafeAreaView top>
+            <Column height={180}>{renderContent()}</Column>
+          </SafeAreaView>
+
+          {renderActions()}
+        </ImageContainer>
+      )}
+    </>
   )
 }
 
