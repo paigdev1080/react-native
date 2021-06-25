@@ -1,5 +1,6 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
@@ -20,6 +21,7 @@ import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messag
 import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
 import { AttachmentType, ChatMessageContentType } from 'constants/enums'
+import { Routes } from "constants/navigation";
 import { ChatChannelKind } from 'constants/values'
 
 import { uploadAttachments } from 'services/file'
@@ -80,6 +82,8 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
+
+  const navigation = useNavigation()
 
   const channelId = route.params?.channelId
 
@@ -272,11 +276,14 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         case MessageApplications.Action.SendAttachment:
           handleSendAttachment()
           break
+        case MessageApplications.Action.SearchGifs:
+          navigation.navigate(Routes.GifsSearch, { channelId })
+          break
         default:
           break
       }
     },
-    [channelId, onRequestCoins, onSendCoins, handleSendAttachment],
+    [channelId, onRequestCoins, onSendCoins, handleSendAttachment, navigation],
   )
 
   const renderSpacer = () =>
