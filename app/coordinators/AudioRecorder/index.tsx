@@ -21,6 +21,7 @@ type RecordingProgress = {
 }
 
 type StartOptions = {
+  // TODO: add start immediately arg !!
   onFinish?: (filepath: string) => void
   onProgress?: (progress: RecordingProgress) => void
   onRecordingStart?: () => void
