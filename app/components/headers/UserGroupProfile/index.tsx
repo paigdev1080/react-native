@@ -4,7 +4,7 @@ import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
-import { compact } from 'lodash'
+import compact from 'lodash/compact'
 import isEmpty from 'lodash/isEmpty'
 
 import { cameraIcon, photoLibraryIcon, trashIcon } from 'assets/images'

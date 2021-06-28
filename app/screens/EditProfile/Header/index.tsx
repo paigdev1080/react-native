@@ -3,7 +3,7 @@ import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
-import { compact } from 'lodash'
+import compact from 'lodash/compact'
 import isEmpty from 'lodash/isEmpty'
 
 import { cameraIcon, photoLibraryIcon, trashIcon } from 'assets/images'
@@ -30,10 +30,10 @@ import {
   BlankContainer,
   ChevronIcon,
   EditIcon,
+  GradientLayer,
   ImageContainer,
   StatusBar,
   TopContainer,
-  GradientLayer,
 } from './styles'
 
 type Props = {
