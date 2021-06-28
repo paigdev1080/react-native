@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ImagePickerResponse, launchCamera, launchImageLibrary } from 'react-native-image-picker'
+import {
+  ImagePickerResponse,
+  launchCamera,
+  launchImageLibrary,
+  MediaType,
+} from 'react-native-image-picker'
 import { check, request, RESULTS } from 'react-native-permissions'
 
 import isFunction from 'lodash/isFunction'
@@ -15,6 +20,8 @@ let INSTANCES_COUNT = 0
 type ImagePickerOptions = {
   source: Source
   onFinish?: (response: ImagePickerResponse) => void
+  mediaType?: MediaType
+  selectionLimit?: number
 }
 
 function ImagePickerCoordinator() {
@@ -32,13 +39,13 @@ function ImagePickerCoordinator() {
   }, [])
 
   const launchSource = useCallback(
-    (source) => {
+    ({ source, mediaType = 'photo', selectionLimit = 1 }) => {
       switch (source) {
         case Source.Camera:
-          launchCamera({ mediaType: 'photo' }, finish)
+          launchCamera({ mediaType }, finish)
           break
         case Source.ImageLibrary:
-          launchImageLibrary({ mediaType: 'mixed', selectionLimit: 0 }, finish)
+          launchImageLibrary({ mediaType, selectionLimit }, finish)
           break
         default:
           break
@@ -50,6 +57,7 @@ function ImagePickerCoordinator() {
   const start = useCallback(
     async (options) => {
       const source = options?.source
+
       if (!source || !PLATFORM_PERMISSIONS[source]) {
         throw new Error('Invalid source')
       }
@@ -63,7 +71,11 @@ function ImagePickerCoordinator() {
           setPopupVisible(true)
           break
         case RESULTS.GRANTED:
-          launchSource(source)
+          launchSource({
+            source,
+            mediaType: options?.mediaType,
+            selectionLimit: options?.selectionLimit,
+          })
           break
         default:
           finish()

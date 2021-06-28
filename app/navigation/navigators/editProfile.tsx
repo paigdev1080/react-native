@@ -3,8 +3,6 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
-import t from 'services/i18n'
-
 import { EditProfileScreen } from 'screens'
 
 import { RichTextHeader } from 'components/headers'
@@ -19,12 +17,7 @@ function EditProfileNavigator() {
         header: (props) => <RichTextHeader {...props} />,
       }}
     >
-      <Stack.Screen
-        name={Routes.EditProfile}
-        options={{
-          title: t('screen.editProfile.title'),
-        }}
-      >
+      <Stack.Screen name={Routes.EditProfile} options={{ headerShown: false }}>
         {(props) => <EditProfileScreen {...props} />}
       </Stack.Screen>
     </Stack.Navigator>
