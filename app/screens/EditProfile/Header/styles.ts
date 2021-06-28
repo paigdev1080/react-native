@@ -1,5 +1,6 @@
 import { PixelRatio, TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import LinearGradient from 'react-native-linear-gradient'
 import styled from 'styled-components/native'
 import { margin, MarginProps } from 'styled-system'
 
@@ -77,4 +78,17 @@ export const AvatarContainer = styled.View`
   position: absolute;
   bottom: -${PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)}px;
   align-self: center;
+`
+
+export const GradientLayer = styled(LinearGradient).attrs((props) => {
+  return {
+    colors: [
+      getColor('screen.editProfile.header.gradientLayer.from')(props),
+      getColor('screen.editProfile.header.gradientLayer.to')(props),
+    ],
+  }
+})`
+  position: absolute;
+  width: 100%;
+  height: 100%;
 `

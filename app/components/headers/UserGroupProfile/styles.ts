@@ -1,5 +1,6 @@
 import { TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import LinearGradient from 'react-native-linear-gradient'
 import styled from 'styled-components/native'
 import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
@@ -80,4 +81,15 @@ export const PanelContainer = styled.View<PanelContainerProps>`
   left: 0;
 
   ${padding}
+`
+
+export const GradientLayer = styled(LinearGradient).attrs((props) => ({
+  colors: [
+    getColor('screen.editProfile.header.gradientLayer.from')(props),
+    getColor('screen.editProfile.header.gradientLayer.to')(props),
+  ],
+}))`
+  position: absolute;
+  width: 100%;
+  height: 100%;
 `

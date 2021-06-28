@@ -33,6 +33,7 @@ import {
   ImageContainer,
   StatusBar,
   TopContainer,
+  GradientLayer,
 } from './styles'
 
 type Props = {
@@ -283,6 +284,8 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
       ) : (
         <ImageContainer source={{ uri: availableBackground }}>
           <StatusBar />
+
+          <GradientLayer />
 
           <SafeAreaView top>
             <Column height={180}>{renderContent()}</Column>

@@ -33,6 +33,7 @@ import {
   BlankContainer,
   ChevronIcon,
   EditIcon,
+  GradientLayer,
   ImageContainer,
   PanelContainer,
   StatusBar,
@@ -331,6 +332,8 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
       ) : (
         <ImageContainer source={{ uri: availableBackground }}>
           <StatusBar />
+
+          <GradientLayer />
 
           <SafeAreaView top>
             <Column height={180}>{renderContent()}</Column>

@@ -2,6 +2,7 @@ const palette = {
   black: '#000000',
   white: '#ffffff',
   clear: 'rgba(0, 0, 0, 0)',
+  black50: 'rgba(0, 0, 0, 0.5)',
 
   flamingo100: '#f7532b',
   flamingo75: '#f37456',

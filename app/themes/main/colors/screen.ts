@@ -13,6 +13,12 @@ export default {
           },
         },
       },
+      header: {
+        gradientLayer: {
+          from: palette.clear,
+          to: palette.black50,
+        },
+      },
     },
     transaction: {
       title: palette.dodgerBlue,
