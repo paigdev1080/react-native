@@ -85,8 +85,8 @@ export const PanelContainer = styled.View<PanelContainerProps>`
 
 export const GradientLayer = styled(LinearGradient).attrs((props) => ({
   colors: [
-    getColor('screen.editProfile.header.gradientLayer.from')(props),
-    getColor('screen.editProfile.header.gradientLayer.to')(props),
+    getColor('screen.userGroupProfile.header.gradientLayer.from')(props),
+    getColor('screen.userGroupProfile.header.gradientLayer.to')(props),
   ],
 }))`
   position: absolute;

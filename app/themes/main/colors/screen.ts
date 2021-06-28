@@ -62,6 +62,14 @@ export default {
         to: '#f9f9f9',
       },
     },
+    userGroupProfile: {
+      header: {
+        gradientLayer: {
+          from: palette.clear,
+          to: palette.black50,
+        },
+      },
+    },
   },
   __modes: {
     dark: {
