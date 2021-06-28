@@ -2,7 +2,6 @@ import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
 import { compact } from 'lodash'
@@ -24,15 +23,17 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
+import { ImagePickerCoordinator } from 'coordinators'
+
 import { CommunicationPanel, PhotoPicker, UserImage } from 'components/blocks'
 import { ActionSheet, Column, Row, Text } from 'components/ui'
 
 import {
   ActionButton,
-  ChevronIcon,
   BlankContainer,
-  ImageContainer,
+  ChevronIcon,
   EditIcon,
+  ImageContainer,
   PanelContainer,
   StatusBar,
   TopContainer,
@@ -264,10 +265,16 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
           iconGlyph: photoLibraryIcon,
           iconProps: { size: 14 },
           onPress: () => {
-            launchImageLibrary({ mediaType: 'photo' }, ({ didCancel, assets }) => {
-              if (!didCancel) {
-                handleBackgroundChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
-              }
+            ImagePickerCoordinator.start({
+              source: ImagePickerCoordinator.Source.ImageLibrary,
+              onFinish: async ({ didCancel, assets }) => {
+                if (!didCancel) {
+                  await handleBackgroundChange(
+                    Utils.Files.pickerResponseToFile(assets[0]),
+                    assets[0].uri,
+                  )
+                }
+              },
             })
           },
         },
@@ -276,11 +283,17 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
           iconGlyph: cameraIcon,
           iconProps: { width: 19, height: 16 },
           onPress: () => {
-            launchCamera({ mediaType: 'photo' }, ({ didCancel, assets }) => {
-              // TODO: test camera on real device
-              if (!didCancel && assets) {
-                handleBackgroundChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
-              }
+            // TODO: test camera on real device
+            ImagePickerCoordinator.start({
+              source: ImagePickerCoordinator.Source.Camera,
+              onFinish: async ({ didCancel, assets }) => {
+                if (!didCancel) {
+                  await handleBackgroundChange(
+                    Utils.Files.pickerResponseToFile(assets[0]),
+                    assets[0].uri,
+                  )
+                }
+              },
             })
           },
         },
@@ -289,13 +302,17 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
           style: 'destructive',
           iconGlyph: trashIcon,
           iconProps: { width: 17, height: 18 },
-          onPress: () => {
-            handleBackgroundChange(null, null)
+          onPress: async () => {
+            await handleBackgroundChange(null, null)
           },
         },
       ])}
       ref={actionSheetRef}
-      title={availableBackground ? t('block.photoPicker.phrase.changePhoto') : t('block.photoPicker.phrase.uploadPhoto')}
+      title={
+        availableBackground
+          ? t('block.photoPicker.phrase.changePhoto')
+          : t('block.photoPicker.phrase.uploadPhoto')
+      }
     />
   )
 
