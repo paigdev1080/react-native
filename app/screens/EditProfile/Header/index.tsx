@@ -1,4 +1,4 @@
-import React, { ElementRef, useCallback, useRef, useState } from 'react'
+import React, { ElementRef, useCallback, useMemo, useRef, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { useDebouncedCallback } from 'use-debounce/lib'
@@ -24,21 +24,19 @@ import { ImagePickerCoordinator } from 'coordinators'
 import { PhotoPicker } from 'components/blocks'
 import { ActionSheet, Column, Row, Text } from 'components/ui'
 
+import Container from './Container'
 import {
   ActionButton,
   AvatarContainer,
-  BlankContainer,
   ChevronIcon,
   EditIcon,
-  GradientLayer,
-  ImageContainer,
   StatusBar,
   TopContainer,
 } from './styles'
 
 type Props = {
-  onFinishUpdatingProfile: () => void
-  onStartUpdatingProfile: () => void
+  onFinishUpdatingProfile?: () => void
+  onStartUpdatingProfile?: () => void
 }
 
 type Photo = {
@@ -133,7 +131,9 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
       }
 
       try {
-        onStartUpdatingProfile()
+        if (onStartUpdatingProfile) {
+          onStartUpdatingProfile()
+        }
 
         await updateProfile({
           variables,
@@ -149,7 +149,9 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
           message: Utils.Error.formatMessage(error.message),
         })
       } finally {
-        onFinishUpdatingProfile()
+        if (onFinishUpdatingProfile) {
+          onFinishUpdatingProfile()
+        }
       }
     },
     [onFinishUpdatingProfile, onStartUpdatingProfile, s, updateProfile],
@@ -181,33 +183,34 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
     actionSheetRef.current?.show()
   }, [])
 
-  const renderActionButtons = () => (
-    <Row width="100%" justifyBetween>
-      <ActionButton mr={4} onPress={debouncedGoBack.callback}>
-        <ChevronIcon />
-      </ActionButton>
-      <Column justifyCenter>
-        <Text color="textContrast" fontSize={16} numberOfLines={1} semiBold>
-          {s('title')}
-        </Text>
+  const renderActionsBar = useMemo(
+    () => (
+      <Column stretch>
+        <TopContainer ml={5}>
+          <Row fullWidth justifyBetween>
+            <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+              <ChevronIcon />
+            </ActionButton>
+            <Column justifyCenter>
+              <Text color="textContrast" fontSize={16} numberOfLines={1} semiBold>
+                {s('title')}
+              </Text>
+            </Column>
+            <ActionButton mr={4} onPress={handleUploadPress}>
+              <EditIcon />
+            </ActionButton>
+          </Row>
+        </TopContainer>
       </Column>
-      <ActionButton mr={4} onPress={handleUploadPress}>
-        <EditIcon />
-      </ActionButton>
-    </Row>
-  )
-
-  const renderContent = () => (
-    <Column stretch>
-      <TopContainer ml={5}>{renderActionButtons()}</TopContainer>
-    </Column>
+    ),
+    [debouncedGoBack.callback, handleUploadPress, s],
   )
 
   const renderActions = () => (
     <ActionSheet
       options={compact([
         {
-          label: t('block.photoPicker.action.upload'),
+          label: t('screen.editProfile.photoPicker.action.upload'),
           iconGlyph: photoLibraryIcon,
           iconProps: { size: 14 },
           onPress: () => {
@@ -225,7 +228,7 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
           },
         },
         {
-          label: t('block.photoPicker.action.take'),
+          label: t('screen.editProfile.photoPicker.action.take'),
           iconGlyph: cameraIcon,
           iconProps: { width: 19, height: 16 },
           onPress: () => {
@@ -244,7 +247,7 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
           },
         },
         availableBackground && {
-          label: t('block.photoPicker.action.delete'),
+          label: t('screen.editProfile.photoPicker.action.delete'),
           style: 'destructive',
           iconGlyph: trashIcon,
           iconProps: { width: 17, height: 18 },
@@ -256,52 +259,31 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
       ref={actionSheetRef}
       title={
         availableBackground
-          ? t('block.photoPicker.phrase.changePhoto')
-          : t('block.photoPicker.phrase.uploadPhoto')
+          ? t('screen.editProfile.photoPicker.phrase.changePhoto')
+          : t('screen.editProfile.photoPicker.phrase.uploadPhoto')
       }
     />
   )
 
+  // styled component with position and z-index is not working as expected
   return (
-    <>
-      {!availableBackground ? (
-        <BlankContainer>
-          <StatusBar />
+    <Container url={availableBackground}>
+      <StatusBar />
 
-          <SafeAreaView top>
-            <Column height={180}>{renderContent()}</Column>
-          </SafeAreaView>
+      <SafeAreaView style={{ position: 'relative', zIndex: 4 }} top>
+        <Column height={180}>{renderActionsBar}</Column>
+      </SafeAreaView>
 
-          {renderActions()}
-          <AvatarContainer>
-            <PhotoPicker
-              photo={viewer?.profile?.avatar?.medium?.url}
-              previewPhoto={profilePhoto.fileUri}
-              onChange={handleAvatarChange}
-            />
-          </AvatarContainer>
-        </BlankContainer>
-      ) : (
-        <ImageContainer source={{ uri: availableBackground }}>
-          <StatusBar />
+      {renderActions()}
 
-          <GradientLayer />
-
-          <SafeAreaView top>
-            <Column height={180}>{renderContent()}</Column>
-          </SafeAreaView>
-
-          {renderActions()}
-          <AvatarContainer>
-            <PhotoPicker
-              photo={viewer?.profile?.avatar?.medium?.url}
-              previewPhoto={profilePhoto.fileUri}
-              onChange={handleAvatarChange}
-            />
-          </AvatarContainer>
-        </ImageContainer>
-      )}
-    </>
+      <AvatarContainer>
+        <PhotoPicker
+          photo={viewer?.profile?.avatar?.medium?.url}
+          previewPhoto={profilePhoto.fileUri}
+          onChange={handleAvatarChange}
+        />
+      </AvatarContainer>
+    </Container>
   )
 }
 

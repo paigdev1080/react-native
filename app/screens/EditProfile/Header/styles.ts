@@ -1,11 +1,11 @@
 import { PixelRatio, TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import LinearGradient from 'react-native-linear-gradient'
 import styled from 'styled-components/native'
 import { margin, MarginProps } from 'styled-system'
 
 import { backArrowIcon, editIcon } from 'assets/images'
 
+import { SafeAreaView } from 'services/safeArea'
 import { getColor, ThemeProps } from 'services/theme'
 
 import Utils from 'utils'
@@ -13,15 +13,6 @@ import Utils from 'utils'
 import { Icon, StatusBar as StatusBarUI, Text as TextUI } from 'components/ui'
 
 export const AVATAR_CONTAINER_HEIGHT = 133
-
-export const BlankContainer = styled.View`
-  background-color: ${getColor('header.container.bg')};
-`
-
-export const ImageContainer = styled.ImageBackground`
-  background-color: ${getColor('header.container.bg')};
-  width: 100%;
-`
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
@@ -76,19 +67,7 @@ export const StatusBar = styled(StatusBarUI).attrs((props: ThemeProps) => ({
 
 export const AvatarContainer = styled.View`
   position: absolute;
+  z-index: 3;
   bottom: -${PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)}px;
   align-self: center;
-`
-
-export const GradientLayer = styled(LinearGradient).attrs((props) => {
-  return {
-    colors: [
-      getColor('screen.editProfile.header.gradientLayer.from')(props),
-      getColor('screen.editProfile.header.gradientLayer.to')(props),
-    ],
-  }
-})`
-  position: absolute;
-  width: 100%;
-  height: 100%;
 `

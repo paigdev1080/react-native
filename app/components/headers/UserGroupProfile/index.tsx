@@ -4,10 +4,7 @@ import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
-import compact from 'lodash/compact'
 import isEmpty from 'lodash/isEmpty'
-
-import { cameraIcon, photoLibraryIcon, trashIcon } from 'assets/images'
 
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
@@ -23,18 +20,15 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { ImagePickerCoordinator } from 'coordinators'
-
 import { CommunicationPanel, PhotoPicker, UserImage } from 'components/blocks'
 import { ActionSheet, Column, Row, Text } from 'components/ui'
+import Container from './Container'
+import Actions from './Actions'
 
 import {
   ActionButton,
-  BlankContainer,
   ChevronIcon,
   EditIcon,
-  GradientLayer,
-  ImageContainer,
   PanelContainer,
   StatusBar,
   TopContainer,
@@ -99,7 +93,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
   const renderBackButton = () => {
     if (previous) {
       return (
-        <Row width="100%" justifyBetween>
+        <Row fullWidth justifyBetween>
           <ActionButton mr={4} onPress={debouncedGoBack.callback}>
             <ChevronIcon />
           </ActionButton>
@@ -258,91 +252,21 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
     )
   }
 
-  const renderActions = () => (
-    <ActionSheet
-      options={compact([
-        {
-          label: t('block.photoPicker.action.upload'),
-          iconGlyph: photoLibraryIcon,
-          iconProps: { size: 14 },
-          onPress: () => {
-            ImagePickerCoordinator.start({
-              source: ImagePickerCoordinator.Source.ImageLibrary,
-              onFinish: async ({ didCancel, assets }) => {
-                if (!didCancel) {
-                  await handleBackgroundChange(
-                    Utils.Files.pickerResponseToFile(assets[0]),
-                    assets[0].uri,
-                  )
-                }
-              },
-            })
-          },
-        },
-        {
-          label: t('block.photoPicker.action.take'),
-          iconGlyph: cameraIcon,
-          iconProps: { width: 19, height: 16 },
-          onPress: () => {
-            // TODO: test camera on real device
-            ImagePickerCoordinator.start({
-              source: ImagePickerCoordinator.Source.Camera,
-              onFinish: async ({ didCancel, assets }) => {
-                if (!didCancel) {
-                  await handleBackgroundChange(
-                    Utils.Files.pickerResponseToFile(assets[0]),
-                    assets[0].uri,
-                  )
-                }
-              },
-            })
-          },
-        },
-        availableBackground && {
-          label: t('block.photoPicker.action.delete'),
-          style: 'destructive',
-          iconGlyph: trashIcon,
-          iconProps: { width: 17, height: 18 },
-          onPress: async () => {
-            await handleBackgroundChange(null, null)
-          },
-        },
-      ])}
-      ref={actionSheetRef}
-      title={
-        availableBackground
-          ? t('block.photoPicker.phrase.changePhoto')
-          : t('block.photoPicker.phrase.uploadPhoto')
-      }
-    />
-  )
-
+  // styled component with position and z-index is not working as expected
   return (
-    <>
-      {!availableBackground ? (
-        <BlankContainer>
-          <StatusBar />
+    <Container url={availableBackground}>
+      <StatusBar />
 
-          <SafeAreaView top>
-            <Column height={180}>{renderContent()}</Column>
-          </SafeAreaView>
+      <SafeAreaView style={{ position: 'relative', zIndex: 4 }} top>
+        <Column height={180}>{renderContent()}</Column>
+      </SafeAreaView>
 
-          {renderActions()}
-        </BlankContainer>
-      ) : (
-        <ImageContainer source={{ uri: availableBackground }}>
-          <StatusBar />
-
-          <GradientLayer />
-
-          <SafeAreaView top>
-            <Column height={180}>{renderContent()}</Column>
-          </SafeAreaView>
-
-          {renderActions()}
-        </ImageContainer>
-      )}
-    </>
+      <Actions
+        availableBackground={availableBackground}
+        ref={actionSheetRef}
+        onBackgroundChange={handleBackgroundChange}
+      />
+    </Container>
   )
 }
 

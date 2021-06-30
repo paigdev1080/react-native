@@ -26,7 +26,11 @@ type ImagePickerOptions = {
 
 function ImagePickerCoordinator() {
   const callbackRef = useRef<OnFinishCallbackRef | undefined>(undefined)
-  const [currentSource, setCurrentSource] = useState<Source | undefined>(undefined)
+  const [currentSource, setCurrentSource] = useState<{
+    source: Source
+    mediaType?: MediaType
+    selectionLimit?: number
+  } | null>(null)
   const [popupVisible, setPopupVisible] = useState(false)
 
   const finish = useCallback((result?) => {
@@ -34,7 +38,7 @@ function ImagePickerCoordinator() {
       callbackRef.current(result)
     }
 
-    setCurrentSource(undefined)
+    setCurrentSource(null)
     setPopupVisible(false)
   }, [])
 
@@ -62,7 +66,11 @@ function ImagePickerCoordinator() {
         throw new Error('Invalid source')
       }
 
-      setCurrentSource(source)
+      setCurrentSource({
+        source,
+        mediaType: options?.mediaType,
+        selectionLimit: options?.selectionLimit,
+      })
       callbackRef.current = options?.onFinish
 
       const result = await check(PLATFORM_PERMISSIONS[source])
@@ -89,24 +97,26 @@ function ImagePickerCoordinator() {
     async (confirmation) => {
       setPopupVisible(false)
 
-      if (!confirmation || !currentSource) {
-        finish()
-        return
-      }
-
-      const permission = PLATFORM_PERMISSIONS[currentSource]
-      if (!currentSource || !permission) {
-        return
-      }
-
-      const result = await request(permission)
-      switch (result) {
-        case RESULTS.GRANTED:
-          launchSource(currentSource)
-          break
-        default:
+      if (currentSource) {
+        if (!confirmation || !currentSource.source) {
           finish()
-          break
+          return
+        }
+
+        const permission = PLATFORM_PERMISSIONS[currentSource.source]
+        if (!currentSource.source || !permission) {
+          return
+        }
+
+        const result = await request(permission)
+        switch (result) {
+          case RESULTS.GRANTED:
+            launchSource(currentSource)
+            break
+          default:
+            finish()
+            break
+        }
       }
     },
     [currentSource, finish, launchSource],
@@ -132,9 +142,9 @@ function ImagePickerCoordinator() {
     }
   }, [start])
 
-  return currentSource ? (
+  return currentSource && currentSource.source ? (
     <PermissionPopup
-      type={POPUP[currentSource]}
+      type={POPUP[currentSource.source]}
       visible={popupVisible}
       onClose={handlePopupClose}
     />
