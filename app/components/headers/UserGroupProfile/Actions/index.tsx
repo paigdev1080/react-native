@@ -24,7 +24,7 @@ const UserGroupProfileActions = forwardRef<Ref, Props>(
     <ActionSheet
       options={compact([
         {
-          label: t('screen.userGroupProfile.photoPicker.action.upload'),
+          label: t('header.userGroupProfile.photoPicker.action.upload'),
           iconGlyph: photoLibraryIcon,
           iconProps: { size: 14 },
           onPress: () => {
@@ -42,7 +42,7 @@ const UserGroupProfileActions = forwardRef<Ref, Props>(
           },
         },
         {
-          label: t('screen.userGroupProfile.photoPicker.action.take'),
+          label: t('header.userGroupProfile.photoPicker.action.take'),
           iconGlyph: cameraIcon,
           iconProps: { width: 19, height: 16 },
           onPress: () => {
@@ -61,7 +61,7 @@ const UserGroupProfileActions = forwardRef<Ref, Props>(
           },
         },
         availableBackground && {
-          label: t('screen.userGroupProfile.photoPicker.action.delete'),
+          label: t('header.userGroupProfile.photoPicker.action.delete'),
           style: 'destructive',
           iconGlyph: trashIcon,
           iconProps: { width: 17, height: 18 },
@@ -75,8 +75,8 @@ const UserGroupProfileActions = forwardRef<Ref, Props>(
       ref={ref}
       title={
         availableBackground
-          ? t('screen.userGroupProfile.photoPicker.phrase.changePhoto')
-          : t('screen.userGroupProfile.photoPicker.phrase.uploadPhoto')
+          ? t('header.userGroupProfile.photoPicker.phrase.changePhoto')
+          : t('header.userGroupProfile.photoPicker.phrase.uploadPhoto')
       }
     />
   ),
