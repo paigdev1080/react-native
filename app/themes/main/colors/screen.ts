@@ -16,7 +16,7 @@ export default {
       header: {
         gradientLayer: {
           from: palette.clear,
-          to: palette.black50,
+          to: `${palette.black}7f`,
         },
       },
     },
@@ -66,7 +66,7 @@ export default {
       header: {
         gradientLayer: {
           from: palette.clear,
-          to: palette.black50,
+          to: `${palette.black}7f`,
         },
       },
     },

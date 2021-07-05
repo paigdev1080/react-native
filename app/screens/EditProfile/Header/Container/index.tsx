@@ -3,11 +3,11 @@ import React, { ReactNode } from 'react'
 import { BackgroundLayer, BlankContainer, GradientLayer } from './styles'
 
 type Props = {
+  children?: ReactNode
   url?: string
-  children: ReactNode
 }
 
-function HeaderContainer({ url, children }: Props) {
+function HeaderContainer({ children, url }: Props) {
   return (
     <BlankContainer>
       {children}

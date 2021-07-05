@@ -9,14 +9,12 @@ export const BlankContainer = styled.View`
   background-color: ${getColor('header.container.bg')};
 `
 
-export const GradientLayer = styled(LinearGradient).attrs((props) => {
-  return {
-    colors: [
-      getColor('screen.editProfile.header.gradientLayer.from')(props),
-      getColor('screen.editProfile.header.gradientLayer.to')(props),
-    ],
-  }
-})`
+export const GradientLayer = styled(LinearGradient).attrs((props) => ({
+  colors: [
+    getColor('screen.editProfile.header.gradientLayer.from')(props),
+    getColor('screen.editProfile.header.gradientLayer.to')(props),
+  ],
+}))`
   position: absolute;
   z-index: 2;
   width: 100%;

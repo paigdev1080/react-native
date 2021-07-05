@@ -22,15 +22,16 @@ import Utils from 'utils'
 
 import { CommunicationPanel, PhotoPicker, UserImage } from 'components/blocks'
 import { ActionSheet, Column, Row, Text } from 'components/ui'
-import Container from './Container'
-import Actions from './Actions'
 
+import Actions from './Actions'
+import Container from './Container'
 import {
   ActionButton,
   ChevronIcon,
   EditIcon,
   PanelContainer,
   StatusBar,
+  Styles,
   TopContainer,
 } from './styles'
 
@@ -257,7 +258,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
     <Container url={availableBackground}>
       <StatusBar />
 
-      <SafeAreaView style={{ position: 'relative', zIndex: 4 }} top>
+      <SafeAreaView style={Styles.safeArea} top>
         <Column height={180}>{renderContent()}</Column>
       </SafeAreaView>
 

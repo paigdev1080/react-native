@@ -1,11 +1,10 @@
-import { PixelRatio, TouchableOpacityProps } from 'react-native'
+import { PixelRatio, StyleSheet, TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { margin, MarginProps } from 'styled-system'
 
 import { backArrowIcon, editIcon } from 'assets/images'
 
-import { SafeAreaView } from 'services/safeArea'
 import { getColor, ThemeProps } from 'services/theme'
 
 import Utils from 'utils'
@@ -13,6 +12,12 @@ import Utils from 'utils'
 import { Icon, StatusBar as StatusBarUI, Text as TextUI } from 'components/ui'
 
 export const AVATAR_CONTAINER_HEIGHT = 133
+
+export const Styles = StyleSheet.create({
+  safeArea: {
+    zIndex: 4,
+  },
+})
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 

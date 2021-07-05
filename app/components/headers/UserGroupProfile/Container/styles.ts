@@ -9,14 +9,12 @@ export const BlankContainer = styled.View`
   background-color: ${getColor('header.container.bg')};
 `
 
-export const GradientLayer = styled(LinearGradient).attrs((props) => {
-  return {
-    colors: [
-      getColor('screen.userGroupProfile.header.gradientLayer.from')(props),
-      getColor('screen.userGroupProfile.header.gradientLayer.to')(props),
-    ],
-  }
-})`
+export const GradientLayer = styled(LinearGradient).attrs((props) => ({
+  colors: [
+    getColor('screen.userGroupProfile.header.gradientLayer.from')(props),
+    getColor('screen.userGroupProfile.header.gradientLayer.to')(props),
+  ],
+}))`
   position: absolute;
   z-index: 2;
   width: 100%;
@@ -25,7 +23,6 @@ export const GradientLayer = styled(LinearGradient).attrs((props) => {
 
 export const BackgroundLayer = styled(Image)`
   position: absolute;
-  z-index: 1;
   width: 100%;
   height: 100%;
 `

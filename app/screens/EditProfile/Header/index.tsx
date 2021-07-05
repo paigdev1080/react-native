@@ -31,6 +31,7 @@ import {
   ChevronIcon,
   EditIcon,
   StatusBar,
+  Styles,
   TopContainer,
 } from './styles'
 
@@ -50,20 +51,17 @@ enum UrlType {
 }
 
 function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: Props) {
+  const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
+
   const [profilePhoto, setProfilePhoto] = useState<Photo>({ file: null, fileUri: null })
   const [backgroundPhoto, setBackgroundPhoto] = useState<Photo>({ file: null, fileUri: null })
 
-  const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
-
-  const s = useScopedI18n('screen.editProfile')
-
-  const { viewer } = useApp()
-
+  const [updateProfile] = useMutation(updateProfileMutation)
   const navigation = useNavigation()
 
-  const [updateProfile] = useMutation(updateProfileMutation)
-
+  const { viewer } = useApp()
   const availableBackground = backgroundPhoto.fileUri || viewer?.profile?.background?.url
+  const s = useScopedI18n('screen.editProfile')
 
   const handleUpdate = useCallback(
     async ({
@@ -131,9 +129,7 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
       }
 
       try {
-        if (onStartUpdatingProfile) {
-          onStartUpdatingProfile()
-        }
+        onStartUpdatingProfile?.()
 
         await updateProfile({
           variables,
@@ -149,9 +145,7 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
           message: Utils.Error.formatMessage(error.message),
         })
       } finally {
-        if (onFinishUpdatingProfile) {
-          onFinishUpdatingProfile()
-        }
+        onFinishUpdatingProfile?.()
       }
     },
     [onFinishUpdatingProfile, onStartUpdatingProfile, s, updateProfile],
@@ -173,42 +167,9 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
     [handleUpdate],
   )
 
-  const debouncedGoBack = useDebouncedCallback(() => {
-    if (navigation.isFocused() && navigation.canGoBack()) {
-      navigation.goBack()
-    }
-  }, 50)
-
-  const handleUploadPress = useCallback(() => {
-    actionSheetRef.current?.show()
-  }, [])
-
-  const renderActionsBar = useMemo(
-    () => (
-      <Column stretch>
-        <TopContainer ml={5}>
-          <Row fullWidth justifyBetween>
-            <ActionButton mr={4} onPress={debouncedGoBack.callback}>
-              <ChevronIcon />
-            </ActionButton>
-            <Column justifyCenter>
-              <Text color="textContrast" fontSize={16} numberOfLines={1} semiBold>
-                {s('title')}
-              </Text>
-            </Column>
-            <ActionButton mr={4} onPress={handleUploadPress}>
-              <EditIcon />
-            </ActionButton>
-          </Row>
-        </TopContainer>
-      </Column>
-    ),
-    [debouncedGoBack.callback, handleUploadPress, s],
-  )
-
-  const renderActions = () => (
-    <ActionSheet
-      options={compact([
+  const actionSheetOptions = useMemo(
+    () =>
+      compact([
         {
           label: t('screen.editProfile.photoPicker.action.upload'),
           iconGlyph: photoLibraryIcon,
@@ -255,14 +216,41 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
             await handleBackgroundChange(null, null)
           },
         },
-      ])}
-      ref={actionSheetRef}
-      title={
-        availableBackground
-          ? t('screen.editProfile.photoPicker.phrase.changePhoto')
-          : t('screen.editProfile.photoPicker.phrase.uploadPhoto')
-      }
-    />
+      ]),
+    [availableBackground, handleBackgroundChange],
+  )
+
+  const debouncedGoBack = useDebouncedCallback(() => {
+    if (navigation.isFocused() && navigation.canGoBack()) {
+      navigation.goBack()
+    }
+  }, 50)
+
+  const handleUploadPress = useCallback(() => {
+    actionSheetRef.current?.show()
+  }, [])
+
+  const renderActionsBar = useMemo(
+    () => (
+      <Column stretch>
+        <TopContainer ml={5}>
+          <Row fullWidth justifyBetween>
+            <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+              <ChevronIcon />
+            </ActionButton>
+            <Column justifyCenter>
+              <Text color="textContrast" fontSize={16} numberOfLines={1} semiBold>
+                {s('title')}
+              </Text>
+            </Column>
+            <ActionButton mr={4} onPress={handleUploadPress}>
+              <EditIcon />
+            </ActionButton>
+          </Row>
+        </TopContainer>
+      </Column>
+    ),
+    [debouncedGoBack.callback, handleUploadPress, s],
   )
 
   // styled component with position and z-index is not working as expected
@@ -270,11 +258,9 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
     <Container url={availableBackground}>
       <StatusBar />
 
-      <SafeAreaView style={{ position: 'relative', zIndex: 4 }} top>
+      <SafeAreaView style={Styles.safeArea} top>
         <Column height={180}>{renderActionsBar}</Column>
       </SafeAreaView>
-
-      {renderActions()}
 
       <AvatarContainer>
         <PhotoPicker
@@ -283,6 +269,16 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
           onChange={handleAvatarChange}
         />
       </AvatarContainer>
+
+      <ActionSheet
+        options={actionSheetOptions}
+        ref={actionSheetRef}
+        title={
+          availableBackground
+            ? t('screen.editProfile.photoPicker.phrase.changePhoto')
+            : t('screen.editProfile.photoPicker.phrase.uploadPhoto')
+        }
+      />
     </Container>
   )
 }

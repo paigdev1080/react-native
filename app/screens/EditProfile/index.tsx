@@ -25,7 +25,7 @@ import { EditStatusContainer, EditStatusIcon } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>>
 
-const SCROLLVIEW_OFFSET = PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)
+const SCROLL_VIEW_OFFSET = PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)
 
 function EditProfileScreen(props: Props) {
   const [statusFormVisible, setStatusFormVisible] = useState(false)
@@ -85,7 +85,7 @@ function EditProfileScreen(props: Props) {
           setUpdatingProfile(true)
         }}
       />
-      <ScrollView mt={SCROLLVIEW_OFFSET} p={6}>
+      <ScrollView mt={SCROLL_VIEW_OFFSET} p={6}>
         <Column mt={4} alignCenter>
           <Text fontSize={3} mb={2} numberOfLines={1} bold>
             {nickname}

@@ -1,4 +1,4 @@
-import { TouchableOpacityProps } from 'react-native'
+import { StyleSheet, TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import LinearGradient from 'react-native-linear-gradient'
 import styled from 'styled-components/native'
@@ -12,14 +12,11 @@ import Utils from 'utils'
 
 import { Icon, StatusBar as StatusBarUI, Text as TextUI } from 'components/ui'
 
-export const BlankContainer = styled.View`
-  background-color: ${getColor('header.container.bg')};
-`
-
-export const ImageContainer = styled.ImageBackground`
-  background-color: ${getColor('header.container.bg')};
-  width: 100%;
-`
+export const Styles = StyleSheet.create({
+  safeArea: {
+    zIndex: 3,
+  },
+})
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
