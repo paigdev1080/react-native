@@ -29,6 +29,7 @@ type Props = StackHeaderProps & {
   }
 }
 
+// TODO: rewrite this !!!!!!!!!!!!!
 function RichTextHeader({ scene, previous, navigation }: Props) {
   const theme = useTheme()
 

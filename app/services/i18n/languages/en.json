@@ -371,6 +371,15 @@
         "remove": "Remove"
       }
     },
+    "attachments": {
+      "title": "Source",
+      "section": {
+        "photo": "Photo",
+        "video": "Video",
+        "gif": "GIF",
+        "links": "Links"
+      }
+    },
     "settings": {
       "title": "Settings",
       "button": {

@@ -1,0 +1,60 @@
+import React, { useCallback, useMemo, useState } from 'react'
+
+import Utils from 'utils'
+
+import { AttachmentListItem } from 'components/blocks/ListItems'
+import { Column } from 'components/ui'
+
+import { FlatList, INTER_ITEM_OFFSET, ItemSeparator } from './styles'
+
+type Props = {
+  items?: Api.ChatAttachment[]
+  numColumns?: number
+}
+
+function AttachmentsScreenGridSection({ items, numColumns }: Props) {
+  const [itemSize, setItemSize] = useState(0)
+
+  const handleLayout = useCallback(
+    ({ nativeEvent }) => {
+      if (!numColumns) return
+
+      setItemSize((nativeEvent.layout.width - (numColumns - 1) * INTER_ITEM_OFFSET) / numColumns)
+    },
+    [numColumns],
+  )
+
+  const containerHeight = useMemo(() => {
+    if (!numColumns) return 0
+
+    const rows = Math.ceil((items?.length ?? 0) / numColumns)
+    return rows * itemSize + (rows - 1) * INTER_ITEM_OFFSET
+  }, [items, itemSize, numColumns])
+
+  const renderItem = useCallback(
+    ({ item }) => <AttachmentListItem attachment={item} dimensions={{ size: itemSize }} />,
+    [itemSize],
+  )
+
+  return (
+    <Column
+      backgroundColor={Utils.String.stringToColor(Utils.String.uuidv4())}
+      height={containerHeight}
+      onLayout={handleLayout}
+    >
+      <FlatList
+        ItemSeparatorComponent={ItemSeparator}
+        data={items}
+        numColumns={numColumns}
+        renderItem={renderItem}
+        scrollEnabled={false}
+      />
+    </Column>
+  )
+}
+
+AttachmentsScreenGridSection.defaultProps = {
+  numColumns: 3,
+}
+
+export default AttachmentsScreenGridSection

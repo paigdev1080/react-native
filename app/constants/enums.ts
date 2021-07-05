@@ -17,9 +17,11 @@ export enum AttachmentType {
 }
 
 export enum ChatAttachmentKind {
-  Image = 'IMAGE',
-  Video = 'VIDEO',
+  Animation = 'ANIMATION',
   Audio = 'AUDIO',
+  Image = 'IMAGE',
+  Link = 'LINK',
+  Video = 'VIDEO',
 }
 
 export enum ChatMessageContentType {

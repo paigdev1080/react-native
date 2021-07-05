@@ -1,0 +1,20 @@
+#import "graphql/fragments/chat/attachment.graphql"
+
+query ChatAttachments(
+  $channelId: UUID4!
+  $first: Int!
+  $after: UUID4
+  $kind: ChatAttachmentKind
+) {
+  attachments(
+    channelId: $channelId
+    first: $first
+    after: $after
+    kind: $kind
+  ) {
+    entities {
+      ...ChatAttachmentFields
+    }
+    lastCursor
+  }
+}

@@ -13,9 +13,11 @@ import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import setContactNicknameMutation from 'graphql/mutations/setContactNickname.graphql'
 import unblockContactMutation from 'graphql/mutations/unblockContact.graphql'
+import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
+import { ChatAttachmentKind } from 'constants/enums'
 import { ChatChannelKind } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
@@ -23,12 +25,13 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { GenericSheet } from 'components/blocks'
+import { AttachmentsPreview, GenericSheet } from 'components/blocks'
 import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from 'components/ui'
 
 import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onAttachmentsOpen?: (channel: Api.ChatChannel) => void
   onDeleteChannel: () => void
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
@@ -70,25 +73,37 @@ const updateNickname = (cache: ApolloCache<any>, contact: Api.Contact) => {
   })
 }
 
-function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props) {
+function UserProfileScreen({
+  route,
+  onAttachmentsOpen,
+  onDeleteChannel,
+  onOpenConversation,
+}: Props) {
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
   const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
 
-  const { data: uData } = useQuery(userQuery, {
+  const { data: userData } = useQuery(userQuery, {
     variables: { id: userId },
     fetchPolicy: 'cache-and-network',
+    skip: !userId,
   })
+  const contactId = userData?.user?.contact?.id
+  const blocked = userData?.user?.contact ? !!userData?.user?.contact?.blockedAt : true
+  const nickname = Utils.User.getNickname(userData?.user)
 
-  const { data: cData } = useQuery(directChannelQuery, {
+  const { data: channelData } = useQuery(directChannelQuery, {
     variables: { userId },
+    skip: !userId,
   })
+  const channelId = channelData?.directChannel?.id
+  const muted = channelData?.directChannel?.muted
 
-  const channelId = cData?.directChannel?.id
-  const contactId = uData?.user?.contact?.id
-  const blocked = uData?.user?.contact ? !!uData?.user?.contact?.blockedAt : true
-  const nickname = Utils.User.getNickname(uData?.user)
-  const muted = cData?.directChannel?.muted
+  const { data: attachmentsData } = useQuery(attachmentsQuery, {
+    variables: { channelId, first: 1, kind: ChatAttachmentKind.Image /* TODO: request any kind */ },
+    skip: !channelId,
+  })
+  const hasAttachments = !!attachmentsData?.attachments?.entities?.length
 
   const constraints = useMemo(
     () => ({
@@ -268,7 +283,14 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
     }
   }, [userId, createChannel, nickname])
 
-  if (!uData || !cData) {
+  const handleAttachmentsViewMore = useCallback(() => {
+    const channel = channelData?.directChannel
+    if (!channel) return
+
+    onAttachmentsOpen?.(channel)
+  }, [channelData, onAttachmentsOpen])
+
+  if (!userData || !channelData) {
     return null
   }
 
@@ -299,6 +321,17 @@ function UserProfileScreen({ route, onDeleteChannel, onOpenConversation }: Props
         />
 
         <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
+
+        {hasAttachments && (
+          <>
+            <AttachmentsPreview
+              channelId={channelId}
+              px={5}
+              onViewMore={handleAttachmentsViewMore}
+            />
+            <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
+          </>
+        )}
 
         {!!channelId && (
           <Option

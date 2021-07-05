@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -12,6 +12,7 @@ import { useOneSignal } from 'hooks'
 import { LogoutCoordinator } from 'coordinators'
 
 import {
+  AttachmentsScreen,
   BlockedScreen,
   CreateConversationScreen,
   PrivacyScreen,
@@ -84,6 +85,13 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleAttachmentsOpen = useCallback(
+    (channel: Api.ChatChannel) => {
+      navigation.navigate(Routes.Attachments, { channelId: channel.id })
+    },
+    [navigation],
+  )
+
   const handleUserProfileDeleteChannel = useCallback(() => {
     navigation.navigate(Routes.ChatNavigator, {
       screen: Routes.Chat,
@@ -129,6 +137,14 @@ function MainNavigator() {
     },
     [navigation],
   )
+
+  // TEMP
+  useEffect(() => {
+    setTimeout(() => {
+      navigation.navigate(Routes.Attachments, { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' })
+    }, 250)
+  }, [navigation])
+  // --
 
   return (
     <>
@@ -196,6 +212,7 @@ function MainNavigator() {
           {(props) => (
             <UserProfileScreen
               {...props}
+              onAttachmentsOpen={handleAttachmentsOpen}
               onDeleteChannel={handleUserProfileDeleteChannel}
               onOpenConversation={handleOpenConversation}
             />
@@ -237,6 +254,16 @@ function MainNavigator() {
           {(props) => (
             <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation} />
           )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.Attachments}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+            title: t('screen.attachments.title'),
+          }}
+        >
+          {(props) => <AttachmentsScreen {...props} />}
         </Stack.Screen>
       </Stack.Navigator>
 
