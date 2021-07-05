@@ -71,7 +71,7 @@ function PhotoPicker({ disabled, photo, previewPhoto, size = 120, onChange, ...r
         </Column>
       </TouchableWithoutFeedback>
     )
-  }, [size, photo, previewPhoto, darkMode, s, handleUploadPress])
+  }, [previewPhoto, photo, handleUploadPress, darkMode, size, small, s])
 
   return (
     <Container {...pick(restProps)} disabled={disabled}>
@@ -84,9 +84,10 @@ function PhotoPicker({ disabled, photo, previewPhoto, size = 120, onChange, ...r
             iconGlyph: photoLibraryIcon,
             iconProps: { size: 14 },
             onPress: () => {
-              launchImageLibrary({ mediaType: 'photo' }, (response) => {
-                if (!response.uri) return
-                onChange(Utils.Files.pickerResponseToFile(response), response.uri)
+              launchImageLibrary({ mediaType: 'photo' }, ({ didCancel, assets }) => {
+                if (!didCancel) {
+                  onChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
+                }
               })
             },
           },
@@ -95,9 +96,11 @@ function PhotoPicker({ disabled, photo, previewPhoto, size = 120, onChange, ...r
             iconGlyph: cameraIcon,
             iconProps: { width: 19, height: 16 },
             onPress: () => {
-              launchCamera({ mediaType: 'photo' }, (response) => {
-                if (!response.uri) return
-                onChange(Utils.Files.pickerResponseToFile(response), response.uri)
+              launchCamera({ mediaType: 'photo' }, ({ didCancel, assets }) => {
+                // TODO: test camera on real device
+                if (!didCancel && assets) {
+                  onChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
+                }
               })
             },
           },

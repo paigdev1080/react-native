@@ -8,4 +8,8 @@ fragment UserProfileFields on UserProfile {
   avatar {
     ...ImageFields
   }
+
+  background {
+    ...ImageFields
+  }
 }

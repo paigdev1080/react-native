@@ -435,6 +435,21 @@
             "update": "Update"
           }
         }
+      },
+      "photoPicker": {
+        "phrase": {
+          "changePhoto": "Edit background",
+          "uploadPhoto": "Choose from gallery"
+        },
+        "button": {
+          "changePhoto": "Change",
+          "uploadPhoto": "Upload"
+        },
+        "action": {
+          "upload": "Upload from library",
+          "take": "Take a photo",
+          "delete": "Delete"
+        }
       }
     },
     "transaction": {
@@ -584,6 +599,21 @@
         "channelChanged": {
           "title": "Success",
           "message": "Conversation has been updated"
+        }
+      },
+      "photoPicker": {
+        "phrase": {
+          "changePhoto": "Edit background",
+          "uploadPhoto": "Choose from gallery"
+        },
+        "button": {
+          "changePhoto": "Change",
+          "uploadPhoto": "Upload"
+        },
+        "action": {
+          "upload": "Upload from library",
+          "take": "Take a photo",
+          "delete": "Delete"
         }
       }
     }

@@ -237,6 +237,8 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
 
         await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
       },
+      mediaType: 'mixed',
+      selectionLimit: 0,
     })
   }, [channelId, handleSendMessage])
 

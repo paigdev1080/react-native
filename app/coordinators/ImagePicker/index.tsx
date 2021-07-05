@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ImagePickerResponse, launchCamera, launchImageLibrary } from 'react-native-image-picker'
+import {
+  ImagePickerResponse,
+  launchCamera,
+  launchImageLibrary,
+  MediaType,
+} from 'react-native-image-picker'
 import { check, request, RESULTS } from 'react-native-permissions'
 
 import isFunction from 'lodash/isFunction'
@@ -15,11 +20,19 @@ let INSTANCES_COUNT = 0
 type ImagePickerOptions = {
   source: Source
   onFinish?: (response: ImagePickerResponse) => void
+  mediaType?: MediaType
+  selectionLimit?: number
+}
+
+type LaunchOptions = {
+  source: Source
+  mediaType?: MediaType
+  selectionLimit?: number
 }
 
 function ImagePickerCoordinator() {
   const callbackRef = useRef<OnFinishCallbackRef | undefined>(undefined)
-  const [currentSource, setCurrentSource] = useState<Source | undefined>(undefined)
+  const [launchOptions, setLaunchOptions] = useState<LaunchOptions | undefined>(undefined)
   const [popupVisible, setPopupVisible] = useState(false)
 
   const finish = useCallback((result?) => {
@@ -27,18 +40,18 @@ function ImagePickerCoordinator() {
       callbackRef.current(result)
     }
 
-    setCurrentSource(undefined)
+    setLaunchOptions(undefined)
     setPopupVisible(false)
   }, [])
 
   const launchSource = useCallback(
-    (source) => {
+    ({ source, mediaType = 'photo', selectionLimit = 1 }: LaunchOptions) => {
       switch (source) {
         case Source.Camera:
-          launchCamera({ mediaType: 'photo' }, finish)
+          launchCamera({ mediaType }, finish)
           break
         case Source.ImageLibrary:
-          launchImageLibrary({ mediaType: 'mixed', selectionLimit: 0 }, finish)
+          launchImageLibrary({ mediaType, selectionLimit }, finish)
           break
         default:
           break
@@ -50,11 +63,17 @@ function ImagePickerCoordinator() {
   const start = useCallback(
     async (options) => {
       const source = options?.source
+
       if (!source || !PLATFORM_PERMISSIONS[source]) {
         throw new Error('Invalid source')
       }
 
-      setCurrentSource(source)
+      const newLaunchOptions = {
+        source,
+        mediaType: options?.mediaType,
+        selectionLimit: options?.selectionLimit,
+      }
+      setLaunchOptions(newLaunchOptions)
       callbackRef.current = options?.onFinish
 
       const result = await check(PLATFORM_PERMISSIONS[source])
@@ -63,7 +82,7 @@ function ImagePickerCoordinator() {
           setPopupVisible(true)
           break
         case RESULTS.GRANTED:
-          launchSource(source)
+          launchSource(newLaunchOptions)
           break
         default:
           finish()
@@ -77,27 +96,28 @@ function ImagePickerCoordinator() {
     async (confirmation) => {
       setPopupVisible(false)
 
-      if (!confirmation || !currentSource) {
+      if (!launchOptions) return
+      if (!confirmation || !launchOptions.source) {
         finish()
         return
       }
 
-      const permission = PLATFORM_PERMISSIONS[currentSource]
-      if (!currentSource || !permission) {
+      const permission = PLATFORM_PERMISSIONS[launchOptions.source]
+      if (!launchOptions.source || !permission) {
         return
       }
 
       const result = await request(permission)
       switch (result) {
         case RESULTS.GRANTED:
-          launchSource(currentSource)
+          launchSource(launchOptions)
           break
         default:
           finish()
           break
       }
     },
-    [currentSource, finish, launchSource],
+    [launchOptions, finish, launchSource],
   )
 
   useEffect(() => {
@@ -120,9 +140,9 @@ function ImagePickerCoordinator() {
     }
   }, [start])
 
-  return currentSource ? (
+  return launchOptions?.source ? (
     <PermissionPopup
-      type={POPUP[currentSource]}
+      type={POPUP[launchOptions.source]}
       visible={popupVisible}
       onClose={handlePopupClose}
     />

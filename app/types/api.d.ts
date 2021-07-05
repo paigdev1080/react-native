@@ -32,6 +32,16 @@ declare namespace Api {
       large?: ImageSize
       xlarge?: ImageSize
     }
+
+    background?: {
+      url: string
+
+      xsmall?: ImageSize
+      small?: ImageSize
+      medium?: ImageSize
+      large?: ImageSize
+      xlarge?: ImageSize
+    }
   }
 
   type ImageSize = {

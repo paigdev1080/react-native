@@ -1,9 +1,10 @@
-import { TouchableOpacityProps } from 'react-native'
+import { StyleSheet, TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import LinearGradient from 'react-native-linear-gradient'
 import styled from 'styled-components/native'
 import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
-import { backArrowIcon } from 'assets/images'
+import { backArrowIcon, editIcon } from 'assets/images'
 
 import { getColor, ThemeProps } from 'services/theme'
 
@@ -11,9 +12,11 @@ import Utils from 'utils'
 
 import { Icon, StatusBar as StatusBarUI, Text as TextUI } from 'components/ui'
 
-export const Container = styled.View`
-  background-color: ${getColor('header.container.bg')};
-`
+export const Styles = StyleSheet.create({
+  safeArea: {
+    zIndex: 3,
+  },
+})
 
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
@@ -49,6 +52,14 @@ export const ChevronIcon = styled(Icon).attrs({
   height: 14px;
 `
 
+export const EditIcon = styled(Icon).attrs({
+  glyph: editIcon,
+  tintColor: 'header.chevronIcon.tintColor',
+})`
+  width: 16px;
+  height: 16px;
+`
+
 export const Text = styled(TextUI)`
   color: ${getColor('header.text.color')};
   text-align: center;
@@ -67,4 +78,15 @@ export const PanelContainer = styled.View<PanelContainerProps>`
   left: 0;
 
   ${padding}
+`
+
+export const GradientLayer = styled(LinearGradient).attrs((props) => ({
+  colors: [
+    getColor('screen.userGroupProfile.header.gradientLayer.from')(props),
+    getColor('screen.userGroupProfile.header.gradientLayer.to')(props),
+  ],
+}))`
+  position: absolute;
+  width: 100%;
+  height: 100%;
 `

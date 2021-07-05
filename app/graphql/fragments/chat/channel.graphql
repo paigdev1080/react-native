@@ -23,4 +23,8 @@ fragment ChatChannelFields on ChatChannel {
   avatar {
     ...ChatImageFields
   }
+
+  background {
+    ...ChatImageFields
+  }
 }

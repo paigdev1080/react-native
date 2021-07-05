@@ -1,5 +1,7 @@
 import React, { useCallback, useState } from 'react'
+import { PixelRatio } from 'react-native'
 import { useMutation } from '@apollo/client'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import isEmpty from 'lodash/isEmpty'
 
@@ -9,24 +11,23 @@ import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
-import Shared from 'services/shared'
 import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { PhotoPicker } from 'components/blocks'
+import Header from 'screens/EditProfile/Header'
+import { AVATAR_CONTAINER_HEIGHT } from 'screens/EditProfile/Header/styles'
+
 import { Column, Row, ScrollView, Text } from 'components/ui'
 
 import StatusForm from './StatusForm'
 import { EditStatusContainer, EditStatusIcon } from './styles'
 
-type Photo = {
-  file: App.File | null
-  fileUri: App.File['uri'] | null
-}
+type Props = StackScreenProps<Record<string, any | undefined>>
 
-function EditProfileScreen() {
-  const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
+const SCROLL_VIEW_OFFSET = PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)
+
+function EditProfileScreen(props: Props) {
   const [statusFormVisible, setStatusFormVisible] = useState(false)
   const [updatingProfile, setUpdatingProfile] = useState(false)
 
@@ -38,23 +39,8 @@ function EditProfileScreen() {
   const storedStatus = viewer?.profile?.statusMessage || ''
 
   const handleUpdate = useCallback(
-    async ({ file, statusMessage }: { file?: Photo['file']; statusMessage?: string }) => {
-      let photoUrl = null
-      const variables: any = {}
-
-      if (file) {
-        const response = await Shared.getApi().uploader.uploadProfilePhoto(file)
-
-        if (response.ok) {
-          photoUrl = response.url
-          variables.photoUrl = photoUrl
-        } else {
-          showError({
-            title: t('common.toastMessage.error.title'),
-            message: response.message,
-          })
-        }
-      }
+    async ({ statusMessage }: { statusMessage?: string }) => {
+      const variables: { statusMessage?: string } = {}
 
       if (statusMessage) {
         variables.statusMessage = statusMessage
@@ -88,23 +74,18 @@ function EditProfileScreen() {
     [s, updateProfile],
   )
 
-  const handlePhotoChange = useCallback(
-    (file: Photo['file'], fileUri?: Photo['fileUri']) => {
-      setPhoto({ file, fileUri: fileUri || null })
-      handleUpdate({ file })
-    },
-    [handleUpdate],
-  )
-
   return (
     <>
-      <ScrollView p={6}>
-        <PhotoPicker
-          photo={viewer?.profile?.avatar?.medium?.url}
-          previewPhoto={photo.fileUri}
-          onChange={handlePhotoChange}
-        />
-
+      <Header
+        onFinishUpdatingProfile={() => {
+          setStatusFormVisible(false)
+          setUpdatingProfile(false)
+        }}
+        onStartUpdatingProfile={() => {
+          setUpdatingProfile(true)
+        }}
+      />
+      <ScrollView mt={SCROLL_VIEW_OFFSET} p={6}>
         <Column mt={4} alignCenter>
           <Text fontSize={3} mb={2} numberOfLines={1} bold>
             {nickname}
