@@ -1,0 +1,6 @@
+fragment ChatAttachmentFields on ChatAttachment {
+  id
+  kind
+  content
+  meta
+}

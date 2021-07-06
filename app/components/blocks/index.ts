@@ -1,3 +1,4 @@
+import AttachmentsPreview from './AttachmentsPreview'
 import ChatManager from './ChatManager'
 import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
@@ -20,6 +21,7 @@ export * from './sheets'
 export * from './storybook'
 
 export {
+  AttachmentsPreview,
   ChatManager,
   CommunicationPanel,
   ConversationList,

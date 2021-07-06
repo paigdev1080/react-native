@@ -132,7 +132,7 @@ declare namespace Api {
     content: {
       url: string
     }
-    kind: 'AUDIO' | 'IMAGE' | 'VIDEO'
+    kind: 'ANIMATION' | 'AUDIO' | 'IMAGE' | 'LINK' | 'VIDEO'
   }
 
   type ChatMessage = {
