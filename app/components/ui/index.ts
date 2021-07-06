@@ -1,4 +1,5 @@
 import ActivityIndicator from './ActivityIndicator'
+import AudioBar from './AudioBar'
 import BillCutLine from './BillCutLine'
 import BottomSheet from './BottomSheet'
 import Checkbox from './Checkbox'
@@ -18,6 +19,7 @@ import TransactionStatusImage from './TransactionStatusImage'
 
 export {
   ActivityIndicator,
+  AudioBar,
   BillCutLine,
   BottomSheet,
   Checkbox,

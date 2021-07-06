@@ -222,7 +222,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     ImagePickerCoordinator.start({
       source: ImagePickerCoordinator.Source.ImageLibrary,
       onFinish: async ({ assets, didCancel }) => {
-        if (!assets.length || didCancel) return
+        if (!assets?.length || didCancel) return
 
         const attachments = await uploadAttachments(
           assets.map((asset) => ({

@@ -49,12 +49,14 @@ import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
 import microphonePermissionIcon from './icons/microphonePermission.png'
 import microphoneSmallIcon from './icons/microphoneSmall.png'
+import pauseCircledIcon from './icons/pauseCircled.png'
 import pencilIcon from './icons/pencil.png'
 import pencil2Icon from './icons/pencil2.png'
 import peopleIcon from './icons/people.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
+import playCircledIcon from './icons/playCircled.png'
 import plusIcon from './icons/plus.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
@@ -134,12 +136,14 @@ export {
   lockFilledIcon,
   microphonePermissionIcon,
   microphoneSmallIcon,
+  pauseCircledIcon,
   pencilIcon,
   pencil2Icon,
   peopleIcon,
   personIcon,
   personSecondaryIcon,
   photoLibraryIcon,
+  playCircledIcon,
   plusIcon,
   searchIcon,
   settingsAboutIcon,

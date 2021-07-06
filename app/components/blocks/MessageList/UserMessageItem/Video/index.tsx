@@ -4,13 +4,13 @@ import Video from 'react-native-video'
 import { ATTACHMENT_SIZE } from '../styles'
 
 type Props = {
-  url?: string
+  attachment?: Api.ChatAttachment
 }
 
-function UserMessageItemVideo({ url }: Props) {
+function UserMessageItemVideo({ attachment }: Props) {
   return (
     <Video
-      source={{ uri: url }}
+      source={{ uri: attachment?.content?.url }}
       style={{ width: ATTACHMENT_SIZE, height: ATTACHMENT_SIZE }}
       paused
     />

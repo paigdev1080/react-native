@@ -95,10 +95,10 @@ function UserMessageItem({
 
   const renderAttachments = (attachments) => (
     <Column mt={2}>
-      {attachments.map(({ id, content, kind }, index) => (
+      {attachments.map((attachment, index) => (
         <TouchableOpacity
           activeOpacity={0.7}
-          key={id}
+          key={attachment.id}
           onPress={() =>
             setImageModalState({
               visibility: true,
@@ -106,11 +106,17 @@ function UserMessageItem({
             })
           }
         >
-          {kind === ChatAttachmentKind.Image && (
-            <ImageAttachment height={ATTACHMENT_SIZE} image={content.url} width={ATTACHMENT_SIZE} />
+          {attachment.kind === ChatAttachmentKind.Image && (
+            <ImageAttachment
+              height={ATTACHMENT_SIZE}
+              image={attachment?.content?.url}
+              width={ATTACHMENT_SIZE}
+            />
           )}
-          {kind === ChatAttachmentKind.Video && <Video url={content.url} />}
-          {kind === ChatAttachmentKind.Audio && <Audio incoming={incoming} url={content.url} />}
+          {attachment.kind === ChatAttachmentKind.Video && <Video attachment={attachment} />}
+          {attachment.kind === ChatAttachmentKind.Audio && (
+            <Audio attachment={attachment} incoming={incoming} />
+          )}
         </TouchableOpacity>
       ))}
     </Column>

@@ -1,39 +1,28 @@
-import React, { ElementRef, useCallback, useRef, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import Video from 'react-native-video'
 
-import { Button } from 'components/ui'
+import { AudioBar } from 'components/ui'
 
-import { ATTACHMENT_SIZE, Bubble } from '../styles'
-import { Content } from './styles'
+import { Bubble } from '../styles'
+import PlayButton from './PlayButton'
+import { Container, Content, CONTENT_HEIGHT } from './styles'
 
 type Props = {
+  attachment?: Api.ChatAttachment
   incoming?: boolean
-  url?: string
-}
-
-enum State {
-  Paused,
-  Waiting,
-  Playing,
-}
-
-const BUTTON_TITLE = {
-  [State.Paused]: 'Play Audio',
-  [State.Playing]: 'Stop',
 }
 
 // TODO: proof of concept
-function UserMessageItemAudio({ incoming, url }: Props) {
-  const videoRef = useRef<ElementRef<typeof Video>>(null)
-  const [state, setState] = useState(State.Paused)
+function UserMessageItemAudio({ attachment, incoming }: Props) {
+  const [state, setState] = useState(PlayButton.State.Paused)
 
   const handleAction = useCallback(() => {
     switch (state) {
-      case State.Paused:
-        setState(State.Playing)
+      case PlayButton.State.Paused:
+        setState(PlayButton.State.Playing)
         break
-      case State.Playing:
-        setState(State.Paused)
+      case PlayButton.State.Playing:
+        setState(PlayButton.State.Paused)
         break
       default:
         break
@@ -41,26 +30,24 @@ function UserMessageItemAudio({ incoming, url }: Props) {
   }, [state])
 
   return (
-    <Bubble incoming={incoming}>
-      <Content>
-        <Button
-          style={{ width: ATTACHMENT_SIZE }}
-          title={BUTTON_TITLE[state]}
-          small
-          onPress={handleAction}
-        />
-      </Content>
-      {state === State.Playing && (
+    <Container>
+      <PlayButton mr={3} size={CONTENT_HEIGHT} state={state} onPress={handleAction} />
+      <Bubble incoming={incoming}>
+        <Content pt={3} px={4}>
+          <AudioBar height={15} progress={0.3} seekDisabled thumbHidden />
+        </Content>
+      </Bubble>
+
+      {state === PlayButton.State.Playing && (
         <Video
-          ref={videoRef}
-          source={{ uri: url }}
+          source={{ uri: attachment?.content?.url }}
           audioOnly
           onEnd={() => {
-            setState(State.Paused)
+            setState(PlayButton.State.Paused)
           }}
         />
       )}
-    </Bubble>
+    </Container>
   )
 }
 

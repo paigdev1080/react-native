@@ -21,7 +21,6 @@ type RecordingProgress = {
 }
 
 type StartOptions = {
-  // TODO: add start immediately arg !!
   onFinish?: (filepath: string) => void
   onProgress?: (progress: RecordingProgress) => void
   onRecordingStart?: () => void
@@ -101,17 +100,13 @@ function AudioRecorderCoordinator() {
         return
       }
 
-      const result = await request(PERMISSION)
-      switch (result) {
-        case RESULTS.GRANTED:
-          startRecording()
-          break
-        default:
-          finish()
-          break
-      }
+      await request(PERMISSION)
+      // NOTE: we don't really care about request result
+      // we just finish to avoid recording start when UI is blocked by popups/alerts
+      finish()
+      // --
     },
-    [finish, startRecording],
+    [finish],
   )
 
   useEffect(() => {
