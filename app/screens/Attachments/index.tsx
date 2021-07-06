@@ -5,8 +5,6 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 
-import { ChatAttachmentKind } from 'constants/enums'
-
 import { useScopedI18n } from 'services/i18n'
 
 import { SectionControl } from 'components/blocks'
@@ -14,25 +12,13 @@ import { AttachmentListItem } from 'components/blocks/ListItems'
 import { Column, HeaderButton, Text } from 'components/ui'
 
 import GridSection from './GridSection'
-import SectionHeader from './SectionHeader'
+// import SectionHeader from './SectionHeader'
 import { SectionList } from './styles'
+import { isGroupedSection, prepareListData, Section, SectionAttachmentKinds } from './utils'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-enum Section {
-  Photo = 0,
-  Video,
-  GIF,
-  Links,
-}
-
-const SectionAttachmentKinds = {
-  [Section.Photo]: ChatAttachmentKind.Image,
-  [Section.Video]: ChatAttachmentKind.Video,
-  [Section.GIF]: ChatAttachmentKind.Animation,
-  [Section.Links]: ChatAttachmentKind.Link,
-}
-
+// TODO: put section headers back
 function AttachmentsScreen({ route }: Props) {
   const [section, setSection] = useState(Section.Photo)
 
@@ -68,14 +54,20 @@ function AttachmentsScreen({ route }: Props) {
     [s],
   )
 
-  const listData = useMemo(() => [{ title: 'First', data: data?.attachments?.entities ?? [] }], [
-    data,
-  ])
+  const listData = useMemo(
+    () => prepareListData(data?.attachments?.entities ?? [], isGroupedSection(section)),
+    [data, section],
+  )
+
+  const keyExtractor = useCallback(
+    (item) => (isGroupedSection(section) ? item.data?.[0]?.id : item.id),
+    [section],
+  )
 
   const renderItem = useCallback(
-    ({ item, section: listSection }) => {
-      if (section === Section.Photo || section === Section.Video) {
-        return <GridSection items={listSection.data} />
+    ({ item }) => {
+      if (isGroupedSection(section)) {
+        return <GridSection items={item} />
       }
 
       return <AttachmentListItem attachment={item} dimensions={{ size: 80 }} />
@@ -83,10 +75,10 @@ function AttachmentsScreen({ route }: Props) {
     [section],
   )
 
-  const renderSectionHeader = useCallback(
-    ({ section: listSection }) => <SectionHeader title={listSection.title} />,
-    [],
-  )
+  // const renderSectionHeader = useCallback(
+  //   ({ section: listSection }) => <SectionHeader title={listSection.title} />,
+  //   [],
+  // )
 
   return (
     <Column stretch>
@@ -95,12 +87,7 @@ function AttachmentsScreen({ route }: Props) {
         selectedValue={section}
         onChange={setSection as () => void}
       />
-      <SectionList
-        px={5}
-        renderItem={renderItem}
-        renderSectionHeader={renderSectionHeader}
-        sections={listData}
-      />
+      <SectionList keyExtractor={keyExtractor} px={5} renderItem={renderItem} sections={listData} />
     </Column>
   )
 }

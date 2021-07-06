@@ -1,12 +1,13 @@
 import styled, { css } from 'styled-components/native'
-import { size, styleFn } from 'styled-system'
+import { margin, MarginProps, size, SizeProps, styleFn } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
-export type ContainerProps = {
-  dimensions?: AttachmentListItemDimensions
-  rounded?: boolean
-}
+export type ContainerProps = MarginProps &
+  SizeProps & {
+    dimensions?: AttachmentListItemDimensions
+    rounded?: boolean
+  }
 
 const containerRoundedCss: styleFn = ({ rounded }) =>
   rounded &&
@@ -20,6 +21,7 @@ export const Container = styled.TouchableOpacity.attrs({
   overflow: hidden;
   background-color: ${getColor('backgroundSecondary')};
 
+  ${margin}
   ${size}
   ${containerRoundedCss}
 `

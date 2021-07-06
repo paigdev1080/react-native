@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { pick } from '@styled-system/props'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
@@ -7,9 +8,10 @@ import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
   attachment?: Api.ChatAttachment
+  onPress?: () => void
 }
 
-function AttachmentListItem({ attachment, dimensions, rounded }: Props) {
+function AttachmentListItem({ attachment, dimensions, rounded, onPress, ...rest }: Props) {
   const Content = useMemo(() => {
     switch (attachment?.kind) {
       case ChatAttachmentKind.Image:
@@ -20,7 +22,7 @@ function AttachmentListItem({ attachment, dimensions, rounded }: Props) {
   }, [attachment])
 
   return (
-    <Container {...dimensions} rounded={rounded}>
+    <Container {...pick(rest)} {...dimensions} rounded={rounded} onPress={onPress}>
       {!!Content && <Content attachment={attachment} dimensions={dimensions} />}
     </Container>
   )

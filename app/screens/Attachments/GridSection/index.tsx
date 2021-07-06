@@ -1,11 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react'
-
-import Utils from 'utils'
+import { FlatList } from 'react-native'
 
 import { AttachmentListItem } from 'components/blocks/ListItems'
 import { Column } from 'components/ui'
 
-import { FlatList, INTER_ITEM_OFFSET, ItemSeparator } from './styles'
+import { INTER_ITEM_OFFSET, ItemSeparator } from './styles'
 
 type Props = {
   items?: Api.ChatAttachment[]
@@ -32,16 +31,18 @@ function AttachmentsScreenGridSection({ items, numColumns }: Props) {
   }, [items, itemSize, numColumns])
 
   const renderItem = useCallback(
-    ({ item }) => <AttachmentListItem attachment={item} dimensions={{ size: itemSize }} />,
+    ({ index, item }) => (
+      <AttachmentListItem
+        attachment={item}
+        dimensions={{ size: itemSize }}
+        ml={index % 3 === 0 ? 0 : `${INTER_ITEM_OFFSET}px`}
+      />
+    ),
     [itemSize],
   )
 
   return (
-    <Column
-      backgroundColor={Utils.String.stringToColor(Utils.String.uuidv4())}
-      height={containerHeight}
-      onLayout={handleLayout}
-    >
+    <Column height={containerHeight} onLayout={handleLayout}>
       <FlatList
         ItemSeparatorComponent={ItemSeparator}
         data={items}
