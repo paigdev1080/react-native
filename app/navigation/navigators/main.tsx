@@ -140,9 +140,9 @@ function MainNavigator() {
 
   // TEMP
   useEffect(() => {
-    setTimeout(() => {
-      navigation.navigate(Routes.Attachments, { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' })
-    }, 250)
+    // setTimeout(() => {
+    //   navigation.navigate(Routes.Attachments, { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' })
+    // }, 250)
   }, [navigation])
   // --
 
