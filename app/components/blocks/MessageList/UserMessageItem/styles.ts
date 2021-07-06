@@ -1,5 +1,4 @@
 import { TouchableOpacityProps } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
 
@@ -20,7 +19,7 @@ const bubbleIncomingCss: styleFn = ({ incoming }) =>
     background-color: ${getColor('chat.userMessageItem.bubble.incoming.bg')};
   `
 
-export const Bubble = styled(TouchableOpacity).attrs({
+export const Bubble = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<BubbleProps>`
   flex-shrink: 1;

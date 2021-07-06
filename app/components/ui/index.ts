@@ -8,6 +8,7 @@ import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
+import Hyperlink from './Hyperlink'
 import OverlayCircles from './OverlayCircles'
 import PinInput from './PinInput'
 import Popup from './Popup'
@@ -26,6 +27,7 @@ export {
   FlatList,
   GradientButton,
   HeaderButton,
+  Hyperlink,
   OverlayCircles,
   PinInput,
   Popup,
