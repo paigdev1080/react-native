@@ -24,7 +24,7 @@ type Props = {
   minHeight?: number
   value?: string
   onCancelInput?: () => void
-  onRecordingFinish?: (filepath: string) => void
+  onRecordingFinish?: (filepath: string, duration?: number) => void
   onSendMessage?: (message: string) => void
 }
 
@@ -87,9 +87,9 @@ function MessageInput({
       onProgress: (progress) => {
         setRecordingDuration(progress.duration)
       },
-      onFinish: (filepath) => {
+      onFinish: (filepath, duration) => {
         setRecordingAudio(false)
-        onRecordingFinish?.(filepath)
+        onRecordingFinish?.(filepath, duration)
       },
     })
   }, [editing, message, onRecordingFinish])

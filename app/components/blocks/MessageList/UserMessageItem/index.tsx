@@ -27,6 +27,7 @@ type Props = {
   onEditMessage: (message: Api.ChatMessage) => void
 }
 
+// TODO: extract modals
 function UserMessageItem({
   message,
   nextMessage,
@@ -93,6 +94,18 @@ function UserMessageItem({
     </Row>
   )
 
+  const handleLongPress = useCallback(() => {
+    sheetRef.current?.show()
+  }, [])
+
+  const handleEditMessage = useCallback(() => {
+    onEditMessage(message)
+  }, [message, onEditMessage])
+
+  const handleDeleteMessage = useCallback(() => {
+    onDeleteMessage(message)
+  }, [message, onDeleteMessage])
+
   const renderAttachments = (attachments) => (
     <Column mt={2}>
       {attachments.map((attachment, index) => (
@@ -115,24 +128,12 @@ function UserMessageItem({
           )}
           {attachment.kind === ChatAttachmentKind.Video && <Video attachment={attachment} />}
           {attachment.kind === ChatAttachmentKind.Audio && (
-            <Audio attachment={attachment} incoming={incoming} />
+            <Audio attachment={attachment} incoming={incoming} onLongPress={handleLongPress} />
           )}
         </TouchableOpacity>
       ))}
     </Column>
   )
-
-  const handleLongPress = useCallback(() => {
-    sheetRef.current?.show()
-  }, [])
-
-  const handleEditMessage = useCallback(() => {
-    onEditMessage(message)
-  }, [message, onEditMessage])
-
-  const handleDeleteMessage = useCallback(() => {
-    onDeleteMessage(message)
-  }, [message, onDeleteMessage])
 
   return (
     <Row
