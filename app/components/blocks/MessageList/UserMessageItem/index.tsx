@@ -2,6 +2,8 @@ import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
 import { TouchableOpacity } from 'react-native'
 import { DateTime } from 'luxon'
 
+import compact from 'lodash/compact'
+
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { ChatAttachmentKind } from 'constants/enums'
@@ -46,6 +48,7 @@ function UserMessageItem({
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
+  const [editOptionAvailable, setEditOptionAvailable] = useState(true)
   const [imageModalState, setImageModalState] = useState({
     visibility: false,
     index: 0,
@@ -94,9 +97,13 @@ function UserMessageItem({
     </Row>
   )
 
-  const handleLongPress = useCallback(() => {
-    sheetRef.current?.show()
-  }, [])
+  const handleLongPress = useCallback(
+    (editAvailable) => () => {
+      setEditOptionAvailable(editAvailable)
+      sheetRef.current?.show()
+    },
+    [],
+  )
 
   const handleEditMessage = useCallback(() => {
     onEditMessage(message)
@@ -128,7 +135,11 @@ function UserMessageItem({
           )}
           {attachment.kind === ChatAttachmentKind.Video && <Video attachment={attachment} />}
           {attachment.kind === ChatAttachmentKind.Audio && (
-            <Audio attachment={attachment} incoming={incoming} onLongPress={handleLongPress} />
+            <Audio
+              attachment={attachment}
+              incoming={incoming}
+              onLongPress={handleLongPress(false)}
+            />
           )}
         </TouchableOpacity>
       ))}
@@ -156,7 +167,7 @@ function UserMessageItem({
 
           {message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
-              <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress}>
+              <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
                 <Hyperlink>{message.content}</Hyperlink>
               </Content>
             </Bubble>
@@ -173,8 +184,8 @@ function UserMessageItem({
 
       {!incoming && (
         <ActionSheet
-          options={[
-            {
+          options={compact([
+            editOptionAvailable && {
               label: s('action.message.option.editMessage'),
               onPress: handleEditMessage,
             },
@@ -182,7 +193,7 @@ function UserMessageItem({
               label: s('action.message.option.deleteMessage'),
               onPress: handleDeleteMessage,
             },
-          ]}
+          ])}
           ref={sheetRef}
           title={s('action.message.title')}
         />

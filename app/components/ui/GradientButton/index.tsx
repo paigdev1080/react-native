@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { PanResponder } from 'react-native'
 import { pick } from '@styled-system/props'
 import { useTheme } from 'styled-components'
 import { MarginProps } from 'styled-system'
@@ -27,10 +28,30 @@ function GradientButton({
   onPressOut,
   ...restProps
 }: Props) {
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponderCapture: () => true,
+      onPanResponderGrant: (event) => {
+        //
+      },
+      onPanResponderMove: (event) => {
+        console.log('move', event)
+      },
+    }),
+  ).current
   const theme = useTheme()
 
   return (
-    <Container {...pick(restProps)} onPress={onPress} onPressIn={onPressIn} onPressOut={onPressOut}>
+    <Container
+      {...pick(restProps)}
+      pressRetentionOffset={400}
+      onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+    >
       <Content secondary={secondary} small={small} square={square}>
         {icon({ tintColor: iconTintColor({ disabled, theme }) })}
       </Content>

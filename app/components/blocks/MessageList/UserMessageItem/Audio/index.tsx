@@ -1,5 +1,7 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import Video from 'react-native-video'
+
+import EventBus from 'services/eventBus'
 
 import Utils from 'utils'
 
@@ -16,6 +18,7 @@ type Props = {
 }
 
 const DEFAULT_TIME_TEXT = '0:00'
+const PLAY_EVENT = 'UserMessageItemAudio/Play'
 
 // TODO: proof of concept
 function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
@@ -32,6 +35,7 @@ function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
   const handleAction = useCallback(() => {
     switch (state) {
       case PlayButton.State.Paused:
+        EventBus.trigger(PLAY_EVENT)
         setState(PlayButton.State.Waiting)
         break
       case PlayButton.State.Playing:
@@ -59,6 +63,14 @@ function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
     },
     [attachment],
   )
+
+  useEffect(() => {
+    EventBus.on(PLAY_EVENT, handleAudioEnd)
+
+    return () => {
+      EventBus.off(PLAY_EVENT)
+    }
+  }, [handleAudioEnd])
 
   return (
     <Row>
