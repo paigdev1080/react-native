@@ -1,12 +1,15 @@
 import axios from 'axios'
-import Secrets from 'react-native-config'
+
+import Config from 'config/services'
+
+const GIPHY_API_URL = 'https://api.giphy.com/v1/gifs/search'
 
 function searchGifs(query) {
   return axios
-    .get(Secrets.GIPHY_MAIN_URL, {
+    .get(GIPHY_API_URL, {
       params: {
         q: query,
-        api_key: Secrets.GIPHY_API_KEY,
+        api_key: Config.giphy.apiKey,
       },
     })
     .then(({ data: responseData }) => {

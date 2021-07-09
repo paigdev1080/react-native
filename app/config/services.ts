@@ -29,9 +29,14 @@ const oneSignal = {
   appId: Secrets.ONE_SIGNAL_APP_ID,
 }
 
+const giphy = {
+  apiKey: Secrets.GIPHY_API_KEY,
+}
+
 export default {
   api,
   app,
+  giphy,
   linkingScheme,
   linkingPrefixes,
   oneSignal,
