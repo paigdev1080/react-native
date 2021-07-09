@@ -15,11 +15,13 @@ import Utils from 'utils'
 type Attachment = {
   type: AttachmentType
   uri: string
+  meta?: any
 }
 
 export type SignedFile = {
   url: string
   kind: ChatAttachmentKind
+  meta?: any
 }
 
 const ATTACHMENT_KIND = {
@@ -76,6 +78,7 @@ async function uploadAttachments(
       result.push({
         url: contentUrl,
         kind: attachmentKind,
+        meta: attachment.meta ? JSON.stringify(attachment.meta) : undefined,
       })
     } catch (error) {
       //

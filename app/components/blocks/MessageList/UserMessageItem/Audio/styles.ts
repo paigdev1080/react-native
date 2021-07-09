@@ -1,14 +1,12 @@
 import styled from 'styled-components/native'
-import { width, WidthProps } from 'styled-system'
+import { padding, PaddingProps, width, WidthProps } from 'styled-system'
 
-import { getSpace } from 'services/theme'
+export const CONTENT_HEIGHT = 44
 
-export const Content = styled.View<WidthProps>`
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding: ${getSpace(5)}px;
+export const Content = styled.View<WidthProps & PaddingProps>`
+  width: 220px;
+  height: ${CONTENT_HEIGHT}px;
 
+  ${padding}
   ${width}
 `

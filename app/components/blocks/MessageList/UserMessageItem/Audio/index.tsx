@@ -1,66 +1,106 @@
-import React, { ElementRef, useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import Video from 'react-native-video'
 
-import { Button } from 'components/ui'
+import EventBus from 'services/eventBus'
 
-import { ATTACHMENT_SIZE, Bubble } from '../styles'
-import { Content } from './styles'
+import Utils from 'utils'
+
+import { AudioBar, Row, Text } from 'components/ui'
+
+import { Bubble } from '../styles'
+import PlayButton from './PlayButton'
+import { Content, CONTENT_HEIGHT } from './styles'
 
 type Props = {
+  attachment?: Api.ChatAttachment
   incoming?: boolean
-  url?: string
+  onLongPress?: () => void
 }
 
-enum State {
-  Paused,
-  Waiting,
-  Playing,
-}
-
-const BUTTON_TITLE = {
-  [State.Paused]: 'Play Audio',
-  [State.Playing]: 'Stop',
-}
+const DEFAULT_TIME_TEXT = '0:00'
+const PLAY_EVENT = 'UserMessageItemAudio/Play'
 
 // TODO: proof of concept
-function UserMessageItemAudio({ incoming, url }: Props) {
-  const videoRef = useRef<ElementRef<typeof Video>>(null)
-  const [state, setState] = useState(State.Paused)
+function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
+  const [state, setState] = useState(PlayButton.State.Paused)
+  const [progress, setProgress] = useState(0)
+  const [currentTimeText, setCurrentTimeText] = useState(DEFAULT_TIME_TEXT)
+
+  const durationText = useMemo(() => {
+    if (!attachment?.meta?.duration) return DEFAULT_TIME_TEXT
+
+    return Utils.Audio.mSS(attachment.meta.duration)
+  }, [attachment])
 
   const handleAction = useCallback(() => {
     switch (state) {
-      case State.Paused:
-        setState(State.Playing)
+      case PlayButton.State.Paused:
+        EventBus.trigger(PLAY_EVENT)
+        setState(PlayButton.State.Waiting)
         break
-      case State.Playing:
-        setState(State.Paused)
+      case PlayButton.State.Playing:
+      case PlayButton.State.Waiting:
+        setState(PlayButton.State.Paused)
         break
       default:
         break
     }
   }, [state])
 
+  const handleAudioEnd = useCallback(() => {
+    setState(PlayButton.State.Paused)
+    setProgress(0)
+    setCurrentTimeText(DEFAULT_TIME_TEXT)
+  }, [])
+
+  const handleProgress = useCallback(
+    (event) => {
+      if (!attachment?.meta?.duration) return
+
+      const currentMillis = event.currentTime * 1000
+      setProgress(currentMillis / attachment.meta.duration)
+      setCurrentTimeText(Utils.Audio.mSS(currentMillis))
+    },
+    [attachment],
+  )
+
+  useEffect(() => {
+    EventBus.on(PLAY_EVENT, handleAudioEnd)
+
+    return () => {
+      EventBus.off(PLAY_EVENT)
+    }
+  }, [handleAudioEnd])
+
   return (
-    <Bubble incoming={incoming}>
-      <Content>
-        <Button
-          style={{ width: ATTACHMENT_SIZE }}
-          title={BUTTON_TITLE[state]}
-          small
-          onPress={handleAction}
-        />
-      </Content>
-      {state === State.Playing && (
+    <Row>
+      <PlayButton mr={3} size={CONTENT_HEIGHT} state={state} onPress={handleAction} />
+      <Bubble incoming={incoming} onLongPress={onLongPress}>
+        <Content pt={3} px={4}>
+          <AudioBar height={15} progress={progress} seekDisabled thumbHidden />
+          <Row justifyBetween>
+            <Text color="textSecondary" fontSize={10}>
+              {currentTimeText}
+            </Text>
+            <Text color="textSecondary" fontSize={10}>
+              {durationText}
+            </Text>
+          </Row>
+        </Content>
+      </Bubble>
+
+      {state !== PlayButton.State.Paused && (
         <Video
-          ref={videoRef}
-          source={{ uri: url }}
+          source={{ uri: attachment?.content?.url }}
           audioOnly
-          onEnd={() => {
-            setState(State.Paused)
+          onEnd={handleAudioEnd}
+          onLoad={() => {
+            setState(PlayButton.State.Playing)
           }}
+          onProgress={handleProgress}
         />
       )}
-    </Bubble>
+    </Row>
   )
 }
 

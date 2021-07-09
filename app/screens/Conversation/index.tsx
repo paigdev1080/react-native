@@ -222,7 +222,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     ImagePickerCoordinator.start({
       source: ImagePickerCoordinator.Source.ImageLibrary,
       onFinish: async ({ assets, didCancel }) => {
-        if (!assets.length || didCancel) return
+        if (!assets?.length || didCancel) return
 
         const attachments = await uploadAttachments(
           assets.map((asset) => ({
@@ -243,12 +243,13 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   }, [channelId, handleSendMessage])
 
   const handleRecordingFinish = useCallback(
-    async (filepath) => {
+    async (filepath: string, duration?: number) => {
       const attachments = await uploadAttachments(
         [
           {
             uri: filepath,
             type: AttachmentType.VoiceMessage,
+            meta: { duration },
           },
         ],
         channelId,

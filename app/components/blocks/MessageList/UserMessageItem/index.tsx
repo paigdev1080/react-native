@@ -2,6 +2,8 @@ import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
 import { TouchableOpacity } from 'react-native'
 import { DateTime } from 'luxon'
 
+import compact from 'lodash/compact'
+
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { ChatAttachmentKind } from 'constants/enums'
@@ -27,6 +29,7 @@ type Props = {
   onEditMessage: (message: Api.ChatMessage) => void
 }
 
+// TODO: extract modals
 function UserMessageItem({
   message,
   nextMessage,
@@ -45,6 +48,7 @@ function UserMessageItem({
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
+  const [editOptionAvailable, setEditOptionAvailable] = useState(true)
   const [imageModalState, setImageModalState] = useState({
     visibility: false,
     index: 0,
@@ -93,32 +97,13 @@ function UserMessageItem({
     </Row>
   )
 
-  const renderAttachments = (attachments) => (
-    <Column mt={2}>
-      {attachments.map(({ id, content, kind }, index) => (
-        <TouchableOpacity
-          activeOpacity={0.7}
-          key={id}
-          onPress={() =>
-            setImageModalState({
-              visibility: true,
-              index,
-            })
-          }
-        >
-          {kind === ChatAttachmentKind.Image && (
-            <ImageAttachment height={ATTACHMENT_SIZE} image={content.url} width={ATTACHMENT_SIZE} />
-          )}
-          {kind === ChatAttachmentKind.Video && <Video url={content.url} />}
-          {kind === ChatAttachmentKind.Audio && <Audio incoming={incoming} url={content.url} />}
-        </TouchableOpacity>
-      ))}
-    </Column>
+  const handleLongPress = useCallback(
+    (editAvailable) => () => {
+      setEditOptionAvailable(editAvailable)
+      sheetRef.current?.show()
+    },
+    [],
   )
-
-  const handleLongPress = useCallback(() => {
-    sheetRef.current?.show()
-  }, [])
 
   const handleEditMessage = useCallback(() => {
     onEditMessage(message)
@@ -127,6 +112,39 @@ function UserMessageItem({
   const handleDeleteMessage = useCallback(() => {
     onDeleteMessage(message)
   }, [message, onDeleteMessage])
+
+  const renderAttachments = (attachments) => (
+    <Column mt={2}>
+      {attachments.map((attachment, index) => (
+        <TouchableOpacity
+          activeOpacity={0.7}
+          key={attachment.id}
+          onPress={() =>
+            setImageModalState({
+              visibility: true,
+              index,
+            })
+          }
+        >
+          {attachment.kind === ChatAttachmentKind.Image && (
+            <ImageAttachment
+              height={ATTACHMENT_SIZE}
+              image={attachment?.content?.url}
+              width={ATTACHMENT_SIZE}
+            />
+          )}
+          {attachment.kind === ChatAttachmentKind.Video && <Video attachment={attachment} />}
+          {attachment.kind === ChatAttachmentKind.Audio && (
+            <Audio
+              attachment={attachment}
+              incoming={incoming}
+              onLongPress={handleLongPress(false)}
+            />
+          )}
+        </TouchableOpacity>
+      ))}
+    </Column>
+  )
 
   return (
     <Row
@@ -149,7 +167,7 @@ function UserMessageItem({
 
           {message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
-              <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress}>
+              <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
                 <Hyperlink>{message.content}</Hyperlink>
               </Content>
             </Bubble>
@@ -166,8 +184,8 @@ function UserMessageItem({
 
       {!incoming && (
         <ActionSheet
-          options={[
-            {
+          options={compact([
+            editOptionAvailable && {
               label: s('action.message.option.editMessage'),
               onPress: handleEditMessage,
             },
@@ -175,7 +193,7 @@ function UserMessageItem({
               label: s('action.message.option.deleteMessage'),
               onPress: handleDeleteMessage,
             },
-          ]}
+          ])}
           ref={sheetRef}
           title={s('action.message.title')}
         />

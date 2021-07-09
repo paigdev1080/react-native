@@ -24,7 +24,7 @@ type Props = {
   minHeight?: number
   value?: string
   onCancelInput?: () => void
-  onRecordingFinish?: (filepath: string) => void
+  onRecordingFinish?: (filepath: string, duration?: number) => void
   onSendMessage?: (message: string) => void
 }
 
@@ -69,12 +69,10 @@ function MessageInput({
   )
 
   const handleAction = useCallback(() => {
-    // TODO: send voice message
+    if (!message) return
 
-    if (message) {
-      onSendMessage?.(message)
-      delay(setValue, 50, '')
-    }
+    onSendMessage?.(message)
+    delay(setValue, 50, '')
   }, [message, onSendMessage])
 
   const handleButtonPressIn = useCallback(() => {
@@ -87,9 +85,9 @@ function MessageInput({
       onProgress: (progress) => {
         setRecordingDuration(progress.duration)
       },
-      onFinish: (filepath) => {
+      onFinish: (filepath, duration) => {
         setRecordingAudio(false)
-        onRecordingFinish?.(filepath)
+        onRecordingFinish?.(filepath, duration)
       },
     })
   }, [editing, message, onRecordingFinish])

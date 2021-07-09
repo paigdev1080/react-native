@@ -18,6 +18,7 @@ fragment ChatMessageFields on ChatMessage {
     id
     content
     kind
+    meta
   }
 
   user {

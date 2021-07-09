@@ -8,11 +8,13 @@ import Text from 'components/ui/Text'
 
 type Props = MarginProps &
   PaddingProps & {
-    children: string
+    children?: string
   }
 
 function Hyperlink({ children, ...rest }: Props) {
-  const formatedSegments = useMemo(() => {
+  const formattedSegments = useMemo(() => {
+    if (!children) return undefined
+
     const elements: any = []
     let last = 0
     const segments = linkify().match(children)
@@ -23,12 +25,14 @@ function Hyperlink({ children, ...rest }: Props) {
       if (nonLinkedText) {
         elements.push(nonLinkedText)
       }
-      last = lastIndex
+
       elements.push(
         <Text color="textTertiary" key={url + index} onPress={() => Linking.openURL(url)}>
           {text}
         </Text>,
       )
+
+      last = lastIndex
     })
 
     elements.push(children.substring(last, children.length))
@@ -36,7 +40,7 @@ function Hyperlink({ children, ...rest }: Props) {
     return elements
   }, [children])
 
-  return <Text {...pick(rest)}>{formatedSegments.map((text) => text)}</Text>
+  return <Text {...pick(rest)}>{formattedSegments}</Text>
 }
 
 export default Hyperlink

@@ -1,4 +1,5 @@
 import Api from './api'
+import Audio from './audio'
 import Chat from './chat'
 import Data from './data'
 import Error from './error'
@@ -11,6 +12,7 @@ import User from './user'
 
 const Utils = {
   Api,
+  Audio,
   Chat,
   Data,
   Error,

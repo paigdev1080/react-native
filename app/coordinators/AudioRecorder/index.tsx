@@ -21,8 +21,7 @@ type RecordingProgress = {
 }
 
 type StartOptions = {
-  // TODO: add start immediately arg !!
-  onFinish?: (filepath: string) => void
+  onFinish?: (filepath: string, duration?: number) => void
   onProgress?: (progress: RecordingProgress) => void
   onRecordingStart?: () => void
 }
@@ -35,6 +34,7 @@ const PERMISSION: Permission = Platform.select({
 
 function AudioRecorderCoordinator() {
   const recorderRef = useRef(new AudioRecorderPlayer())
+  const durationRef = useRef(0)
 
   const onFinishCallbackRef = useRef<StartOptions['onFinish']>(undefined)
   const onProgressCallbackRef = useRef<StartOptions['onProgress']>(undefined)
@@ -42,6 +42,8 @@ function AudioRecorderCoordinator() {
   const [permissionPopupVisible, setPermissionPopupVisible] = useState(false)
 
   const finish = useCallback(() => {
+    durationRef.current = 0
+
     onFinishCallbackRef.current = undefined
     onProgressCallbackRef.current = undefined
     onProgressCallbackRef.current = undefined
@@ -53,6 +55,7 @@ function AudioRecorderCoordinator() {
     await recorderRef.current?.setSubscriptionDuration(RECORDING_SAMPLE_SECONDS)
     await recorderRef.current.startRecorder(OUTPUT_PATH, RECORDING_CONFIG, true)
     recorderRef.current.addRecordBackListener((event) => {
+      durationRef.current = event.currentPosition
       onProgressCallbackRef.current?.({
         level: event.currentMetering,
         duration: event.currentPosition,
@@ -66,8 +69,9 @@ function AudioRecorderCoordinator() {
     const result = await recorderRef.current.stopRecorder()
     recorderRef.current.removeRecordBackListener()
 
-    onFinishCallbackRef.current?.(result)
-  }, [])
+    onFinishCallbackRef.current?.(result, durationRef.current)
+    finish()
+  }, [finish])
 
   const start = useCallback(
     async (options?: StartOptions) => {
@@ -101,17 +105,13 @@ function AudioRecorderCoordinator() {
         return
       }
 
-      const result = await request(PERMISSION)
-      switch (result) {
-        case RESULTS.GRANTED:
-          startRecording()
-          break
-        default:
-          finish()
-          break
-      }
+      await request(PERMISSION)
+      // NOTE: we don't really care about request result
+      // we just finish to avoid recording start when UI is blocked by popups/alerts
+      finish()
+      // --
     },
-    [finish, startRecording],
+    [finish],
   )
 
   useEffect(() => {
