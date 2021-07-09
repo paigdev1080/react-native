@@ -8,6 +8,7 @@ import CheckMemoScreen from './CheckMemo'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
+import GifsSearchScreen from './GifsSearch'
 import MemoRestoreScreen from './MemoRestore'
 import PINScreen from './PIN'
 import PrivacyScreen from './Privacy'
@@ -33,6 +34,7 @@ export {
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
+  GifsSearchScreen,
   MemoRestoreScreen,
   PINScreen,
   PrivacyScreen,
