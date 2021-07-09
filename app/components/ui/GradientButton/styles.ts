@@ -1,14 +1,25 @@
 import LinearGradient, { LinearGradientProps } from 'react-native-linear-gradient'
 import styled, { css } from 'styled-components/native'
 import { mapToTheme } from 'styled-map'
-import { margin, styleFn } from 'styled-system'
+import { margin, MarginProps, styleFn } from 'styled-system'
 
 import { ThemeProps } from 'services/theme'
 
-export const Container = styled.TouchableOpacity.attrs({
-  activeOpacity: 0.7,
-})`
+export const CONTAINER_ACTIVE_OPACITY = 0.7
+
+type ContainerProps = MarginProps & {
+  opacity?: number
+}
+
+const containerOpacityCss: styleFn = ({ opacity }) =>
+  opacity &&
+  css`
+    opacity: ${opacity};
+  `
+
+export const Container = styled.Pressable<ContainerProps>`
   ${margin}
+  ${containerOpacityCss}
 `
 
 type ContentProps = LinearGradientProps & {

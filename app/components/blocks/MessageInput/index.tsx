@@ -69,12 +69,10 @@ function MessageInput({
   )
 
   const handleAction = useCallback(() => {
-    // TODO: send voice message
+    if (!message) return
 
-    if (message) {
-      onSendMessage?.(message)
-      delay(setValue, 50, '')
-    }
+    onSendMessage?.(message)
+    delay(setValue, 50, '')
   }, [message, onSendMessage])
 
   const handleButtonPressIn = useCallback(() => {
