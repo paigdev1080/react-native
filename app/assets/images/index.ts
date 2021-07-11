@@ -66,6 +66,7 @@ import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
 import smartphoneIcon from './icons/smartphone.png'
+import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
 import supportIcon from './icons/support.png'
 import tabsChatIcon from './icons/tabs/chat.png'
@@ -153,6 +154,7 @@ export {
   settingsLogOutIcon,
   settingsPrivacyIcon,
   smartphoneIcon,
+  smileIcon,
   sortIcon,
   supportIcon,
   tabsChatIcon,

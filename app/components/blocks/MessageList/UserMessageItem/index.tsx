@@ -116,6 +116,8 @@ function UserMessageItem({
   const renderAttachments = (attachments) => (
     <Column mt={2}>
       {attachments.map((attachment, index) => (
+        // TODO: implement attachments components properly !!!
+
         <TouchableOpacity
           activeOpacity={0.7}
           key={attachment.id}
@@ -126,6 +128,13 @@ function UserMessageItem({
             })
           }
         >
+          {attachment.kind === ChatAttachmentKind.Animation && (
+            <ImageAttachment
+              height={ATTACHMENT_SIZE}
+              image={attachment?.content?.url}
+              width={ATTACHMENT_SIZE}
+            />
+          )}
           {attachment.kind === ChatAttachmentKind.Image && (
             <ImageAttachment
               height={ATTACHMENT_SIZE}

@@ -7,13 +7,11 @@ import { arrowIncomingIcon, arrowOutgoingIcon, galleryIcon } from 'assets/images
 import { Icon, Row } from 'components/ui'
 
 import { Button } from './styles'
-import { Routes } from "constants/navigation";
 
 enum Action {
-  SendCoins = 1,
+  SendCoins,
   RequestCoins,
   SendAttachment,
-  SearchGifs,
 }
 
 type Props = MarginProps &
@@ -24,14 +22,6 @@ type Props = MarginProps &
 function MessageApplications({ onAction, ...rest }: Props) {
   return (
     <Row {...pick(rest)} height={58}>
-      <Button
-        onPress={() => {
-          onAction?.(Action.SearchGifs)
-        }}
-      >
-        <Icon glyph={galleryIcon} size={18} tintColor="genericControlPale" />
-      </Button>
-
       <Button
         onPress={() => {
           onAction?.(Action.SendAttachment)

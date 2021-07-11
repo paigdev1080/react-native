@@ -12,3 +12,9 @@ export const EditMessage = styled(TouchableOpacity).attrs({
 
   ${margin}
 `
+
+export const StickersButton = styled.TouchableOpacity`
+  justify-content: center;
+  width: 32px;
+  height: 33px;
+`

@@ -1,8 +1,16 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, {
+  ElementRef,
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 
 import delay from 'lodash/delay'
 
-import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon } from 'assets/images'
+import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon, smileIcon } from 'assets/images'
 
 import { CHAT_INPUT_MAX_HEIGHT, CHAT_INPUT_MIN_HEIGHT } from 'constants/values'
 
@@ -16,7 +24,7 @@ import { GradientButton, Icon, Row, Text } from 'components/ui'
 
 import Audio from './Audio'
 import Composer from './Composer'
-import { EditMessage } from './styles'
+import { EditMessage, StickersButton } from './styles'
 
 type Props = {
   editing: boolean
@@ -26,112 +34,144 @@ type Props = {
   onCancelInput?: () => void
   onRecordingFinish?: (filepath: string, duration?: number) => void
   onSendMessage?: (message: string) => void
+  onStickersPress?: () => void
+  onTextInputFocus?: () => void
 }
 
-function MessageInput({
-  value: propValue = '',
-  minHeight = CHAT_INPUT_MIN_HEIGHT,
-  maxHeight = CHAT_INPUT_MAX_HEIGHT,
-  editing,
-  onCancelInput,
-  onRecordingFinish,
-  onSendMessage,
-}: Props) {
-  const [inputHeight, setInputHeight] = useState(minHeight)
-  const [value, setValue] = useState(propValue)
-  const [recordingAudio, setRecordingAudio] = useState(false)
-  const [recordingDuration, setRecordingDuration] = useState(0)
-  const s = useScopedI18n('block.messageInput')
+type Ref = {
+  blurTextInput?: () => void
+  focusTextInput?: () => void
+}
 
-  const message = Utils.String.clean(value)
+const MessageInput = forwardRef<Ref, Props>(
+  (
+    {
+      value: propValue = '',
+      minHeight = CHAT_INPUT_MIN_HEIGHT,
+      maxHeight = CHAT_INPUT_MAX_HEIGHT,
+      editing,
+      onCancelInput,
+      onRecordingFinish,
+      onSendMessage,
+      onStickersPress,
+      onTextInputFocus,
+    }: Props,
+    ref,
+  ) => {
+    const composerRef = useRef<ElementRef<typeof Composer>>(null)
 
-  useEffect(() => {
-    setValue(propValue)
-  }, [propValue])
+    const [inputHeight, setInputHeight] = useState(minHeight)
+    const [value, setValue] = useState(propValue)
+    const [recordingAudio, setRecordingAudio] = useState(false)
+    const [recordingDuration, setRecordingDuration] = useState(0)
+    const s = useScopedI18n('block.messageInput')
 
-  const renderButtonIcon = useCallback(
-    ({ tintColor }) => {
-      if (value || editing) {
-        return <Icon glyph={arrowForwardIcon} size={14} tintColor={tintColor} />
-      }
+    const message = Utils.String.clean(value)
 
-      return <Icon glyph={microphoneSmallIcon} height={18} tintColor={tintColor} width={14} />
-    },
-    [editing, value],
-  )
+    useEffect(() => {
+      setValue(propValue)
+    }, [propValue])
 
-  const handleInputHeightChanged = useCallback(
-    (height) => {
-      const nextInputHeight = Math.max(minHeight, Math.min(maxHeight, height))
-      setInputHeight(nextInputHeight)
-    },
-    [minHeight, maxHeight],
-  )
+    const renderButtonIcon = useCallback(
+      ({ tintColor }) => {
+        if (value || editing) {
+          return <Icon glyph={arrowForwardIcon} size={14} tintColor={tintColor} />
+        }
 
-  const handleAction = useCallback(() => {
-    if (!message) return
-
-    onSendMessage?.(message)
-    delay(setValue, 50, '')
-  }, [message, onSendMessage])
-
-  const handleButtonPressIn = useCallback(() => {
-    if (message || editing) return
-
-    AudioRecorderCoordinator.start({
-      onRecordingStart: () => {
-        setRecordingAudio(true)
+        return <Icon glyph={microphoneSmallIcon} height={18} tintColor={tintColor} width={14} />
       },
-      onProgress: (progress) => {
-        setRecordingDuration(progress.duration)
+      [editing, value],
+    )
+
+    const handleInputHeightChanged = useCallback(
+      (height) => {
+        const nextInputHeight = Math.max(minHeight, Math.min(maxHeight, height))
+        setInputHeight(nextInputHeight)
       },
-      onFinish: (filepath, duration) => {
-        setRecordingAudio(false)
-        onRecordingFinish?.(filepath, duration)
-      },
-    })
-  }, [editing, message, onRecordingFinish])
+      [minHeight, maxHeight],
+    )
 
-  const handleButtonPressOut = useCallback(() => {
-    if (message || editing || !recordingAudio) return
+    const handleAction = useCallback(() => {
+      if (!message) return
 
-    AudioRecorderCoordinator.stop()
-  }, [editing, message, recordingAudio])
+      onSendMessage?.(message)
+      delay(setValue, 50, '')
+    }, [message, onSendMessage])
 
-  return (
-    <>
-      {editing && (
-        <EditMessage mb={4} onPress={onCancelInput}>
-          <Icon glyph={crossCircledIcon} mr={2} size={17} />
-          <Text fontSize={0}>{s('phrase.editMessage')}</Text>
-        </EditMessage>
-      )}
+    const handleButtonPressIn = useCallback(() => {
+      if (message || editing) return
 
-      <Row>
-        {recordingAudio ? (
-          <Audio duration={recordingDuration} />
-        ) : (
-          <Composer
-            inputHeight={inputHeight}
-            value={value}
-            onChangeValue={setValue}
-            onInputHeightChanged={handleInputHeightChanged}
-          />
+      AudioRecorderCoordinator.start({
+        onRecordingStart: () => {
+          setRecordingAudio(true)
+        },
+        onProgress: (progress) => {
+          setRecordingDuration(progress.duration)
+        },
+        onFinish: (filepath, duration) => {
+          setRecordingAudio(false)
+          onRecordingFinish?.(filepath, duration)
+        },
+      })
+    }, [editing, message, onRecordingFinish])
+
+    const handleButtonPressOut = useCallback(() => {
+      if (message || editing || !recordingAudio) return
+
+      AudioRecorderCoordinator.stop()
+    }, [editing, message, recordingAudio])
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        blurTextInput: composerRef.current?.blur,
+        focusTextInput: composerRef.current?.focus,
+      }),
+      [],
+    )
+
+    return (
+      <>
+        {editing && (
+          <EditMessage mb={4} onPress={onCancelInput}>
+            <Icon glyph={crossCircledIcon} mr={2} size={17} />
+            <Text fontSize={0}>{s('phrase.editMessage')}</Text>
+          </EditMessage>
         )}
 
-        <GradientButton
-          icon={renderButtonIcon}
-          ml={4}
-          secondary
-          small
-          square
-          onPress={handleAction}
-          onPressIn={handleButtonPressIn}
-          onPressOut={handleButtonPressOut}
-        />
-      </Row>
-    </>
-  )
-}
+        <Row>
+          {recordingAudio ? (
+            <Audio duration={recordingDuration} />
+          ) : (
+            <>
+              <StickersButton onPress={onStickersPress}>
+                <Icon glyph={smileIcon} height={23} width={22} />
+              </StickersButton>
+              <Composer
+                inputHeight={inputHeight}
+                ref={composerRef}
+                value={value}
+                onChangeValue={setValue}
+                onFocus={onTextInputFocus}
+                onInputHeightChanged={handleInputHeightChanged}
+              />
+            </>
+          )}
+
+          <GradientButton
+            icon={renderButtonIcon}
+            ml={4}
+            secondary
+            small
+            square
+            onPress={handleAction}
+            onPressIn={handleButtonPressIn}
+            onPressOut={handleButtonPressOut}
+          />
+        </Row>
+      </>
+    )
+  },
+)
 
 export default MessageInput

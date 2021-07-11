@@ -6,7 +6,7 @@ import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
 
-import { ConversationScreen, GifsSearchScreen } from 'screens'
+import { ConversationScreen } from 'screens'
 
 import { ConversationHeader } from 'components/headers'
 
@@ -68,9 +68,6 @@ function ConversationNavigator() {
             onSystemMessageAction={handleConversationSystemMessageAction}
           />
         )}
-      </Stack.Screen>
-      <Stack.Screen name={Routes.GifsSearch}>
-        {(props) => <GifsSearchScreen {...props} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

@@ -24,7 +24,6 @@ export enum Routes {
   ChatNavigator = 'ChatNavigator',
   Chat = 'Chat',
   CreateConversation = 'CreateConversation',
-  GifsSearch = 'GifsSearch',
 
   ConversationNavigator = 'ConversationNavigator',
   Conversation = 'Conversation',

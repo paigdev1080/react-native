@@ -1,6 +1,5 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
-import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
@@ -20,11 +19,11 @@ import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messag
 import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
 import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
-import { AttachmentType, ChatMessageContentType } from 'constants/enums'
-import { Routes } from 'constants/navigation'
+import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
 import { ChatChannelKind } from 'constants/values'
 
 import { uploadAttachments } from 'services/file'
+import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
@@ -34,7 +33,7 @@ import Utils from 'utils'
 
 import { ImagePickerCoordinator } from 'coordinators'
 
-import { MessageApplications, MessageInput, MessageList } from 'components/blocks'
+import { GifSearch, MessageApplications, MessageInput, MessageList } from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
@@ -79,12 +78,13 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
 }
 
 function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
-  const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
-  const { bottom } = useSafeAreaInsets()
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
+  const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
 
-  const navigation = useNavigation()
+  const [stickersPresented, setStickersPresented] = useState(false)
+  const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
 
+  const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
 
   const mQuery = useMemo(
@@ -265,6 +265,32 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     [handleSendMessage, channelId],
   )
 
+  const handleMessageInputFocus = useCallback(() => {
+    setStickersPresented(false)
+  }, [])
+
+  const handleStickersPress = useCallback(() => {
+    inputRef.current?.blurTextInput?.()
+    setStickersPresented(!stickersPresented)
+  }, [stickersPresented])
+
+  const handleGifSelect = useCallback(
+    async (item: GiphyItem) => {
+      setStickersPresented(false)
+      await handleSendMessage(
+        undefined,
+        [
+          {
+            url: item.urlMedium,
+            kind: ChatAttachmentKind.Animation,
+          },
+        ],
+        ChatMessageContentType.Attachment,
+      )
+    },
+    [handleSendMessage],
+  )
+
   const handleApplicationsAction = useCallback(
     (action) => {
       if (!channelId) return
@@ -279,14 +305,11 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         case MessageApplications.Action.SendAttachment:
           handleSendAttachment()
           break
-        case MessageApplications.Action.SearchGifs:
-          navigation.navigate(Routes.GifsSearch, { channelId })
-          break
         default:
           break
       }
     },
-    [channelId, onRequestCoins, onSendCoins, handleSendAttachment, navigation],
+    [channelId, onRequestCoins, onSendCoins, handleSendAttachment],
   )
 
   const renderSpacer = () =>
@@ -312,12 +335,18 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
           <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
             <MessageInput
               editing={!!eMessage}
+              ref={inputRef}
               value={inputValue}
               onCancelInput={handleCancelInput}
               onRecordingFinish={handleRecordingFinish}
               onSendMessage={handleSendMessage}
+              onStickersPress={handleStickersPress}
+              onTextInputFocus={handleMessageInputFocus}
             />
-            {isDM && <MessageApplications onAction={handleApplicationsAction} />}
+            {isDM && !stickersPresented && (
+              <MessageApplications onAction={handleApplicationsAction} />
+            )}
+            {stickersPresented && <GifSearch mt={5} onSelect={handleGifSelect} />}
           </Column>
         </SafeAreaView>
 
