@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react'
 
+import { useAttachmentContent } from 'services/data'
+
 import { Image, ListItemCheckbox } from 'components/ui'
 
 import { SelectionContainer } from './styles'
@@ -10,6 +12,7 @@ function AttachmentListItemImageContent({
   selected,
   selecting,
 }: AttachmentListItemContentProps) {
+  const filename = useAttachmentContent(attachment)
   const dimensionsProps = useMemo(() => {
     if (dimensions?.size) {
       return { size: dimensions.size }
@@ -20,7 +23,7 @@ function AttachmentListItemImageContent({
 
   return (
     <>
-      <Image {...dimensionsProps} image={attachment?.content?.url} />
+      <Image {...dimensionsProps} source={{ uri: filename }} />
       {selecting && (
         <SelectionContainer bottom={2} left={2}>
           <ListItemCheckbox selected={selected} />

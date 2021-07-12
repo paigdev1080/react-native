@@ -80,10 +80,9 @@ function AttachmentsScreen({ route }: Props) {
           updatedSet.add(attachment.id)
         }
         setSelectedIds(updatedSet)
-        return
       }
 
-      console.log({ attachment })
+      // TODO: present modal
     },
     [selecting, selectedIds],
   )

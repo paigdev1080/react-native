@@ -2,6 +2,8 @@ import React, { useMemo } from 'react'
 import { StyleSheet } from 'react-native'
 import Video from 'react-native-video'
 
+import { useAttachmentContent } from 'services/data'
+
 import { SelectionContainer } from 'components/blocks/ListItems/Attachment/Contents/styles'
 import { ListItemCheckbox } from 'components/ui'
 
@@ -11,6 +13,7 @@ function AttachmentListItemVideoContent({
   selected,
   selecting,
 }: AttachmentListItemContentProps) {
+  const filename = useAttachmentContent(attachment)
   const style = useMemo(
     () =>
       StyleSheet.create({
@@ -23,7 +26,7 @@ function AttachmentListItemVideoContent({
 
   return (
     <>
-      <Video source={{ uri: attachment?.content?.url }} style={style.video} paused />
+      {!!filename && <Video source={{ uri: filename }} style={style.video} paused />}
       {selecting && (
         <SelectionContainer bottom={2} left={2}>
           <ListItemCheckbox selected={selected} />
