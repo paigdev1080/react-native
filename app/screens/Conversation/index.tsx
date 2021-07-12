@@ -281,7 +281,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         undefined,
         [
           {
-            url: item.urlMedium,
+            url: item.urlMedium ?? item.url,
             kind: ChatAttachmentKind.Animation,
           },
         ],

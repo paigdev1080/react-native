@@ -19,6 +19,7 @@ import blockedUserIcon from './icons/blockedUser.png'
 import cameraIcon from './icons/camera.png'
 import camera2Icon from './icons/camera2.png'
 import checkmarkIcon from './icons/checkmark.png'
+import checkmarkSmallIcon from './icons/checkmarkSmall.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import chevronRightIcon from './icons/chevronRight.png'
 import communicationPanelChatIcon from './icons/communicationPanel/chat.png'
@@ -107,6 +108,7 @@ export {
   cameraIcon,
   camera2Icon,
   checkmarkIcon,
+  checkmarkSmallIcon,
   chevronLeftIcon,
   chevronRightIcon,
   communicationPanelChatIcon,

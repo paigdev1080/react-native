@@ -1,15 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { useQuery } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import deleteAttachmentMutation from 'graphql/mutations/chat/deleteAttachment.graphql'
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
+import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
 
-import { useScopedI18n } from 'services/i18n'
+import t, { useScopedI18n } from 'services/i18n'
+import { showError } from 'services/toast'
+
+import Utils from 'utils'
 
 import { SectionControl } from 'components/blocks'
 import { AttachmentListItem } from 'components/blocks/ListItems'
-import { Column, HeaderButton, Text } from 'components/ui'
+import { Button, Column, HeaderButton, RefreshControl, Text } from 'components/ui'
 
 import GridSection from './GridSection'
 // import SectionHeader from './SectionHeader'
@@ -18,31 +23,27 @@ import { isGroupedSection, prepareListData, Section, SectionAttachmentKinds } fr
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
+const DATA_BATCH_SIZE = 120
+
 // TODO: put section headers back
 function AttachmentsScreen({ route }: Props) {
+  const [loading, setLoading] = useState(false)
+  const [refreshing, setRefreshing] = useState(false)
+  const [selecting, setSelecting] = useState(false)
+  const [selectedIds, setSelectedIds] = useState(new Set<string>())
   const [section, setSection] = useState(Section.Photo)
 
   const channelId = route?.params?.channelId
 
-  const { data } = useQuery(attachmentsQuery, {
-    variables: { channelId, first: 20, kind: SectionAttachmentKinds[section] },
+  const [deleteAttachment] = useMutation(deleteAttachmentMutation)
+  const { data, refetch } = useQuery(attachmentsQuery, {
+    variables: { channelId, first: DATA_BATCH_SIZE, kind: SectionAttachmentKinds[section] },
     skip: !channelId,
+    fetchPolicy: 'network-only',
   })
 
   const navigation = useNavigation()
   const s = useScopedI18n('screen.attachments')
-
-  useEffect(() => {
-    navigation.setOptions({
-      renderAccessory: () => (
-        <HeaderButton width={50}>
-          <Text color="textContrast" numberOfLines={1} medium>
-            Select
-          </Text>
-        </HeaderButton>
-      ),
-    })
-  }, [navigation])
 
   const sectionItems = useMemo(
     () => [
@@ -59,21 +60,109 @@ function AttachmentsScreen({ route }: Props) {
     [data, section],
   )
 
+  const deleteButtonTitle = useMemo(
+    () => s(selectedIds.size ? 'button.deleteCount' : 'button.delete', { count: selectedIds.size }),
+    [s, selectedIds],
+  )
+
   const keyExtractor = useCallback(
     (item) => (isGroupedSection(section) ? item.data?.[0]?.id : item.id),
     [section],
   )
 
+  const handleItemPress = useCallback(
+    (attachment: Api.ChatAttachment) => {
+      if (selecting) {
+        const updatedSet = new Set(selectedIds)
+        if (updatedSet.has(attachment.id)) {
+          updatedSet.delete(attachment.id)
+        } else {
+          updatedSet.add(attachment.id)
+        }
+        setSelectedIds(updatedSet)
+        return
+      }
+
+      console.log({ attachment })
+    },
+    [selecting, selectedIds],
+  )
+
   const renderItem = useCallback(
     ({ item }) => {
       if (isGroupedSection(section)) {
-        return <GridSection items={item} />
+        return (
+          <GridSection
+            items={item}
+            selectedIds={selectedIds}
+            selecting={selecting}
+            onPress={handleItemPress}
+          />
+        )
       }
 
-      return <AttachmentListItem attachment={item} dimensions={{ size: 80 }} />
+      return (
+        <AttachmentListItem
+          attachment={item}
+          dimensions={{ size: 80 }}
+          selected={selectedIds.has(item.id)}
+          selecting={selecting}
+          onPress={() => {
+            handleItemPress(item)
+          }}
+        />
+      )
     },
-    [section],
+    [section, selecting, selectedIds, handleItemPress],
   )
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true)
+    await refetch({ first: DATA_BATCH_SIZE })
+    setRefreshing(false)
+  }, [refetch])
+
+  const handleDelete = useCallback(async () => {
+    if (!selectedIds.size) return
+
+    try {
+      setLoading(true)
+      await Utils.Promise.forEachPromise(Array.from(selectedIds), async (id) => {
+        await deleteAttachment({ variables: { id }, update: ChatAttachmentUpdater.evict(id) })
+      })
+      setSelectedIds(new Set<string>())
+      setSelecting(false)
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    } finally {
+      setLoading(false)
+    }
+  }, [deleteAttachment, selectedIds])
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderAccessory: () => (
+        <HeaderButton
+          disabled={loading}
+          width={50}
+          onPress={() => {
+            if (selecting) {
+              setSelectedIds(new Set<string>())
+            }
+
+            setSelecting(!selecting)
+          }}
+        >
+          <Text color="textContrast" numberOfLines={1} medium>
+            {s(selecting ? 'header.cancel' : 'header.select')}
+          </Text>
+        </HeaderButton>
+      ),
+    })
+  }, [loading, navigation, s, selecting])
 
   // const renderSectionHeader = useCallback(
   //   ({ section: listSection }) => <SectionHeader title={listSection.title} />,
@@ -87,7 +176,24 @@ function AttachmentsScreen({ route }: Props) {
         selectedValue={section}
         onChange={setSection as () => void}
       />
-      <SectionList keyExtractor={keyExtractor} px={5} renderItem={renderItem} sections={listData} />
+      <SectionList
+        keyExtractor={keyExtractor}
+        px={5}
+        py={3}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+        renderItem={renderItem}
+        sections={listData}
+      />
+      {selecting && (
+        <Button
+          disabled={!selectedIds.size}
+          loading={loading}
+          mb={3}
+          mx={5}
+          title={deleteButtonTitle}
+          onPress={handleDelete}
+        />
+      )}
     </Column>
   )
 }

@@ -10,6 +10,7 @@ import FlatList from './FlatList'
 import GradientButton from './GradientButton'
 import HeaderButton from './HeaderButton'
 import Hyperlink from './Hyperlink'
+import ListItemCheckbox from './ListItemCheckbox'
 import OverlayCircles from './OverlayCircles'
 import PinInput from './PinInput'
 import Popup from './Popup'
@@ -30,6 +31,7 @@ export {
   GradientButton,
   HeaderButton,
   Hyperlink,
+  ListItemCheckbox,
   OverlayCircles,
   PinInput,
   Popup,

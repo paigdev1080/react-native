@@ -3,19 +3,32 @@ import { pick } from '@styled-system/props'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
-import { ImageContent } from './Contents'
+import { ImageContent, VideoContent } from './Contents'
 import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
   attachment?: Api.ChatAttachment
+  selected?: boolean
+  selecting?: boolean
   onPress?: () => void
 }
 
-function AttachmentListItem({ attachment, dimensions, rounded, onPress, ...rest }: Props) {
+function AttachmentListItem({
+  attachment,
+  dimensions,
+  rounded,
+  selected,
+  selecting,
+  onPress,
+  ...rest
+}: Props) {
   const Content = useMemo(() => {
     switch (attachment?.kind) {
+      case ChatAttachmentKind.Animation:
       case ChatAttachmentKind.Image:
         return ImageContent
+      case ChatAttachmentKind.Video:
+        return VideoContent
       default:
         return undefined
     }
@@ -23,7 +36,14 @@ function AttachmentListItem({ attachment, dimensions, rounded, onPress, ...rest 
 
   return (
     <Container {...pick(rest)} {...dimensions} rounded={rounded} onPress={onPress}>
-      {!!Content && <Content attachment={attachment} dimensions={dimensions} />}
+      {!!Content && (
+        <Content
+          attachment={attachment}
+          dimensions={dimensions}
+          selected={selected}
+          selecting={selecting}
+        />
+      )}
     </Container>
   )
 }

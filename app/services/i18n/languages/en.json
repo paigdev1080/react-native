@@ -373,11 +373,19 @@
     },
     "attachments": {
       "title": "Source",
+      "header": {
+        "select": "Select",
+        "cancel": "Cancel"
+      },
       "section": {
         "photo": "Photo",
         "video": "Video",
         "gif": "GIF",
         "links": "Links"
+      },
+      "button": {
+        "delete": "Delete",
+        "deleteCount": "Delete (%{count})"
       }
     },
     "settings": {

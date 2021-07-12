@@ -1,10 +1,14 @@
 import React, { useMemo } from 'react'
 
-import { Image } from 'components/ui'
+import { Image, ListItemCheckbox } from 'components/ui'
+
+import { SelectionContainer } from './styles'
 
 function AttachmentListItemImageContent({
   attachment,
   dimensions,
+  selected,
+  selecting,
 }: AttachmentListItemContentProps) {
   const dimensionsProps = useMemo(() => {
     if (dimensions?.size) {
@@ -14,7 +18,16 @@ function AttachmentListItemImageContent({
     return { width: dimensions?.width, height: dimensions?.height }
   }, [dimensions])
 
-  return <Image {...dimensionsProps} image={attachment?.content?.url} />
+  return (
+    <>
+      <Image {...dimensionsProps} image={attachment?.content?.url} />
+      {selecting && (
+        <SelectionContainer bottom={2} left={2}>
+          <ListItemCheckbox selected={selected} />
+        </SelectionContainer>
+      )}
+    </>
+  )
 }
 
 export default AttachmentListItemImageContent

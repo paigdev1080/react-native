@@ -7,4 +7,6 @@ declare type AttachmentListItemDimensions = {
 declare type AttachmentListItemContentProps = {
   attachment?: Api.ChatAttachment
   dimensions?: AttachmentListItemDimensions
+  selected?: boolean
+  selecting?: boolean
 }

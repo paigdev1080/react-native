@@ -24,7 +24,7 @@ function isGroupedSection(section: Section) {
 function prepareListData(attachments: Api.ChatAttachment[], group = false) {
   if (!attachments.length) return []
 
-  const result = [{ key: attachments?.[0]?.id, data: group ? [attachments] : attachments }]
+  const result = [{ data: group ? [attachments] : attachments }]
 
   return result
 }
