@@ -12,7 +12,7 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { SectionControl } from 'components/blocks'
+import { AttachmentModal, SectionControl } from 'components/blocks'
 import { AttachmentListItem } from 'components/blocks/ListItems'
 import { Button, Column, HeaderButton, RefreshControl, Text } from 'components/ui'
 
@@ -32,6 +32,7 @@ function AttachmentsScreen({ route }: Props) {
   const [selecting, setSelecting] = useState(false)
   const [selectedIds, setSelectedIds] = useState(new Set<string>())
   const [section, setSection] = useState(Section.Photo)
+  const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
 
   const channelId = route?.params?.channelId
 
@@ -80,9 +81,10 @@ function AttachmentsScreen({ route }: Props) {
           updatedSet.add(attachment.id)
         }
         setSelectedIds(updatedSet)
+        return
       }
 
-      // TODO: present modal
+      setModalAttachment(attachment)
     },
     [selecting, selectedIds],
   )
@@ -193,6 +195,13 @@ function AttachmentsScreen({ route }: Props) {
           onPress={handleDelete}
         />
       )}
+      <AttachmentModal
+        attachment={modalAttachment}
+        visible={!!modalAttachment}
+        onHide={() => {
+          setModalAttachment(undefined)
+        }}
+      />
     </Column>
   )
 }

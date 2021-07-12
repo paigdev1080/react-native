@@ -1,0 +1,51 @@
+import React, { useMemo } from 'react'
+import Modal from 'react-native-modal'
+import Video from 'react-native-video'
+
+import { ChatAttachmentKind } from 'constants/enums'
+
+import { useAttachmentContent } from 'services/data'
+import { SafeAreaView } from 'services/safeArea'
+
+import { Column } from 'components/ui'
+
+import { Image, Styles } from './styles'
+
+type Props = {
+  attachment?: Api.ChatAttachment
+  visible?: boolean
+  onHide?: () => void
+}
+
+function AttachmentModal({ attachment, visible, onHide }: Props) {
+  const filename = useAttachmentContent(attachment)
+  const content = useMemo(() => {
+    if (!filename) return undefined
+
+    switch (attachment?.kind) {
+      case ChatAttachmentKind.Animation:
+      case ChatAttachmentKind.Image:
+        return <Image resizeMode={Image.resizeMode.contain} source={{ uri: filename }} />
+      case ChatAttachmentKind.Video:
+        return <Video source={{ uri: filename }} style={Styles.video} controls />
+      default:
+        return undefined
+    }
+  }, [attachment, filename])
+
+  return (
+    <Modal
+      isVisible={visible}
+      style={Styles.modal}
+      swipeDirection="down"
+      onBackButtonPress={onHide}
+      onSwipeComplete={onHide}
+    >
+      <SafeAreaView bottom top>
+        <Column stretch>{content}</Column>
+      </SafeAreaView>
+    </Modal>
+  )
+}
+
+export default AttachmentModal

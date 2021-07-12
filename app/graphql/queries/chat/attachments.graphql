@@ -16,5 +16,6 @@ query ChatAttachments(
       ...ChatAttachmentFields
     }
     lastCursor
+    count
   }
 }

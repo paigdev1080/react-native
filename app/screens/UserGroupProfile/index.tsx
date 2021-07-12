@@ -11,6 +11,7 @@ import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
+import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
 import { useApp } from 'services/app'
@@ -19,7 +20,7 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { GenericSheet } from 'components/blocks'
+import { /* AttachmentsPreview, */ GenericSheet } from 'components/blocks'
 import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from 'components/ui'
 
 import Option from './Option'
@@ -50,6 +51,7 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
   })
 }
 
+// TODO: add attachments section
 function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShowMembers }: Props) {
   const s = useScopedI18n('screen.userGroupProfile')
   const { viewer } = useApp()
@@ -71,6 +73,13 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
   const { data: cData } = useQuery(channelQuery, {
     variables: { id: channelId },
   })
+
+  const { data: attachmentsData } = useQuery(attachmentsQuery, {
+    variables: { channelId, first: 1 },
+    skip: !channelId,
+    fetchPolicy: 'cache-and-network',
+  })
+  const hasAttachments = !!attachmentsData?.attachments?.entities?.length
 
   const [updateChannel] = useMutation(updateChannelMutation, {
     // onCompleted: (data) => {
@@ -261,6 +270,13 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
           title={s('button.notifications')}
           onPress={() => handleNotificationsChange(muted)}
         />
+
+        {/* {hasAttachments && ( */}
+        {/*  <> */}
+        {/*    <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} /> */}
+        {/*    <AttachmentsPreview channelId={channelId} px={5} /> */}
+        {/*  </> */}
+        {/* )} */}
 
         {renderSubsection()}
       </ScrollView>

@@ -1,10 +1,18 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import React, {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { DateTime } from 'luxon'
 
 import transform from 'lodash/transform'
 
 import Utils from 'utils'
 
+import AttachmentModal from 'components/blocks/AttachmentModal'
 import { Column, FlatList } from 'components/ui'
 
 import DateSeparatorItem from './DateSeparatorItem'
@@ -56,6 +64,10 @@ const MessageList = forwardRef<Ref, Props>(
     ref,
   ) => {
     const listRef = useRef<any>()
+
+    const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(
+      undefined,
+    )
 
     const data = useMemo(
       () =>
@@ -148,6 +160,7 @@ const MessageList = forwardRef<Ref, Props>(
                 message={item.data}
                 nextMessage={nextItemUserBased ? nextItem.data : null}
                 showAvatar={item.showAvatar}
+                onAttachmentPresent={setModalAttachment}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={onEditMessage}
               />
@@ -182,18 +195,27 @@ const MessageList = forwardRef<Ref, Props>(
     )
 
     return (
-      <FlatList
-        ListFooterComponent={renderFooter}
-        data={data}
-        initialNumToRender={20}
-        keyExtractor={keyExtractor}
-        py={3}
-        ref={listRef}
-        renderItem={renderItem}
-        inverted
-        onEndReached={onLoadMore}
-        onEndReachedThreshold={0.4}
-      />
+      <>
+        <FlatList
+          ListFooterComponent={renderFooter}
+          data={data}
+          initialNumToRender={20}
+          keyExtractor={keyExtractor}
+          py={3}
+          ref={listRef}
+          renderItem={renderItem}
+          inverted
+          onEndReached={onLoadMore}
+          onEndReachedThreshold={0.4}
+        />
+        <AttachmentModal
+          attachment={modalAttachment}
+          visible={!!modalAttachment}
+          onHide={() => {
+            setModalAttachment(undefined)
+          }}
+        />
+      </>
     )
   },
 )
