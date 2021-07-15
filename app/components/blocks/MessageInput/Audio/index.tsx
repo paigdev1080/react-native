@@ -9,11 +9,14 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
-import { Dot, Text } from 'components/ui'
+import { useScopedI18n } from 'services/i18n'
 
-import { Container, ContainerProps } from './styles'
+import { Dot, Row, Text } from 'components/ui'
+
+import { ChevronIcon, Container, ContainerProps, DeleteIcon } from './styles'
 
 type Props = ContainerProps & {
+  cancelling?: boolean
   // Duration in milliseconds
   duration?: number
 }
@@ -26,8 +29,9 @@ function formatDuration(duration?: number) {
     .substring(0, DURATION_FORMAT.length)
 }
 
-function MessageInputAudio({ duration, ...rest }: Props) {
+function MessageInputAudio({ cancelling, duration, ...rest }: Props) {
   const dotOpacity = useSharedValue(0)
+  const s = useScopedI18n('block.messageInput')
 
   useEffect(() => {
     dotOpacity.value = withRepeat(
@@ -42,9 +46,15 @@ function MessageInputAudio({ duration, ...rest }: Props) {
   return (
     <Container {...pick(rest)}>
       <Animated.View style={animatedStyle}>
-        <Dot color="genericPrimary" />
+        <Dot color="statusNegative" />
       </Animated.View>
       <Text ml={3}>{formatDuration(duration)}</Text>
+      <Row pr={10} alignCenter justifyEnd stretch>
+        {cancelling ? <DeleteIcon /> : <ChevronIcon />}
+        <Text bold={cancelling} color={cancelling ? 'statusNegative' : 'textSecondary'} ml={4}>
+          {s(cancelling ? 'phrase.cancel' : 'phrase.slideToCancel')}
+        </Text>
+      </Row>
     </Container>
   )
 }

@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from 'react'
-// import { PanResponder } from 'react-native'
 import { pick } from '@styled-system/props'
 import { useTheme } from 'styled-components'
 import { MarginProps } from 'styled-system'
@@ -15,9 +14,9 @@ type Props = MarginProps & {
   onPress?: () => void
   onPressIn?: () => void
   onPressOut?: () => void
+  onTouchMove?: (move: { x: number; y: number }) => void
 }
 
-// TODO: finish pan responder to allow touch position detection (move in/out)
 function GradientButton({
   icon,
   disabled = false,
@@ -27,49 +26,39 @@ function GradientButton({
   onPress,
   onPressIn,
   onPressOut,
+  onTouchMove,
   ...restProps
 }: Props) {
   const [opacity, setOpacity] = useState(1.0)
   const theme = useTheme()
-
-  // const panResponder = useRef(
-  //   PanResponder.create({
-  //     onStartShouldSetPanResponder: () => true,
-  //     onStartShouldSetPanResponderCapture: () => true,
-  //     onMoveShouldSetPanResponder: () => true,
-  //     onMoveShouldSetPanResponderCapture: () => true,
-  //     onPanResponderStart: () => {
-  //       setOpacity(CONTAINER_ACTIVE_OPACITY)
-  //       onPressIn?.()
-  //     },
-  //     onPanResponderMove: (event) => {
-  //       // console.log('move')
-  //     },
-  //     onPanResponderEnd: () => {
-  //       setOpacity(1.0)
-  //       onPressOut?.()
-  //       onPress?.()
-  //     },
-  //   }),
-  // ).current
 
   const handlePressIn = useCallback(() => {
     setOpacity(CONTAINER_ACTIVE_OPACITY)
     onPressIn?.()
   }, [onPressIn])
 
+  const handleMove = useCallback(
+    ({ nativeEvent }) => {
+      onTouchMove?.({ x: nativeEvent.locationX, y: nativeEvent.locationY })
+    },
+    [onTouchMove],
+  )
+
   const handlePressOut = useCallback(() => {
     setOpacity(1.0)
     onPressOut?.()
-  }, [onPressOut])
+    onPress?.()
+  }, [onPress, onPressOut])
 
   return (
     <Container
       {...pick(restProps)}
       opacity={opacity}
-      onPress={onPress}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
+      onMoveShouldSetResponder={() => true}
+      onResponderEnd={handlePressOut}
+      onResponderMove={handleMove}
+      onResponderStart={handlePressIn}
+      onStartShouldSetResponder={() => true}
     >
       <Content secondary={secondary} small={small} square={square}>
         {icon({ tintColor: iconTintColor({ disabled, theme }) })}

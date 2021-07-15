@@ -579,7 +579,9 @@
     },
     "messageInput": {
       "phrase": {
-        "editMessage": "Edit message"
+        "editMessage": "Edit message",
+        "slideToCancel": "Slide to cancel",
+        "cancel": "Cancel"
       }
     },
     "permissionPopup": {

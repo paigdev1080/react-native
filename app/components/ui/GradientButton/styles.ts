@@ -17,7 +17,7 @@ const containerOpacityCss: styleFn = ({ opacity }) =>
     opacity: ${opacity};
   `
 
-export const Container = styled.Pressable<ContainerProps>`
+export const Container = styled.View<ContainerProps>`
   ${margin}
   ${containerOpacityCss}
 `
