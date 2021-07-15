@@ -17,6 +17,7 @@ import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Hyperlink, Icon, Row } from 'components/ui'
 
 import Audio from './Audio'
+import ImageVideo from './ImageVideo'
 import { ATTACHMENT_SIZE, Bubble, Content, Time } from './styles'
 
 type Props = {
@@ -110,39 +111,44 @@ function UserMessageItem({
     onDeleteMessage(message)
   }, [message, onDeleteMessage])
 
-  const renderAttachments = (attachments) => (
-    <Column>
-      {attachments.map((attachment, index) => {
-        if (
-          attachment.kind === ChatAttachmentKind.Animation ||
-          attachment.kind === ChatAttachmentKind.Image ||
-          attachment.kind === ChatAttachmentKind.Video
-        ) {
+  const renderAttachments = (attachments) => {
+    if (
+      attachments[0]?.kind === ChatAttachmentKind.Image ||
+      attachments[0]?.kind === ChatAttachmentKind.Video
+    ) {
+      return <ImageVideo attachments={attachments} onPress={onAttachmentPresent} />
+    }
+
+    return (
+      <Column>
+        {attachments.map((attachment, index) => {
+          if (attachment.kind === ChatAttachmentKind.Animation) {
+            return (
+              <AttachmentListItem
+                attachment={attachment}
+                dimensions={{ size: ATTACHMENT_SIZE }}
+                key={attachment.id}
+                mt={index > 0 ? 2 : 0}
+                rounded
+                onPress={() => {
+                  onAttachmentPresent?.(attachment)
+                }}
+              />
+            )
+          }
+
           return (
-            <AttachmentListItem
+            <Audio
               attachment={attachment}
-              dimensions={{ size: ATTACHMENT_SIZE }}
+              incoming={incoming}
               key={attachment.id}
-              mt={index > 0 ? 2 : 0}
-              rounded
-              onPress={() => {
-                onAttachmentPresent?.(attachment)
-              }}
+              onLongPress={handleLongPress(false)}
             />
           )
-        }
-
-        return (
-          <Audio
-            attachment={attachment}
-            incoming={incoming}
-            key={attachment.id}
-            onLongPress={handleLongPress(false)}
-          />
-        )
-      })}
-    </Column>
-  )
+        })}
+      </Column>
+    )
+  }
 
   return (
     <Row
