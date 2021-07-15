@@ -160,7 +160,7 @@ function UserMessageItem({
         />
       )}
 
-      <Column alignEnd={!incoming} alignStart={incoming} backgroundColor="green" stretch>
+      <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Row alignEnd>
           {message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
