@@ -61,6 +61,7 @@ const MessageInput = forwardRef<Ref, Props>(
     ref,
   ) => {
     const composerRef = useRef<ElementRef<typeof Composer>>(null)
+    const recordingCancellingRef = useRef(false)
 
     const [inputHeight, setInputHeight] = useState(minHeight)
     const [value, setValue] = useState(propValue)
@@ -112,10 +113,11 @@ const MessageInput = forwardRef<Ref, Props>(
           setRecordingDuration(progress.duration)
         },
         onFinish: (filepath, duration) => {
-          if (!recordingCancelling) {
+          if (!recordingCancellingRef.current) {
             onRecordingFinish?.(filepath, duration)
           }
 
+          recordingCancellingRef.current = false
           setRecordingAudio(false)
           setRecordingCancelling(false)
         },
@@ -129,7 +131,9 @@ const MessageInput = forwardRef<Ref, Props>(
     }, [editing, message, recordingAudio])
 
     const handleButtonTouchMove = useCallback(({ x }) => {
-      setRecordingCancelling(x < AUDIO_RECORDING_CANCEL_THRESHOLD)
+      const cancelling = x < AUDIO_RECORDING_CANCEL_THRESHOLD
+      recordingCancellingRef.current = cancelling
+      setRecordingCancelling(cancelling)
     }, [])
 
     useImperativeHandle(
