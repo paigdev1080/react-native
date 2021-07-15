@@ -6,6 +6,8 @@ import slice from 'lodash/slice'
 
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 
+import { ChatAttachmentKind } from 'constants/enums'
+
 import AttachmentModal from 'components/blocks/AttachmentModal'
 import { AttachmentListItem } from 'components/blocks/ListItems'
 
@@ -22,7 +24,16 @@ function AttachmentsPreview({ channelId, itemsCount, onViewMore, ...rest }: Prop
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
 
   const { data } = useQuery(attachmentsQuery, {
-    variables: { channelId, first: itemsCount },
+    variables: {
+      channelId,
+      first: itemsCount,
+      kinds: [
+        ChatAttachmentKind.Animation,
+        ChatAttachmentKind.Image,
+        ChatAttachmentKind.Link,
+        ChatAttachmentKind.Video,
+      ],
+    },
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })

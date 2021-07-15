@@ -17,6 +17,7 @@ import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
+import { ChatAttachmentKind } from 'constants/enums'
 import { ChatChannelKind } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
@@ -99,7 +100,16 @@ function UserProfileScreen({
   const muted = channelData?.directChannel?.muted
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
-    variables: { channelId, first: 1 },
+    variables: {
+      channelId,
+      first: 1,
+      kinds: [
+        ChatAttachmentKind.Animation,
+        ChatAttachmentKind.Image,
+        ChatAttachmentKind.Link,
+        ChatAttachmentKind.Video,
+      ],
+    },
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })
