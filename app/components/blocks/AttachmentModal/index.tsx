@@ -17,6 +17,7 @@ type Props = {
   onHide?: () => void
 }
 
+// TODO: add backdrop press close
 function AttachmentModal({ attachment, visible, onHide }: Props) {
   const filename = useAttachmentContent(attachment)
   const content = useMemo(() => {

@@ -41,13 +41,14 @@ function fetcher(attachment?: Api.ChatAttachment) {
     if (!attachment) return undefined
 
     const filename = attachmentFilename(attachment)
-    if (!FS.exists(filename)) {
+    const exists = await FS.exists(filename)
+    if (!exists) {
       const response = await axios.get(attachment.content.url, { responseType: 'arraybuffer' })
       // eslint-disable-next-line no-underscore-dangle
       if (!response?.request?._response) return undefined
 
       // eslint-disable-next-line no-underscore-dangle
-      await FS.writeFile(filename, response.request._response, 'base64')
+      await FS.write(filename, response.request._response, 0, 'base64')
     }
 
     return filename

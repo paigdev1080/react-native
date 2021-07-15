@@ -112,7 +112,7 @@ function UserMessageItem({
 
   const renderAttachments = (attachments) => (
     <Column>
-      {attachments.map((attachment) => {
+      {attachments.map((attachment, index) => {
         if (
           attachment.kind === ChatAttachmentKind.Animation ||
           attachment.kind === ChatAttachmentKind.Image ||
@@ -123,6 +123,7 @@ function UserMessageItem({
               attachment={attachment}
               dimensions={{ size: ATTACHMENT_SIZE }}
               key={attachment.id}
+              mt={index > 0 ? 2 : 0}
               rounded
               onPress={() => {
                 onAttachmentPresent?.(attachment)
