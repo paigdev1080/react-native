@@ -103,7 +103,8 @@ async function uploadAttachments(
         meta: attachment.meta ? JSON.stringify(attachment.meta) : undefined,
       })
     } catch (error) {
-      //
+      // eslint-disable-next-line no-console
+      console.log('attachements upload error', error)
     }
   })
 

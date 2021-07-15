@@ -222,29 +222,32 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     setEMessage(null)
   }, [])
 
-  const handleSendAttachment = useCallback(() => {
-    ImagePickerCoordinator.start({
-      source: ImagePickerCoordinator.Source.ImageLibrary,
-      onFinish: async ({ assets, didCancel }) => {
-        if (!assets?.length || didCancel) return
+  const handleSendAttachment = useCallback(
+    (source, mediaType = 'mixed') => {
+      ImagePickerCoordinator.start({
+        source,
+        onFinish: async ({ assets, didCancel }) => {
+          if (!assets?.length || didCancel) return
 
-        const attachments = await uploadAttachments(
-          assets.map((asset) => ({
-            uri: asset.uri ?? '',
-            // TODO: hotfix for attachment type for videos
-            type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
-            // --
-          })),
-          channelId,
-        )
-        if (!attachments.length) return
+          const attachments = await uploadAttachments(
+            assets.map((asset) => ({
+              uri: asset.uri ?? '',
+              // TODO: hotfix for attachment type for videos
+              type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
+              // --
+            })),
+            channelId,
+          )
+          if (!attachments.length) return
 
-        await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
-      },
-      mediaType: 'mixed',
-      selectionLimit: 0,
-    })
-  }, [channelId, handleSendMessage])
+          await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+        },
+        mediaType,
+        selectionLimit: 0,
+      })
+    },
+    [channelId, handleSendMessage],
+  )
 
   const handleRecordingFinish = useCallback(
     async (filepath: string, duration?: number) => {
@@ -292,10 +295,16 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   )
 
   const handleApplicationsAction = useCallback(
-    (action) => {
+    (action, options) => {
       if (!channelId) return
 
       switch (action) {
+        case MessageApplications.Action.Camera:
+          handleSendAttachment(
+            ImagePickerCoordinator.Source.Camera,
+            options?.cameraType === MessageApplications.CameraType.Video ? 'video' : 'photo',
+          )
+          break
         case MessageApplications.Action.RequestCoins:
           onRequestCoins?.(channelId)
           break
@@ -303,7 +312,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
           onSendCoins?.(channelId)
           break
         case MessageApplications.Action.SendAttachment:
-          handleSendAttachment()
+          handleSendAttachment(ImagePickerCoordinator.Source.ImageLibrary)
           break
         default:
           break

@@ -18,6 +18,7 @@ import blockIcon from './icons/block.png'
 import blockedUserIcon from './icons/blockedUser.png'
 import cameraIcon from './icons/camera.png'
 import camera2Icon from './icons/camera2.png'
+import cameraFilledIcon from './icons/cameraFilled.png'
 import checkmarkIcon from './icons/checkmark.png'
 import checkmarkSmallIcon from './icons/checkmarkSmall.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
@@ -107,6 +108,7 @@ export {
   blockedUserIcon,
   cameraIcon,
   camera2Icon,
+  cameraFilledIcon,
   checkmarkIcon,
   checkmarkSmallIcon,
   chevronLeftIcon,
