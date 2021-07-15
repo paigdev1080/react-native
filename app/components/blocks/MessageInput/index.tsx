@@ -10,7 +10,7 @@ import React, {
 
 import delay from 'lodash/delay'
 
-import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon, smileIcon } from 'assets/images'
+import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon } from 'assets/images'
 
 import { CHAT_INPUT_MAX_HEIGHT, CHAT_INPUT_MIN_HEIGHT } from 'constants/values'
 
@@ -24,7 +24,7 @@ import { GradientButton, Icon, Row, Text } from 'components/ui'
 
 import Audio from './Audio'
 import Composer from './Composer'
-import { EditMessage, StickersButton } from './styles'
+import { EditMessage } from './styles'
 
 type Props = {
   editing: boolean
@@ -154,19 +154,15 @@ const MessageInput = forwardRef<Ref, Props>(
           {recordingAudio ? (
             <Audio cancelling={recordingCancelling} duration={recordingDuration} />
           ) : (
-            <>
-              <StickersButton onPress={onStickersPress}>
-                <Icon glyph={smileIcon} height={23} width={22} />
-              </StickersButton>
-              <Composer
-                inputHeight={inputHeight}
-                ref={composerRef}
-                value={value}
-                onChangeValue={setValue}
-                onFocus={onTextInputFocus}
-                onInputHeightChanged={handleInputHeightChanged}
-              />
-            </>
+            <Composer
+              inputHeight={inputHeight}
+              ref={composerRef}
+              value={value}
+              onChangeValue={setValue}
+              onFocus={onTextInputFocus}
+              onInputHeightChanged={handleInputHeightChanged}
+              onStickersPress={onStickersPress}
+            />
           )}
 
           <GradientButton

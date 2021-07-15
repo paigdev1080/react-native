@@ -70,6 +70,7 @@ import settingsPrivacyIcon from './icons/settings/privacy.png'
 import smartphoneIcon from './icons/smartphone.png'
 import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
+import stickersIcon from './icons/stickers.png'
 import supportIcon from './icons/support.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
@@ -160,6 +161,7 @@ export {
   smartphoneIcon,
   smileIcon,
   sortIcon,
+  stickersIcon,
   supportIcon,
   tabsChatIcon,
   tabsContactIcon,

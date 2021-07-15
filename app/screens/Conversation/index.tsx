@@ -355,7 +355,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
             {isDM && !stickersPresented && (
               <MessageApplications onAction={handleApplicationsAction} />
             )}
-            {stickersPresented && <GifSearch mt={5} onSelect={handleGifSelect} />}
+            {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
           </Column>
         </SafeAreaView>
 
