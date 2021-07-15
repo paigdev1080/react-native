@@ -111,7 +111,7 @@ function UserMessageItem({
   }, [message, onDeleteMessage])
 
   const renderAttachments = (attachments) => (
-    <Column mt={2}>
+    <Column>
       {attachments.map((attachment) => {
         if (
           attachment.kind === ChatAttachmentKind.Animation ||
@@ -150,18 +150,18 @@ function UserMessageItem({
       pl={incoming ? 0 : 8}
       pr={incoming ? 8 : 0}
     >
-      <Column alignEnd={!incoming} alignStart={incoming} stretch>
-        <Row alignEnd>
-          {incoming && showAvatar && (
-            <UserImage
-              image={message.user?.profile?.avatar?.medium?.url}
-              label={nickname}
-              labelColorString={message.userId}
-              mr={3}
-              size={32}
-            />
-          )}
+      {incoming && showAvatar && (
+        <UserImage
+          image={message.user?.profile?.avatar?.medium?.url}
+          label={nickname}
+          labelColorString={message.userId}
+          mr={3}
+          size={32}
+        />
+      )}
 
+      <Column alignEnd={!incoming} alignStart={incoming} backgroundColor="green" stretch>
+        <Row alignEnd>
           {message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
               <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
@@ -172,11 +172,7 @@ function UserMessageItem({
         </Row>
 
         {message.attachments.length ? renderAttachments(message.attachments) : null}
-
-        <Row>
-          {incoming && showAvatar && <Row mr={3} width={32} />}
-          {renderMeta()}
-        </Row>
+        {renderMeta()}
       </Column>
 
       {!incoming && (
