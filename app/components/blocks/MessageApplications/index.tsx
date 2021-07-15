@@ -28,10 +28,11 @@ type ActionOptions = {
 
 type Props = MarginProps &
   PaddingProps & {
+    transactionsDisabled?: boolean
     onAction?: (action: Action, options?: ActionOptions) => void
   }
 
-function MessageApplications({ onAction, ...rest }: Props) {
+function MessageApplications({ transactionsDisabled, onAction, ...rest }: Props) {
   const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
   const [pressedAction, setPressedAction] = useState<Action | undefined>(undefined)
 
@@ -106,21 +107,26 @@ function MessageApplications({ onAction, ...rest }: Props) {
         <Icon glyph={galleryIcon} size={18} tintColor={tintColor(Action.SendAttachment)} />
       </Button>
 
-      <Button
-        onPress={handlePress(Action.SendCoins)}
-        onPressIn={handlePressIn(Action.SendCoins)}
-        onPressOut={handlePressOut}
-      >
-        <Icon glyph={arrowOutgoingIcon} size={25} tintColor={tintColor(Action.SendCoins)} />
-      </Button>
+      {!transactionsDisabled && (
+        <>
+          <Button
+            onPress={handlePress(Action.SendCoins)}
+            onPressIn={handlePressIn(Action.SendCoins)}
+            onPressOut={handlePressOut}
+          >
+            <Icon glyph={arrowOutgoingIcon} size={25} tintColor={tintColor(Action.SendCoins)} />
+          </Button>
 
-      <Button
-        onPress={handlePress(Action.RequestCoins)}
-        onPressIn={handlePressIn(Action.RequestCoins)}
-        onPressOut={handlePressOut}
-      >
-        <Icon glyph={arrowIncomingIcon} size={25} tintColor={tintColor(Action.RequestCoins)} />
-      </Button>
+          <Button
+            onPress={handlePress(Action.RequestCoins)}
+            onPressIn={handlePressIn(Action.RequestCoins)}
+            onPressOut={handlePressOut}
+          >
+            <Icon glyph={arrowIncomingIcon} size={25} tintColor={tintColor(Action.RequestCoins)} />
+          </Button>
+        </>
+      )}
+
       <ActionSheet
         options={cameraOptions}
         ref={actionSheetRef}

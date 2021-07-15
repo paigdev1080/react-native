@@ -352,8 +352,11 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
               onStickersPress={handleStickersPress}
               onTextInputFocus={handleMessageInputFocus}
             />
-            {isDM && !stickersPresented && (
-              <MessageApplications onAction={handleApplicationsAction} />
+            {!stickersPresented && (
+              <MessageApplications
+                transactionsDisabled={!isDM}
+                onAction={handleApplicationsAction}
+              />
             )}
             {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
           </Column>
