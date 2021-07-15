@@ -11,7 +11,7 @@ export const Container = styled.View<ContainerProps>`
   flex: 1;
   flex-direction: row;
   align-items: center;
-  height: 33px;
+  height: 37px;
   border-radius: 8px;
 
   ${margin};
