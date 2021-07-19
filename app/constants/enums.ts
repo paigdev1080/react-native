@@ -28,3 +28,7 @@ export enum ChatMessageContentType {
   Attachment = 'ATTACHMENT',
   Text = 'TEXT',
 }
+
+export enum Event {
+  AttachmentListItemVideoContentStop = 'AttachmentListItemVideoContentStop',
+}

@@ -33,10 +33,17 @@ import Utils from 'utils'
 
 import { ImagePickerCoordinator } from 'coordinators'
 
-import { GifSearch, MessageApplications, MessageInput, MessageList } from 'components/blocks'
+import {
+  AttachmentModal,
+  GifSearch,
+  MessageApplications,
+  MessageInput,
+  MessageList,
+} from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onMessageAttachmentsPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
   onRequestCoins?: (channelId: string) => void
   onSendCoins?: (channelId: string) => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
@@ -77,12 +84,20 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
-function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
+// TODO: refactor. extract all data calls, updaters, etc. to service
+function ConversationScreen({
+  onMessageAttachmentsPresent,
+  onRequestCoins,
+  onSendCoins,
+  onSystemMessageAction,
+  route,
+}: Props) {
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
   const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
 
   const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
+  const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -222,29 +237,32 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     setEMessage(null)
   }, [])
 
-  const handleSendAttachment = useCallback(() => {
-    ImagePickerCoordinator.start({
-      source: ImagePickerCoordinator.Source.ImageLibrary,
-      onFinish: async ({ assets, didCancel }) => {
-        if (!assets?.length || didCancel) return
+  const handleSendAttachment = useCallback(
+    (source, mediaType = 'mixed') => {
+      ImagePickerCoordinator.start({
+        source,
+        onFinish: async ({ assets, didCancel }) => {
+          if (!assets?.length || didCancel) return
 
-        const attachments = await uploadAttachments(
-          assets.map((asset) => ({
-            uri: asset.uri ?? '',
-            // TODO: hotfix for attachment type for videos
-            type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
-            // --
-          })),
-          channelId,
-        )
-        if (!attachments.length) return
+          const attachments = await uploadAttachments(
+            assets.map((asset) => ({
+              uri: asset.uri ?? '',
+              // TODO: hotfix for attachment type for videos
+              type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
+              // --
+            })),
+            channelId,
+          )
+          if (!attachments.length) return
 
-        await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
-      },
-      mediaType: 'mixed',
-      selectionLimit: 0,
-    })
-  }, [channelId, handleSendMessage])
+          await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+        },
+        mediaType,
+        selectionLimit: 0,
+      })
+    },
+    [channelId, handleSendMessage],
+  )
 
   const handleRecordingFinish = useCallback(
     async (filepath: string, duration?: number) => {
@@ -281,7 +299,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         undefined,
         [
           {
-            url: item.urlMedium,
+            url: item.urlMedium ?? item.url,
             kind: ChatAttachmentKind.Animation,
           },
         ],
@@ -292,10 +310,16 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
   )
 
   const handleApplicationsAction = useCallback(
-    (action) => {
+    (action, options) => {
       if (!channelId) return
 
       switch (action) {
+        case MessageApplications.Action.Camera:
+          handleSendAttachment(
+            ImagePickerCoordinator.Source.Camera,
+            options?.cameraType === MessageApplications.CameraType.Video ? 'video' : 'photo',
+          )
+          break
         case MessageApplications.Action.RequestCoins:
           onRequestCoins?.(channelId)
           break
@@ -303,13 +327,24 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
           onSendCoins?.(channelId)
           break
         case MessageApplications.Action.SendAttachment:
-          handleSendAttachment()
+          handleSendAttachment(ImagePickerCoordinator.Source.ImageLibrary)
           break
         default:
           break
       }
     },
     [channelId, onRequestCoins, onSendCoins, handleSendAttachment],
+  )
+
+  const handleAttachmentPresent = useCallback(
+    (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => {
+      if (message.attachments.length === 1) {
+        setModalAttachment(message.attachments[0])
+      } else {
+        onMessageAttachmentsPresent?.(message, attachment)
+      }
+    },
+    [onMessageAttachmentsPresent],
   )
 
   const renderSpacer = () =>
@@ -324,6 +359,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         messages={mData?.messages?.messages || []}
         ref={listRef}
         showAvatar={isGroup}
+        onAttachmentPresent={handleAttachmentPresent}
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
         onLoadMore={handleLoadMore}
@@ -343,11 +379,22 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
               onStickersPress={handleStickersPress}
               onTextInputFocus={handleMessageInputFocus}
             />
-            {isDM && !stickersPresented && (
-              <MessageApplications onAction={handleApplicationsAction} />
+            {!stickersPresented && (
+              <MessageApplications
+                transactionsDisabled={!isDM}
+                onAction={handleApplicationsAction}
+              />
             )}
-            {stickersPresented && <GifSearch mt={5} onSelect={handleGifSelect} />}
+            {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
           </Column>
+
+          <AttachmentModal
+            attachment={modalAttachment}
+            visible={!!modalAttachment}
+            onHide={() => {
+              setModalAttachment(undefined)
+            }}
+          />
         </SafeAreaView>
 
         {renderSpacer()}

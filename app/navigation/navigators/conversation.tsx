@@ -5,14 +5,15 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
 
-import { ConversationScreen } from 'screens'
+import { ConversationScreen, MessageAttachmentsScreen } from 'screens'
 
-import { ConversationHeader } from 'components/headers'
+import { ConversationHeader, MessageAttachmentsHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
-function ConversationNavigator() {
+function ConversationNavigator({ route }) {
   const navigation = useNavigation()
 
   const handleConversationRequestCoins = useCallback(
@@ -47,11 +48,23 @@ function ConversationNavigator() {
     [navigation],
   )
 
+  const handleConversationMessageAttachmentsPresent = useCallback(
+    (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => {
+      navigation.navigate(Routes.ConversationMessageAttachments, {
+        messageId: message.id,
+        attachmentId: attachment?.id,
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
-      headerMode="screen"
+      headerMode="float"
       screenOptions={{
-        header: (props) => <ConversationHeader {...props} />,
+        header: (props) => (
+          <ConversationHeader {...props} channelId={route.params?.params?.channelId} />
+        ),
       }}
     >
       <Stack.Screen
@@ -63,10 +76,26 @@ function ConversationNavigator() {
         {(props) => (
           <ConversationScreen
             {...props}
+            onMessageAttachmentsPresent={handleConversationMessageAttachmentsPresent}
             onRequestCoins={handleConversationRequestCoins}
             onSendCoins={handleConversationSendCoins}
             onSystemMessageAction={handleConversationSystemMessageAction}
           />
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ConversationMessageAttachments}
+        options={{
+          header: (props) => (
+            <MessageAttachmentsHeader {...props} channelId={route.params?.params?.channelId} />
+          ),
+        }}
+      >
+        {(props) => (
+          <SafeAreaView backgroundColor="backgroundOverlay" bottom>
+            <MessageAttachmentsScreen {...props} />
+          </SafeAreaView>
         )}
       </Stack.Screen>
     </Stack.Navigator>

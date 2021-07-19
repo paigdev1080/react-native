@@ -1,3 +1,4 @@
+import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
 import ChatManager from './ChatManager'
 import CommunicationPanel from './CommunicationPanel'
@@ -22,6 +23,7 @@ export * from './sheets'
 export * from './storybook'
 
 export {
+  AttachmentModal,
   AttachmentsPreview,
   ChatManager,
   CommunicationPanel,

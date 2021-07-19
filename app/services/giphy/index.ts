@@ -10,8 +10,8 @@ type Options = {
 type Item = {
   id: string
   url: string
-  urlSmall: string
-  urlMedium: string
+  urlSmall?: string
+  urlMedium?: string
 }
 
 function processResponse(response): Item[] | undefined {

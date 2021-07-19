@@ -1,4 +1,9 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
+import { TouchableOpacity } from 'react-native-gesture-handler'
+
+import { stickersIcon } from 'assets/images'
+
+import { Icon } from 'components/ui'
 
 import { Input, InputContainer } from './styles'
 
@@ -9,6 +14,7 @@ type Props = {
   onChangeValue: (value: string) => void
   onFocus?: () => void
   onInputHeightChanged: (height: number) => void
+  onStickersPress?: () => void
 }
 
 type InputRef = {
@@ -21,6 +27,13 @@ type Ref = {
   focus?: () => void
 }
 
+const STICKERS_BUTTON_HIT_SLOP = {
+  top: 10,
+  right: 20,
+  bottom: 10,
+  left: 20,
+}
+
 const Composer = forwardRef<Ref, Props>(
   (
     {
@@ -30,6 +43,7 @@ const Composer = forwardRef<Ref, Props>(
       onChangeValue,
       onFocus,
       onInputHeightChanged,
+      onStickersPress,
     }: Props,
     ref,
   ) => {
@@ -86,6 +100,9 @@ const Composer = forwardRef<Ref, Props>(
           onContentSizeChange={handleContentSizeChange}
           onFocus={onFocus}
         />
+        <TouchableOpacity hitSlop={STICKERS_BUTTON_HIT_SLOP} onPress={onStickersPress}>
+          <Icon glyph={stickersIcon} height={21} width={20} />
+        </TouchableOpacity>
       </InputContainer>
     )
   },

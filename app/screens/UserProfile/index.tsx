@@ -100,8 +100,18 @@ function UserProfileScreen({
   const muted = channelData?.directChannel?.muted
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
-    variables: { channelId, first: 1, kind: ChatAttachmentKind.Image /* TODO: request any kind */ },
+    variables: {
+      channelId,
+      first: 1,
+      kinds: [
+        ChatAttachmentKind.Animation,
+        ChatAttachmentKind.Image,
+        ChatAttachmentKind.Link,
+        ChatAttachmentKind.Video,
+      ],
+    },
     skip: !channelId,
+    fetchPolicy: 'cache-and-network',
   })
   const hasAttachments = !!attachmentsData?.attachments?.entities?.length
 

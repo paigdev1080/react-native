@@ -134,6 +134,7 @@ declare namespace Api {
     }
     kind: 'ANIMATION' | 'AUDIO' | 'IMAGE' | 'LINK' | 'VIDEO'
     meta?: any
+    message: { id: string }
   }
 
   type ChatMessage = {

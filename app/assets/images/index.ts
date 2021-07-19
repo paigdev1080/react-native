@@ -18,7 +18,9 @@ import blockIcon from './icons/block.png'
 import blockedUserIcon from './icons/blockedUser.png'
 import cameraIcon from './icons/camera.png'
 import camera2Icon from './icons/camera2.png'
+import cameraFilledIcon from './icons/cameraFilled.png'
 import checkmarkIcon from './icons/checkmark.png'
+import checkmarkSmallIcon from './icons/checkmarkSmall.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import chevronRightIcon from './icons/chevronRight.png'
 import communicationPanelChatIcon from './icons/communicationPanel/chat.png'
@@ -68,6 +70,7 @@ import settingsPrivacyIcon from './icons/settings/privacy.png'
 import smartphoneIcon from './icons/smartphone.png'
 import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
+import stickersIcon from './icons/stickers.png'
 import supportIcon from './icons/support.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
@@ -106,7 +109,9 @@ export {
   blockedUserIcon,
   cameraIcon,
   camera2Icon,
+  cameraFilledIcon,
   checkmarkIcon,
+  checkmarkSmallIcon,
   chevronLeftIcon,
   chevronRightIcon,
   communicationPanelChatIcon,
@@ -156,6 +161,7 @@ export {
   smartphoneIcon,
   smileIcon,
   sortIcon,
+  stickersIcon,
   supportIcon,
   tabsChatIcon,
   tabsContactIcon,

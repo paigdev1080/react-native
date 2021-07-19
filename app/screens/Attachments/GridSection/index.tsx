@@ -9,9 +9,18 @@ import { INTER_ITEM_OFFSET, ItemSeparator } from './styles'
 type Props = {
   items?: Api.ChatAttachment[]
   numColumns?: number
+  selectedIds?: Set<string>
+  selecting?: boolean
+  onPress?: (attachment: Api.ChatAttachment) => void
 }
 
-function AttachmentsScreenGridSection({ items, numColumns }: Props) {
+function AttachmentsScreenGridSection({
+  items,
+  numColumns,
+  selectedIds,
+  selecting,
+  onPress,
+}: Props) {
   const [itemSize, setItemSize] = useState(0)
 
   const handleLayout = useCallback(
@@ -36,9 +45,14 @@ function AttachmentsScreenGridSection({ items, numColumns }: Props) {
         attachment={item}
         dimensions={{ size: itemSize }}
         ml={index % 3 === 0 ? 0 : `${INTER_ITEM_OFFSET}px`}
+        selected={selectedIds?.has(item.id)}
+        selecting={selecting}
+        onPress={() => {
+          onPress?.(item)
+        }}
       />
     ),
-    [itemSize],
+    [itemSize, selectedIds, selecting, onPress],
   )
 
   return (

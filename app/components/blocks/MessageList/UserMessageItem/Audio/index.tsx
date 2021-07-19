@@ -20,7 +20,7 @@ type Props = {
 const DEFAULT_TIME_TEXT = '0:00'
 const PLAY_EVENT = 'UserMessageItemAudio/Play'
 
-// TODO: proof of concept
+// TODO: extract
 function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
   const [state, setState] = useState(PlayButton.State.Paused)
   const [progress, setProgress] = useState(0)

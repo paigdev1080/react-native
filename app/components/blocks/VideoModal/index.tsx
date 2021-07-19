@@ -6,6 +6,8 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Column } from 'components/ui'
 
+import { Styles } from './styles'
+
 type Props = {
   url?: string
   visible?: boolean
@@ -23,18 +25,7 @@ function VideoModal({ url, visible, onHide }: Props) {
     >
       <SafeAreaView bottom top>
         <Column stretch>
-          <Video
-            source={{ uri: url }}
-            style={{
-              backgroundColor: 'transparent',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              bottom: 0,
-              right: 0,
-            }}
-            controls
-          />
+          <Video source={{ uri: url }} style={Styles.video} controls />
         </Column>
       </SafeAreaView>
     </Modal>

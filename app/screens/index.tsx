@@ -9,6 +9,7 @@ import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
 import MemoRestoreScreen from './MemoRestore'
+import MessageAttachmentsScreen from './MessageAttachments'
 import PINScreen from './PIN'
 import PrivacyScreen from './Privacy'
 import RequestScreen from './Request'
@@ -34,6 +35,7 @@ export {
   ConversationScreen,
   CreateConversationScreen,
   MemoRestoreScreen,
+  MessageAttachmentsScreen,
   PINScreen,
   PrivacyScreen,
   RequestScreen,

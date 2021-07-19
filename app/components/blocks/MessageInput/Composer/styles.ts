@@ -13,6 +13,7 @@ export const InputContainer = styled(TouchableWithoutFeedback).attrs({
     flex: 1,
   },
 })<InputContainerProps>`
+  flex-direction: row;
   background-color: ${mapToTheme('components.composer.inputContainer.bg')};
   border-radius: 8px;
 
@@ -35,6 +36,7 @@ export const Input = styled.TextInput.attrs((props: InputProps) => ({
     },
   }),
 }))`
+  flex: 1;
   font-size: ${mapToTheme('components.composer.input.fontSize')};
   line-height: ${mapToTheme('components.composer.input.lineHeight')};
   color: ${mapToTheme('components.composer.input.color')};

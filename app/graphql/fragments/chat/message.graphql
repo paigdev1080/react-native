@@ -1,3 +1,4 @@
+#import "./attachment.graphql"
 #import "./contact.graphql"
 #import "./image.graphql"
 
@@ -15,10 +16,7 @@ fragment ChatMessageFields on ChatMessage {
   edited
 
   attachments {
-    id
-    content
-    kind
-    meta
+    ...ChatAttachmentFields
   }
 
   user {

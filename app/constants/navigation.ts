@@ -27,6 +27,7 @@ export enum Routes {
 
   ConversationNavigator = 'ConversationNavigator',
   Conversation = 'Conversation',
+  ConversationMessageAttachments = 'ConversationMessageAttachments',
 
   ContactNavigator = 'ContactNavigator',
   Contacts = 'Contacts',

@@ -1,5 +1,6 @@
 import ConversationHeader from './Conversation'
 import GenericHeader from './Generic'
+import MessageAttachmentsHeader from './MessageAttachments'
 import RichTextHeader from './RichText'
 import TitledHeader from './Titled'
 import UserGroupProfileHeader from './UserGroupProfile'
@@ -9,6 +10,7 @@ import UtilityHeader from './Utility'
 export {
   ConversationHeader,
   GenericHeader,
+  MessageAttachmentsHeader,
   RichTextHeader,
   TitledHeader,
   UserProfileHeader,

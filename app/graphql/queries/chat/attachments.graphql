@@ -5,16 +5,19 @@ query ChatAttachments(
   $first: Int!
   $after: UUID4
   $kind: ChatAttachmentKind
+  $kinds: [ChatAttachmentKind!]
 ) {
   attachments(
     channelId: $channelId
     first: $first
     after: $after
     kind: $kind
+    kinds: $kinds
   ) {
     entities {
       ...ChatAttachmentFields
     }
     lastCursor
+    count
   }
 }

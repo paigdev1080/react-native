@@ -6,6 +6,7 @@ import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
 import t from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
 
 import { useOneSignal } from 'hooks'
 
@@ -141,7 +142,13 @@ function MainNavigator() {
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    //   navigation.navigate(Routes.Attachments, { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' })
+    //   navigation.navigate(Routes.ConversationNavigator, {
+    //     screen: Routes.ConversationMessageAttachments,
+    //     params: {
+    //       messageId: 'fa10443d-f75d-4ec0-b43a-4e556177757d',
+    //       attachmentId: 'c18538aa-12a1-4cff-a88d-5f431b3f8141',
+    //     },
+    //   })
     // }, 250)
   }, [navigation])
   // --
@@ -263,7 +270,11 @@ function MainNavigator() {
             title: t('screen.attachments.title'),
           }}
         >
-          {(props) => <AttachmentsScreen {...props} />}
+          {(props) => (
+            <SafeAreaView bottom>
+              <AttachmentsScreen {...props} />
+            </SafeAreaView>
+          )}
         </Stack.Screen>
       </Stack.Navigator>
 

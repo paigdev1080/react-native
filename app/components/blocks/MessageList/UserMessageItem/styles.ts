@@ -41,7 +41,3 @@ export const Content = styled(Text)`
 export const Time = styled(Text)`
   color: ${getColor('chat.userMessageItem.time.color')};
 `
-
-export const ImageAttachment = styled(Image)`
-  border-radius: ${getSpace(3)}px;
-`

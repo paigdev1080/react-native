@@ -5,6 +5,7 @@ import debounce from 'lodash/debounce'
 
 import GiphyService, { Item as GiphyItem } from 'services/giphy'
 
+import { SectionControl } from 'components/blocks'
 import { Column, Row, Text } from 'components/ui'
 
 import Item from './Item'
@@ -70,7 +71,10 @@ function GifSearch({ onSelect, ...rest }: Props) {
 
   return (
     <Container {...pick(rest)}>
-      <Row>
+      {/* NOTE: only one section for now */}
+      <SectionControl items={[{ label: 'GIFs', value: 'gifs' }]} />
+      {/* -- */}
+      <Row mt={5}>
         <SearchInput placeholder="Search" value={query} onChangeText={setQuery} />
         <Column ml={4} justifyCenter>
           <Text color="textSecondary" fontSize={0} numberOfLines={2}>

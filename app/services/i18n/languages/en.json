@@ -373,11 +373,19 @@
     },
     "attachments": {
       "title": "Source",
+      "header": {
+        "select": "Select",
+        "cancel": "Cancel"
+      },
       "section": {
         "photo": "Photo",
         "video": "Video",
         "gif": "GIF",
         "links": "Links"
+      },
+      "button": {
+        "delete": "Delete",
+        "deleteCount": "Delete (%{count})"
       }
     },
     "settings": {
@@ -571,26 +579,41 @@
     },
     "messageInput": {
       "phrase": {
-        "editMessage": "Edit message"
+        "editMessage": "Edit message",
+        "slideToCancel": "Slide to cancel",
+        "cancel": "Cancel"
+      }
+    },
+    "messageApplications": {
+      "cameraActionSheet": {
+        "title": "Camera",
+        "option": {
+          "photo": "Photo",
+          "video": "Video"
+        }
       }
     },
     "permissionPopup": {
       "phrase": {
         "title": {
+          "camera": "Allow your camera",
           "imageLibrary": "Allow your gallery",
           "microphone": "Allow your microphone"
         },
         "info": {
+          "camera": "We need an access to the gallery on your phone in order to attach the media files",
           "imageLibrary": "We need an access to the gallery on your phone in order to attach the media files",
           "microphone": "We need an access to the microphone on your phone record audio messages"
         }
       },
       "button": {
         "decline": {
-          "imageLibrary": "Now now",
-          "microphone": "Now now"
+          "camera": "Not now",
+          "imageLibrary": "Not now",
+          "microphone": "Not now"
         },
         "confirm": {
+          "camera": "Allow",
           "imageLibrary": "Allow",
           "microphone": "Allow"
         }

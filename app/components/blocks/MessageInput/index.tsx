@@ -10,7 +10,7 @@ import React, {
 
 import delay from 'lodash/delay'
 
-import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon, smileIcon } from 'assets/images'
+import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon } from 'assets/images'
 
 import { CHAT_INPUT_MAX_HEIGHT, CHAT_INPUT_MIN_HEIGHT } from 'constants/values'
 
@@ -24,7 +24,7 @@ import { GradientButton, Icon, Row, Text } from 'components/ui'
 
 import Audio from './Audio'
 import Composer from './Composer'
-import { EditMessage, StickersButton } from './styles'
+import { EditMessage } from './styles'
 
 type Props = {
   editing: boolean
@@ -43,6 +43,8 @@ type Ref = {
   focusTextInput?: () => void
 }
 
+const AUDIO_RECORDING_CANCEL_THRESHOLD = -90
+
 const MessageInput = forwardRef<Ref, Props>(
   (
     {
@@ -59,11 +61,13 @@ const MessageInput = forwardRef<Ref, Props>(
     ref,
   ) => {
     const composerRef = useRef<ElementRef<typeof Composer>>(null)
+    const recordingCancellingRef = useRef(false)
 
     const [inputHeight, setInputHeight] = useState(minHeight)
     const [value, setValue] = useState(propValue)
     const [recordingAudio, setRecordingAudio] = useState(false)
     const [recordingDuration, setRecordingDuration] = useState(0)
+    const [recordingCancelling, setRecordingCancelling] = useState(false)
     const s = useScopedI18n('block.messageInput')
 
     const message = Utils.String.clean(value)
@@ -109,17 +113,28 @@ const MessageInput = forwardRef<Ref, Props>(
           setRecordingDuration(progress.duration)
         },
         onFinish: (filepath, duration) => {
+          if (!recordingCancellingRef.current) {
+            onRecordingFinish?.(filepath, duration)
+          }
+
+          recordingCancellingRef.current = false
           setRecordingAudio(false)
-          onRecordingFinish?.(filepath, duration)
+          setRecordingCancelling(false)
         },
       })
-    }, [editing, message, onRecordingFinish])
+    }, [editing, message, recordingCancelling, onRecordingFinish])
 
     const handleButtonPressOut = useCallback(() => {
       if (message || editing || !recordingAudio) return
 
       AudioRecorderCoordinator.stop()
     }, [editing, message, recordingAudio])
+
+    const handleButtonTouchMove = useCallback(({ x }) => {
+      const cancelling = x < AUDIO_RECORDING_CANCEL_THRESHOLD
+      recordingCancellingRef.current = cancelling
+      setRecordingCancelling(cancelling)
+    }, [])
 
     useImperativeHandle(
       ref,
@@ -141,21 +156,17 @@ const MessageInput = forwardRef<Ref, Props>(
 
         <Row>
           {recordingAudio ? (
-            <Audio duration={recordingDuration} />
+            <Audio cancelling={recordingCancelling} duration={recordingDuration} />
           ) : (
-            <>
-              <StickersButton onPress={onStickersPress}>
-                <Icon glyph={smileIcon} height={23} width={22} />
-              </StickersButton>
-              <Composer
-                inputHeight={inputHeight}
-                ref={composerRef}
-                value={value}
-                onChangeValue={setValue}
-                onFocus={onTextInputFocus}
-                onInputHeightChanged={handleInputHeightChanged}
-              />
-            </>
+            <Composer
+              inputHeight={inputHeight}
+              ref={composerRef}
+              value={value}
+              onChangeValue={setValue}
+              onFocus={onTextInputFocus}
+              onInputHeightChanged={handleInputHeightChanged}
+              onStickersPress={onStickersPress}
+            />
           )}
 
           <GradientButton
@@ -167,6 +178,7 @@ const MessageInput = forwardRef<Ref, Props>(
             onPress={handleAction}
             onPressIn={handleButtonPressIn}
             onPressOut={handleButtonPressOut}
+            onTouchMove={handleButtonTouchMove}
           />
         </Row>
       </>

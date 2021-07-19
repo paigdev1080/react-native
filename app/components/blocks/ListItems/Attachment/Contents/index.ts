@@ -1,3 +1,4 @@
 import ImageContent from './Image'
+import VideoContent from './Video'
 
-export { ImageContent }
+export { ImageContent, VideoContent }

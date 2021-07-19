@@ -8,7 +8,7 @@ export type ContainerProps = MarginProps & PaddingProps
 export const INTER_ITEM_OFFSET = 2
 
 export const Container = styled.View<ContainerProps>`
-  height: 220px;
+  height: 250px;
 
   ${margin}
   ${padding}

@@ -2,6 +2,7 @@ import axios from 'axios'
 import { decode } from 'base64-arraybuffer'
 import mime from 'mime'
 import FS from 'react-native-fs'
+import ImageResizer from 'react-native-image-resizer'
 
 import generateAttachmentGetLink from 'graphql/mutations/generateAttachmentGetLink.graphql'
 import generateAttachmentUploadLink from 'graphql/mutations/generateAttachmentUploadLink.graphql'
@@ -24,6 +25,7 @@ export type SignedFile = {
   meta?: any
 }
 
+const IMAGE_RESIZE_SIZE = 1000
 const ATTACHMENT_KIND = {
   [AttachmentType.Image]: ChatAttachmentKind.Image,
   [AttachmentType.Video]: ChatAttachmentKind.Video,
@@ -39,14 +41,34 @@ async function uploadAttachments(
 
   await Utils.Promise.forEachPromise(attachments, async (attachment) => {
     const { type, uri } = attachment
-    const contentType = mime.getType(uri)
+
+    let actualURI = uri
+    if (attachment.type === AttachmentType.Image) {
+      const resized = await ImageResizer.createResizedImage(
+        uri,
+        IMAGE_RESIZE_SIZE,
+        IMAGE_RESIZE_SIZE,
+        'JPEG',
+        100,
+        0,
+        undefined,
+        false,
+        {
+          mode: 'cover',
+          onlyScaleDown: true,
+        },
+      )
+      actualURI = resized.uri
+    }
+
+    const contentType = mime.getType(actualURI)
 
     try {
       const uploadLinkResult = await client.mutate({
         mutation: generateAttachmentUploadLink,
         variables: {
           type,
-          name: Utils.Files.filename(uri) ?? '',
+          name: Utils.Files.filename(actualURI) ?? '',
           contentType,
           channelId,
         },
@@ -58,7 +80,7 @@ async function uploadAttachments(
         return
       }
 
-      const fileContent = await FS.readFile(uri, 'base64')
+      const fileContent = await FS.readFile(actualURI, 'base64')
       await axios.put(signedUploadUrl, decode(fileContent))
 
       const newFilename = Utils.Files.filename(signedUploadUrl)
@@ -81,7 +103,8 @@ async function uploadAttachments(
         meta: attachment.meta ? JSON.stringify(attachment.meta) : undefined,
       })
     } catch (error) {
-      //
+      // eslint-disable-next-line no-console
+      console.log('attachements upload error', error)
     }
   })
 

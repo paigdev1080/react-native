@@ -1,5 +1,4 @@
 import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { DateTime } from 'luxon'
 
 import compact from 'lodash/compact'
@@ -13,27 +12,33 @@ import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
-import { ImageModal, VideoModal } from 'components/blocks'
+import { AttachmentListItem } from 'components/blocks/ListItems'
 import UserImage from 'components/blocks/UserImage'
 import { ActionSheet, Column, Hyperlink, Icon, Row } from 'components/ui'
 
 import Audio from './Audio'
-import { ATTACHMENT_SIZE, Bubble, Content, ImageAttachment, Time } from './styles'
-import Video from './Video'
+import ImageVideo from './ImageVideo'
+import { ATTACHMENT_SIZE, Bubble, Content, Time } from './styles'
 
 type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  onAttachmentActions?: (attachment: Api.ChatAttachment) => void
+  onAttachmentPresent?: (attachment?: Api.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
 }
 
-// TODO: extract modals
+// TODO: refactor
+// TODO: extract action sheet
+// TODO: extract context (useApp)
 function UserMessageItem({
   message,
   nextMessage,
   showAvatar,
+  onAttachmentActions,
+  onAttachmentPresent,
   onDeleteMessage,
   onEditMessage,
 }: Props) {
@@ -49,10 +54,6 @@ function UserMessageItem({
   const nickname = Utils.User.getNickname(message.user)
 
   const [editOptionAvailable, setEditOptionAvailable] = useState(true)
-  const [imageModalState, setImageModalState] = useState({
-    visibility: false,
-    index: 0,
-  })
 
   const renderRead = () => {
     if (incoming) return null
@@ -113,47 +114,53 @@ function UserMessageItem({
     onDeleteMessage(message)
   }, [message, onDeleteMessage])
 
-  const renderAttachments = (attachments) => (
-    <Column mt={2}>
-      {attachments.map((attachment, index) => (
-        // TODO: implement attachments components properly !!!
+  const renderAttachments = (attachments) => {
+    if (
+      attachments[0]?.kind === ChatAttachmentKind.Image ||
+      attachments[0]?.kind === ChatAttachmentKind.Video
+    ) {
+      return (
+        <ImageVideo
+          attachments={attachments}
+          onLongPress={onAttachmentActions}
+          onPress={onAttachmentPresent}
+        />
+      )
+    }
 
-        <TouchableOpacity
-          activeOpacity={0.7}
-          key={attachment.id}
-          onPress={() =>
-            setImageModalState({
-              visibility: true,
-              index,
-            })
+    return (
+      <Column>
+        {attachments.map((attachment, index) => {
+          if (attachment.kind === ChatAttachmentKind.Animation) {
+            return (
+              <AttachmentListItem
+                attachment={attachment}
+                dimensions={{ size: ATTACHMENT_SIZE }}
+                key={attachment.id}
+                mt={index > 0 ? 2 : 0}
+                rounded
+                onLongPress={() => {
+                  onAttachmentActions?.(attachment)
+                }}
+                onPress={() => {
+                  onAttachmentPresent?.(attachment)
+                }}
+              />
+            )
           }
-        >
-          {attachment.kind === ChatAttachmentKind.Animation && (
-            <ImageAttachment
-              height={ATTACHMENT_SIZE}
-              image={attachment?.content?.url}
-              width={ATTACHMENT_SIZE}
-            />
-          )}
-          {attachment.kind === ChatAttachmentKind.Image && (
-            <ImageAttachment
-              height={ATTACHMENT_SIZE}
-              image={attachment?.content?.url}
-              width={ATTACHMENT_SIZE}
-            />
-          )}
-          {attachment.kind === ChatAttachmentKind.Video && <Video attachment={attachment} />}
-          {attachment.kind === ChatAttachmentKind.Audio && (
+
+          return (
             <Audio
               attachment={attachment}
               incoming={incoming}
+              key={attachment.id}
               onLongPress={handleLongPress(false)}
             />
-          )}
-        </TouchableOpacity>
-      ))}
-    </Column>
-  )
+          )
+        })}
+      </Column>
+    )
+  }
 
   return (
     <Row
@@ -162,18 +169,18 @@ function UserMessageItem({
       pl={incoming ? 0 : 8}
       pr={incoming ? 8 : 0}
     >
+      {incoming && showAvatar && (
+        <UserImage
+          image={message.user?.profile?.avatar?.medium?.url}
+          label={nickname}
+          labelColorString={message.userId}
+          mr={3}
+          size={32}
+        />
+      )}
+
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Row alignEnd>
-          {incoming && showAvatar && (
-            <UserImage
-              image={message.user?.profile?.avatar?.medium?.url}
-              label={nickname}
-              labelColorString={message.userId}
-              mr={3}
-              size={32}
-            />
-          )}
-
           {message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
               <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
@@ -184,11 +191,7 @@ function UserMessageItem({
         </Row>
 
         {message.attachments.length ? renderAttachments(message.attachments) : null}
-
-        <Row>
-          {incoming && showAvatar && <Row mr={3} width={32} />}
-          {renderMeta()}
-        </Row>
+        {renderMeta()}
       </Column>
 
       {!incoming && (
@@ -207,34 +210,6 @@ function UserMessageItem({
           title={s('action.message.title')}
         />
       )}
-
-      {message.attachments.length &&
-      message.attachments[imageModalState.index].kind === ChatAttachmentKind.Image ? (
-        <ImageModal
-          url={message.attachments[imageModalState.index].content.url}
-          visible={imageModalState.visibility}
-          onHide={() => {
-            setImageModalState({
-              visibility: false,
-              index: 0,
-            })
-          }}
-        />
-      ) : null}
-
-      {message.attachments.length &&
-      message.attachments[imageModalState.index].kind === ChatAttachmentKind.Video ? (
-        <VideoModal
-          url={message.attachments[imageModalState.index].content.url}
-          visible={imageModalState.visibility}
-          onHide={() => {
-            setImageModalState({
-              visibility: false,
-              index: 0,
-            })
-          }}
-        />
-      ) : null}
     </Row>
   )
 }
