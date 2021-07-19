@@ -13,5 +13,5 @@ declare type AttachmentListItemContentProps = {
   dimensions?: AttachmentListItemDimensions
   selected?: boolean
   selecting?: boolean
-  video?: VideoAttachmentContentProps
+  video?: VideoAttachmentContentProps // TODO: rename
 }

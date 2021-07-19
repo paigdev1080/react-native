@@ -7,10 +7,11 @@ import { Container, CONTAINER_SIZE, ITEM_SIZE, MoreCover } from './styles'
 
 type Props = {
   attachments?: Api.ChatAttachment[]
+  onLongPress?: (attachment: Api.ChatAttachment) => void
   onPress?: (attachment: Api.ChatAttachment) => void
 }
 
-function UserMessageItemImageVideo({ attachments, onPress }: Props) {
+function UserMessageItemImageVideo({ attachments, onLongPress, onPress }: Props) {
   const content = useMemo(() => {
     if (!attachments) return null
 
@@ -19,6 +20,9 @@ function UserMessageItemImageVideo({ attachments, onPress }: Props) {
         attachment={attachment}
         dimensions={dimensions}
         rounded
+        onLongPress={() => {
+          onLongPress?.(attachment)
+        }}
         onPress={() => {
           onPress?.(attachment)
         }}
@@ -79,7 +83,7 @@ function UserMessageItemImageVideo({ attachments, onPress }: Props) {
     }
 
     return null
-  }, [attachments, onPress])
+  }, [attachments, onLongPress, onPress])
 
   return <Container>{content}</Container>
 }

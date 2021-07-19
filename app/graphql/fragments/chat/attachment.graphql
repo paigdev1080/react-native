@@ -3,4 +3,8 @@ fragment ChatAttachmentFields on ChatAttachment {
   kind
   content
   meta
+
+  message {
+    id
+  }
 }

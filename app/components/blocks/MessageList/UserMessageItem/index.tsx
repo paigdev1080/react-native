@@ -24,6 +24,7 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  onAttachmentActions?: (attachment: Api.ChatAttachment) => void
   onAttachmentPresent?: (attachment?: Api.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
@@ -36,6 +37,7 @@ function UserMessageItem({
   message,
   nextMessage,
   showAvatar,
+  onAttachmentActions,
   onAttachmentPresent,
   onDeleteMessage,
   onEditMessage,
@@ -117,7 +119,13 @@ function UserMessageItem({
       attachments[0]?.kind === ChatAttachmentKind.Image ||
       attachments[0]?.kind === ChatAttachmentKind.Video
     ) {
-      return <ImageVideo attachments={attachments} onPress={onAttachmentPresent} />
+      return (
+        <ImageVideo
+          attachments={attachments}
+          onLongPress={onAttachmentActions}
+          onPress={onAttachmentPresent}
+        />
+      )
     }
 
     return (
@@ -131,6 +139,9 @@ function UserMessageItem({
                 key={attachment.id}
                 mt={index > 0 ? 2 : 0}
                 rounded
+                onLongPress={() => {
+                  onAttachmentActions?.(attachment)
+                }}
                 onPress={() => {
                   onAttachmentPresent?.(attachment)
                 }}

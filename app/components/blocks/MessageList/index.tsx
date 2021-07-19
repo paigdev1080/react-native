@@ -1,11 +1,22 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import React, {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { DateTime } from 'luxon'
 
 import transform from 'lodash/transform'
 
+import { deleteAttachment } from 'services/data'
+import t from 'services/i18n'
+import { showError } from 'services/toast'
+
 import Utils from 'utils'
 
-import { Column, FlatList } from 'components/ui'
+import { ActionSheet, Column, FlatList } from 'components/ui'
 
 import DateSeparatorItem from './DateSeparatorItem'
 import ParticipantItem from './ParticipantItem'
@@ -43,6 +54,7 @@ enum ItemType {
   UserMessage = 'UserMessage',
 }
 
+// TODO: localize
 const MessageList = forwardRef<Ref, Props>(
   (
     {
@@ -58,6 +70,10 @@ const MessageList = forwardRef<Ref, Props>(
     ref,
   ) => {
     const listRef = useRef<any>()
+    const sheetRef = useRef<any>(null)
+    const [currentAttachment, setCurrentAttachment] = useState<Api.ChatAttachment | undefined>(
+      undefined,
+    )
 
     const data = useMemo(
       () =>
@@ -121,12 +137,32 @@ const MessageList = forwardRef<Ref, Props>(
       [scrollTo],
     )
 
+    const handleAttachmentActions = useCallback((attachment) => {
+      setCurrentAttachment(attachment)
+      sheetRef.current?.show()
+    }, [])
+
     const handleAttachmentPresent = useCallback(
       (message) => (attachment) => {
         onAttachmentPresent?.(message, attachment)
       },
       [onAttachmentPresent],
     )
+
+    const handleDeleteAttachment = useCallback(async () => {
+      if (!currentAttachment) return
+
+      try {
+        await deleteAttachment(currentAttachment)
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      } finally {
+        setCurrentAttachment(undefined)
+      }
+    }, [currentAttachment])
 
     const renderItem = useCallback(
       ({ item, index }) => {
@@ -143,6 +179,7 @@ const MessageList = forwardRef<Ref, Props>(
                 message={item.data}
                 nextMessage={nextItemUserBased ? nextItem.data : null}
                 showAvatar={item.showAvatar}
+                onAttachmentActions={handleAttachmentActions}
                 onAttachmentPresent={handleAttachmentPresent(item.data)}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={onEditMessage}
@@ -174,7 +211,14 @@ const MessageList = forwardRef<Ref, Props>(
         }
       },
 
-      [data, handleAttachmentPresent, onDeleteMessage, onEditMessage, onSystemMessageAction],
+      [
+        data,
+        handleAttachmentActions,
+        handleAttachmentPresent,
+        onDeleteMessage,
+        onEditMessage,
+        onSystemMessageAction,
+      ],
     )
 
     const renderFooter = useCallback(() => {
@@ -204,6 +248,16 @@ const MessageList = forwardRef<Ref, Props>(
           inverted
           onEndReached={onLoadMore}
           onEndReachedThreshold={0.4}
+        />
+        <ActionSheet
+          options={[
+            {
+              label: 'Delete',
+              onPress: handleDeleteAttachment,
+            },
+          ]}
+          ref={sheetRef}
+          title="Attachment"
         />
       </>
     )

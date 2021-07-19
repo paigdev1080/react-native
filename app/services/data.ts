@@ -4,7 +4,13 @@ import axios from 'axios'
 import FS from 'react-native-fs'
 import useSWR from 'swr'
 
+import deleteAttachmentMutation from 'graphql/mutations/chat/deleteAttachment.graphql'
+import messageQuery from 'graphql/queries/chat/message.graphql'
+import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
+
 import { ChatAttachmentKind } from 'constants/enums'
+
+import Shared from 'services/shared'
 
 function shouldCache(attachment?: Api.ChatAttachment) {
   return (
@@ -67,4 +73,21 @@ function useAttachmentContent(attachment?: Api.ChatAttachment) {
   ])
 }
 
-export { useAttachmentContent }
+async function deleteAttachment(attachment: Api.ChatAttachment) {
+  const client = Shared.getClient()
+  const messageId = attachment.message.id
+
+  await client.mutate({
+    mutation: deleteAttachmentMutation,
+    variables: { id: attachment.id },
+    update: ChatAttachmentUpdater.evict(attachment.id),
+  })
+
+  await client.query({
+    query: messageQuery,
+    variables: { id: messageId },
+    fetchPolicy: 'network-only',
+  })
+}
+
+export { deleteAttachment, useAttachmentContent }

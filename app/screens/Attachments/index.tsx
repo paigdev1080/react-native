@@ -26,6 +26,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string>
 const DATA_BATCH_SIZE = 120
 
 // TODO: put section headers back
+// TODO: use deletion from services/data
 function AttachmentsScreen({ route }: Props) {
   const [loading, setLoading] = useState(false)
   const [refreshing, setRefreshing] = useState(false)

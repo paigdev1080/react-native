@@ -12,6 +12,7 @@ type Props = ContainerProps & {
   selected?: boolean
   selecting?: boolean
   video?: VideoAttachmentContentProps
+  onLongPress?: () => void
   onPress?: () => void
 }
 
@@ -23,6 +24,7 @@ function AttachmentListItem({
   selected,
   selecting,
   video,
+  onLongPress,
   onPress,
   ...rest
 }: Props) {
@@ -44,6 +46,7 @@ function AttachmentListItem({
       {...dimensions}
       disabled={disabled}
       rounded={rounded}
+      onLongPress={onLongPress}
       onPress={onPress}
     >
       {!!Content && (

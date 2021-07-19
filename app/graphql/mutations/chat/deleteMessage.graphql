@@ -1,4 +1,4 @@
-mutation ChatDeleteMessage($id: UUID!) {
+mutation ChatDeleteMessage($id: UUID4!) {
   deleteMessage(id: $id) {
     ok
   }
