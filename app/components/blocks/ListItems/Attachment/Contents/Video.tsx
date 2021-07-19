@@ -51,6 +51,7 @@ function AttachmentListItemVideoContent({
         <Video
           controls={video?.controls}
           paused={paused}
+          resizeMode="contain"
           source={{ uri: filename }}
           style={style.video}
           onPlaybackRateChange={handlePlaybackRateChange}

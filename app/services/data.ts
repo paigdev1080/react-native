@@ -57,7 +57,7 @@ function fetcher(attachment?: Api.ChatAttachment) {
       await FS.write(filename, response.request._response, 0, 'base64')
     }
 
-    return filename
+    return `file://${filename}`
   }
 }
 
