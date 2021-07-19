@@ -8,6 +8,7 @@ import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
   attachment?: Api.ChatAttachment
+  disabled?: boolean
   selected?: boolean
   selecting?: boolean
   onPress?: () => void
@@ -15,6 +16,7 @@ type Props = ContainerProps & {
 
 function AttachmentListItem({
   attachment,
+  disabled,
   dimensions,
   rounded,
   selected,
@@ -35,7 +37,13 @@ function AttachmentListItem({
   }, [attachment])
 
   return (
-    <Container {...pick(rest)} {...dimensions} rounded={rounded} onPress={onPress}>
+    <Container
+      {...pick(rest)}
+      {...dimensions}
+      disabled={disabled}
+      rounded={rounded}
+      onPress={onPress}
+    >
       {!!Content && (
         <Content
           attachment={attachment}

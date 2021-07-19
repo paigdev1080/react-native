@@ -5,8 +5,9 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
 
-import { ConversationScreen } from 'screens'
+import { ConversationScreen, MessageAttachmentsScreen } from 'screens'
 
 import { ConversationHeader } from 'components/headers'
 
@@ -47,9 +48,19 @@ function ConversationNavigator() {
     [navigation],
   )
 
+  const handleConversationMessageAttachmentsPresent = useCallback(
+    (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => {
+      navigation.navigate(Routes.ConversationMessageAttachments, {
+        messageId: message.id,
+        attachmentId: attachment?.id,
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
-      headerMode="screen"
+      headerMode="float"
       screenOptions={{
         header: (props) => <ConversationHeader {...props} />,
       }}
@@ -63,10 +74,19 @@ function ConversationNavigator() {
         {(props) => (
           <ConversationScreen
             {...props}
+            onMessageAttachmentsPresent={handleConversationMessageAttachmentsPresent}
             onRequestCoins={handleConversationRequestCoins}
             onSendCoins={handleConversationSendCoins}
             onSystemMessageAction={handleConversationSystemMessageAction}
           />
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen name={Routes.ConversationMessageAttachments}>
+        {(props) => (
+          <SafeAreaView backgroundColor="backgroundOverlay" bottom>
+            <MessageAttachmentsScreen {...props} />
+          </SafeAreaView>
         )}
       </Stack.Screen>
     </Stack.Navigator>

@@ -24,11 +24,12 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
-  onAttachmentPresent?: (attachment: Api.ChatAttachment) => void
+  onAttachmentPresent?: (attachment?: Api.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
 }
 
+// TODO: refactor
 // TODO: extract action sheet
 // TODO: extract context (useApp)
 function UserMessageItem({

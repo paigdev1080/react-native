@@ -33,10 +33,17 @@ import Utils from 'utils'
 
 import { ImagePickerCoordinator } from 'coordinators'
 
-import { GifSearch, MessageApplications, MessageInput, MessageList } from 'components/blocks'
+import {
+  AttachmentModal,
+  GifSearch,
+  MessageApplications,
+  MessageInput,
+  MessageList,
+} from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onMessageAttachmentsPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
   onRequestCoins?: (channelId: string) => void
   onSendCoins?: (channelId: string) => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
@@ -77,12 +84,20 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
-function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction, route }: Props) {
+// TODO: refactor. extract all data calls, updaters, etc. to service
+function ConversationScreen({
+  onMessageAttachmentsPresent,
+  onRequestCoins,
+  onSendCoins,
+  onSystemMessageAction,
+  route,
+}: Props) {
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
   const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
 
   const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
+  const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -321,6 +336,17 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
     [channelId, onRequestCoins, onSendCoins, handleSendAttachment],
   )
 
+  const handleAttachmentPresent = useCallback(
+    (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => {
+      if (message.attachments.length === 1) {
+        setModalAttachment(message.attachments[0])
+      } else {
+        onMessageAttachmentsPresent?.(message, attachment)
+      }
+    },
+    [onMessageAttachmentsPresent],
+  )
+
   const renderSpacer = () =>
     invokeForPlatform({
       ios: () => <KeyboardSpacer topSpacing={-bottom} />,
@@ -333,6 +359,7 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
         messages={mData?.messages?.messages || []}
         ref={listRef}
         showAvatar={isGroup}
+        onAttachmentPresent={handleAttachmentPresent}
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
         onLoadMore={handleLoadMore}
@@ -360,6 +387,14 @@ function ConversationScreen({ onRequestCoins, onSendCoins, onSystemMessageAction
             )}
             {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
           </Column>
+
+          <AttachmentModal
+            attachment={modalAttachment}
+            visible={!!modalAttachment}
+            onHide={() => {
+              setModalAttachment(undefined)
+            }}
+          />
         </SafeAreaView>
 
         {renderSpacer()}

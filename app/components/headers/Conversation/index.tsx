@@ -24,6 +24,7 @@ import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 import { ActionButton, ChevronIcon, Container, Details } from './styles'
 
 type Props = StackHeaderProps & {
+  channelId?: string // TODO: use later
   scene: {
     route?: {
       params?: {

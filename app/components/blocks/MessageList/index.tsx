@@ -1,18 +1,10 @@
-import React, {
-  forwardRef,
-  useCallback,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { DateTime } from 'luxon'
 
 import transform from 'lodash/transform'
 
 import Utils from 'utils'
 
-import AttachmentModal from 'components/blocks/AttachmentModal'
 import { Column, FlatList } from 'components/ui'
 
 import DateSeparatorItem from './DateSeparatorItem'
@@ -25,6 +17,7 @@ type Props = {
   loadingMore: boolean
   messages: Api.ChatMessage[]
   showAvatar: boolean
+  onAttachmentPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
   onLoadMore: () => void
@@ -56,6 +49,7 @@ const MessageList = forwardRef<Ref, Props>(
       loadingMore,
       messages,
       showAvatar,
+      onAttachmentPresent,
       onDeleteMessage,
       onEditMessage,
       onLoadMore,
@@ -64,10 +58,6 @@ const MessageList = forwardRef<Ref, Props>(
     ref,
   ) => {
     const listRef = useRef<any>()
-
-    const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(
-      undefined,
-    )
 
     const data = useMemo(
       () =>
@@ -131,19 +121,12 @@ const MessageList = forwardRef<Ref, Props>(
       [scrollTo],
     )
 
-    useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
-
-    const renderFooter = useCallback(() => {
-      if (loadingMore) {
-        return (
-          <Column mb={4} alignCenter>
-            <Indicator />
-          </Column>
-        )
-      }
-
-      return null
-    }, [loadingMore])
+    const handleAttachmentPresent = useCallback(
+      (message) => (attachment) => {
+        onAttachmentPresent?.(message, attachment)
+      },
+      [onAttachmentPresent],
+    )
 
     const renderItem = useCallback(
       ({ item, index }) => {
@@ -160,7 +143,7 @@ const MessageList = forwardRef<Ref, Props>(
                 message={item.data}
                 nextMessage={nextItemUserBased ? nextItem.data : null}
                 showAvatar={item.showAvatar}
-                onAttachmentPresent={setModalAttachment}
+                onAttachmentPresent={handleAttachmentPresent(item.data)}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={onEditMessage}
               />
@@ -191,8 +174,22 @@ const MessageList = forwardRef<Ref, Props>(
         }
       },
 
-      [data, onDeleteMessage, onEditMessage, onSystemMessageAction],
+      [data, handleAttachmentPresent, onDeleteMessage, onEditMessage, onSystemMessageAction],
     )
+
+    const renderFooter = useCallback(() => {
+      if (loadingMore) {
+        return (
+          <Column mb={4} alignCenter>
+            <Indicator />
+          </Column>
+        )
+      }
+
+      return null
+    }, [loadingMore])
+
+    useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
 
     return (
       <>
@@ -207,13 +204,6 @@ const MessageList = forwardRef<Ref, Props>(
           inverted
           onEndReached={onLoadMore}
           onEndReachedThreshold={0.4}
-        />
-        <AttachmentModal
-          attachment={modalAttachment}
-          visible={!!modalAttachment}
-          onHide={() => {
-            setModalAttachment(undefined)
-          }}
         />
       </>
     )
