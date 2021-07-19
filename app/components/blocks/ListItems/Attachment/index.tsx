@@ -11,6 +11,7 @@ type Props = ContainerProps & {
   disabled?: boolean
   selected?: boolean
   selecting?: boolean
+  video?: VideoAttachmentContentProps
   onPress?: () => void
 }
 
@@ -21,6 +22,7 @@ function AttachmentListItem({
   rounded,
   selected,
   selecting,
+  video,
   onPress,
   ...rest
 }: Props) {
@@ -50,6 +52,7 @@ function AttachmentListItem({
           dimensions={dimensions}
           selected={selected}
           selecting={selecting}
+          video={video}
         />
       )}
     </Container>

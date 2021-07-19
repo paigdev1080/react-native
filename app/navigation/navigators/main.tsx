@@ -141,15 +141,15 @@ function MainNavigator() {
 
   // TEMP
   useEffect(() => {
-    setTimeout(() => {
-      navigation.navigate(Routes.ConversationNavigator, {
-        screen: Routes.ConversationMessageAttachments,
-        params: {
-          messageId: 'fa10443d-f75d-4ec0-b43a-4e556177757d',
-          attachmentId: 'c18538aa-12a1-4cff-a88d-5f431b3f8141',
-        },
-      })
-    }, 250)
+    // setTimeout(() => {
+    //   navigation.navigate(Routes.ConversationNavigator, {
+    //     screen: Routes.ConversationMessageAttachments,
+    //     params: {
+    //       messageId: 'fa10443d-f75d-4ec0-b43a-4e556177757d',
+    //       attachmentId: 'c18538aa-12a1-4cff-a88d-5f431b3f8141',
+    //     },
+    //   })
+    // }, 250)
   }, [navigation])
   // --
 

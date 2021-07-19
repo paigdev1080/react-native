@@ -22,7 +22,6 @@ import userProfileColors from './userProfile'
 
 export default merge(
   {},
-
   backgroundColors,
   blockColors,
   borderColors,

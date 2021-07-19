@@ -1,4 +1,5 @@
-import React, { useCallback } from 'react'
+import React, { ElementRef, forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
+import { FlatList } from 'react-native'
 import { pick } from '@styled-system/props'
 
 import { AttachmentListItem } from 'components/blocks/ListItems'
@@ -11,41 +12,55 @@ type Props = ListProps & {
   onItemPress?: (index: number) => void
 }
 
-function MessageAttachmentsScreenPreviewList({
-  attachments,
-  itemSize,
-  onItemPress,
-  ...rest
-}: Props) {
-  const handleItemPress = useCallback(
-    (index) => () => {
-      // TODO: add scroll
-      onItemPress?.(index)
-    },
-    [onItemPress],
-  )
-
-  const renderItem = useCallback(
-    ({ index, item }) => (
-      <AttachmentListItem
-        attachment={item}
-        dimensions={{ size: itemSize }}
-        rounded
-        onPress={handleItemPress(index)}
-      />
-    ),
-    [handleItemPress, itemSize],
-  )
-
-  return (
-    <List
-      {...pick(rest)}
-      ItemSeparatorComponent={ItemSeparator}
-      data={attachments}
-      renderItem={renderItem}
-      horizontal
-    />
-  )
+type Ref = {
+  scrollToIndex: (index) => void
 }
+
+const MessageAttachmentsScreenPreviewList = forwardRef<Ref, Props>(
+  ({ attachments, itemSize, onItemPress, ...rest }: Props, ref) => {
+    const listRef = useRef<ElementRef<typeof FlatList>>(null)
+
+    const handleItemPress = useCallback(
+      (index) => () => {
+        listRef.current?.scrollToIndex({ index, viewPosition: 0.5 })
+        onItemPress?.(index)
+      },
+      [onItemPress],
+    )
+
+    const renderItem = useCallback(
+      ({ index, item }) => (
+        <AttachmentListItem
+          attachment={item}
+          dimensions={{ size: itemSize }}
+          rounded
+          onPress={handleItemPress(index)}
+        />
+      ),
+      [handleItemPress, itemSize],
+    )
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        scrollToIndex: (index) => {
+          listRef.current?.scrollToIndex({ index, viewPosition: 0.5 })
+        },
+      }),
+      [],
+    )
+
+    return (
+      <List
+        {...pick(rest)}
+        ItemSeparatorComponent={ItemSeparator}
+        data={attachments}
+        ref={listRef}
+        renderItem={renderItem}
+        horizontal
+      />
+    )
+  },
+)
 
 export default MessageAttachmentsScreenPreviewList

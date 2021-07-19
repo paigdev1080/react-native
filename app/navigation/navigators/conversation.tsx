@@ -9,11 +9,11 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { ConversationScreen, MessageAttachmentsScreen } from 'screens'
 
-import { ConversationHeader } from 'components/headers'
+import { ConversationHeader, MessageAttachmentsHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
 
-function ConversationNavigator() {
+function ConversationNavigator({ route }) {
   const navigation = useNavigation()
 
   const handleConversationRequestCoins = useCallback(
@@ -62,7 +62,9 @@ function ConversationNavigator() {
     <Stack.Navigator
       headerMode="float"
       screenOptions={{
-        header: (props) => <ConversationHeader {...props} />,
+        header: (props) => (
+          <ConversationHeader {...props} channelId={route.params?.params?.channelId} />
+        ),
       }}
     >
       <Stack.Screen
@@ -82,7 +84,14 @@ function ConversationNavigator() {
         )}
       </Stack.Screen>
 
-      <Stack.Screen name={Routes.ConversationMessageAttachments}>
+      <Stack.Screen
+        name={Routes.ConversationMessageAttachments}
+        options={{
+          header: (props) => (
+            <MessageAttachmentsHeader {...props} channelId={route.params?.params?.channelId} />
+          ),
+        }}
+      >
         {(props) => (
           <SafeAreaView backgroundColor="backgroundOverlay" bottom>
             <MessageAttachmentsScreen {...props} />

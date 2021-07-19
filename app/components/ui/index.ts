@@ -12,6 +12,7 @@ import HeaderButton from './HeaderButton'
 import Hyperlink from './Hyperlink'
 import ListItemCheckbox from './ListItemCheckbox'
 import OverlayCircles from './OverlayCircles'
+import PageControl from './PageControl'
 import PinInput from './PinInput'
 import Popup from './Popup'
 import ProgressBar from './ProgressBar'
@@ -33,6 +34,7 @@ export {
   Hyperlink,
   ListItemCheckbox,
   OverlayCircles,
+  PageControl,
   PinInput,
   Popup,
   ProgressBar,

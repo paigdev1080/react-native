@@ -24,7 +24,7 @@ import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 import { ActionButton, ChevronIcon, Container, Details } from './styles'
 
 type Props = StackHeaderProps & {
-  channelId?: string // TODO: use later
+  channelId?: string
   scene: {
     route?: {
       params?: {
@@ -34,10 +34,10 @@ type Props = StackHeaderProps & {
   }
 }
 
-function ConversationHeader({ scene, previous, navigation }: Props) {
+function ConversationHeader({ channelId: channelIdProp, scene, previous, navigation }: Props) {
   const { viewer } = useApp()
 
-  const channelId = scene.route?.params?.channelId
+  const channelId = channelIdProp ?? scene.route?.params?.channelId
 
   const { data } = useQuery(chatChannelQuery, {
     variables: { id: channelId },
@@ -136,7 +136,6 @@ function ConversationHeader({ scene, previous, navigation }: Props) {
   return (
     <Container>
       <StatusBar barStyle="light-content" />
-
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
