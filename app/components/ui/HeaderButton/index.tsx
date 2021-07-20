@@ -18,7 +18,7 @@ const HeaderButton = styled.TouchableOpacity.attrs({
 })<Props>`
   align-items: flex-end;
   justify-content: center;
-  height: 100%;
+  height: 36px;
 
   ${padding}
   ${width}

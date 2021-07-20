@@ -51,6 +51,7 @@ function AttachmentListItemVideoContent({
         <Video
           controls={video?.controls}
           paused={paused}
+          posterResizeMode="contain"
           resizeMode="contain"
           source={{ uri: filename }}
           style={style.video}
