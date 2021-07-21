@@ -33,6 +33,10 @@ const giphy = {
   apiKey: Secrets.GIPHY_API_KEY,
 }
 
+const sentry = {
+  dsn: Secrets.SENTRY_DSN,
+}
+
 export default {
   api,
   app,
@@ -40,4 +44,5 @@ export default {
   linkingScheme,
   linkingPrefixes,
   oneSignal,
+  sentry,
 }

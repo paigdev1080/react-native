@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { ApolloProvider } from '@apollo/client'
+import * as Sentry from '@sentry/react-native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
 import { StoreContext } from 'storeon/react'
+
+import Config from 'config/services'
 
 import createApi from 'services/api'
 import createClient from 'services/apollo'
@@ -24,6 +27,10 @@ Shared.setClient(client)
 
 function App() {
   const [rehydrated, setRehydrated] = useState(false)
+
+  useEffect(() => {
+    Sentry.init({ dsn: Config.sentry.dsn })
+  }, [])
 
   useEffect(() => {
     ;(async () => {
