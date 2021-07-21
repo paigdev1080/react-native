@@ -45,15 +45,17 @@ function AttachmentListItemVideoContent({
     }
   }, [])
 
+  const source = useMemo(() => ({ uri: filename }), [filename])
+
   return (
     <>
       {!!filename && (
         <Video
           controls={video?.controls}
           paused={paused}
-          posterResizeMode="contain"
+          posterResizeMode="cover"
           resizeMode="contain"
-          source={{ uri: filename }}
+          source={source}
           style={style.video}
           onPlaybackRateChange={handlePlaybackRateChange}
         />

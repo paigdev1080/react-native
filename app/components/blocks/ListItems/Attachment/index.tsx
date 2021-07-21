@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { pick } from '@styled-system/props'
 
 import { ChatAttachmentKind } from 'constants/enums'
