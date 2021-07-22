@@ -131,6 +131,10 @@ declare namespace Api {
     id: string
     content: {
       url: string
+      description?: string
+      imageUrl?: string
+      siteName?: string
+      title?: string
     }
     kind: 'ANIMATION' | 'AUDIO' | 'IMAGE' | 'LINK' | 'VIDEO'
     meta?: any

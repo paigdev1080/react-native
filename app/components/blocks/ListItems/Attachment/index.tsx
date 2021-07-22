@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import { pick } from '@styled-system/props'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
-import { ImageContent, VideoContent } from './Contents'
+import { ImageContent, LinkContent, VideoContent } from './Contents'
 import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
@@ -23,6 +23,7 @@ function AttachmentListItem({
   rounded,
   selected,
   selecting,
+  transparentBackground,
   video,
   onLongPress,
   onPress,
@@ -33,6 +34,8 @@ function AttachmentListItem({
       case ChatAttachmentKind.Animation:
       case ChatAttachmentKind.Image:
         return ImageContent
+      case ChatAttachmentKind.Link:
+        return LinkContent
       case ChatAttachmentKind.Video:
         return VideoContent
       default:
@@ -46,6 +49,7 @@ function AttachmentListItem({
       {...dimensions}
       disabled={disabled}
       rounded={rounded}
+      transparentBackground={transparentBackground}
       onLongPress={onLongPress}
       onPress={onPress}
     >

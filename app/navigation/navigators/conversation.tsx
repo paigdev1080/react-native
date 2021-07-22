@@ -7,7 +7,7 @@ import { Routes } from 'constants/navigation'
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 
-import { ConversationScreen, MessageAttachmentsScreen } from 'screens'
+import { ConversationScreen, MessageAttachmentsScreen, WebScreen } from 'screens'
 
 import { ConversationHeader, MessageAttachmentsHeader } from 'components/headers'
 
@@ -58,6 +58,13 @@ function ConversationNavigator({ route }) {
     [navigation],
   )
 
+  const handleConversationURLPresent = useCallback(
+    (url) => {
+      navigation.navigate(Routes.ConversationWeb, { uri: url })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="float"
@@ -80,6 +87,7 @@ function ConversationNavigator({ route }) {
             onRequestCoins={handleConversationRequestCoins}
             onSendCoins={handleConversationSendCoins}
             onSystemMessageAction={handleConversationSystemMessageAction}
+            onURLPresent={handleConversationURLPresent}
           />
         )}
       </Stack.Screen>
@@ -95,6 +103,14 @@ function ConversationNavigator({ route }) {
         {(props) => (
           <SafeAreaView backgroundColor="backgroundOverlay" bottom>
             <MessageAttachmentsScreen {...props} />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen name={Routes.ConversationWeb}>
+        {(props) => (
+          <SafeAreaView bottom>
+            <WebScreen {...props} />
           </SafeAreaView>
         )}
       </Stack.Screen>

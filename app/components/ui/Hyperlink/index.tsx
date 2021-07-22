@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react'
-import { Linking } from 'react-native'
 import { pick } from '@styled-system/props'
 import linkify from 'linkify-it'
 import { MarginProps, PaddingProps } from 'styled-system'
@@ -9,9 +8,10 @@ import Text from 'components/ui/Text'
 type Props = MarginProps &
   PaddingProps & {
     children?: string
+    onURLPress?: (url: string) => void
   }
 
-function Hyperlink({ children, ...rest }: Props) {
+function Hyperlink({ children, onURLPress, ...rest }: Props) {
   const formattedSegments = useMemo(() => {
     if (!children) return undefined
 
@@ -27,7 +27,14 @@ function Hyperlink({ children, ...rest }: Props) {
       }
 
       elements.push(
-        <Text color="textTertiary" key={url + index} onPress={() => Linking.openURL(url)}>
+        <Text
+          color="genericControlSecondary"
+          key={url + index}
+          style={{ textDecorationLine: 'underline' }}
+          onPress={() => {
+            onURLPress?.(url)
+          }}
+        >
           {text}
         </Text>,
       )
@@ -38,7 +45,7 @@ function Hyperlink({ children, ...rest }: Props) {
     elements.push(children.substring(last, children.length))
 
     return elements
-  }, [children])
+  }, [children, onURLPress])
 
   return <Text {...pick(rest)}>{formattedSegments}</Text>
 }

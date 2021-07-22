@@ -47,6 +47,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onRequestCoins?: (channelId: string) => void
   onSendCoins?: (channelId: string) => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
+  onURLPresent?: (url: string) => void
 }
 
 const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
@@ -86,11 +87,12 @@ const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query:
 
 // TODO: refactor. extract all data calls, updaters, etc. to service
 function ConversationScreen({
+  route,
   onMessageAttachmentsPresent,
   onRequestCoins,
   onSendCoins,
   onSystemMessageAction,
-  route,
+  onURLPresent,
 }: Props) {
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
   const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
@@ -189,27 +191,30 @@ function ConversationScreen({
 
   const handleSendMessage = useCallback(
     async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
-      if (eMessage) {
-        setEMessage(null)
-
-        try {
+      try {
+        if (eMessage) {
+          setEMessage(null)
           await editMessage({ variables: { content, id: eMessage.id } })
-        } catch (error) {
-          showError({
-            title: t('common.toastMessage.error.title'),
-            message: Utils.Error.formatMessage(error.message),
+        } else {
+          const allAttachments = attachments ? [...attachments] : []
+          const firstLink = Utils.String.getFirstLink(content)
+          if (firstLink) {
+            allAttachments?.push({
+              kind: ChatAttachmentKind.Link,
+              url: firstLink,
+            })
+          }
+
+          await createMessage({
+            variables: { channelId, content, attachments: allAttachments, contentType },
           })
-        }
-      } else {
-        try {
-          await createMessage({ variables: { channelId, content, attachments, contentType } })
           listRef.current?.scrollToBottom()
-        } catch (error) {
-          showError({
-            title: t('common.toastMessage.error.title'),
-            message: Utils.Error.formatMessage(error.message),
-          })
         }
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
       }
     },
     [channelId, eMessage, createMessage, editMessage],
@@ -364,6 +369,7 @@ function ConversationScreen({
         onEditMessage={handleEditMessage}
         onLoadMore={handleLoadMore}
         onSystemMessageAction={onSystemMessageAction}
+        onURLPresent={onURLPresent}
       />
 
       <Column backgroundColor="backgroundAccent">

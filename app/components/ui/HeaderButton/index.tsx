@@ -1,7 +1,16 @@
 import styled, { css } from 'styled-components/native'
-import { padding, PaddingProps, styleFn, width, WidthProps } from 'styled-system'
+import {
+  margin,
+  MarginProps,
+  padding,
+  PaddingProps,
+  styleFn,
+  width,
+  WidthProps,
+} from 'styled-system'
 
-type Props = PaddingProps &
+type Props = MarginProps &
+  PaddingProps &
   WidthProps & {
     left?: boolean
     onPress?: () => void
@@ -20,6 +29,7 @@ const HeaderButton = styled.TouchableOpacity.attrs({
   justify-content: center;
   height: 36px;
 
+  ${margin}
   ${padding}
   ${width}
   ${headerButtonLeftCss}

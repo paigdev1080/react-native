@@ -7,12 +7,19 @@ export type ContainerProps = MarginProps &
   SizeProps & {
     dimensions?: AttachmentListItemDimensions
     rounded?: boolean
+    transparentBackground?: boolean
   }
 
 const containerRoundedCss: styleFn = ({ rounded }) =>
   rounded &&
   css`
     border-radius: ${getSpace(2)}px;
+  `
+
+const containerTransparentBackgroundCss: styleFn = ({ transparentBackground }) =>
+  transparentBackground &&
+  css`
+    background-color: transparent;
   `
 
 export const Container = styled.TouchableOpacity.attrs({
@@ -24,4 +31,5 @@ export const Container = styled.TouchableOpacity.attrs({
   ${margin}
   ${size}
   ${containerRoundedCss}
+  ${containerTransparentBackgroundCss}
 `

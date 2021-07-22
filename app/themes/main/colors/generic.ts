@@ -10,6 +10,7 @@ export default {
   genericControlDisabled: palette.gray100,
   genericControlSecondaryDisabled: palette.silver,
   genericControlPale: palette.silverChalice,
+  genericControlPaleSecondary: palette.silver,
 
   __modes: {
     dark: {
