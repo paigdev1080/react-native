@@ -64,6 +64,7 @@ import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
 import settingsBlockedIcon from './icons/settings/blocked.png'
 import settingsDarkModeIcon from './icons/settings/darkMode.png'
+import settingsDeactivateIcon from './icons/settings/deactivate.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
@@ -82,6 +83,7 @@ import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
+import accessImage from './access.png'
 import confettiImage from './confetti.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
@@ -155,6 +157,7 @@ export {
   settingsAboutIcon,
   settingsBlockedIcon,
   settingsDarkModeIcon,
+  settingsDeactivateIcon,
   settingsLanguageIcon,
   settingsLogOutIcon,
   settingsPrivacyIcon,
@@ -173,6 +176,7 @@ export {
   trashBinIcon,
   userAvatarIcon,
   userAvatarDarkIcon,
+  accessImage,
   confettiImage,
   lockImage,
   logoImage,

@@ -107,7 +107,7 @@ export default {
   pressed: {
     container: {
       backgroundColor: {
-        tertiary: palette.dodgerBlue,
+        tertiary: `${palette.dodgerBlue}88`,
         secondary: '#cee5ff',
         default: palette.deepBlue80,
       },

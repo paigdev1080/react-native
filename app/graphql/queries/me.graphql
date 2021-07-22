@@ -1,20 +1,7 @@
-#import "graphql/fragments/emailCredential.graphql"
-#import "graphql/fragments/userProfile.graphql"
+#import "graphql/fragments/me.graphql"
 
 query Me {
   me {
-    id
-    state
-    login
-    hasMemo
-    onboardingCompleted
-
-    profile {
-      ...UserProfileFields
-    }
-
-    primaryEmailCredential {
-      ...EmailCredentialFields
-    }
+    ...MeFields
   }
 }

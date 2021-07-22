@@ -2,6 +2,8 @@ import { COIN } from 'constants/wallet'
 
 import { forPlatform } from 'services/picking'
 
+export const ACCOUNT_DEACTIVATION_DAYS = 30
+
 export const PASSWORD_MIN_LENGTH = 8
 export const PASSWORD_MIN_NUMBER_COUNT = 1
 export const PASSWORD_MIN_CHARACTER_COUNT = 1

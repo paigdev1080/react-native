@@ -1,0 +1,19 @@
+#import "./emailCredential.graphql"
+#import "./userProfile.graphql"
+
+fragment MeFields on User {
+  id
+  state
+  login
+  hasMemo
+  onboardingCompleted
+  deactivationAt
+
+  profile {
+    ...UserProfileFields
+  }
+
+  primaryEmailCredential {
+    ...EmailCredentialFields
+  }
+}
