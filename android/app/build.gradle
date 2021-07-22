@@ -95,7 +95,7 @@ import com.android.build.OutputFile
  */
 
 project.ext.react = [
-    enableHermes: true,  // clean and rebuild if changing
+    enableHermes: false,  // clean and rebuild if changing
 ]
 
 apply from: "../../node_modules/react-native/react.gradle"
@@ -142,6 +142,10 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     flavorDimensions "app"
 
+    dexOptions {
+        javaMaxHeapSize "4g"
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -150,8 +154,8 @@ android {
         applicationId "com.sappchat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 75
-        versionName "0.9.21"
+        versionCode 77
+        versionName "0.9.24"
         multiDexEnabled true
 
         lintOptions {
@@ -181,6 +185,12 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            storeFile file('sappchat.keystore')
+            storePassword ''
+            keyAlias 'sapp'
+            keyPassword ''
+        }
     }
     buildTypes {
         debug {
@@ -188,6 +198,7 @@ android {
         }
 
         release {
+            signingConfig signingConfigs.release
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
             minifyEnabled enableProguardInReleaseBuilds

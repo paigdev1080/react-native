@@ -1,4 +1,4 @@
-import React, { ElementRef, memo, useCallback, useRef, useState } from 'react'
+import React, { ElementRef, memo, useCallback, useMemo, useRef, useState } from 'react'
 import { DateTime } from 'luxon'
 
 import compact from 'lodash/compact'
@@ -28,6 +28,7 @@ type Props = {
   onAttachmentPresent?: (attachment?: Api.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
+  onURLPresent?: (url: string) => void
 }
 
 // TODO: refactor
@@ -41,6 +42,7 @@ function UserMessageItem({
   onAttachmentPresent,
   onDeleteMessage,
   onEditMessage,
+  onURLPresent,
 }: Props) {
   const { viewer } = useApp()
   const sheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
@@ -128,6 +130,10 @@ function UserMessageItem({
       )
     }
 
+    if (attachments[0]?.kind === ChatAttachmentKind.Link) {
+      return null
+    }
+
     return (
       <Column>
         {attachments.map((attachment, index) => {
@@ -162,6 +168,21 @@ function UserMessageItem({
     )
   }
 
+  const linkAttachment = useMemo(() => {
+    const attachment = message.attachments?.[0]
+    if (!attachment || attachment.kind !== ChatAttachmentKind.Link) return null
+
+    return (
+      <AttachmentListItem
+        attachment={attachment}
+        mt={3}
+        onPress={() => {
+          onURLPresent?.(attachment.content.url)
+        }}
+      />
+    )
+  }, [message, onURLPresent])
+
   return (
     <Row
       mb={sameDate ? (sameUser ? 2 : 3) : 3} // eslint-disable-line no-nested-ternary
@@ -184,8 +205,9 @@ function UserMessageItem({
           {message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
               <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
-                <Hyperlink>{message.content}</Hyperlink>
+                <Hyperlink onURLPress={onURLPresent}>{message.content}</Hyperlink>
               </Content>
+              {linkAttachment}
             </Bubble>
           )}
         </Row>

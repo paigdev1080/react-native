@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "0.9.21",
+  "version": "0.9.24",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -37,6 +37,7 @@
     "@react-navigation/drawer": "5.12.5",
     "@react-navigation/native": "5.9.4",
     "@react-navigation/stack": "5.14.5",
+    "@sentry/react-native": "2.6.0",
     "@storeon/localstorage": "1.4.0",
     "@styled-system/props": "5.1.5",
     "@styled-system/theme-get": "5.1.2",

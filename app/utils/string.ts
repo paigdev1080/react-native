@@ -1,6 +1,7 @@
 import 'react-native-get-random-values'
 
 import faker from 'faker'
+import linkify from 'linkify-it'
 import { formatPhoneNumberIntl } from 'react-phone-number-input'
 import stringReplace from 'react-string-replace'
 import { v4 } from 'uuid'
@@ -17,6 +18,10 @@ import trim from 'lodash/trim'
 const formatPhoneNumber = (phoneNumber: string) => {
   const processedPhoneNumber = startsWith(phoneNumber, '+') ? phoneNumber : `+${phoneNumber}`
   return formatPhoneNumberIntl(processedPhoneNumber)
+}
+
+function getFirstLink(text?: string): string | undefined {
+  return text ? linkify().match(text)?.[0]?.url : undefined
 }
 
 const makeAcronym = (value: string) =>
@@ -75,6 +80,7 @@ function randomWords(count = 10) {
 export default {
   clean,
   formatPhoneNumber,
+  getFirstLink,
   makeAcronym,
   noSpaces,
   randomWords,

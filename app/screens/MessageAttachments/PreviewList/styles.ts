@@ -6,7 +6,10 @@ import { getSpace } from 'services/theme'
 export type ListProps = MarginProps & PaddingProps
 
 export const List = styled.FlatList.attrs((props) => ({
+  centerContent: true,
   contentContainerStyle: {
+    flexGrow: 1,
+    justifyContent: 'center',
     ...padding(props),
   },
   horizontal: true,

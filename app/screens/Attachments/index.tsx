@@ -7,6 +7,8 @@ import deleteAttachmentMutation from 'graphql/mutations/chat/deleteAttachment.gr
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
 
+import { ChatAttachmentKind } from 'constants/enums'
+
 import t, { useScopedI18n } from 'services/i18n'
 import { showError } from 'services/toast'
 
@@ -17,17 +19,20 @@ import { AttachmentListItem } from 'components/blocks/ListItems'
 import { Button, Column, HeaderButton, RefreshControl, Text } from 'components/ui'
 
 import GridSection from './GridSection'
+import ItemSeparator from './ItemSeparator'
 // import SectionHeader from './SectionHeader'
 import { SectionList } from './styles'
 import { isGroupedSection, prepareListData, Section, SectionAttachmentKinds } from './utils'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onURLPresent?: (url: string) => void
+}
 
 const DATA_BATCH_SIZE = 120
 
 // TODO: put section headers back
 // TODO: use deletion from services/data
-function AttachmentsScreen({ route }: Props) {
+function AttachmentsScreen({ route, onURLPresent }: Props) {
   const [loading, setLoading] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [selecting, setSelecting] = useState(false)
@@ -85,9 +90,13 @@ function AttachmentsScreen({ route }: Props) {
         return
       }
 
-      setModalAttachment(attachment)
+      if (attachment.kind === ChatAttachmentKind.Link) {
+        onURLPresent?.(attachment.content.url)
+      } else {
+        setModalAttachment(attachment)
+      }
     },
-    [selecting, selectedIds],
+    [selecting, selectedIds, onURLPresent],
   )
 
   const renderItem = useCallback(
@@ -106,9 +115,9 @@ function AttachmentsScreen({ route }: Props) {
       return (
         <AttachmentListItem
           attachment={item}
-          dimensions={{ size: 80 }}
           selected={selectedIds.has(item.id)}
           selecting={selecting}
+          transparentBackground
           onPress={() => {
             handleItemPress(item)
           }}
@@ -117,6 +126,12 @@ function AttachmentsScreen({ route }: Props) {
     },
     [section, selecting, selectedIds, handleItemPress],
   )
+
+  const ItemSeparatorComponent = useMemo(() => {
+    if (isGroupedSection(section)) return undefined
+
+    return ItemSeparator
+  }, [section])
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true)
@@ -149,6 +164,7 @@ function AttachmentsScreen({ route }: Props) {
       renderAccessory: () => (
         <HeaderButton
           disabled={loading}
+          mt="11px"
           width={50}
           onPress={() => {
             if (selecting) {
@@ -179,6 +195,7 @@ function AttachmentsScreen({ route }: Props) {
         onChange={setSection as () => void}
       />
       <SectionList
+        ItemSeparatorComponent={ItemSeparatorComponent}
         keyExtractor={keyExtractor}
         px={5}
         py={3}

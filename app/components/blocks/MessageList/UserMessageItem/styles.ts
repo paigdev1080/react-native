@@ -2,9 +2,9 @@ import { TouchableOpacityProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
 
-import { getColor, getSpace } from 'services/theme'
+import { getColor } from 'services/theme'
 
-import { Image, Text } from 'components/ui'
+import { Text } from 'components/ui'
 
 type BubbleProps = PaddingProps &
   TouchableOpacityProps & {

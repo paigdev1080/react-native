@@ -33,6 +33,7 @@ type Props = {
   onEditMessage: (message: Api.ChatMessage) => void
   onLoadMore: () => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
+  onURLPresent?: (url: string) => void
 }
 
 type Ref = {
@@ -66,6 +67,7 @@ const MessageList = forwardRef<Ref, Props>(
       onEditMessage,
       onLoadMore,
       onSystemMessageAction,
+      onURLPresent,
     },
     ref,
   ) => {
@@ -183,6 +185,7 @@ const MessageList = forwardRef<Ref, Props>(
                 onAttachmentPresent={handleAttachmentPresent(item.data)}
                 onDeleteMessage={onDeleteMessage}
                 onEditMessage={onEditMessage}
+                onURLPresent={onURLPresent}
               />
             )
           case ItemType.Participant:
@@ -218,6 +221,7 @@ const MessageList = forwardRef<Ref, Props>(
         onDeleteMessage,
         onEditMessage,
         onSystemMessageAction,
+        onURLPresent,
       ],
     )
 

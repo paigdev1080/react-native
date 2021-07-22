@@ -21,6 +21,7 @@ import {
   UserGroupProfileScreen,
   UserProfileScreen,
   UserSearchScreen,
+  WebScreen,
 } from 'screens'
 
 import ChatManager from 'components/blocks/ChatManager'
@@ -139,15 +140,18 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleAttachmentsURLPresent = useCallback(
+    (url) => {
+      navigation.navigate(Routes.Web, { uri: url })
+    },
+    [navigation],
+  )
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    //   navigation.navigate(Routes.ConversationNavigator, {
-    //     screen: Routes.ConversationMessageAttachments,
-    //     params: {
-    //       messageId: 'fa10443d-f75d-4ec0-b43a-4e556177757d',
-    //       attachmentId: 'c18538aa-12a1-4cff-a88d-5f431b3f8141',
-    //     },
+    //   navigation.navigate(Routes.Attachments, {
+    //     channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544',
     //   })
     // }, 250)
   }, [navigation])
@@ -272,7 +276,20 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <AttachmentsScreen {...props} />
+              <AttachmentsScreen {...props} onURLPresent={handleAttachmentsURLPresent} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.Web}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <WebScreen {...props} />
             </SafeAreaView>
           )}
         </Stack.Screen>

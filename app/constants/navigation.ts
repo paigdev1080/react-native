@@ -28,6 +28,7 @@ export enum Routes {
   ConversationNavigator = 'ConversationNavigator',
   Conversation = 'Conversation',
   ConversationMessageAttachments = 'ConversationMessageAttachments',
+  ConversationWeb = 'ConversationWeb',
 
   ContactNavigator = 'ContactNavigator',
   Contacts = 'Contacts',
@@ -37,6 +38,7 @@ export enum Routes {
   UserGroupProfile = 'UserGroupProfile',
   UserGroupMembers = 'UserGroupMembers',
   Attachments = 'Attachments',
+  Web = 'Web',
 
   WalletNavigator = 'WalletNavigator',
   Wallet = 'Wallet',
