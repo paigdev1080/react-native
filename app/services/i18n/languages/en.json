@@ -395,7 +395,23 @@
         "darkMode": "Dark mode",
         "privacy": "Security and Privacy",
         "language": "Language",
+        "deactivate": "Deactivate account",
+        "reactivate": "Deactivation at",
         "logOut": "Log out"
+      },
+      "deactivateModal": {
+        "title": "Before you deactivate…",
+        "info": "Your account will be permanently deleted from the system in the next %{days} days after confirmation. You will be able to cancel deactivation within this period.",
+        "button": {
+          "deactivate": "Deactivate"
+        }
+      },
+      "reactivateModal": {
+        "title": "Reactivate account?",
+        "info": "Are you sure you want to cancel your account deactivation?",
+        "button": {
+          "deactivate": "Reactivate"
+        }
       }
     },
     "about": {

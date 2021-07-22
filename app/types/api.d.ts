@@ -6,6 +6,7 @@ declare namespace Api {
     hasMemo: boolean
     profile: UserProfile
     onboardingCompleted: boolean
+    deactivationAt?: string
   }
 
   type User = {

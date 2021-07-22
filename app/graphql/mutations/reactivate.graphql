@@ -1,0 +1,7 @@
+#import "graphql/fragments/me.graphql"
+
+mutation Reactivate {
+  reactivate {
+    ...MeFields
+  }
+}
