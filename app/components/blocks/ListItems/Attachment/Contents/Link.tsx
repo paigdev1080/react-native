@@ -1,5 +1,7 @@
 import React from 'react'
 
+import Utils from 'utils'
+
 import { Column, ListItemCheckbox, Row, Text } from 'components/ui'
 
 import { LinkPreviewImage, Styles } from './styles'
@@ -16,16 +18,25 @@ function AttachmentListItemLinkContent({
           <ListItemCheckbox inactiveBorderColor="genericControlPaleSecondary" selected={selected} />
         </Column>
       )}
-      <LinkPreviewImage source={{ uri: attachment?.content?.imageUrl }} />
-      <Column ml={4} style={Styles.linkContent}>
-        <Text numberOfLines={1} semiBold>
-          {attachment?.content?.title}
-        </Text>
-        <Text color="textSecondary" mt={1}>
-          {attachment?.content?.description}
-        </Text>
-        <Text color="genericControlSecondary" mt={2}>
-          {attachment?.content?.url}
+      {!!attachment?.content?.imageUrl && (
+        <LinkPreviewImage mr={4} source={{ uri: attachment?.content?.imageUrl }} />
+      )}
+      <Column style={Styles.linkContent}>
+        {!!attachment?.content?.title && (
+          <Text numberOfLines={1} semiBold>
+            {attachment?.content?.title}
+          </Text>
+        )}
+        {!!attachment?.content?.description && (
+          <Text color="textSecondary" mt={attachment?.content?.title ? 1 : 0}>
+            {attachment?.content?.description}
+          </Text>
+        )}
+        <Text
+          color="genericControlSecondary"
+          mt={attachment?.content?.title || attachment?.content?.description ? 2 : 0}
+        >
+          {Utils.String.fixUrl(attachment?.content?.url)}
         </Text>
       </Column>
     </Row>

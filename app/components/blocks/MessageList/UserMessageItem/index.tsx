@@ -170,7 +170,12 @@ function UserMessageItem({
 
   const linkAttachment = useMemo(() => {
     const attachment = message.attachments?.[0]
-    if (!attachment || attachment.kind !== ChatAttachmentKind.Link) return null
+    if (
+      !attachment ||
+      attachment.kind !== ChatAttachmentKind.Link ||
+      (!attachment.content.title && !attachment.content.imageUrl && !attachment.content.description)
+    )
+      return null
 
     return (
       <AttachmentListItem
