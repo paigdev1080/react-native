@@ -1,15 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Alert } from 'react-native'
 import {
   ImagePickerResponse,
   launchCamera,
   launchImageLibrary,
   MediaType,
 } from 'react-native-image-picker'
-import { check, request, RESULTS } from 'react-native-permissions'
+import { check, openSettings, request, RESULTS } from 'react-native-permissions'
 
 import isFunction from 'lodash/isFunction'
 
 import EventBus from 'services/eventBus'
+import { useScopedI18n } from 'services/i18n'
 
 import PermissionPopup from 'components/blocks/PermissionPopup'
 
@@ -34,6 +36,8 @@ function ImagePickerCoordinator() {
   const callbackRef = useRef<OnFinishCallbackRef | undefined>(undefined)
   const [launchOptions, setLaunchOptions] = useState<LaunchOptions | undefined>(undefined)
   const [popupVisible, setPopupVisible] = useState(false)
+
+  const s = useScopedI18n('coordinator.imagePicker')
 
   const finish = useCallback((result?) => {
     if (isFunction(callbackRef.current) && result) {
@@ -60,6 +64,25 @@ function ImagePickerCoordinator() {
     [finish],
   )
 
+  const presentBlockedAlert = useCallback(() => {
+    Alert.alert(s('blockedAlert.title'), s('blockedAlert.message'), [
+      {
+        text: s('blockedAlert.button.openSettings'),
+        onPress: async () => {
+          finish()
+          await openSettings()
+        },
+      },
+      {
+        text: s('blockedAlert.button.ok'),
+        style: 'cancel',
+        onPress: () => {
+          finish()
+        },
+      },
+    ])
+  }, [finish, s])
+
   const start = useCallback(
     async (options) => {
       const source = options?.source
@@ -81,15 +104,19 @@ function ImagePickerCoordinator() {
         case RESULTS.DENIED:
           setPopupVisible(true)
           break
+        case RESULTS.LIMITED:
         case RESULTS.GRANTED:
           launchSource(newLaunchOptions)
+          break
+        case RESULTS.BLOCKED:
+          presentBlockedAlert()
           break
         default:
           finish()
           break
       }
     },
-    [finish, launchSource],
+    [finish, launchSource, presentBlockedAlert],
   )
 
   const handlePopupClose = useCallback(
@@ -109,6 +136,7 @@ function ImagePickerCoordinator() {
 
       const result = await request(permission)
       switch (result) {
+        case RESULTS.LIMITED:
         case RESULTS.GRANTED:
           launchSource(launchOptions)
           break
