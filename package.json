@@ -12,6 +12,7 @@
     "lint": "eslint 'app/**/*.{js,ts,tsx}' --fix",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
     "clean:android": "cd ./android && ./gradlew clean && ./gradlew cleanBuildCache",
+    "clean:android:gradleCache": "rm -rf ~/.gradle/cache",
     "clean:ios": "rm -rf ~/Library/Developer/Xcode/DerivedData/ && rm -rf ~/Library/Caches/CocoaPods/",
     "assets:link": "npx react-native link",
     "android:devices": "$ANDROID_HOME/platform-tools/adb devices",
