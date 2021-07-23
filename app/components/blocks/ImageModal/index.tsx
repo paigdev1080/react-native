@@ -5,7 +5,7 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Column } from 'components/ui'
 
-import { Image } from './styles'
+import { CoverView, Image, Styles } from './styles'
 
 type Props = {
   url?: string
@@ -17,8 +17,8 @@ function ImageModal({ url, visible, onHide }: Props) {
   return (
     <Modal
       isVisible={visible}
-      style={{ margin: 0 }}
-      swipeDirection="down"
+      style={Styles.modal}
+      swipeDirection={['down', 'up']}
       onBackButtonPress={onHide}
       onSwipeComplete={onHide}
     >
@@ -27,6 +27,7 @@ function ImageModal({ url, visible, onHide }: Props) {
           <Image image={url} resizeMode={Image.resizeMode.contain} />
         </Column>
       </SafeAreaView>
+      <CoverView onPress={onHide} />
     </Modal>
   )
 }
