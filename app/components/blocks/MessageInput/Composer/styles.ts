@@ -1,18 +1,24 @@
 import { TextInputProps, TouchableWithoutFeedbackProps } from 'react-native'
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
-import { height, HeightProps, lineHeight, padding, PaddingProps } from 'styled-system'
+import {
+  height,
+  HeightProps,
+  lineHeight,
+  maxHeight,
+  MaxHeightProps,
+  padding,
+  PaddingProps,
+  right,
+  RightProps,
+} from 'styled-system'
 
 import { forPlatform } from 'services/picking'
 import { mapToTheme, styles, ThemeProps } from 'services/theme'
 
 type InputContainerProps = ThemeProps & PaddingProps & TouchableWithoutFeedbackProps
 
-export const InputContainer = styled(TouchableWithoutFeedback).attrs({
-  containerStyle: {
-    flex: 1,
-  },
-})<InputContainerProps>`
+export const Container = styled.View<InputContainerProps>`
+  flex: 1;
   flex-direction: row;
   background-color: ${mapToTheme('components.composer.inputContainer.bg')};
   border-radius: 8px;
@@ -20,7 +26,7 @@ export const InputContainer = styled(TouchableWithoutFeedback).attrs({
   ${padding}
 `
 
-type InputProps = ThemeProps & HeightProps & PaddingProps & TextInputProps
+type InputProps = ThemeProps & HeightProps & MaxHeightProps & PaddingProps & TextInputProps
 
 export const Input = styled.TextInput.attrs((props: InputProps) => ({
   multiline: true,
@@ -40,9 +46,21 @@ export const Input = styled.TextInput.attrs((props: InputProps) => ({
   font-size: ${mapToTheme('components.composer.input.fontSize')};
   line-height: ${mapToTheme('components.composer.input.lineHeight')};
   color: ${mapToTheme('components.composer.input.color')};
+  max-height: 50px;
 
   ${height}
   ${padding}
   ${lineHeight}
+  ${maxHeight}
   ${styles.fontFamily()}
+`
+
+export const StickersButton = styled.TouchableOpacity<RightProps>`
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 33px;
+
+  ${right}
 `

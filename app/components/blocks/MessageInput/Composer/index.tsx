@@ -1,19 +1,17 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import { stickersIcon } from 'assets/images'
 
 import { Icon } from 'components/ui'
 
-import { Input, InputContainer } from './styles'
+import { Container, Input, StickersButton } from './styles'
 
 type Props = {
-  inputHeight: number
+  maxHeight?: number
   placeholder?: string
   value: string
   onChangeValue: (value: string) => void
   onFocus?: () => void
-  onInputHeightChanged: (height: number) => void
   onStickersPress?: () => void
 }
 
@@ -27,27 +25,18 @@ type Ref = {
   focus?: () => void
 }
 
-const STICKERS_BUTTON_HIT_SLOP = {
-  top: 10,
-  right: 20,
-  bottom: 10,
-  left: 20,
-}
-
 const Composer = forwardRef<Ref, Props>(
   (
     {
+      maxHeight,
       value,
-      inputHeight,
       placeholder = 'Type something', // TODO: localize
       onChangeValue,
       onFocus,
-      onInputHeightChanged,
       onStickersPress,
     }: Props,
     ref,
   ) => {
-    const heightRef = useRef(inputHeight)
     const inputRef = useRef<InputRef>()
 
     const handleChangeText = useCallback(
@@ -60,18 +49,6 @@ const Composer = forwardRef<Ref, Props>(
     const handlePress = useCallback(() => {
       inputRef.current?.focus()
     }, [])
-
-    const handleContentSizeChange = useCallback(
-      (event: any) => {
-        const layout = event.nativeEvent.contentSize
-
-        if (!heightRef.current !== layout.height) {
-          heightRef.current = layout.height
-          onInputHeightChanged(layout.height)
-        }
-      },
-      [onInputHeightChanged],
-    )
 
     useImperativeHandle(
       ref,
@@ -89,21 +66,20 @@ const Composer = forwardRef<Ref, Props>(
     )
 
     return (
-      <InputContainer p={3} onPress={handlePress}>
+      <Container pl={3} pr={7} py={3} onPress={handlePress}>
         <Input
-          height={inputHeight}
+          maxHeight={maxHeight}
           placeholder={placeholder}
           py={0}
           ref={inputRef}
           value={value}
           onChangeText={handleChangeText}
-          onContentSizeChange={handleContentSizeChange}
           onFocus={onFocus}
         />
-        <TouchableOpacity hitSlop={STICKERS_BUTTON_HIT_SLOP} onPress={onStickersPress}>
+        <StickersButton right={0} onPress={onStickersPress}>
           <Icon glyph={stickersIcon} height={21} width={20} />
-        </TouchableOpacity>
-      </InputContainer>
+        </StickersButton>
+      </Container>
     )
   },
 )
