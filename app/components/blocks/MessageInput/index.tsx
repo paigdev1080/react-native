@@ -12,7 +12,7 @@ import delay from 'lodash/delay'
 
 import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon } from 'assets/images'
 
-import { CHAT_INPUT_MAX_HEIGHT, CHAT_INPUT_MIN_HEIGHT } from 'constants/values'
+import { CHAT_INPUT_MAX_HEIGHT } from 'constants/values'
 
 import { useScopedI18n } from 'services/i18n'
 
@@ -28,8 +28,6 @@ import { EditMessage } from './styles'
 
 type Props = {
   editing: boolean
-  maxHeight?: number
-  minHeight?: number
   value?: string
   onCancelInput?: () => void
   onRecordingFinish?: (filepath: string, duration?: number) => void
@@ -49,8 +47,6 @@ const MessageInput = forwardRef<Ref, Props>(
   (
     {
       value: propValue = '',
-      minHeight = CHAT_INPUT_MIN_HEIGHT,
-      maxHeight = CHAT_INPUT_MAX_HEIGHT,
       editing,
       onCancelInput,
       onRecordingFinish,
@@ -63,7 +59,6 @@ const MessageInput = forwardRef<Ref, Props>(
     const composerRef = useRef<ElementRef<typeof Composer>>(null)
     const recordingCancellingRef = useRef(false)
 
-    const [inputHeight, setInputHeight] = useState(minHeight)
     const [value, setValue] = useState(propValue)
     const [recordingAudio, setRecordingAudio] = useState(false)
     const [recordingDuration, setRecordingDuration] = useState(0)
@@ -85,14 +80,6 @@ const MessageInput = forwardRef<Ref, Props>(
         return <Icon glyph={microphoneSmallIcon} height={18} tintColor={tintColor} width={14} />
       },
       [editing, value],
-    )
-
-    const handleInputHeightChanged = useCallback(
-      (height) => {
-        const nextInputHeight = Math.max(minHeight, Math.min(maxHeight, height))
-        setInputHeight(nextInputHeight)
-      },
-      [minHeight, maxHeight],
     )
 
     const handleAction = useCallback(() => {
@@ -122,7 +109,7 @@ const MessageInput = forwardRef<Ref, Props>(
           setRecordingCancelling(false)
         },
       })
-    }, [editing, message, recordingCancelling, onRecordingFinish])
+    }, [editing, message, onRecordingFinish])
 
     const handleButtonPressOut = useCallback(() => {
       if (message || editing || !recordingAudio) return
@@ -159,12 +146,11 @@ const MessageInput = forwardRef<Ref, Props>(
             <Audio cancelling={recordingCancelling} duration={recordingDuration} />
           ) : (
             <Composer
-              inputHeight={inputHeight}
+              maxHeight={CHAT_INPUT_MAX_HEIGHT}
               ref={composerRef}
               value={value}
               onChangeValue={setValue}
               onFocus={onTextInputFocus}
-              onInputHeightChanged={handleInputHeightChanged}
               onStickersPress={onStickersPress}
             />
           )}

@@ -16,9 +16,11 @@ export const Container = styled.View<ContainerProps>`
 
 export const SearchInput = styled.TextInput.attrs({
   textAlign: 'center',
+  textAlignVertical: 'center',
 })`
   flex: 1;
   height: 33px;
+  padding: 0;
   border-radius: ${getSpace(3)}px;
   background-color: ${getColor('block.gifSearch.searchInput.backgroundColor')};
 `
