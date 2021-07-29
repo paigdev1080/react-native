@@ -684,6 +684,16 @@
         "cancel": "Cancel",
         "ok": "Logout"
       }
+    },
+    "imagePicker": {
+      "blockedAlert": {
+        "title": "Access denied",
+        "message": "You restricted access to your phone's media",
+        "button": {
+          "ok": "OK",
+          "openSettings": "Open settings"
+        }
+      }
     }
   }
 }

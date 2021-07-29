@@ -9,7 +9,7 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Column } from 'components/ui'
 
-import { Image, Styles } from './styles'
+import { CoverView, Image, Styles } from './styles'
 
 type Props = {
   attachment?: Api.ChatAttachment
@@ -38,13 +38,14 @@ function AttachmentModal({ attachment, visible, onHide }: Props) {
     <Modal
       isVisible={visible}
       style={Styles.modal}
-      swipeDirection="down"
+      swipeDirection={['down', 'up']}
       onBackButtonPress={onHide}
       onSwipeComplete={onHide}
     >
       <SafeAreaView bottom top>
         <Column stretch>{content}</Column>
       </SafeAreaView>
+      <CoverView onPress={onHide} />
     </Modal>
   )
 }

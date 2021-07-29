@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "0.9.25",
+  "version": "0.9.26",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -12,6 +12,7 @@
     "lint": "eslint 'app/**/*.{js,ts,tsx}' --fix",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
     "clean:android": "cd ./android && ./gradlew clean && ./gradlew cleanBuildCache",
+    "clean:android:gradleCache": "rm -rf ~/.gradle/cache",
     "clean:ios": "rm -rf ~/Library/Developer/Xcode/DerivedData/ && rm -rf ~/Library/Caches/CocoaPods/",
     "assets:link": "npx react-native link",
     "android:devices": "$ANDROID_HOME/platform-tools/adb devices",
@@ -76,6 +77,7 @@
     "react-native-audio-recorder-player": "3.0.10",
     "react-native-bcrypt": "2.4.0",
     "react-native-config": "1.4.2",
+    "react-native-create-thumbnail": "1.4.1",
     "react-native-dynamic": "1.0.0",
     "react-native-email-link": "1.11.0",
     "react-native-fast-image": "8.3.4",

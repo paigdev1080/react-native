@@ -15,6 +15,16 @@ import toLower from 'lodash/toLower'
 import toUpper from 'lodash/toUpper'
 import trim from 'lodash/trim'
 
+function fixUrl(url?: string) {
+  if (!url) return undefined
+
+  if (!startsWith(url, 'http')) {
+    return `https://${url}`
+  }
+
+  return url.replace(/^http:/, 'https:')
+}
+
 const formatPhoneNumber = (phoneNumber: string) => {
   const processedPhoneNumber = startsWith(phoneNumber, '+') ? phoneNumber : `+${phoneNumber}`
   return formatPhoneNumberIntl(processedPhoneNumber)
@@ -79,6 +89,7 @@ function randomWords(count = 10) {
 
 export default {
   clean,
+  fixUrl,
   formatPhoneNumber,
   getFirstLink,
   makeAcronym,

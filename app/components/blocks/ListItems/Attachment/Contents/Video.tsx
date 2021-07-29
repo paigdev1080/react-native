@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { StyleSheet } from 'react-native'
+// import { createThumbnail } from 'react-native-create-thumbnail'
 import Video from 'react-native-video'
 
 import { Event } from 'constants/enums'
@@ -18,8 +19,21 @@ function AttachmentListItemVideoContent({
   video,
 }: AttachmentListItemContentProps) {
   const [paused, setPaused] = useState(true)
+  // const [poster, setPoster] = useState<string | undefined>(undefined)
 
   const filename = useAttachmentContent(attachment)
+
+  // useEffect(() => {
+  //   if (attachment?.kind !== 'VIDEO' || !filename) return
+  //
+  //   createThumbnail({ url: `file://${filename}` }).then((response) => {
+  //     setPoster(response?.path?.replace('file://', ''))
+  //   })
+  // }, [attachment, filename])
+  //
+  // useEffect(() => {
+  //   console.log('rerender')
+  // }, [attachment])
 
   const style = useMemo(
     () =>
@@ -53,7 +67,6 @@ function AttachmentListItemVideoContent({
         <Video
           controls={video?.controls}
           paused={paused}
-          posterResizeMode="cover"
           resizeMode="contain"
           source={source}
           style={style.video}
