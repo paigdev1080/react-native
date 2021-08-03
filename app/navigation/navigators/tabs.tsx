@@ -1,7 +1,13 @@
 import React from 'react'
 import { BottomTabNavigationOptions, createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 
-import { tabsChatIcon, tabsContactIcon, tabsSettingsIcon, tabsWalletIcon } from 'assets/images'
+import {
+  tabsChatIcon,
+  tabsContactIcon,
+  tabsDeFiIcon,
+  tabsSettingsIcon,
+  tabsWalletIcon,
+} from 'assets/images'
 
 import { Routes } from 'constants/navigation'
 
@@ -11,6 +17,7 @@ import { MainTabBar } from 'components/tabBars'
 
 import ChatNavigator from './chat'
 import ContactsNavigator from './contacts'
+import DeFiNavigator from './defi'
 import SettingsNavigator from './settings'
 import WalletNavigator from './wallet'
 
@@ -69,6 +76,23 @@ function TabsNavigator() {
               style: {
                 width: 21,
                 height: 18,
+              },
+            },
+          } as BottomTabNavigationOptions
+        }
+      />
+
+      <Tab.Screen
+        component={DeFiNavigator}
+        name={Routes.DeFiNavigator}
+        options={
+          {
+            tabBarLabel: s('defi'),
+            tabBarIconGlyph: tabsDeFiIcon,
+            tabBarIconProps: {
+              style: {
+                width: 24,
+                height: 24,
               },
             },
           } as BottomTabNavigationOptions

@@ -44,6 +44,9 @@ export enum Routes {
   Wallet = 'Wallet',
   WalletInfo = 'WalletInfo',
 
+  DeFiNavigator = 'DeFiNavigator',
+  DeFiCountdown = 'DeFiCountdown',
+
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',
   Privacy = 'Privacy',
