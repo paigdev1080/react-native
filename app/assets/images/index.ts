@@ -75,6 +75,7 @@ import stickersIcon from './icons/stickers.png'
 import supportIcon from './icons/support.png'
 import tabsChatIcon from './icons/tabs/chat.png'
 import tabsContactIcon from './icons/tabs/contact.png'
+import tabsDeFiIcon from './icons/tabs/defi.png'
 import tabsSettingsIcon from './icons/tabs/settings.png'
 import tabsWalletIcon from './icons/tabs/wallet.png'
 import tickIcon from './icons/tick.png'
@@ -168,6 +169,7 @@ export {
   supportIcon,
   tabsChatIcon,
   tabsContactIcon,
+  tabsDeFiIcon,
   tabsSettingsIcon,
   tabsWalletIcon,
   tickIcon,
