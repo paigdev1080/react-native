@@ -1,23 +1,12 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ApolloCache, NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
-import concat from 'lodash/concat'
-import map from 'lodash/map'
-import merge from 'lodash/merge'
-import reject from 'lodash/reject'
 import some from 'lodash/some'
 
-import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
-import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
-import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
-import messagesQuery from 'graphql/queries/chat/messages.graphql'
-import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
-import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
-import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
 import { ChatChannelKind } from 'constants/values'
@@ -25,6 +14,7 @@ import { ChatChannelKind } from 'constants/values'
 import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
+import { useChannelMessages } from 'services/message'
 import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 import { showError } from 'services/toast'
@@ -50,42 +40,6 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onURLPresent?: (url: string) => void
 }
 
-const addMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
-  const data: any = cache.readQuery(query)
-
-  if (!data) {
-    return
-  }
-
-  const messages = concat(message, data.messages.messages)
-  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
-}
-
-const updateMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
-  const data: any = cache.readQuery(query)
-
-  if (!data) {
-    return
-  }
-
-  const messages = map(data.messages.messages, (messageItem) =>
-    messageItem.id === message.id ? message : messageItem,
-  )
-  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
-}
-
-const removeMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, query: any) => {
-  const data: any = cache.readQuery(query)
-
-  if (!data) {
-    return
-  }
-
-  const messages = reject(data.messages.messages, { id: message.id })
-  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
-}
-
-// TODO: refactor. extract all data calls, updaters, etc. to service
 function ConversationScreen({
   route,
   onMessageAttachmentsPresent,
@@ -104,28 +58,21 @@ function ConversationScreen({
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
 
-  const mQuery = useMemo(
-    () => ({
-      query: messagesQuery,
-      variables: { channelId, first: 20 },
-    }),
-    [channelId],
-  )
+  const {
+    messages,
+    loadMore,
+    loadingMore,
+    createMessage,
+    editMessage,
+    deleteMessage,
+    sendAttachment,
+  } = useChannelMessages(channelId)
 
   const { data: cData } = useQuery(channelQuery, {
     variables: { id: channelId },
   })
 
-  const { data: mData, networkStatus, fetchMore } = useQuery(mQuery.query, {
-    variables: mQuery.variables,
-    notifyOnNetworkStatusChange: true,
-    fetchPolicy: 'network-only',
-  })
-
-  const cursor = mData?.messages?.lastCursor
-  const loadingMore = networkStatus === NetworkStatus.fetchMore
   const channel = cData?.channel
-  const messages = mData?.messages?.messages
   const isGroup = channel?.kind === ChatChannelKind.Group
   const isDM = channel?.kind === ChatChannelKind.Direct
   const inputValue = eMessage?.content || ''
@@ -135,79 +82,22 @@ function ConversationScreen({
     return some(messages, (message) => Utils.Chat.isUnread(channel, message))
   }, [channel, messages])
 
-  const [createMessage] = useMutation(createMessageMutation)
-  const [editMessage] = useMutation(editMessageMutation)
-  const [deleteMessage] = useMutation(deleteMessageMutation)
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
-  })
-
-  useSubscription(messageCreatedChannelSubscription, {
-    variables: { channelId },
-    onSubscriptionData: ({ client, subscriptionData }) => {
-      addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
-    },
-  })
-
-  useSubscription(messageEditedChannelSubscription, {
-    variables: { channelId },
-    skip: !channelId,
-    onSubscriptionData: ({ client, subscriptionData }) => {
-      updateMessage(client.cache, subscriptionData.data?.messageEdited, mQuery)
-    },
-  })
-
-  useSubscription(messageDeletedChannelSubscription, {
-    variables: { channelId },
-    onSubscriptionData: ({ client, subscriptionData }) => {
-      removeMessage(client.cache, subscriptionData.data?.messageDeleted, mQuery)
-    },
   })
 
   useEffect(() => {
     readMessages()
   }, [hasUnreadMessages, readMessages])
 
-  const handleLoadMore = useCallback(() => {
-    if (!cursor || loadingMore) {
-      return
-    }
-
-    fetchMore({
-      variables: { after: cursor },
-      // TODO: replace with "typePolicies"
-      updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { messages: nextMessage, lastCursor: nextCursor } = fetchMoreResult.messages
-
-        return merge({}, prev, {
-          messages: {
-            lastCursor: nextCursor,
-            messages: concat(prev.messages.messages, nextMessage),
-          },
-        })
-      },
-    })
-  }, [cursor, loadingMore, fetchMore])
-
   const handleSendMessage = useCallback(
     async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
       try {
         if (eMessage) {
           setEMessage(null)
-          await editMessage({ variables: { content, id: eMessage.id } })
+          await editMessage(eMessage, content)
         } else {
-          const allAttachments = attachments ? [...attachments] : []
-          const firstLink = Utils.String.getFirstLink(content)
-          if (firstLink) {
-            allAttachments?.push({
-              kind: ChatAttachmentKind.Link,
-              url: firstLink,
-            })
-          }
-
-          await createMessage({
-            variables: { channelId, content, attachments: allAttachments, contentType },
-          })
+          await createMessage(content, attachments, contentType)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {
@@ -217,13 +107,13 @@ function ConversationScreen({
         })
       }
     },
-    [channelId, eMessage, createMessage, editMessage],
+    [eMessage, editMessage, createMessage],
   )
 
   const handleDeleteMessage = useCallback(
     async (message: Api.ChatMessage) => {
       try {
-        await deleteMessage({ variables: { id: message.id } })
+        await deleteMessage(message.id)
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -241,33 +131,6 @@ function ConversationScreen({
   const handleCancelInput = useCallback(() => {
     setEMessage(null)
   }, [])
-
-  const handleSendAttachment = useCallback(
-    (source, mediaType = 'mixed') => {
-      ImagePickerCoordinator.start({
-        source,
-        onFinish: async ({ assets, didCancel }) => {
-          if (!assets?.length || didCancel) return
-
-          const attachments = await uploadAttachments(
-            assets.map((asset) => ({
-              uri: asset.uri ?? '',
-              // TODO: hotfix for attachment type for videos
-              type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
-              // --
-            })),
-            channelId,
-          )
-          if (!attachments.length) return
-
-          await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
-        },
-        mediaType,
-        selectionLimit: 0,
-      })
-    },
-    [channelId, handleSendMessage],
-  )
 
   const handleRecordingFinish = useCallback(
     async (filepath: string, duration?: number) => {
@@ -320,7 +183,7 @@ function ConversationScreen({
 
       switch (action) {
         case MessageApplications.Action.Camera:
-          handleSendAttachment(
+          sendAttachment(
             ImagePickerCoordinator.Source.Camera,
             options?.cameraType === MessageApplications.CameraType.Video ? 'video' : 'photo',
           )
@@ -332,13 +195,13 @@ function ConversationScreen({
           onSendCoins?.(channelId)
           break
         case MessageApplications.Action.SendAttachment:
-          handleSendAttachment(ImagePickerCoordinator.Source.ImageLibrary)
+          sendAttachment(ImagePickerCoordinator.Source.ImageLibrary)
           break
         default:
           break
       }
     },
-    [channelId, onRequestCoins, onSendCoins, handleSendAttachment],
+    [channelId, sendAttachment, onRequestCoins, onSendCoins],
   )
 
   const handleAttachmentPresent = useCallback(
@@ -361,13 +224,13 @@ function ConversationScreen({
     <Column stretch>
       <MessageList
         loadingMore={loadingMore}
-        messages={mData?.messages?.messages || []}
+        messages={messages || []}
         ref={listRef}
         showAvatar={isGroup}
         onAttachmentPresent={handleAttachmentPresent}
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
-        onLoadMore={handleLoadMore}
+        onLoadMore={loadMore}
         onSystemMessageAction={onSystemMessageAction}
         onURLPresent={onURLPresent}
       />

@@ -1,0 +1,108 @@
+import { ApolloCache } from '@apollo/client'
+import { DateTime } from 'luxon'
+
+import concat from 'lodash/concat'
+import map from 'lodash/map'
+import reject from 'lodash/reject'
+
+import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
+
+import { Attachment, UploadProgress } from 'services/file'
+
+import Utils from 'utils'
+
+const ATTACHMENT_KIND = {
+  [AttachmentType.Image]: ChatAttachmentKind.Image,
+  [AttachmentType.Video]: ChatAttachmentKind.Video,
+  [AttachmentType.VoiceMessage]: ChatAttachmentKind.Audio,
+}
+
+function addMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const messages = concat(message, data.messages.messages)
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+}
+
+function removeMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const messages = reject(data.messages.messages, { id: message.id })
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+}
+
+function updateMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
+  const data: any = cache.readQuery(query)
+
+  if (!data) {
+    return
+  }
+
+  const messages = map(data.messages.messages, (messageItem) =>
+    messageItem.id === message.id ? message : messageItem,
+  )
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+}
+
+function constructChatMessage(
+  channelId: string,
+  user: Api.ChatUser,
+  attachments?: Attachment[],
+): App.ChatMessage {
+  const messageId = Utils.String.uuidv4()
+
+  const message = {
+    id: messageId,
+    channelId,
+    userId: user.id,
+    user,
+    contentType: 'ATTACHMENT',
+    content: '',
+    insertedAt: DateTime.local().toISO(),
+    transactionId: null,
+    requestCryptoId: null,
+    systemKind: null,
+    read: false,
+    edited: false,
+    attachments: [],
+  } as App.ChatMessage
+
+  message.attachmentUriMap = new Map<string, App.ChatAttachment>()
+
+  const uploadAttachments: App.ChatAttachment[] = []
+  attachments?.forEach((attachment) => {
+    const id = Utils.String.uuidv4()
+    const chatAttachment = {
+      id,
+      content: {
+        url: attachment.uri,
+      },
+      kind: ATTACHMENT_KIND[attachment.type],
+      message: {
+        id: messageId,
+      },
+      isUpload: true,
+    } as App.ChatAttachment
+
+    uploadAttachments.push(chatAttachment)
+    message.attachmentUriMap?.set(attachment.uri, chatAttachment)
+  })
+
+  message.attachments = uploadAttachments
+  message.reportProgress = (progress: UploadProgress) => {
+    const progressValue = !progress.total ? 0 : (progress.loaded / progress.total) * 100
+    message.attachmentUriMap?.get(progress.uri)?.progressUpdated?.(progressValue)
+  }
+
+  return message
+}
+
+export { addMessage, removeMessage, updateMessage, constructChatMessage }

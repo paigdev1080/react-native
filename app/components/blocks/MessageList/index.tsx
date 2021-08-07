@@ -26,7 +26,7 @@ import UserMessageItem from './UserMessageItem'
 
 type Props = {
   loadingMore: boolean
-  messages: Api.ChatMessage[]
+  messages: App.ChatMessage[]
   showAvatar: boolean
   onAttachmentPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void

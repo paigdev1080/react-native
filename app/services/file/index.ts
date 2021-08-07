@@ -13,9 +13,11 @@ import Shared from 'services/shared'
 
 import Utils from 'utils'
 
-type Attachment = {
+type AttachmentUri = string
+
+export type Attachment = {
   type: AttachmentType
-  uri: string
+  uri: AttachmentUri
   meta?: any
 }
 
@@ -23,6 +25,12 @@ export type SignedFile = {
   url: string
   kind: ChatAttachmentKind
   meta?: any
+}
+
+export type UploadProgress = {
+  uri: AttachmentUri
+  loaded: number
+  total: number
 }
 
 const IMAGE_RESIZE_SIZE = 1000
@@ -35,6 +43,7 @@ const ATTACHMENT_KIND = {
 async function uploadAttachments(
   attachments: Attachment[],
   channelId: string,
+  onProgress?: (progress: UploadProgress) => void,
 ): Promise<SignedFile[]> {
   const client = Shared.getClient()
   const result: SignedFile[] = []
@@ -81,7 +90,14 @@ async function uploadAttachments(
       }
 
       const fileContent = await FS.readFile(actualURI, 'base64')
-      await axios.put(signedUploadUrl, decode(fileContent))
+      await axios.put(signedUploadUrl, decode(fileContent), {
+        onUploadProgress: (event) =>
+          onProgress?.({
+            uri,
+            loaded: event.loaded,
+            total: event.total,
+          }),
+      })
 
       const newFilename = Utils.Files.filename(signedUploadUrl)
       const getLinkResult = await client.mutate({

@@ -6,9 +6,9 @@ import { Row, Text } from 'components/ui'
 import { Container, CONTAINER_SIZE, ITEM_SIZE, MoreCover } from './styles'
 
 type Props = {
-  attachments?: Api.ChatAttachment[]
-  onLongPress?: (attachment: Api.ChatAttachment) => void
-  onPress?: (attachment: Api.ChatAttachment) => void
+  attachments?: App.ChatAttachment[]
+  onLongPress?: (attachment: App.ChatAttachment) => void
+  onPress?: (attachment: App.ChatAttachment) => void
 }
 
 function UserMessageItemImageVideo({ attachments, onLongPress, onPress }: Props) {

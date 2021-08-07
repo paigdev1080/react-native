@@ -127,9 +127,9 @@ declare namespace Api {
     nickname: string | null
   }
 
-  type ChatAttachment = {
-    __typename: 'ChatAttachment'
+  class ChatAttachment {
     id: string
+
     content: {
       url: string
       description?: string
@@ -137,25 +137,39 @@ declare namespace Api {
       siteName?: string
       title?: string
     }
+
     kind: 'ANIMATION' | 'AUDIO' | 'IMAGE' | 'LINK' | 'VIDEO'
+
     meta?: any
+
     message: { id: string }
   }
 
-  type ChatMessage = {
-    __typename: 'ChatMessage'
+  class ChatMessage {
     id: string
+
     channelId: string
+
     userId: string
+
     content: string
+
     contentType: 'TEXT' | 'ATTACHMENT'
+
     insertedAt: string
+
     transactionId: string | null
+
     requestCryptoId: string | null
-    systemKind: 'PARTICIPANT_JOINED' | 'PARTICIPANT_LEFT' | 'REQUEST_CRYPTO' | 'SEND_CRYPTO'
+
+    systemKind: 'PARTICIPANT_JOINED' | 'PARTICIPANT_LEFT' | 'REQUEST_CRYPTO' | 'SEND_CRYPTO' | null
+
     read: boolean
+
     edited: boolean
+
     user: ChatUser
+
     attachments: ChatAttachment[] | []
   }
 

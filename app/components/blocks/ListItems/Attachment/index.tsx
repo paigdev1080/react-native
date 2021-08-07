@@ -7,7 +7,7 @@ import { ImageContent, LinkContent, VideoContent } from './Contents'
 import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
-  attachment?: Api.ChatAttachment
+  attachment?: App.ChatAttachment
   disabled?: boolean
   selected?: boolean
   selecting?: boolean

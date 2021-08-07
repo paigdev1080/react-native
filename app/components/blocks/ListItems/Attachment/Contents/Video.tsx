@@ -8,7 +8,8 @@ import { Event } from 'constants/enums'
 import { useAttachmentContent } from 'services/data'
 import EventBus from 'services/eventBus'
 
-import { SelectionContainer } from 'components/blocks/ListItems/Attachment/Contents/styles'
+import { Cover, SelectionContainer } from 'components/blocks/ListItems/Attachment/Contents/styles'
+import UploadControl from 'components/blocks/ListItems/Attachment/Contents/UploadControl'
 import { ListItemCheckbox } from 'components/ui'
 
 function AttachmentListItemVideoContent({
@@ -17,6 +18,7 @@ function AttachmentListItemVideoContent({
   selected,
   selecting,
   video,
+  onCancel,
 }: AttachmentListItemContentProps) {
   const [paused, setPaused] = useState(true)
   // const [poster, setPoster] = useState<string | undefined>(undefined)
@@ -77,6 +79,11 @@ function AttachmentListItemVideoContent({
         <SelectionContainer bottom={2} left={2}>
           <ListItemCheckbox selected={selected} />
         </SelectionContainer>
+      )}
+      {!!attachment?.isUpload && (
+        <Cover>
+          <UploadControl attachment={attachment} onPress={onCancel} />
+        </Cover>
       )}
     </>
   )

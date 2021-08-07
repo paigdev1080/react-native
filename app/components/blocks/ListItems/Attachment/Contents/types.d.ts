@@ -9,9 +9,10 @@ declare type VideoAttachmentContentProps = {
 }
 
 declare type AttachmentListItemContentProps = {
-  attachment?: Api.ChatAttachment
+  attachment?: App.ChatAttachment
   dimensions?: AttachmentListItemDimensions
   selected?: boolean
   selecting?: boolean
   video?: VideoAttachmentContentProps // TODO: rename
+  onCancel?: () => void
 }
