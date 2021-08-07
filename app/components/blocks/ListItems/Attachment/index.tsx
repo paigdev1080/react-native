@@ -1,7 +1,9 @@
-import React, { useMemo } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { pick } from '@styled-system/props'
 
-import { ChatAttachmentKind } from 'constants/enums'
+import { ChatAttachmentKind, Event } from 'constants/enums'
+
+import EventBus from 'services/eventBus'
 
 import { ImageContent, LinkContent, VideoContent } from './Contents'
 import { Container, ContainerProps } from './styles'
@@ -43,6 +45,10 @@ function AttachmentListItem({
     }
   }, [attachment])
 
+  const handleCancel = useCallback(() => {
+    EventBus.trigger(Event.AttachmentUploadStop, attachment?.content.url)
+  }, [attachment])
+
   return (
     <Container
       {...pick(rest)}
@@ -60,6 +66,7 @@ function AttachmentListItem({
           selected={selected}
           selecting={selecting}
           video={video}
+          onCancel={handleCancel}
         />
       )}
     </Container>

@@ -1,7 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
 
 import concat from 'lodash/concat'
+import filter from 'lodash/filter'
+import find from 'lodash/find'
 import merge from 'lodash/merge'
 import slice from 'lodash/slice'
 
@@ -14,9 +16,10 @@ import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messag
 import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
 import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
-import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
+import { AttachmentType, ChatAttachmentKind, ChatMessageContentType, Event } from 'constants/enums'
 
 import { useApp } from 'services/app'
+import EventBus from 'services/eventBus'
 import { uploadAttachments } from 'services/file'
 
 import Utils from 'utils'
@@ -42,6 +45,40 @@ function useChannelMessages(channelId?: string) {
     }),
     [channelId],
   )
+
+  // -- Cancelling
+  useEffect(() => {
+    EventBus.on(Event.AttachmentUploadDidStop, (uri: string) => {
+      const message = find(uploadMessages, (uploadMessage) =>
+        uploadMessage.attachmentUriMap?.has(uri),
+      ) as App.ChatMessage
+      if (!message) return
+
+      message.attachmentUriMap?.delete(uri)
+      message.attachments = filter(
+        message.attachments,
+        (attachment) => attachment.content.url !== uri,
+      )
+
+      const updatedMessages: App.ChatMessage[] = []
+      uploadMessages.forEach((uploadMessage) => {
+        if (uploadMessage.id !== message.id) {
+          updatedMessages.push(uploadMessage)
+          return
+        }
+
+        if (message.attachments.length > 0) {
+          updatedMessages.push(message)
+        }
+      })
+
+      setUploadMessages(updatedMessages)
+    })
+
+    return () => {
+      EventBus.off(Event.AttachmentUploadDidStop)
+    }
+  }, [uploadMessages])
 
   // -- Queries
   const { data: chatUserData } = useQuery(userQuery, {

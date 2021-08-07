@@ -187,9 +187,9 @@ android {
         }
         release {
             storeFile file('sappchat.keystore')
-            storePassword ''
+            storePassword '*JU9udrE>6MFC9iWM7++xxg-['
             keyAlias 'sapp'
-            keyPassword ''
+            keyPassword '2wZx`hrXWVZKq+q,3B`v%z8YD'
         }
     }
     buildTypes {

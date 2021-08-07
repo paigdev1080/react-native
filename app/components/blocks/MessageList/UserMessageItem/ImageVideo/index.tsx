@@ -68,7 +68,10 @@ function UserMessageItemImageVideo({ attachments, onLongPress, onPress }: Props)
               {attachments.length > 4 && (
                 <MoreCover
                   onPress={() => {
-                    onPress?.(attachments[3])
+                    const attachment = attachments[3]
+                    if (attachment.isUpload) return
+
+                    onPress?.(attachment)
                   }}
                 >
                   <Text color="textContrast" fontSize={6} semiBold>
