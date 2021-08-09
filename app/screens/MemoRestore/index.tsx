@@ -17,10 +17,14 @@ import { useExtraScrollHeight } from 'hooks'
 import { KeyboardAwareScrollView, Text } from 'components/ui'
 
 import Form from './Form'
-import { TextInput } from './styles'
+import { MemoInput } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: () => void
+}
+
+function clearMemoText(text: string) {
+  return trim(text).replace(/\n/g, ' ').replace(/[\s]+/g, ' ')
 }
 
 // TODO: localize
@@ -38,7 +42,7 @@ function MemoRestoreScreen({ onFinish }: Props) {
           variables: {
             login: values.login,
             pin: values.pin,
-            memo: trim(memo),
+            memo: clearMemoText(memo ?? ''),
           },
         })
         onFinish?.()
@@ -61,7 +65,7 @@ function MemoRestoreScreen({ onFinish }: Props) {
       onLayout={onLayout}
     >
       <Text color="textDescription">Please enter your mnemonic phrase</Text>
-      <TextInput mt={3} value={memo} onChangeText={setMemo} />
+      <MemoInput mt={3} value={memo} blurOnSubmit onChangeText={setMemo} />
       <Form loading={loading} mt={6} submitDisabled={isEmpty(memo)} onFinish={handleFinish} />
     </KeyboardAwareScrollView>
   )
