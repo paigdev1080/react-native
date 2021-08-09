@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { StyleSheet } from 'react-native'
-// import { createThumbnail } from 'react-native-create-thumbnail'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Platform, StyleSheet } from 'react-native'
 import Video from 'react-native-video'
 
 import { Event } from 'constants/enums'
@@ -20,22 +19,10 @@ function AttachmentListItemVideoContent({
   video,
   onCancel,
 }: AttachmentListItemContentProps) {
+  const videoRef = useRef<any>(null)
   const [paused, setPaused] = useState(true)
-  // const [poster, setPoster] = useState<string | undefined>(undefined)
 
   const filename = useAttachmentContent(attachment)
-
-  // useEffect(() => {
-  //   if (attachment?.kind !== 'VIDEO' || !filename) return
-  //
-  //   createThumbnail({ url: `file://${filename}` }).then((response) => {
-  //     setPoster(response?.path?.replace('file://', ''))
-  //   })
-  // }, [attachment, filename])
-  //
-  // useEffect(() => {
-  //   console.log('rerender')
-  // }, [attachment])
 
   const style = useMemo(
     () =>
@@ -46,6 +33,12 @@ function AttachmentListItemVideoContent({
       }),
     [dimensions],
   )
+
+  const handleLoad = useCallback(() => {
+    // NOTE: because android posters don't work
+    if (Platform.OS !== 'android') return
+    videoRef.current?.seek(0.1)
+  }, [])
 
   const handlePlaybackRateChange = useCallback((event) => {
     setPaused(event.playbackRate === 0)
@@ -69,9 +62,11 @@ function AttachmentListItemVideoContent({
         <Video
           controls={video?.controls}
           paused={paused}
+          ref={videoRef}
           resizeMode="contain"
           source={source}
           style={style.video}
+          onLoad={handleLoad}
           onPlaybackRateChange={handlePlaybackRateChange}
         />
       )}
