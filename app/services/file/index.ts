@@ -1,9 +1,12 @@
+import { Platform } from 'react-native'
+import getPath from '@flyerhq/react-native-android-uri-path'
 import axios, { CancelTokenSource } from 'axios'
 import { decode } from 'base64-arraybuffer'
 import mime from 'mime'
 import FS from 'react-native-fs'
 import ImageResizer from 'react-native-image-resizer'
 
+import startsWith from 'lodash/startsWith'
 import toNumber from 'lodash/toNumber'
 
 import generateAttachmentGetLink from 'graphql/mutations/generateAttachmentGetLink.graphql'
@@ -74,6 +77,14 @@ async function uploadAttachments(
     const { type, uri } = attachment
 
     let actualURI = uri
+
+    // TODO: move to Image Picker coordinator so response is unified
+    if (Platform.OS === 'android') {
+      const absolutePath = getPath(actualURI)
+      actualURI = startsWith(absolutePath, 'file://') ? absolutePath : `file://${absolutePath}`
+    }
+    // --
+
     if (attachment.type === AttachmentType.Image) {
       const resized = await ImageResizer.createResizedImage(
         uri,
