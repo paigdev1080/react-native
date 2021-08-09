@@ -9,7 +9,7 @@ import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
-import { ChatChannelKind } from 'constants/values'
+import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind } from 'constants/values'
 
 import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
@@ -134,19 +134,26 @@ function ConversationScreen({
 
   const handleRecordingFinish = useCallback(
     async (filepath: string, duration?: number) => {
-      const attachments = await uploadAttachments(
-        [
-          {
-            uri: filepath,
-            type: AttachmentType.VoiceMessage,
-            meta: { duration },
-          },
-        ],
-        channelId,
-      )
-      if (!attachments.length) return
+      try {
+        const attachments = await uploadAttachments(
+          [
+            {
+              uri: filepath,
+              type: AttachmentType.VoiceMessage,
+              meta: { duration },
+            },
+          ],
+          channelId,
+        )
+        if (!attachments.length) return
 
-      await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+        await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+      } catch (error) {
+        showError({
+          title: 'Error',
+          message: Utils.Error.formatMessage(error.message, { size: ATTACHMENT_MAX_SIZE_MB }),
+        })
+      }
     },
     [handleSendMessage, channelId],
   )

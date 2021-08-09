@@ -92,7 +92,7 @@ async function uploadAttachments(
       actualURI = resized.uri
     }
 
-    const contentType = mime.getType(actualURI) ?? CONTENT_TYPES[type]
+    const contentType = mime.getType(actualURI) || CONTENT_TYPES[type]
 
     const stat = await FS.stat(actualURI)
     const sizeNumber = toNumber(stat.size)
