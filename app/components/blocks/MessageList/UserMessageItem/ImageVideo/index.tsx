@@ -6,9 +6,9 @@ import { Row, Text } from 'components/ui'
 import { Container, CONTAINER_SIZE, ITEM_SIZE, MoreCover } from './styles'
 
 type Props = {
-  attachments?: Api.ChatAttachment[]
-  onLongPress?: (attachment: Api.ChatAttachment) => void
-  onPress?: (attachment: Api.ChatAttachment) => void
+  attachments?: App.ChatAttachment[]
+  onLongPress?: (attachment: App.ChatAttachment) => void
+  onPress?: (attachment: App.ChatAttachment) => void
 }
 
 function UserMessageItemImageVideo({ attachments, onLongPress, onPress }: Props) {
@@ -68,7 +68,10 @@ function UserMessageItemImageVideo({ attachments, onLongPress, onPress }: Props)
               {attachments.length > 4 && (
                 <MoreCover
                   onPress={() => {
-                    onPress?.(attachments[3])
+                    const attachment = attachments[3]
+                    if (attachment.isUpload) return
+
+                    onPress?.(attachment)
                   }}
                 >
                   <Text color="textContrast" fontSize={6} semiBold>

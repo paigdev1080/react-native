@@ -1,4 +1,9 @@
+// eslint-disable-next-line max-classes-per-file
 import { COIN, TW_COIN } from 'constants/wallet'
+
+import { Attachment, UploadProgress } from 'services/file'
+
+import Utils from 'utils'
 
 declare global {
   declare namespace App {
@@ -16,6 +21,64 @@ declare global {
       name?: string
       type?: string
       uri?: string
+    }
+
+    class ChatAttachment extends Api.ChatAttachment {
+      public isUpload?: boolean
+
+      public uploadProgress?: number
+
+      public progressUpdated?: (progress: number) => void
+    }
+
+    class ChatMessage extends Api.ChatMessage {
+      public attachments: ChatAttachment[] | []
+
+      public attachmentUriMap?: Map<string, ChatAttachment>
+
+      public reportProgress?: (progress: UploadProgress) => void
+
+      // TODO: useless ???
+      constructor(channelId: string, user: Api.ChatUser, attachments?: Attachment[]) {
+        super()
+
+        const messageId = Utils.String.uuidv4()
+        const uploadAttachments: App.ChatAttachment[] = []
+
+        attachments?.forEach((attachment) => {
+          const id = Utils.String.uuidv4()
+          const chatAttachment = {
+            id,
+            content: {
+              url: attachment.uri,
+            },
+            kind: ATTACHMENT_KIND[attachment.type],
+            message: {
+              id: messageId,
+            },
+            isUpload: true,
+          }
+
+          uploadAttachments.push(chatAttachment)
+          this.attachmentUriMap.set(attachment.uri, id)
+        })
+
+        return {
+          id: messageId,
+          channelId,
+          userId: user.id,
+          user,
+          contentType: 'ATTACHMENT',
+          content: '',
+          insertedAt: DateTime.local().toISO(),
+          transactionId: null,
+          requestCryptoId: null,
+          systemKind: null,
+          read: false,
+          edited: false,
+          attachments: uploadAttachments,
+        }
+      }
     }
   }
 }

@@ -25,3 +25,13 @@ export const LinkPreviewImage = styled(Image).attrs({
 })`
   border-radius: ${getSpace(2)}px;
 `
+
+export const Cover = styled.View`
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+`

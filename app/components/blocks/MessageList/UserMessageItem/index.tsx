@@ -21,13 +21,13 @@ import ImageVideo from './ImageVideo'
 import { ATTACHMENT_SIZE, Bubble, Content, Time } from './styles'
 
 type Props = {
-  message: Api.ChatMessage
-  nextMessage: Api.ChatMessage | null
+  message: App.ChatMessage
+  nextMessage: App.ChatMessage | null
   showAvatar: boolean
-  onAttachmentActions?: (attachment: Api.ChatAttachment) => void
-  onAttachmentPresent?: (attachment?: Api.ChatAttachment) => void
-  onDeleteMessage: (message: Api.ChatMessage) => void
-  onEditMessage: (message: Api.ChatMessage) => void
+  onAttachmentActions?: (attachment: App.ChatAttachment) => void
+  onAttachmentPresent?: (attachment?: App.ChatAttachment) => void
+  onDeleteMessage: (message: App.ChatMessage) => void
+  onEditMessage: (message: App.ChatMessage) => void
   onURLPresent?: (url: string) => void
 }
 
@@ -207,7 +207,7 @@ function UserMessageItem({
 
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Row alignEnd>
-          {message.content && (
+          {!!message.content && (
             <Bubble incoming={incoming} px={3} py={4}>
               <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
                 <Hyperlink onURLPress={onURLPresent}>{message.content}</Hyperlink>

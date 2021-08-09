@@ -29,6 +29,9 @@ export enum ChatMessageContentType {
   Text = 'TEXT',
 }
 
+// TODO: kinda mix of events and actions
 export enum Event {
   AttachmentListItemVideoContentStop = 'AttachmentListItemVideoContentStop',
+  AttachmentUploadStop = 'AttachmentUploadStop',
+  AttachmentUploadDidStop = 'AttachmentUploadDidStop',
 }

@@ -5,7 +5,9 @@ import { createStackNavigator } from '@react-navigation/stack'
 import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
+import ChatManager from 'services/chat'
 import t from 'services/i18n'
+import MessageManager from 'services/message'
 import { SafeAreaView } from 'services/safeArea'
 
 import { useOneSignal } from 'hooks'
@@ -24,7 +26,6 @@ import {
   WebScreen,
 } from 'screens'
 
-import ChatManager from 'components/blocks/ChatManager'
 import NotificationManager from 'components/blocks/NotificationManager'
 import {
   RichTextHeader,
@@ -150,8 +151,9 @@ function MainNavigator() {
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    //   navigation.navigate(Routes.Attachments, {
-    //     channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544',
+    //   navigation.navigate(Routes.ConversationNavigator, {
+    //     screen: Routes.Conversation,
+    //     params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
     //   })
     // }, 250)
   }, [navigation])
@@ -297,6 +299,7 @@ function MainNavigator() {
 
       <LogoutCoordinator />
       <ChatManager />
+      <MessageManager />
       <NotificationManager />
     </>
   )

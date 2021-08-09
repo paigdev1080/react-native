@@ -182,3 +182,4 @@ ImagePickerCoordinator.start = (options?: ImagePickerOptions) =>
   EventBus.trigger(Action.Start, options)
 
 export default ImagePickerCoordinator
+export { MediaType, Source }

@@ -34,6 +34,7 @@ import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
 import crossMediumIcon from './icons/crossMedium.png'
+import crossSmallIcon from './icons/crossSmall.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
 import doubleTickIcon from './icons/doubleTick.png'
 import editIcon from './icons/edit.png'
@@ -128,6 +129,7 @@ export {
   crossCircledIcon,
   crossCircled2Icon,
   crossMediumIcon,
+  crossSmallIcon,
   darkAppearanceIcon,
   doubleTickIcon,
   editIcon,

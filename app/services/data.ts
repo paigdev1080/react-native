@@ -12,17 +12,18 @@ import { ChatAttachmentKind } from 'constants/enums'
 
 import Shared from 'services/shared'
 
-function shouldCache(attachment?: Api.ChatAttachment) {
+function shouldCache(attachment?: App.ChatAttachment) {
   return (
-    attachment?.kind === ChatAttachmentKind.Image || attachment?.kind === ChatAttachmentKind.Video
+    !attachment?.isUpload &&
+    (attachment?.kind === ChatAttachmentKind.Image || attachment?.kind === ChatAttachmentKind.Video)
   )
 }
 
-function attachmentKey(attachment: Api.ChatAttachment) {
+function attachmentKey(attachment: App.ChatAttachment) {
   return `attachment_${attachment.id}`
 }
 
-function attachmentFilename(attachment: Api.ChatAttachment) {
+function attachmentFilename(attachment: App.ChatAttachment) {
   const key = attachmentKey(attachment)
   let extension = ''
   switch (attachment.kind) {
@@ -42,7 +43,7 @@ function attachmentFilename(attachment: Api.ChatAttachment) {
   })
 }
 
-function fetcher(attachment?: Api.ChatAttachment) {
+function fetcher(attachment?: App.ChatAttachment) {
   return async function fetch() {
     if (!attachment) return undefined
 
@@ -61,7 +62,7 @@ function fetcher(attachment?: Api.ChatAttachment) {
   }
 }
 
-function useAttachmentContent(attachment?: Api.ChatAttachment) {
+function useAttachmentContent(attachment?: App.ChatAttachment) {
   const { data } = useSWR(
     attachment && shouldCache(attachment) ? attachmentKey(attachment) : null,
     fetcher(attachment),
@@ -73,7 +74,7 @@ function useAttachmentContent(attachment?: Api.ChatAttachment) {
   ])
 }
 
-async function deleteAttachment(attachment: Api.ChatAttachment) {
+async function deleteAttachment(attachment: App.ChatAttachment) {
   const client = Shared.getClient()
   const messageId = attachment.message.id
 

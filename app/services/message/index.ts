@@ -1,0 +1,236 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { NetworkStatus, useMutation, useQuery, useSubscription } from '@apollo/client'
+
+import concat from 'lodash/concat'
+import filter from 'lodash/filter'
+import find from 'lodash/find'
+import merge from 'lodash/merge'
+import slice from 'lodash/slice'
+
+import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
+import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
+import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
+import messagesQuery from 'graphql/queries/chat/messages.graphql'
+import userQuery from 'graphql/queries/chat/user.graphql'
+import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
+import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
+import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
+
+import { AttachmentType, ChatAttachmentKind, ChatMessageContentType, Event } from 'constants/enums'
+
+import { useApp } from 'services/app'
+import EventBus from 'services/eventBus'
+import { uploadAttachments } from 'services/file'
+
+import Utils from 'utils'
+
+import ImagePickerCoordinator, { MediaType, Source } from 'coordinators/ImagePicker'
+
+import { addMessage, constructChatMessage, removeMessage, updateMessage } from './utils'
+
+function MessageManager() {
+  // TODO: useless ?
+  return null
+}
+
+function useChannelMessages(channelId?: string) {
+  const [uploadMessages, setUploadMessages] = useState<App.ChatMessage[]>([])
+
+  const { viewer } = useApp()
+
+  const mQuery = useMemo(
+    () => ({
+      query: messagesQuery,
+      variables: { channelId, first: 20 },
+    }),
+    [channelId],
+  )
+
+  // -- Cancelling
+  useEffect(() => {
+    EventBus.on(Event.AttachmentUploadDidStop, (uri: string) => {
+      const message = find(uploadMessages, (uploadMessage) =>
+        uploadMessage.attachmentUriMap?.has(uri),
+      ) as App.ChatMessage
+      if (!message) return
+
+      message.attachmentUriMap?.delete(uri)
+      message.attachments = filter(
+        message.attachments,
+        (attachment) => attachment.content.url !== uri,
+      )
+
+      const updatedMessages: App.ChatMessage[] = []
+      uploadMessages.forEach((uploadMessage) => {
+        if (uploadMessage.id !== message.id) {
+          updatedMessages.push(uploadMessage)
+          return
+        }
+
+        if (message.attachments.length > 0) {
+          updatedMessages.push(message)
+        }
+      })
+
+      setUploadMessages(updatedMessages)
+    })
+
+    return () => {
+      EventBus.off(Event.AttachmentUploadDidStop)
+    }
+  }, [uploadMessages])
+
+  // -- Queries
+  const { data: chatUserData } = useQuery(userQuery, {
+    variables: { id: viewer?.id },
+    skip: !viewer?.id,
+  })
+
+  const { data, networkStatus, fetchMore } = useQuery(mQuery.query, {
+    variables: mQuery.variables,
+    notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'network-only',
+  })
+
+  const chatUser: Api.ChatUser | undefined = chatUserData?.user
+  const messagesData = data?.messages
+  const loadingMore = networkStatus === NetworkStatus.fetchMore
+  const cursor = messagesData?.lastCursor
+
+  const loadMore = useCallback(() => {
+    if (!cursor || loadingMore) {
+      return
+    }
+
+    fetchMore({
+      variables: { after: cursor },
+      // TODO: replace with "typePolicies"
+      updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        const { messages: nextMessage, lastCursor: nextCursor } = fetchMoreResult.messages
+
+        return merge({}, prev, {
+          messages: {
+            lastCursor: nextCursor,
+            messages: concat(prev.messages.messages, nextMessage),
+          },
+        })
+      },
+    })
+  }, [cursor, loadingMore, fetchMore])
+
+  const messages = useMemo(() => {
+    const chatMessagesArray = data?.messages?.messages
+    const result = [...uploadMessages, ...(chatMessagesArray ?? [])]
+    return result
+  }, [data, uploadMessages])
+
+  // -- Mutations
+  const [createMessage] = useMutation(createMessageMutation)
+  const [editMessage] = useMutation(editMessageMutation)
+  const [deleteMessage] = useMutation(deleteMessageMutation)
+
+  const createMessageCallback = useCallback(
+    async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
+      const allAttachments = attachments ? [...attachments] : []
+      const firstLink = Utils.String.getFirstLink(content)
+      if (firstLink) {
+        allAttachments?.push({
+          kind: ChatAttachmentKind.Link,
+          url: firstLink,
+        })
+      }
+
+      await createMessage({
+        variables: { channelId, content, attachments: allAttachments, contentType },
+      })
+      setUploadMessages((prev) => slice(prev, 0, Math.max(prev.length - 1, 0)))
+    },
+    [channelId, createMessage],
+  )
+
+  const editMessageCallback = useCallback(
+    async (message: Api.ChatMessage, content?: string) => {
+      await editMessage({ variables: { content, id: message.id } })
+    },
+    [editMessage],
+  )
+
+  const deleteMessageCallback = useCallback(
+    async (id?: string) => {
+      await deleteMessage({ variables: { id } })
+    },
+    [deleteMessage],
+  )
+
+  const sendAttachment = useCallback(
+    (source: Source, mediaType: MediaType = 'mixed') => {
+      if (!channelId || !chatUser) return
+
+      ImagePickerCoordinator.start({
+        source,
+        onFinish: async ({ assets, didCancel }) => {
+          if (!assets?.length || didCancel) return
+
+          const attachments = assets.map((asset) => ({
+            uri: asset.uri ?? '',
+            // TODO: hotfix for attachment type for videos
+            type: asset.duration !== undefined ? AttachmentType.Video : AttachmentType.Image,
+            // --
+          }))
+
+          const message = constructChatMessage(channelId, chatUser, attachments)
+          setUploadMessages((prev) => [message, ...prev])
+
+          const signedFiles = await uploadAttachments(
+            attachments,
+            channelId,
+            message.reportProgress,
+          )
+          if (!signedFiles.length) return
+
+          await createMessageCallback(undefined, signedFiles, ChatMessageContentType.Attachment)
+        },
+        mediaType,
+        selectionLimit: 0,
+      })
+    },
+    [channelId, chatUser, createMessageCallback],
+  )
+
+  // -- Subscriptions
+  useSubscription(messageCreatedChannelSubscription, {
+    variables: { channelId },
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
+    },
+  })
+
+  useSubscription(messageEditedChannelSubscription, {
+    variables: { channelId },
+    skip: !channelId,
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      updateMessage(client.cache, subscriptionData.data?.messageEdited, mQuery)
+    },
+  })
+
+  useSubscription(messageDeletedChannelSubscription, {
+    variables: { channelId },
+    onSubscriptionData: ({ client, subscriptionData }) => {
+      removeMessage(client.cache, subscriptionData.data?.messageDeleted, mQuery)
+    },
+  })
+
+  return {
+    cursor,
+    messages,
+    loadMore,
+    loadingMore,
+    createMessage: createMessageCallback,
+    editMessage: editMessageCallback,
+    deleteMessage: deleteMessageCallback,
+    sendAttachment,
+  }
+}
+
+export default MessageManager
+export { useChannelMessages }

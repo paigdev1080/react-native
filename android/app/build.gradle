@@ -154,8 +154,8 @@ android {
         applicationId "com.sappchat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 80
-        versionName "0.9.27"
+        versionCode 82
+        versionName "0.9.31"
         multiDexEnabled true
 
         lintOptions {
@@ -187,9 +187,9 @@ android {
         }
         release {
             storeFile file('sappchat.keystore')
-            storePassword ''
+            storePassword '*JU9udrE>6MFC9iWM7++xxg-['
             keyAlias 'sapp'
-            keyPassword ''
+            keyPassword '2wZx`hrXWVZKq+q,3B`v%z8YD'
         }
     }
     buildTypes {
