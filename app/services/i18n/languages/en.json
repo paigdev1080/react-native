@@ -14,6 +14,9 @@
   "data": {
     "error": {
       "generic": "Something went wrong {{info}}",
+      "app": {
+        "attachmentSizeTooLarge": "Attachment size should not exceed %{size} megabytes"
+      },
       "auth": {
         "userAlreadyExists": "There is already user with this login",
         "emailNotFound": "Email not found",

@@ -5,7 +5,6 @@ import concat from 'lodash/concat'
 import filter from 'lodash/filter'
 import find from 'lodash/find'
 import merge from 'lodash/merge'
-import slice from 'lodash/slice'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
 import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
@@ -17,22 +16,26 @@ import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messag
 import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
 
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType, Event } from 'constants/enums'
+import { AppError } from 'constants/errors'
+import { ATTACHMENT_MAX_SIZE_MB } from 'constants/values'
 
 import { useApp } from 'services/app'
 import EventBus from 'services/eventBus'
 import { uploadAttachments } from 'services/file'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
 import ImagePickerCoordinator, { MediaType, Source } from 'coordinators/ImagePicker'
 
-import { addMessage, constructChatMessage, removeMessage, updateMessage } from './utils'
+import { addMessage, constructChatMessage, removeLast, removeMessage, updateMessage } from './utils'
 
 function MessageManager() {
   // TODO: useless ?
   return null
 }
 
+// TODO: refactor further
 function useChannelMessages(channelId?: string) {
   const [uploadMessages, setUploadMessages] = useState<App.ChatMessage[]>([])
 
@@ -118,11 +121,10 @@ function useChannelMessages(channelId?: string) {
     })
   }, [cursor, loadingMore, fetchMore])
 
-  const messages = useMemo(() => {
-    const chatMessagesArray = data?.messages?.messages
-    const result = [...uploadMessages, ...(chatMessagesArray ?? [])]
-    return result
-  }, [data, uploadMessages])
+  const messages = useMemo(() => [...uploadMessages, ...(data?.messages?.messages ?? [])], [
+    data,
+    uploadMessages,
+  ])
 
   // -- Mutations
   const [createMessage] = useMutation(createMessageMutation)
@@ -143,7 +145,7 @@ function useChannelMessages(channelId?: string) {
       await createMessage({
         variables: { channelId, content, attachments: allAttachments, contentType },
       })
-      setUploadMessages((prev) => slice(prev, 0, Math.max(prev.length - 1, 0)))
+      setUploadMessages(removeLast)
     },
     [channelId, createMessage],
   )
@@ -178,17 +180,27 @@ function useChannelMessages(channelId?: string) {
             // --
           }))
 
-          const message = constructChatMessage(channelId, chatUser, attachments)
-          setUploadMessages((prev) => [message, ...prev])
+          try {
+            const message = constructChatMessage(channelId, chatUser, attachments)
+            setUploadMessages((prev) => [message, ...prev])
 
-          const signedFiles = await uploadAttachments(
-            attachments,
-            channelId,
-            message.reportProgress,
-          )
-          if (!signedFiles.length) return
+            const signedFiles = await uploadAttachments(
+              attachments,
+              channelId,
+              message.reportProgress,
+            )
+            if (!signedFiles.length) return
 
-          await createMessageCallback(undefined, signedFiles, ChatMessageContentType.Attachment)
+            await createMessageCallback(undefined, signedFiles, ChatMessageContentType.Attachment)
+          } catch (error) {
+            if (error.message === AppError.AttachmentSizeTooLarge) {
+              showError({
+                title: 'Error',
+                message: Utils.Error.formatMessage(error.message, { size: ATTACHMENT_MAX_SIZE_MB }),
+              })
+              setUploadMessages(removeLast)
+            }
+          }
         },
         mediaType,
         selectionLimit: 0,
