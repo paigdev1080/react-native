@@ -4,6 +4,7 @@ import { DateTime } from 'luxon'
 import concat from 'lodash/concat'
 import map from 'lodash/map'
 import reject from 'lodash/reject'
+import slice from 'lodash/slice'
 
 import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
 
@@ -15,6 +16,10 @@ const ATTACHMENT_KIND = {
   [AttachmentType.Image]: ChatAttachmentKind.Image,
   [AttachmentType.Video]: ChatAttachmentKind.Video,
   [AttachmentType.VoiceMessage]: ChatAttachmentKind.Audio,
+}
+
+function removeLast<T>(array: T[]): T[] {
+  return slice(array, 0, Math.max(array.length - 1, 0))
 }
 
 function addMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
@@ -105,4 +110,4 @@ function constructChatMessage(
   return message
 }
 
-export { addMessage, removeMessage, updateMessage, constructChatMessage }
+export { removeLast, addMessage, removeMessage, updateMessage, constructChatMessage }

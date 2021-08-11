@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Modal from 'react-native-modal'
 import Video from 'react-native-video'
 
@@ -17,8 +17,9 @@ type Props = {
   onHide?: () => void
 }
 
-// TODO: add backdrop press close
 function AttachmentModal({ attachment, visible, onHide }: Props) {
+  const [coverPresented, setCoverPresented] = useState(true)
+
   const filename = useAttachmentContent(attachment)
   const content = useMemo(() => {
     if (!filename) return undefined
@@ -28,11 +29,26 @@ function AttachmentModal({ attachment, visible, onHide }: Props) {
       case ChatAttachmentKind.Image:
         return <Image resizeMode={Image.resizeMode.contain} source={{ uri: filename }} />
       case ChatAttachmentKind.Video:
-        return <Video source={{ uri: filename }} style={Styles.video} controls />
+        return (
+          <Video
+            source={{ uri: filename }}
+            style={Styles.video}
+            controls
+            onLoad={() => {
+              setCoverPresented(false)
+            }}
+          />
+        )
       default:
         return undefined
     }
   }, [attachment, filename])
+
+  useEffect(() => {
+    if (!visible) {
+      setCoverPresented(true)
+    }
+  }, [visible])
 
   return (
     <Modal
@@ -45,7 +61,7 @@ function AttachmentModal({ attachment, visible, onHide }: Props) {
       <SafeAreaView bottom top>
         <Column stretch>{content}</Column>
       </SafeAreaView>
-      <CoverView onPress={onHide} />
+      {coverPresented && <CoverView onPress={onHide} />}
     </Modal>
   )
 }

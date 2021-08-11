@@ -1,9 +1,10 @@
 import { Platform } from 'react-native'
+import { ImagePickerResponse } from 'react-native-image-picker'
 import { Permission, PERMISSIONS } from 'react-native-permissions'
 
 import PermissionPopup from 'components/blocks/PermissionPopup'
 
-type OnFinishCallbackRef = (result: boolean) => void
+type OnFinishCallbackRef = (result: ImagePickerResponse) => void
 
 enum Source {
   Camera = 'Camera',

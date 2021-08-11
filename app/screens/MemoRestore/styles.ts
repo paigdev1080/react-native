@@ -3,7 +3,7 @@ import { margin, MarginProps } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
-export const TextInput = styled.TextInput.attrs({
+export const MemoInput = styled.TextInput.attrs({
   autoCapitalize: 'none',
   autoCorrect: false,
   multiline: true,
@@ -13,6 +13,7 @@ export const TextInput = styled.TextInput.attrs({
   padding: ${getSpace(4)}px;
   border: solid 1px ${getColor('borderLight')};
   border-radius: ${getSpace(2)}px;
+  color: ${getColor('textPrimary')};
 
   ${margin}
 `

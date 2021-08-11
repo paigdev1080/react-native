@@ -128,7 +128,7 @@ function ResetPasswordScreen({ route, onFinish, onSignIn }: Props) {
       />
 
       <Row mt={6} alignCenter justifyCenter>
-        <Text shrink>{s('phrase.iRemember')} </Text>
+        <Text shrink>{s('phrase.iRemember')}</Text>
         <Link title={s('button.signIn')} onPress={onSignIn} />
       </Row>
     </KeyboardAwareScrollView>

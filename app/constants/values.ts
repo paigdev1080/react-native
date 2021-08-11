@@ -16,6 +16,8 @@ export const CHAT_INPUT_MAX_HEIGHT = forPlatform({ ios: 85, android: 104 })
 
 export const PASSWORD_PATTERN = `^(?=.*?([A-Z]){${PASSWORD_MIN_UPPERCASE_LETTER_COUNT}})(?=.*?([0-9]){${PASSWORD_MIN_NUMBER_COUNT}})(?=.*?([#?!@$%^&*_-]){${PASSWORD_MIN_CHARACTER_COUNT}}).{${PASSWORD_MIN_LENGTH},}$`
 
+export const ATTACHMENT_MAX_SIZE_MB = 50
+
 export enum OnboardingStep {
   Profile = 'profile',
   Guide = 'guide',

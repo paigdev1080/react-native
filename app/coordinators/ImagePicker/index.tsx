@@ -39,7 +39,7 @@ function ImagePickerCoordinator() {
 
   const s = useScopedI18n('coordinator.imagePicker')
 
-  const finish = useCallback((result?) => {
+  const finish = useCallback((result?: ImagePickerResponse) => {
     if (isFunction(callbackRef.current) && result) {
       callbackRef.current(result)
     }
