@@ -89,8 +89,8 @@ function MainNavigator() {
   )
 
   const handleAttachmentsOpen = useCallback(
-    (channel: Api.ChatChannel) => {
-      navigation.navigate(Routes.Attachments, { channelId: channel.id })
+    (channelId: string) => {
+      navigation.navigate(Routes.Attachments, { channelId })
     },
     [navigation],
   )
@@ -241,6 +241,7 @@ function MainNavigator() {
           {(props) => (
             <UserGroupProfileScreen
               {...props}
+              onAttachmentsOpen={handleAttachmentsOpen}
               onDeleteChannel={handleUserGroupProfileDeleteChannel}
               onLeaveChannel={handleUserGroupProfileLeaveChannel}
               onShowMembers={handleUserGroupProfileShowMembers}

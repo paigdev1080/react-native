@@ -31,7 +31,7 @@ import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from '
 import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onAttachmentsOpen?: (channel: Api.ChatChannel) => void
+  onAttachmentsOpen?: (channelId: string) => void
   onDeleteChannel: () => void
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
@@ -294,10 +294,10 @@ function UserProfileScreen({
   }, [userId, createChannel, nickname])
 
   const handleAttachmentsViewMore = useCallback(() => {
-    const channel = channelData?.directChannel
-    if (!channel) return
+    const id = channelData?.directChannel?.id
+    if (!id) return
 
-    onAttachmentsOpen?.(channel)
+    onAttachmentsOpen?.(id)
   }, [channelData, onAttachmentsOpen])
 
   if (!userData || !channelData) {
