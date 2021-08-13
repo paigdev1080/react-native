@@ -5,10 +5,10 @@ import EventBus from 'services/eventBus'
 
 import Utils from 'utils'
 
+import PlayButton from 'components/blocks/PlayButton'
 import { AudioBar, Row, Text } from 'components/ui'
 
 import { Bubble } from '../styles'
-import PlayButton from './PlayButton'
 import { Content, CONTENT_HEIGHT } from './styles'
 
 type Props = {

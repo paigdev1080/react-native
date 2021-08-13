@@ -14,7 +14,7 @@ export const Container = styled.TouchableOpacity.attrs({
 })<ContainerProps>`
   align-items: center;
   justify-content: center;
-  background-color: ${getColor('genericPrimary')};
+  background-color: ${getColor('block.playButton.background')};
   border-radius: ${getSpace(3)}px;
 
   ${margin}
