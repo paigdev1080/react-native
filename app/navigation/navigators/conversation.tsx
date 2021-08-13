@@ -65,6 +65,13 @@ function ConversationNavigator({ route }) {
     [navigation],
   )
 
+  const handleMessageAttachmentsAllDeleted = useCallback(
+    (message: Api.ChatMessage) => {
+      navigation.navigate(Routes.Conversation, { channelId: message.channelId })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="float"
@@ -102,7 +109,10 @@ function ConversationNavigator({ route }) {
       >
         {(props) => (
           <SafeAreaView backgroundColor="backgroundOverlay" bottom>
-            <MessageAttachmentsScreen {...props} />
+            <MessageAttachmentsScreen
+              {...props}
+              onAllAttachmentsDeleted={handleMessageAttachmentsAllDeleted}
+            />
           </SafeAreaView>
         )}
       </Stack.Screen>
