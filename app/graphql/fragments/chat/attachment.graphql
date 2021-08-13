@@ -6,5 +6,6 @@ fragment ChatAttachmentFields on ChatAttachment {
 
   message {
     id
+    userId
   }
 }

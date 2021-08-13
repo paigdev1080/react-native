@@ -9,6 +9,7 @@ import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
+import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import { showError } from 'services/toast'
 
@@ -50,6 +51,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
   })
 
   const navigation = useNavigation()
+  const { viewer } = useApp()
   const s = useScopedI18n('screen.attachments')
 
   const sectionItems = useMemo(
@@ -80,6 +82,8 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
   const handleItemPress = useCallback(
     (attachment: Api.ChatAttachment) => {
       if (selecting) {
+        if (attachment.message.userId !== viewer?.id) return
+
         const updatedSet = new Set(selectedIds)
         if (updatedSet.has(attachment.id)) {
           updatedSet.delete(attachment.id)
@@ -96,7 +100,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
         setModalAttachment(attachment)
       }
     },
-    [selecting, selectedIds, onURLPresent],
+    [selecting, selectedIds, viewer, onURLPresent],
   )
 
   const renderItem = useCallback(
@@ -116,7 +120,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
         <AttachmentListItem
           attachment={item}
           selected={selectedIds.has(item.id)}
-          selecting={selecting}
+          selecting={selecting && item.message.userId === viewer?.id}
           transparentBackground
           onPress={() => {
             handleItemPress(item)
@@ -124,7 +128,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
         />
       )
     },
-    [section, selecting, selectedIds, handleItemPress],
+    [handleItemPress, section, selecting, selectedIds, viewer],
   )
 
   const ItemSeparatorComponent = useMemo(() => {

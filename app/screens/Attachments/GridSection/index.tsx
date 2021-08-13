@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { FlatList } from 'react-native'
 
+import { useApp } from 'services/app'
+
 import { AttachmentListItem } from 'components/blocks/ListItems'
 import { Column } from 'components/ui'
 
@@ -22,6 +24,8 @@ function AttachmentsScreenGridSection({
   onPress,
 }: Props) {
   const [itemSize, setItemSize] = useState(0)
+
+  const { viewer } = useApp()
 
   const handleLayout = useCallback(
     ({ nativeEvent }) => {
@@ -46,13 +50,13 @@ function AttachmentsScreenGridSection({
         dimensions={{ size: itemSize }}
         ml={index % 3 === 0 ? 0 : `${INTER_ITEM_OFFSET}px`}
         selected={selectedIds?.has(item.id)}
-        selecting={selecting}
+        selecting={selecting && item.message.userId === viewer?.id}
         onPress={() => {
           onPress?.(item)
         }}
       />
     ),
-    [itemSize, selectedIds, selecting, onPress],
+    [itemSize, selectedIds, selecting, viewer, onPress],
   )
 
   return (

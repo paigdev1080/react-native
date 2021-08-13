@@ -14,18 +14,21 @@ import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
+import { ChatAttachmentKind } from 'constants/enums'
+
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { /* AttachmentsPreview, */ GenericSheet } from 'components/blocks'
+import { AttachmentsPreview, GenericSheet } from 'components/blocks'
 import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from 'components/ui'
 
 import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onAttachmentsOpen?: (channelId: string) => void
   onShowMembers: (channelId: string) => void
   onDeleteChannel: () => void
   onLeaveChannel: () => void
@@ -52,7 +55,13 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
 }
 
 // TODO: add attachments section
-function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShowMembers }: Props) {
+function UserGroupProfileScreen({
+  route,
+  onAttachmentsOpen,
+  onDeleteChannel,
+  onLeaveChannel,
+  onShowMembers,
+}: Props) {
   const s = useScopedI18n('screen.userGroupProfile')
   const { viewer } = useApp()
   const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
@@ -75,7 +84,16 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
   })
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
-    variables: { channelId, first: 1 },
+    variables: {
+      channelId,
+      first: 1,
+      kinds: [
+        ChatAttachmentKind.Animation,
+        ChatAttachmentKind.Image,
+        ChatAttachmentKind.Link,
+        ChatAttachmentKind.Video,
+      ],
+    },
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })
@@ -188,6 +206,13 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
     onShowMembers(channelId)
   }, [channelId, onShowMembers])
 
+  const handleAttachmentsViewMore = useCallback(() => {
+    const id = cData?.channel?.id
+    if (!id) return
+
+    onAttachmentsOpen?.(id)
+  }, [cData, onAttachmentsOpen])
+
   const handleChangeNamePress = useCallback(() => {
     statusRef.current?.show()
   }, [])
@@ -271,12 +296,16 @@ function UserGroupProfileScreen({ route, onDeleteChannel, onLeaveChannel, onShow
           onPress={() => handleNotificationsChange(muted)}
         />
 
-        {/* {hasAttachments && ( */}
-        {/*  <> */}
-        {/*    <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} /> */}
-        {/*    <AttachmentsPreview channelId={channelId} px={5} /> */}
-        {/*  </> */}
-        {/* )} */}
+        {hasAttachments && (
+          <>
+            <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
+            <AttachmentsPreview
+              channelId={channelId}
+              px={5}
+              onViewMore={handleAttachmentsViewMore}
+            />
+          </>
+        )}
 
         {renderSubsection()}
       </ScrollView>
