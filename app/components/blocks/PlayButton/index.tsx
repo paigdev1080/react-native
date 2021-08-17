@@ -16,7 +16,7 @@ type Props = ContainerProps & {
 }
 
 // NOTE: extract to 'components/blocks' if needed
-function UserMessageItemAudioPlayButton({ state, onPress, ...rest }: Props) {
+function PlayButton({ state, onPress, ...rest }: Props) {
   const content = useMemo(() => {
     switch (state) {
       case State.Paused:
@@ -37,11 +37,11 @@ function UserMessageItemAudioPlayButton({ state, onPress, ...rest }: Props) {
   )
 }
 
-UserMessageItemAudioPlayButton.defaultProps = {
+PlayButton.defaultProps = {
   size: 44,
   state: State.Paused,
 }
 
-UserMessageItemAudioPlayButton.State = State
+PlayButton.State = State
 
-export default UserMessageItemAudioPlayButton
+export default PlayButton

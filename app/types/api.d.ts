@@ -142,7 +142,10 @@ declare namespace Api {
 
     meta?: any
 
-    message: { id: string }
+    message: {
+      id: string
+      userId: string
+    }
   }
 
   class ChatMessage {

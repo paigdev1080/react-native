@@ -12,5 +12,8 @@ export default {
         backgroundColor: palette.whiteSmoke,
       },
     },
+    playButton: {
+      background: palette.deepBlue100,
+    },
   },
 }

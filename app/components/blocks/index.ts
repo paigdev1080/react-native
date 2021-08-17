@@ -11,6 +11,7 @@ import MessageInput from './MessageInput'
 import MessageList from './MessageList'
 import PermissionPopup from './PermissionPopup'
 import PhotoPicker from './PhotoPicker'
+import PlayButton from './PlayButton'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
 import UserImage from './UserImage'
@@ -35,6 +36,7 @@ export {
   MessageList,
   PermissionPopup,
   PhotoPicker,
+  PlayButton,
   SearchInput,
   SectionControl,
   UserImage,

@@ -6,11 +6,8 @@ import { useDebouncedCallback } from 'use-debounce/lib'
 
 import head from 'lodash/head'
 
-import { infoIcon } from 'assets/images'
-
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
-import { Routes } from 'constants/navigation'
 import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
@@ -19,7 +16,7 @@ import { SafeAreaView } from 'services/safeArea'
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
-import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
+import { Column, Row, StatusBar, Text } from 'components/ui'
 
 import { ActionButton, ChevronIcon, Container, Details } from './styles'
 
@@ -44,6 +41,7 @@ function MessageAttachmentsHeader({
   const { viewer } = useApp()
 
   const channelId = channelIdProp ?? scene.route?.params?.channelId
+  const { options } = scene.descriptor
 
   const { data } = useQuery(chatChannelQuery, {
     variables: { id: channelId },
@@ -74,14 +72,6 @@ function MessageAttachmentsHeader({
   const name = Utils.Chat.getConversationName(data.channel, viewer)
   const online = Utils.Chat.getParticipantsOnline(participants)
   const user = head(participants)?.user
-
-  const handleProfile = () => {
-    if (isGroup) {
-      navigation.navigate(Routes.UserGroupProfile, { channelId })
-    } else {
-      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
-    }
-  }
 
   const renderBackButton = () => {
     if (previous) {
@@ -136,12 +126,15 @@ function MessageAttachmentsHeader({
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
-          <Row height={40} alignCenter>
-            {/* FUCKING HELL ?!??!?! */}
-            {renderBackButton()}
-            {renderAvatar()}
-            {renderDetails()}
-            {/*  */}
+          <Row justifyBetween>
+            <Row height={40} alignCenter stretch>
+              {/* FUCKING HELL ?!??!?! */}
+              {renderBackButton()}
+              {renderAvatar()}
+              {renderDetails()}
+              {/*  */}
+            </Row>
+            {options?.headerRight?.({ tintColor: undefined })}
           </Row>
         </Column>
       </SafeAreaView>

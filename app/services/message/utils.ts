@@ -93,6 +93,7 @@ function constructChatMessage(
       kind: ATTACHMENT_KIND[attachment.type],
       message: {
         id: messageId,
+        userId: user.id,
       },
       isUpload: true,
     } as App.ChatAttachment
