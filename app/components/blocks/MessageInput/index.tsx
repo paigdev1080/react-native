@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
+import { Platform } from 'react-native'
 
 import delay from 'lodash/delay'
 
@@ -41,7 +42,10 @@ type Ref = {
   focusTextInput?: () => void
 }
 
-const AUDIO_RECORDING_CANCEL_THRESHOLD = -90
+const AUDIO_RECORDING_CANCEL_THRESHOLD = Platform.select({
+  android: 40,
+  default: 70,
+})
 
 const MessageInput = forwardRef<Ref, Props>(
   (
@@ -118,7 +122,7 @@ const MessageInput = forwardRef<Ref, Props>(
     }, [editing, message, recordingAudio])
 
     const handleButtonTouchMove = useCallback(({ x }) => {
-      const cancelling = x < AUDIO_RECORDING_CANCEL_THRESHOLD
+      const cancelling = Math.abs(x) >= Math.abs(AUDIO_RECORDING_CANCEL_THRESHOLD)
       recordingCancellingRef.current = cancelling
       setRecordingCancelling(cancelling)
     }, [])
