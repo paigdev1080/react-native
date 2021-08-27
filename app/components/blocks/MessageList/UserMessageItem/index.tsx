@@ -1,20 +1,15 @@
-import React, { ElementRef, memo, useCallback, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { DateTime } from 'luxon'
-
-import compact from 'lodash/compact'
 
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
-import { useApp } from 'services/app'
-import { useScopedI18n } from 'services/i18n'
-
 import Utils from 'utils'
 
 import { AttachmentListItem } from 'components/blocks/ListItems'
 import UserImage from 'components/blocks/UserImage'
-import { ActionSheet, Column, Hyperlink, Icon, Row } from 'components/ui'
+import { Column, Hyperlink, Icon, Row } from 'components/ui'
 
 import Audio from './Audio'
 import ImageVideo from './ImageVideo'
@@ -24,40 +19,30 @@ type Props = {
   message: App.ChatMessage
   nextMessage: App.ChatMessage | null
   showAvatar: boolean
+  viewer?: Api.Viewer
   onAttachmentActions?: (attachment: App.ChatAttachment) => void
   onAttachmentPresent?: (attachment?: App.ChatAttachment) => void
-  onDeleteMessage: (message: App.ChatMessage) => void
-  onEditMessage: (message: App.ChatMessage) => void
+  onMessageActions?: () => void
   onURLPresent?: (url: string) => void
 }
 
 // TODO: refactor
-// TODO: extract action sheet
-// TODO: extract context (useApp)
 function UserMessageItem({
   message,
   nextMessage,
   showAvatar,
+  viewer,
   onAttachmentActions,
   onAttachmentPresent,
-  onDeleteMessage,
-  onEditMessage,
+  onMessageActions,
   onURLPresent,
 }: Props) {
-  const { viewer } = useApp()
-  const sheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
-  const s = useScopedI18n('block.messageList')
-
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-  // const sameTime = Utils.Chat.isSameTime(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)
-  // const lastRead = Utils.Chat.isLastRead(message, nextMessage)
   const incoming = message.userId !== viewer?.id
   const nickname = Utils.User.getNickname(message.user)
 
-  const [editOptionAvailable, setEditOptionAvailable] = useState(true)
-
-  const renderRead = () => {
+  const renderRead = useCallback(() => {
     if (incoming) return null
 
     if (message.read) {
@@ -79,94 +64,86 @@ function UserMessageItem({
         tintColor="chat.userMessageItem.readIndicator.tintColor"
       />
     )
-  }
+  }, [incoming, message])
 
-  const renderMeta = () => (
-    <Row mt={2} alignCenter>
-      <Time fontSize={0}>
-        {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
-      </Time>
+  const renderMeta = useCallback(
+    () => (
+      <Row mt={2} alignCenter>
+        <Time fontSize={0}>
+          {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+        </Time>
 
-      {message.edited && (
-        <Icon
-          glyph={pencil2Icon}
-          ml={2}
-          size={10}
-          tintColor="chat.userMessageItem.editedIndicator.tintColor"
-        />
-      )}
+        {message.edited && (
+          <Icon
+            glyph={pencil2Icon}
+            ml={2}
+            size={10}
+            tintColor="chat.userMessageItem.editedIndicator.tintColor"
+          />
+        )}
 
-      {renderRead()}
-    </Row>
+        {renderRead()}
+      </Row>
+    ),
+    [message, renderRead],
   )
 
-  const handleLongPress = useCallback(
-    (editAvailable) => () => {
-      setEditOptionAvailable(editAvailable)
-      sheetRef.current?.show()
-    },
-    [],
-  )
+  const renderAttachments = useCallback(
+    (attachments) => {
+      if (
+        attachments[0]?.kind === ChatAttachmentKind.Image ||
+        attachments[0]?.kind === ChatAttachmentKind.Video
+      ) {
+        return (
+          <ImageVideo
+            attachments={attachments}
+            onLongPress={onAttachmentActions}
+            onPress={onAttachmentPresent}
+          />
+        )
+      }
 
-  const handleEditMessage = useCallback(() => {
-    onEditMessage(message)
-  }, [message, onEditMessage])
+      if (attachments[0]?.kind === ChatAttachmentKind.Link) {
+        return null
+      }
 
-  const handleDeleteMessage = useCallback(() => {
-    onDeleteMessage(message)
-  }, [message, onDeleteMessage])
-
-  const renderAttachments = (attachments) => {
-    if (
-      attachments[0]?.kind === ChatAttachmentKind.Image ||
-      attachments[0]?.kind === ChatAttachmentKind.Video
-    ) {
       return (
-        <ImageVideo
-          attachments={attachments}
-          onLongPress={onAttachmentActions}
-          onPress={onAttachmentPresent}
-        />
-      )
-    }
+        <Column>
+          {attachments.map((attachment, index) => {
+            if (attachment.kind === ChatAttachmentKind.Animation) {
+              return (
+                <AttachmentListItem
+                  attachment={attachment}
+                  dimensions={{ size: ATTACHMENT_SIZE }}
+                  key={attachment.id}
+                  mt={index > 0 ? 2 : 0}
+                  rounded
+                  onLongPress={() => {
+                    onAttachmentActions?.(attachment)
+                  }}
+                  onPress={() => {
+                    onAttachmentPresent?.(attachment)
+                  }}
+                />
+              )
+            }
 
-    if (attachments[0]?.kind === ChatAttachmentKind.Link) {
-      return null
-    }
-
-    return (
-      <Column>
-        {attachments.map((attachment, index) => {
-          if (attachment.kind === ChatAttachmentKind.Animation) {
             return (
-              <AttachmentListItem
+              <Audio
                 attachment={attachment}
-                dimensions={{ size: ATTACHMENT_SIZE }}
+                incoming={incoming}
                 key={attachment.id}
-                mt={index > 0 ? 2 : 0}
-                rounded
                 onLongPress={() => {
                   onAttachmentActions?.(attachment)
                 }}
-                onPress={() => {
-                  onAttachmentPresent?.(attachment)
-                }}
               />
             )
-          }
-
-          return (
-            <Audio
-              attachment={attachment}
-              incoming={incoming}
-              key={attachment.id}
-              onLongPress={handleLongPress(false)}
-            />
-          )
-        })}
-      </Column>
-    )
-  }
+          })}
+        </Column>
+      )
+    },
+    [incoming, onAttachmentActions, onAttachmentPresent],
+  )
 
   const linkAttachment = useMemo(() => {
     const attachment = message.attachments?.[0]
@@ -208,8 +185,8 @@ function UserMessageItem({
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Row alignEnd>
           {!!message.content && (
-            <Bubble incoming={incoming} px={3} py={4}>
-              <Content fontSize={2} lineHeight={1} onLongPress={handleLongPress(true)}>
+            <Bubble incoming={incoming} px={3} py={4} onLongPress={onMessageActions}>
+              <Content fontSize={2} lineHeight={1}>
                 <Hyperlink onURLPress={onURLPresent}>{message.content}</Hyperlink>
               </Content>
               {linkAttachment}
@@ -220,25 +197,8 @@ function UserMessageItem({
         {message.attachments.length ? renderAttachments(message.attachments) : null}
         {renderMeta()}
       </Column>
-
-      {!incoming && (
-        <ActionSheet
-          options={compact([
-            editOptionAvailable && {
-              label: s('action.message.option.editMessage'),
-              onPress: handleEditMessage,
-            },
-            {
-              label: s('action.message.option.deleteMessage'),
-              onPress: handleDeleteMessage,
-            },
-          ])}
-          ref={sheetRef}
-          title={s('action.message.title')}
-        />
-      )}
     </Row>
   )
 }
 
-export default memo(UserMessageItem)
+export default UserMessageItem

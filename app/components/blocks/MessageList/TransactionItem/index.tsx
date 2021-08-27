@@ -10,7 +10,6 @@ import transactionQuery from 'graphql/queries/transaction.graphql'
 
 import { RequestState } from 'constants/enums'
 
-import { useApp } from 'services/app'
 import { useTransactionValue } from 'services/wallet/value'
 
 import Utils from 'utils'
@@ -32,6 +31,7 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  viewer?: Api.Viewer
   onAction?: () => void
 }
 
@@ -41,7 +41,7 @@ const REQUEST_STATE_TEXT_HASH = {
   [RequestState.declined]: 'Declined',
 }
 
-function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) {
+function TransactionItem({ message, nextMessage, showAvatar, viewer, onAction }: Props) {
   const request = message.systemKind === 'REQUEST_CRYPTO'
 
   const { data: tData } = useQuery(transactionQuery, {
@@ -52,8 +52,6 @@ function TransactionItem({ message, nextMessage, showAvatar, onAction }: Props) 
     variables: { id: message.requestCryptoId },
     skip: !request,
   })
-
-  const { viewer } = useApp()
 
   const coin = tData?.transaction?.coin || rData?.request?.coin
   const amount = tData?.transaction?.amount || rData?.request?.amount
