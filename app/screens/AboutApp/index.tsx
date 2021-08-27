@@ -4,6 +4,8 @@ import VersionNumber from 'react-native-version-number'
 
 import { chevronRightIcon } from 'assets/images'
 
+import AppConfig from 'config/app'
+
 import { Column, Icon, Text } from 'components/ui'
 
 import { Button } from './styles'
@@ -13,6 +15,9 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onTermsOfService?: () => void
 }
 
+// @ts-ignore
+const isHermes = () => !!global.HermesInternal
+
 // TODO: localize
 function AboutAppScreen({ onPrivacy, onTermsOfService }: Props) {
   return (
@@ -21,7 +26,8 @@ function AboutAppScreen({ onPrivacy, onTermsOfService }: Props) {
         Version
       </Text>
       <Text color="textDescription" mt={3} numberOfLines={1} medium>
-        {VersionNumber.appVersion} ({VersionNumber.buildVersion})
+        {VersionNumber.appVersion} ({VersionNumber.buildVersion}) {!!isHermes() && 'H'}
+        {AppConfig.isProduction ? 'P' : 'S'}
       </Text>
 
       <Button mt={8} onPress={onTermsOfService}>
