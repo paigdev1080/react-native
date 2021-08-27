@@ -3,7 +3,6 @@ import { DateTime } from 'luxon'
 
 import { doubleTickIcon, tickIcon } from 'assets/images'
 
-import { useApp } from 'services/app'
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
@@ -17,10 +16,10 @@ type Props = {
   message: Api.ChatMessage
   nextMessage: Api.ChatMessage | null
   showAvatar: boolean
+  viewer?: Api.Viewer
 }
 
-function ParticipantItem({ message, nextMessage, showAvatar }: Props) {
-  const { viewer } = useApp()
+function ParticipantItem({ message, nextMessage, showAvatar, viewer }: Props) {
   const s = useScopedI18n('block.messageList')
   const joined = message.systemKind === 'PARTICIPANT_JOINED'
 
