@@ -8,7 +8,7 @@ import useWalletBalance from 'services/wallet/balance'
 
 import { CurrencyIcon, Row, Text } from 'components/ui'
 
-import { Circle, Container } from './styles'
+import { Circle, WalletContainer } from './styles'
 
 type Props = WidthProps & {
   disabled?: boolean
@@ -38,7 +38,7 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
   const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
 
   return (
-    <Container coin={wallet.coin} disabled={disabled} p={3} width={width} onPress={onPress}>
+    <WalletContainer coin={wallet.coin} disabled={disabled} p={3} width={width} onPress={onPress}>
       <Circle top />
       <Circle bottom />
 
@@ -62,7 +62,7 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
       <Text color="textContrast" ellipsizeMode="head" numberOfLines={1} medium>
         {wallet.address}
       </Text>
-    </Container>
+    </WalletContainer>
   )
 }
 
