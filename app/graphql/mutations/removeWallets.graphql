@@ -1,0 +1,5 @@
+mutation RemoveWallets($walletIds: [ID!]!) {
+  removeWallets(walletIds: $walletIds) {
+    ok
+  }
+}

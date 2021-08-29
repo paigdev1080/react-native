@@ -4,7 +4,6 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import filter from 'lodash/filter'
 import map from 'lodash/map'
-import some from 'lodash/some'
 
 import { plusIcon } from 'assets/images'
 

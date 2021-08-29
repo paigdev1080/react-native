@@ -49,6 +49,10 @@ function WalletNavigator() {
     [navigation],
   )
 
+  const handleWalletWalletAdd = useCallback(() => {
+    navigation.navigate(Routes.WalletAdd)
+  }, [navigation])
+
   const handleWalletInfoTransactionSelect = useCallback(
     (transaction) => {
       navigation.navigate(Routes.TransactionDetailNavigator, {
@@ -75,6 +79,7 @@ function WalletNavigator() {
             onRequestAccept={handleWalletRequestAccept}
             onSend={handleWalletSend}
             onTransactionSelect={handleWalletTransactionSelect}
+            onWalletAdd={handleWalletWalletAdd}
             onWalletSelect={handleWalletWalletSelect}
           />
         )}

@@ -23,11 +23,13 @@ import {
   UserGroupProfileScreen,
   UserProfileScreen,
   UserSearchScreen,
+  WalletAddScreen,
   WebScreen,
 } from 'screens'
 
 import NotificationManager from 'components/blocks/NotificationManager'
 import {
+  GenericHeader,
   RichTextHeader,
   UserGroupProfileHeader,
   UserProfileHeader,
@@ -150,12 +152,13 @@ function MainNavigator() {
 
   // TEMP
   useEffect(() => {
-    // setTimeout(() => {
-    //   navigation.navigate(Routes.ConversationNavigator, {
-    //     screen: Routes.Conversation,
-    //     params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
-    //   })
-    // }, 250)
+    setTimeout(() => {
+      // navigation.navigate(Routes.ConversationNavigator, {
+      //   screen: Routes.Conversation,
+      //   params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
+      // })
+      navigation.navigate(Routes.WalletAdd)
+    }, 250)
   }, [navigation])
   // --
 
@@ -280,6 +283,20 @@ function MainNavigator() {
           {(props) => (
             <SafeAreaView bottom>
               <AttachmentsScreen {...props} onURLPresent={handleAttachmentsURLPresent} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.WalletAdd}
+          options={{
+            header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+            title: t('screen.walletAdd.title'),
+          }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <WalletAddScreen {...props} onFinish={navigation.goBack} />
             </SafeAreaView>
           )}
         </Stack.Screen>

@@ -15,6 +15,7 @@ type Props = PaddingProps & {
   walletAddingEnabled?: boolean
   wallets?: Api.Wallet[]
   onAdd?: () => void
+  onOptions?: (wallet: App.Wallet) => void
   onRefresh?: () => void
   onSelect?: (wallet: App.Wallet) => void
 }
@@ -29,6 +30,7 @@ function WalletList({
   walletAddingEnabled,
   wallets,
   onAdd,
+  onOptions,
   onRefresh,
   onSelect,
 }: Props) {
@@ -64,13 +66,16 @@ function WalletList({
           disabled={selectionDisabled}
           wallet={item}
           width={columnWidth}
+          onLongPress={() => {
+            onOptions?.(item)
+          }}
           onPress={() => {
             onSelect?.(item)
           }}
         />
       )
     },
-    [columnWidth, selectionDisabled, onAdd, onSelect],
+    [columnWidth, selectionDisabled, onAdd, onOptions, onSelect],
   )
 
   return (
@@ -92,6 +97,7 @@ WalletList.defaultProps = {
   walletAddingEnabled: undefined,
   wallets: [],
   onAdd: undefined,
+  onOptions: undefined,
   onRefresh: undefined,
   onSelect: undefined,
 }

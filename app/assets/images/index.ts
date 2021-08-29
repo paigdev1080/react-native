@@ -91,6 +91,7 @@ import lockImage from './lock.png'
 import logoImage from './logo.png'
 import logoBorderlessSmallImage from './logoBorderlessSmall.png'
 import logoTitledImage from './logoTitled.png'
+import trustwalletSmallImage from './trustwalletSmall.png'
 
 export {
   appGuideJourneyImage,
@@ -186,4 +187,5 @@ export {
   logoImage,
   logoBorderlessSmallImage,
   logoTitledImage,
+  trustwalletSmallImage,
 }
