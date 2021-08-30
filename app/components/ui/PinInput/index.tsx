@@ -49,7 +49,7 @@ function PinInput({
           mask={<Mask />}
           maskDelay={350}
           placeholder={placeholderPresented ? <Placeholder /> : null}
-          textStyle={{ fontSize: 16, color: 'black' /* TEMP */ }}
+          textStyle={{ fontSize: 16, color: 'black' }}
           value={inputValue}
           password
           restrictToNumbers
