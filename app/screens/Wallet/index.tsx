@@ -47,10 +47,10 @@ function WalletScreen({
   const sections = useMemo(
     () => [
       { value: Section.wallet, label: 'Wallet' },
-      {
-        value: Section.transactions,
-        label: 'Transactions',
-      },
+      // {
+      //   value: Section.transactions,
+      //   label: 'Transactions',
+      // },
       { value: Section.requests, label: 'Requests' },
     ],
     [],

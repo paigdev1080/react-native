@@ -1,6 +1,6 @@
 import { Alert, Linking } from 'react-native'
 
-import { COIN, TW_COIN } from 'constants/wallet'
+import { TW_COIN } from 'constants/wallet'
 
 const TRUSTWALLET_URL = 'https://link.trustwallet.com'
 
@@ -8,6 +8,7 @@ const TRUSTWALLET_URL = 'https://link.trustwallet.com'
 async function isInstalled() {
   const installed = Linking.canOpenURL(TRUSTWALLET_URL)
 
+  // TODO: quick intercept. remove and refactor later
   if (!installed) {
     Alert.alert('Error', 'Trust Wallet is not installed')
   }
@@ -16,10 +17,20 @@ async function isInstalled() {
 }
 
 async function openCoin(coin: App.Coin) {
+  const twCoin = TW_COIN[coin]
   const installed = await isInstalled()
-  if (!installed) return
+  if (!twCoin || !installed) return
 
-  console.log('coin')
+  await Linking.openURL(`${TRUSTWALLET_URL}/open_coin?asset=c${twCoin}`)
 }
 
-export default { isInstalled, openCoin }
+async function sendPayment(coin: App.Coin, address: string, amount: number) {
+  const twCoin = TW_COIN[coin]
+  const installed = await isInstalled()
+  if (!twCoin || !installed) return
+
+  const url = `${TRUSTWALLET_URL}/send?asset=c${twCoin}&address=${address}&amount=${amount}`
+  await Linking.openURL(url)
+}
+
+export default { isInstalled, openCoin, sendPayment }

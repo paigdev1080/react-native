@@ -12,13 +12,14 @@ import { COIN, COIN_NAME } from 'constants/wallet'
 
 import t from 'services/i18n'
 import { showError } from 'services/toast'
+import WalletDeepLinking from 'services/wallet/deepLinking'
 
 import Utils from 'utils'
 
 import { ActionSheet, Button, Column, CurrencyIcon, Text } from 'components/ui'
 
 import CoinButton from './CoinButton'
-import { AddressInput } from './styles'
+import { AddressInput, Container } from './styles'
 import TrustwalletLink from './TrustwalletLink'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
@@ -29,6 +30,7 @@ const CURRENCY_ICON_SIZE = 20
 
 function WalletAddScreen({ onFinish }: Props) {
   const actionSheetRef = useRef<any>(null)
+  const addressInputRef = useRef<any>(null)
   const [loading, setLoading] = useState(false)
   const [coin, setCoin] = useState<App.Coin | undefined>(undefined)
   const [address, setAddress] = useState<string | undefined>(undefined)
@@ -75,6 +77,12 @@ function WalletAddScreen({ onFinish }: Props) {
     setAddress(trim(value))
   }, [])
 
+  const handleTrustwalletLinkPress = useCallback(async () => {
+    if (!coin) return
+
+    await WalletDeepLinking.openCoin(coin)
+  }, [coin])
+
   const handleActionPress = useCallback(async () => {
     if (!address || !coin) return
 
@@ -112,17 +120,27 @@ function WalletAddScreen({ onFinish }: Props) {
   const actionDisabled = !coin || !address
 
   return (
-    <Column px={6} py={5} stretch>
+    <Container
+      onPress={() => {
+        addressInputRef.current?.blur?.()
+      }}
+    >
       <Column stretch>
         <Text>Select Coin</Text>
         <CoinButton coin={coin} mt={3} onPress={handleCoinButtonPress} />
         <Text mt={5}>Enter Address</Text>
-        <AddressInput mt={3} placeholder="Wallet Address" onChangeText={handleAddressChange} />
-        {!!coin && <TrustwalletLink mt={4} />}
+        <AddressInput
+          mt={3}
+          placeholder="Wallet Address"
+          ref={addressInputRef}
+          value={address}
+          onChangeText={handleAddressChange}
+        />
+        {!!coin && <TrustwalletLink mt={4} onPress={handleTrustwalletLinkPress} />}
       </Column>
       <Button disabled={actionDisabled} loading={loading} title="ADD" onPress={handleActionPress} />
       <ActionSheet options={coinOptions} ref={actionSheetRef} title="Select Coin" />
-    </Column>
+    </Container>
   )
 }
 

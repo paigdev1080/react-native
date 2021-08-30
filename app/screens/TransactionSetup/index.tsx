@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react'
-import { Alert, Keyboard } from 'react-native'
+import { Keyboard } from 'react-native'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -10,13 +10,6 @@ import walletsQuery from 'graphql/queries/wallets.graphql'
 
 import { COIN_SYMBOLS } from 'constants/values'
 import { COIN } from 'constants/wallet'
-
-import t from 'services/i18n'
-import { showError } from 'services/toast'
-import WalletService from 'services/wallet'
-import importWallets from 'services/wallet/import'
-
-import Utils from 'utils'
 
 import { Button, Column, Row, Text } from 'components/ui'
 
@@ -44,12 +37,16 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   actionButtonTitle?: string
   onContactSelect?: (coin?: App.Coin) => void
   onFinish?: (result: FinishResult) => void
+  onWalletAdd?: () => void
   onWalletSelect?: () => void
 }
 
 // TODO: localize
 const TransactionSetupScreen = forwardRef<Ref, Props>(
-  ({ actionButtonTitle, route, onContactSelect, onFinish, onWalletSelect }: Props, ref) => {
+  (
+    { actionButtonTitle, route, onContactSelect, onFinish, onWalletAdd, onWalletSelect }: Props,
+    ref,
+  ) => {
     const [loading, setLoading] = useState(false)
     const [currentContact, setCurrentContact] = useState<Api.Contact | undefined>(undefined)
     const [currentWallet, setCurrentWallet] = useState<Api.Wallet | undefined>(undefined)
@@ -104,25 +101,6 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
       })
     }, [currentAmount, currentContact, currentWallet, route, onFinish])
 
-    const handleImport = useCallback(async () => {
-      try {
-        if (!(await WalletService.installed())) {
-          Alert.alert('Info', 'Trust Wallet is not installed') // TODO: localize
-        }
-      } catch (e) {
-        //
-      }
-
-      try {
-        await importWallets()
-      } catch (error) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
-      }
-    }, [])
-
     if (walletsLoading) {
       return null
     }
@@ -130,9 +108,11 @@ const TransactionSetupScreen = forwardRef<Ref, Props>(
     if (isEmpty(walletsData?.wallets)) {
       return (
         <Column p={5} alignCenter stretch>
-          <Text color="textDescription">You don&apos;t have wallets yet</Text>
+          <Text color="textDescription" semiBold>
+            You don&apos;t have wallets yet
+          </Text>
           <Row>
-            <Button mt={5} title="Import" onPress={handleImport} />
+            <Button mt={5} title="Add" onPress={onWalletAdd} />
           </Row>
         </Column>
       )

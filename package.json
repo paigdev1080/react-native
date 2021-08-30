@@ -19,7 +19,7 @@
     "android:devices": "$ANDROID_HOME/platform-tools/adb devices",
     "android:logcat": "$ANDROID_HOME/platform-tools/adb logcat *:S ReactNative:V ReactNativeJS:V",
     "android:avd": "cd $ANDROID_HOME/tools/bin && ./avdmanager list avd",
-    "linking:deep": "npx uri-scheme open bps://your-route",
+    "linking:deep": "npx uri-scheme open sapps://your-route",
     "linking:deep:production": "npx uri-scheme open bp://your-route",
     "ios:devices": "xcrun simctl list devices",
     "pods:reinstall": "cd ios && rm -rf Pods && rm -rf Podfile.lock && pod install",

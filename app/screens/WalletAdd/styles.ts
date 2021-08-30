@@ -6,6 +6,11 @@ import { getColor, getSpace } from 'services/theme'
 
 type AddressInputProps = TextInputProps & MarginProps
 
+export const Container = styled.Pressable`
+  flex: 1;
+  padding: ${getSpace(5)}px ${getSpace(6)}px;
+`
+
 export const AddressInput = styled.TextInput.attrs((props) => ({
   placeholderTextColor: getColor('textSecondary')(props),
 }))<AddressInputProps>`

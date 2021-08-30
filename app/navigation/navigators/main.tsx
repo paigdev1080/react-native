@@ -157,7 +157,6 @@ function MainNavigator() {
       //   screen: Routes.Conversation,
       //   params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
       // })
-      navigation.navigate(Routes.WalletAdd)
     }, 250)
   }, [navigation])
   // --
