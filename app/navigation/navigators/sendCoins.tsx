@@ -1,22 +1,18 @@
 import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { Alert } from 'react-native'
-import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import toNumber from 'lodash/toNumber'
 
-import acceptRequestMutation from 'graphql/mutations/acceptRequest.graphql'
-import createTransactionMutation from 'graphql/mutations/createTransaction.graphql'
-
 import { Routes } from 'constants/navigation'
-import { COIN, TW_COIN } from 'constants/wallet'
 
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 import { useUserInfo } from 'services/store/userInfo'
 import { showError } from 'services/toast'
 import WalletService from 'services/wallet'
+import WalletDeepLinking from 'services/wallet/deepLinking'
 
 import Utils from 'utils'
 
@@ -25,17 +21,13 @@ import {
   PINScreen,
   TransactionScreen,
   TransactionSetupScreen,
+  WalletAddScreen,
   WalletsScreen,
 } from 'screens'
 
 import { GenericHeader } from 'components/headers'
 
 const Stack = createStackNavigator()
-const COIN_IDS = {
-  [COIN.bitcoin]: TW_COIN.bitcoin,
-  [COIN.ethereum]: TW_COIN.ethereum,
-  [COIN.tron]: TW_COIN.tron,
-}
 
 // TODO: localize
 function SendCoinsNavigator() {
@@ -44,12 +36,14 @@ function SendCoinsNavigator() {
   const [transactionParams, setTransactionParams] = useState<any>(undefined)
 
   const navigation = useNavigation()
-  const [acceptRequest] = useMutation(acceptRequestMutation)
-  const [createTransaction] = useMutation(createTransactionMutation)
   const { checkPIN } = useUserInfo()
 
   const navigateToRoot = useCallback(() => {
     navigation.navigate(Routes.SendCoinsRoot)
+  }, [navigation])
+
+  const handleTransactionSetupWalletAdd = useCallback(() => {
+    navigation.navigate(Routes.SendCoinsWalletAdd)
   }, [navigation])
 
   const handleTransactionSetupWalletSelect = useCallback(() => {
@@ -90,51 +84,12 @@ function SendCoinsNavigator() {
           return
         }
 
-        const { amount, contact, wallet, requestId, channelId } = transactionParams
+        const { amount, contact, wallet } = transactionParams
         const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
-        const response = await WalletService.signTransaction(
-          {
-            toAddress: address,
-            amount: toNumber(amount),
-            feeLimit: 1,
-          },
-          COIN_IDS[wallet.coin],
-          true,
-        )
+        await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
 
-        if (!response) {
-          pinScreenRef.current?.reset()
-          pinScreenRef.current?.setLoading(false)
-          showError({
-            title: t('common.toastMessage.error.title'),
-            message: t('data.error.trustWallet.noTransactionResponse'),
-          })
-          return
-        }
-
-        if (requestId) {
-          const result = await acceptRequest({ variables: { id: requestId, hash: response } })
-
-          pinScreenRef.current?.setLoading(false)
-          navigation.navigate(Routes.SendCoinsTransaction, {
-            transactionId: result?.data?.acceptRequest?.transactionId,
-          })
-        } else {
-          const result = await createTransaction({
-            variables: {
-              toUserId: contact.user.id,
-              coin: wallet.coin,
-              amount,
-              hash: response,
-              channelId,
-            },
-          })
-
-          pinScreenRef.current?.setLoading(false)
-          navigation.navigate(Routes.SendCoinsTransaction, {
-            transactionId: result?.data?.createTransaction?.id,
-          })
-        }
+        pinScreenRef.current?.setLoading(false)
+        navigation.goBack()
       } catch (error) {
         pinScreenRef.current?.setLoading(false)
         showError({
@@ -143,7 +98,7 @@ function SendCoinsNavigator() {
         })
       }
     },
-    [acceptRequest, checkPIN, createTransaction, navigation, transactionParams],
+    [checkPIN, navigation, transactionParams],
   )
 
   const handleWalletsWalletSelect = useCallback(
@@ -183,6 +138,7 @@ function SendCoinsNavigator() {
               ref={transactionSetupScreenRef}
               onContactSelect={handleTransactionSetupContactSelect}
               onFinish={handleTransactionSetupFinish}
+              onWalletAdd={handleTransactionSetupWalletAdd}
               onWalletSelect={handleTransactionSetupWalletSelect}
             />
           </SafeAreaView>
@@ -240,6 +196,20 @@ function SendCoinsNavigator() {
         {(props) => (
           <SafeAreaView backgroundColor="backgroundSecondary" bottom>
             <TransactionScreen {...props} onBack={navigation.goBack} />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.SendCoinsWalletAdd}
+        options={{
+          header: (props) => <GenericHeader {...props} onBack={navigateToRoot} />,
+          title: t('screen.walletAdd.title'),
+        }}
+      >
+        {(props) => (
+          <SafeAreaView bottom>
+            <WalletAddScreen {...props} onFinish={navigateToRoot} />
           </SafeAreaView>
         )}
       </Stack.Screen>

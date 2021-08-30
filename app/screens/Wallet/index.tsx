@@ -20,6 +20,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> &
     onRequestAccept?: (request: Api.Request) => void
     onSend?: () => void
     onTransactionSelect?: (transaction: Api.Transaction) => void
+    onWalletAdd?: () => void
     onWalletSelect?: (wallet: App.Wallet) => void
   }
 
@@ -34,6 +35,7 @@ function WalletScreen({
   onRequestAccept,
   onSend,
   onTransactionSelect,
+  onWalletAdd,
   onWalletSelect,
   ...rest
 }: Props) {
@@ -45,10 +47,10 @@ function WalletScreen({
   const sections = useMemo(
     () => [
       { value: Section.wallet, label: 'Wallet' },
-      {
-        value: Section.transactions,
-        label: 'Transactions',
-      },
+      // {
+      //   value: Section.transactions,
+      //   label: 'Transactions',
+      // },
       { value: Section.requests, label: 'Requests' },
     ],
     [],
@@ -107,7 +109,9 @@ function WalletScreen({
           }}
         >
           <SheetContainer>
-            {currentSection === Section.wallet && <Wallets onWalletSelect={onWalletSelect} />}
+            {currentSection === Section.wallet && (
+              <Wallets onAdd={onWalletAdd} onSelect={onWalletSelect} />
+            )}
             {currentSection === Section.transactions && (
               <Transactions onSelect={onTransactionSelect} />
             )}
@@ -126,6 +130,7 @@ WalletScreen.defaultProps = {
   onRequestAccept: undefined,
   onSend: undefined,
   onTransactionSelect: undefined,
+  onWalletAdd: undefined,
   onWalletSelect: undefined,
 }
 

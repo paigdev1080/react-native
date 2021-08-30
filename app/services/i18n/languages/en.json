@@ -281,6 +281,9 @@
     "wallet": {
       "title": "My Balance"
     },
+    "walletAdd": {
+      "title": "Add Wallet"
+    },
     "createConversation": {
       "phrase": {
         "newMessage": "New Message",

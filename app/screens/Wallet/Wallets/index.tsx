@@ -1,67 +1,103 @@
-import React, { useCallback } from 'react'
-import { Alert } from 'react-native'
-import { useQuery } from '@apollo/client'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
+import { useMutation, useQuery } from '@apollo/client'
 
-import isEmpty from 'lodash/isEmpty'
+import tail from 'lodash/tail'
 
+import { trashIcon } from 'assets/images'
+
+import removeWalletsMutation from 'graphql/mutations/removeWallets.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
+
+import { COIN_NAME } from 'constants/wallet'
 
 import t from 'services/i18n'
 import { showError } from 'services/toast'
-import Wallet from 'services/wallet'
-import importWallets from 'services/wallet/import'
 
 import Utils from 'utils'
 
 import { WalletList } from 'components/blocks'
-import { Button, Column } from 'components/ui'
+import { ActionSheet, Column } from 'components/ui'
 
 type Props = {
-  onWalletSelect?: (wallet: App.Wallet) => void
+  onAdd?: () => void
+  onSelect?: (wallet: App.Wallet) => void
 }
 
-function WalletScreenHeaderWallets({ onWalletSelect }: Props) {
-  const { data: walletsData, loading } = useQuery(walletsQuery, {
+function WalletScreenWallets({ onAdd, onSelect }: Props) {
+  const actionSheetRef = useRef<any>(null)
+  const [refreshing, setRefreshing] = useState(false)
+  const [optionsWallet, setOptionsWallet] = useState<App.Wallet | undefined>(undefined)
+
+  const { data, refetch } = useQuery(walletsQuery, {
     fetchPolicy: 'cache-and-network',
   })
+  const [removeWallets] = useMutation(removeWalletsMutation, {
+    refetchQueries: [{ query: walletsQuery }],
+  })
 
-  const handleImport = useCallback(async () => {
-    try {
-      if (!(await Wallet.installed())) {
-        Alert.alert('Info', 'Trust Wallet is not installed') // TODO: localize
-        return
-      }
-    } catch (e) {
-      //
-    }
+  const removeWallet = useCallback(async () => {
+    if (!optionsWallet) return
 
     try {
-      await importWallets()
+      await removeWallets({ variables: { walletIds: [optionsWallet.id] } })
     } catch (error) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
       })
+    } finally {
+      setOptionsWallet(undefined)
     }
+  }, [optionsWallet, removeWallets])
+
+  const handleWalletOptions = useCallback((wallet) => {
+    setOptionsWallet(wallet)
+    actionSheetRef.current?.show()
   }, [])
 
-  if (loading) {
-    return null
-  }
+  const handleRefetch = useCallback(async () => {
+    setRefreshing(true)
+    await refetch()
+    setRefreshing(false)
+  }, [refetch])
+
+  const actionSheetTitle = optionsWallet
+    ? `${COIN_NAME[optionsWallet.coin]} (…${optionsWallet.address.slice(-12)})`
+    : ''
+  const options = useMemo(
+    () => [
+      {
+        arrowHidden: true,
+        label: 'Delete',
+        iconGlyph: trashIcon,
+        iconProps: { width: 17, height: 18 },
+        style: 'destructive',
+        onPress: removeWallet,
+      },
+    ],
+    [removeWallet],
+  )
 
   return (
     <Column p={5} stretch>
-      {isEmpty(walletsData?.wallets) ? (
-        <Button mt={5} title="Import" onPress={handleImport} />
-      ) : (
-        <WalletList wallets={walletsData?.wallets} onSelect={onWalletSelect} />
-      )}
+      <WalletList
+        refreshing={refreshing}
+        wallets={data?.wallets}
+        refreshEnabled
+        walletAddingEnabled
+        onAdd={onAdd}
+        onOptions={handleWalletOptions}
+        onRefresh={handleRefetch}
+        onSelect={onSelect}
+      />
+      <ActionSheet options={options} ref={actionSheetRef} title={actionSheetTitle} />
     </Column>
   )
 }
 
-WalletScreenHeaderWallets.defaultProps = {
-  onWalletSelect: undefined,
+WalletScreenWallets.defaultProps = {
+  onAdd: undefined,
+  onSelect: undefined,
 }
 
-export default WalletScreenHeaderWallets
+export default WalletScreenWallets

@@ -15,7 +15,12 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { ContactsWalletsScreen, TransactionSetupScreen, WalletsScreen } from 'screens'
+import {
+  ContactsWalletsScreen,
+  TransactionSetupScreen,
+  WalletAddScreen,
+  WalletsScreen,
+} from 'screens'
 
 import { GenericHeader } from 'components/headers'
 
@@ -29,6 +34,10 @@ function RequestCoinsNavigator() {
 
   const navigateToRoot = useCallback(() => {
     navigation.navigate(Routes.RequestCoinsRoot)
+  }, [navigation])
+
+  const handleTransactionSetupWalletAdd = useCallback(() => {
+    navigation.navigate(Routes.RequestCoinsWalletAdd)
   }, [navigation])
 
   const handleTransactionSetupWalletSelect = useCallback(() => {
@@ -110,6 +119,7 @@ function RequestCoinsNavigator() {
               ref={transactionSetupScreenRef}
               onContactSelect={handleTransactionSetupContactSelect}
               onFinish={handleTransactionSetupFinish}
+              onWalletAdd={handleTransactionSetupWalletAdd}
               onWalletSelect={handleTransactionSetupWalletSelect}
             />
           </SafeAreaView>
@@ -139,6 +149,20 @@ function RequestCoinsNavigator() {
               {...props}
               onContactSelect={handleContactsWalletsContactSelect}
             />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.RequestCoinsWalletAdd}
+        options={{
+          header: (props) => <GenericHeader {...props} onBack={navigateToRoot} />,
+          title: t('screen.walletAdd.title'),
+        }}
+      >
+        {(props) => (
+          <SafeAreaView bottom>
+            <WalletAddScreen {...props} onFinish={navigateToRoot} />
           </SafeAreaView>
         )}
       </Stack.Screen>

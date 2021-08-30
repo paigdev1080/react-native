@@ -20,6 +20,7 @@ import TransactionScreen from './Transaction'
 import TransactionSetupScreen from './TransactionSetup'
 import UserGroupMembersScreen from './UserGroupMembers'
 import UserGroupProfileScreen from './UserGroupProfile'
+import WalletAddScreen from './WalletAdd'
 import WalletInfoScreen from './WalletInfo'
 import WalletsScreen from './Wallets'
 import WebScreen from './Web'
@@ -47,6 +48,7 @@ export {
   TransactionSetupScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
+  WalletAddScreen,
   WalletInfoScreen,
   WalletsScreen,
   WebScreen,

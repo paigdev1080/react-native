@@ -2,43 +2,38 @@ import React from 'react'
 import numeral from 'numeral'
 import { WidthProps } from 'styled-system'
 
-import { COIN } from 'constants/wallet'
+import { COIN_NAME, COIN_SYMBOL } from 'constants/wallet'
 
 import useWalletBalance from 'services/wallet/balance'
 
 import { CurrencyIcon, Row, Text } from 'components/ui'
 
-import { Circle, Container } from './styles'
+import { Circle, WalletContainer } from './styles'
 
 type Props = WidthProps & {
   disabled?: boolean
   wallet: Api.Wallet
+  onLongPress?: () => void
   onPress?: () => void
 }
 
-// TODO: localize
-const COIN_NAME_HASH = {
-  [COIN.bitcoin]: 'Bitcoin',
-  [COIN.ethereum]: 'Ethereum',
-  [COIN.tron]: 'Tron',
-}
-
-const COIN_SYMBOL_HASH = {
-  [COIN.bitcoin]: 'BTC',
-  [COIN.ethereum]: 'ETH',
-  [COIN.tron]: 'TRX',
-}
-
-function WalletListItem({ disabled, wallet, width, onPress }: Props) {
+function WalletListItem({ disabled, wallet, width, onLongPress, onPress }: Props) {
   const { balance } = useWalletBalance(wallet)
 
   if (!wallet) return null
 
-  const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
-  const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
+  const name = COIN_NAME[wallet.coin] || 'Unknown' // TODO: localize
+  const symbol = COIN_SYMBOL[wallet.coin] || '???' // TODO: localize
 
   return (
-    <Container coin={wallet.coin} disabled={disabled} p={3} width={width} onPress={onPress}>
+    <WalletContainer
+      coin={wallet.coin}
+      disabled={disabled}
+      p={3}
+      width={width}
+      onLongPress={onLongPress}
+      onPress={onPress}
+    >
       <Circle top />
       <Circle bottom />
 
@@ -62,12 +57,13 @@ function WalletListItem({ disabled, wallet, width, onPress }: Props) {
       <Text color="textContrast" ellipsizeMode="head" numberOfLines={1} medium>
         {wallet.address}
       </Text>
-    </Container>
+    </WalletContainer>
   )
 }
 
 WalletListItem.defaultProps = {
   disabled: false,
+  onLongPress: undefined,
   onPress: undefined,
 }
 

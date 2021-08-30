@@ -2,22 +2,33 @@ import styled, { css } from 'styled-components/native'
 import { mapToTheme } from 'styled-map'
 import { padding, PaddingProps, styleFn, width, WidthProps } from 'styled-system'
 
-export type ContainerProps = PaddingProps &
-  WidthProps & {
-    coin: App.Coin
-  }
+import { getColor } from 'services/theme'
+
+export type ContainerProps = PaddingProps & WidthProps
+export type WalletContainerProps = ContainerProps & {
+  coin: App.Coin
+}
 
 export const Container = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<ContainerProps>`
-  background-color: ${mapToTheme('components.walletListItem.container.bg', 'coin')};
+  justify-content: space-between;
   height: 80px;
   border-radius: 4px;
   overflow: hidden;
-  justify-content: space-between;
 
   ${padding}
   ${width}
+`
+
+export const AddWalletContainer = styled(Container)<ContainerProps>`
+  align-items: center;
+  justify-content: center;
+  background-color: ${getColor('genericControlPale')};
+`
+
+export const WalletContainer = styled(Container)<WalletContainerProps>`
+  background-color: ${mapToTheme('components.walletListItem.container.bg', 'coin')};
 `
 
 export type CircleProps = {
