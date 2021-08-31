@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
@@ -21,7 +21,7 @@ import Utils from 'utils'
 import { UserImage } from 'components/blocks'
 import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 
-import { ActionButton, ChevronIcon, Container, Details } from './styles'
+import { BackButton, ChevronIcon, Container, Details } from './styles'
 
 type Props = StackHeaderProps & {
   channelId?: string
@@ -45,6 +45,10 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
   })
 
   const isGroup = data?.channel?.kind === ChatChannelKind.Group
+  const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
+  const name = Utils.Chat.getConversationName(data.channel, viewer)
+  const online = Utils.Chat.getParticipantsOnline(participants)
+  const user = head(participants)?.user
 
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation.isFocused() && navigation.canGoBack()) {
@@ -52,11 +56,27 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
     }
   }, 50)
 
+  const avatar = useMemo(
+    () => ({
+      image: isGroup ? data?.channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
+      labelColorString: isGroup ? channelId : user?.id,
+    }),
+    [channelId, data, isGroup, user],
+  )
+
+  // TODO: refactor this. remove navigation, use callbacks instead
+  const handleProfile = useCallback(() => {
+    if (isGroup) {
+      navigation.navigate(Routes.UserGroupProfile, { channelId })
+    } else {
+      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
+    }
+  }, [channelId, isGroup, navigation, user])
+
   if (!data || !viewer) {
     return (
       <Container>
         <StatusBar barStyle="light-content" />
-
         <SafeAreaView top>
           <Column height={56} pt={2} px={5} />
         </SafeAreaView>
@@ -64,87 +84,36 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
     )
   }
 
-  const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
-  const name = Utils.Chat.getConversationName(data.channel, viewer)
-  const online = Utils.Chat.getParticipantsOnline(participants)
-  const user = head(participants)?.user
-
-  const handleProfile = () => {
-    if (isGroup) {
-      navigation.navigate(Routes.UserGroupProfile, { channelId })
-    } else {
-      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
-    }
-  }
-
-  const renderBackButton = () => {
-    if (previous) {
-      return (
-        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
-          <ChevronIcon />
-        </ActionButton>
-      )
-    }
-
-    return null
-  }
-
-  const renderAvatar = () => {
-    if (isGroup) {
-      return (
-        <UserImage
-          image={data?.channel?.avatar?.medium?.url}
-          label={name}
-          labelColorString={channelId}
-          size={35}
-        />
-      )
-    }
-
-    return (
-      <UserImage
-        image={user?.profile?.avatar?.medium?.url}
-        label={name}
-        labelColorString={user?.id}
-        size={35}
-      />
-    )
-  }
-
-  const renderDetails = () => (
-    <Details ml={4} online={online}>
-      <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
-        {name}
-      </Text>
-
-      {!isGroup && online && (
-        <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
-          online
-        </Text>
-      )}
-    </Details>
-  )
-
-  const renderActions = () => (
-    <Row>
-      <HeaderButton onPress={handleProfile}>
-        <Icon glyph={infoIcon} size={20} tintColor="header.actionIcon.tintColor" />
-      </HeaderButton>
-    </Row>
-  )
-
   return (
     <Container>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
-            {/* FUCKING HELL ?!??!?! */}
-            {renderBackButton()}
-            {renderAvatar()}
-            {renderDetails()}
-            {renderActions()}
-            {/*  */}
+            <BackButton disabled={!previous} onPress={debouncedGoBack.callback}>
+              {!!previous && <ChevronIcon mr={4} />}
+              <UserImage
+                image={avatar.image}
+                label={name}
+                labelColorString={avatar.labelColorString}
+                size={35}
+              />
+            </BackButton>
+            <Details ml={4} online={online}>
+              <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
+                {name}
+              </Text>
+              {!isGroup && online && (
+                <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
+                  online
+                </Text>
+              )}
+            </Details>
+            <Row>
+              <HeaderButton onPress={handleProfile}>
+                <Icon glyph={infoIcon} size={20} tintColor="header.actionIcon.tintColor" />
+              </HeaderButton>
+            </Row>
           </Row>
         </Column>
       </SafeAreaView>
