@@ -6,7 +6,7 @@ import map from 'lodash/map'
 import range from 'lodash/range'
 
 const SALT_LENGTH = Platform.select({
-  android: 3,
+  android: 5,
   default: 10,
 })
 
