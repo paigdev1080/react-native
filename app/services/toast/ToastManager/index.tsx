@@ -71,9 +71,9 @@ const ToastManager = forwardRef<Ref, Props>(
 
     const startTimer = useCallback(
       (callback) => {
-        timerRef.current = setTimeout(callback, options.autoDismissAfter)
+        timerRef.current = setTimeout(callback, options?.autoDismissAfter ?? 0)
       },
-      [options?.autoDismissAfter],
+      [options],
     )
 
     const hide = useCallback(async () => {

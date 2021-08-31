@@ -14,7 +14,7 @@ import { OnboardingStep } from 'constants/values'
 
 import t from 'services/i18n'
 import { showError } from 'services/toast'
-import WalletService from 'services/wallet'
+import WalletDeepLinking from 'services/wallet/deepLinking'
 
 import Utils from 'utils'
 
@@ -80,7 +80,7 @@ function AppGuideScreen(props: Props) {
   }, [])
 
   useEffect(() => {
-    WalletService.installed().then((status) => {
+    WalletDeepLinking.isInstalled().then((status) => {
       setWalletInstalled(status)
     })
   }, [])

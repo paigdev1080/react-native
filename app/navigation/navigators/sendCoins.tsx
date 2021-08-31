@@ -1,5 +1,4 @@
 import React, { ElementRef, useCallback, useRef, useState } from 'react'
-import { Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -11,7 +10,6 @@ import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 import { useUserInfo } from 'services/store/userInfo'
 import { showError } from 'services/toast'
-import WalletService from 'services/wallet'
 import WalletDeepLinking from 'services/wallet/deepLinking'
 
 import Utils from 'utils'
@@ -78,16 +76,11 @@ function SendCoinsNavigator() {
           return
         }
 
-        if (!(await WalletService.installed())) {
-          Alert.alert('Info', 'Trust Wallet is not installed')
-          pinScreenRef.current?.setLoading(false)
-          return
-        }
-
         const { amount, contact, wallet } = transactionParams
         const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
         await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
 
+        pinScreenRef.current?.reset()
         pinScreenRef.current?.setLoading(false)
         navigation.goBack()
       } catch (error) {

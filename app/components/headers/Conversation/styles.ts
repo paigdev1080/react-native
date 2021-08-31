@@ -1,5 +1,4 @@
 import { TouchableOpacityProps } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
@@ -11,15 +10,15 @@ import Utils from 'utils'
 
 import { Icon } from 'components/ui'
 
+type BackButtonProps = MarginProps & TouchableOpacityProps
+
 export const Container = styled.View`
   background-color: ${getColor('header.container.bg')};
 `
 
-type ActionButtonProps = MarginProps & TouchableOpacityProps
-
-export const ActionButton = styled(TouchableOpacity).attrs({
+export const BackButton = styled.TouchableOpacity.attrs({
   hitSlop: Utils.Presentational.getHitSlop(12),
-})<ActionButtonProps>`
+})<BackButtonProps>`
   flex-direction: row;
   align-items: center;
 
@@ -32,24 +31,24 @@ export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
 }))`
   width: 8px;
   height: 14px;
+
+  ${margin}
 `
 
 const detailsOnlineCss: styleFn = ({ online }) =>
-  online
-    ? css`
-        justify-content: space-around;
-      `
-    : css`
-        justify-content: center;
-      `
+  online &&
+  css`
+    justify-content: space-around;
+  `
 
 type DetailsProps = MarginProps & {
-  online: boolean
+  online?: boolean
 }
 
 export const Details = styled.View<DetailsProps>`
   flex: 1;
   height: 35px;
+  justify-content: center;
 
   ${margin}
   ${detailsOnlineCss}
