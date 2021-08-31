@@ -42,7 +42,7 @@ const detailsOnlineCss: styleFn = ({ online }) =>
   `
 
 type DetailsProps = MarginProps & {
-  online: boolean
+  online?: boolean
 }
 
 export const Details = styled.View<DetailsProps>`

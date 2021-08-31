@@ -44,11 +44,18 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
     skip: !channelId,
   })
 
-  const isGroup = data?.channel?.kind === ChatChannelKind.Group
-  const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
-  const name = Utils.Chat.getConversationName(data.channel, viewer)
-  const online = Utils.Chat.getParticipantsOnline(participants)
-  const user = head(participants)?.user
+  const { isGroup, name, online, user } = useMemo(() => {
+    if (!data || !viewer) return {}
+
+    const participants = Utils.Chat.getOtherParticipants(data?.channel, viewer)
+    return {
+      isGroup: data?.channel?.kind === ChatChannelKind.Group,
+      participants,
+      name: Utils.Chat.getConversationName(data?.channel, viewer),
+      online: Utils.Chat.getParticipantsOnline(participants),
+      user: head(participants)?.user,
+    }
+  }, [data, viewer])
 
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation.isFocused() && navigation.canGoBack()) {
