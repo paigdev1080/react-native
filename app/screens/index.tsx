@@ -8,7 +8,7 @@ import CheckMemoScreen from './CheckMemo'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
-import DeFiCountdownScreen from './DeFiCountdown'
+import DeFiScreen from './DeFi'
 import MemoRestoreScreen from './MemoRestore'
 import MessageAttachmentsScreen from './MessageAttachments'
 import PINScreen from './PIN'
@@ -36,7 +36,7 @@ export {
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
-  DeFiCountdownScreen,
+  DeFiScreen,
   MemoRestoreScreen,
   MessageAttachmentsScreen,
   PINScreen,

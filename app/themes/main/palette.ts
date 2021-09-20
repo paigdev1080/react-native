@@ -23,6 +23,7 @@ const palette = {
   gray100: '#707070',
   gray90: '#7e7e7e',
   gray80: '#e8e8e8',
+  gray60: '#e6e6e6',
   gray70: '#e5e5e5',
   gray20: '#f2f2f2',
 
@@ -60,6 +61,7 @@ const palette = {
   gainsboro: '#d8d8d8',
   charcoal: '#434343',
   snow: '#fcfcfc',
+  dustyGray: '#999999',
 }
 
 export type Palette = Record<keyof typeof palette, string>
