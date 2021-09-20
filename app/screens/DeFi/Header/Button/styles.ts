@@ -1,8 +1,15 @@
 import styled from 'styled-components/native'
+import { padding, PaddingProps } from 'styled-system'
 
-export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })`
+import { mapToTheme, ThemeProps } from 'services/theme'
+
+type ContainerProps = PaddingProps & ThemeProps
+
+export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<ContainerProps>`
+  ${padding}
+  background-color: ${mapToTheme('components.button.container.backgroundColor')};
+
+  justify-content: center;
   align-items: center;
-  background-color: #0073f7;
-  padding: 9px 12.13px;
   border-radius: 8px;
 `

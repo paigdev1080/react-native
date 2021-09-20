@@ -9,15 +9,13 @@ type Props = {
   onPress?: () => void
 }
 
-function DeFiScreenHeaderButton({ title, onPress }: Props) {
-  return (
-    <Container onPress={onPress}>
-      <Text color="textContrast" numberOfLines={1}>
-        {title}
-      </Text>
-    </Container>
-  )
-}
+const DeFiScreenHeaderButton = ({ title, onPress }: Props) => (
+  <Container px={4} py={3} tertiary onPress={onPress}>
+    <Text color="textContrast" numberOfLines={1}>
+      {title}
+    </Text>
+  </Container>
+)
 
 DeFiScreenHeaderButton.defaultProps = {
   title: undefined,
