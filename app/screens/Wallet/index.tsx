@@ -3,6 +3,8 @@ import { StatusBar } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
+import WalletConnect from '@walletconnect/client'
+import QRCodeModal from '@walletconnect/qrcode-modal'
 import { MarginProps } from 'styled-system'
 
 import { SectionControl } from 'components/blocks'
@@ -80,6 +82,23 @@ function WalletScreen({
     [onRequest, onSend],
   )
 
+  const testWalletconnect = useCallback(() => {
+    const connector = new WalletConnect({
+      bridge: 'https://trust.walletconnect.org',
+      qrcodeModal: QRCodeModal,
+    })
+
+    connector.on('connect', (error, payload) => {
+      console.log('connect', error, payload)
+    })
+
+    connector.on('session_update', (error, payload) => {
+      console.log('session update', error, payload)
+    })
+
+    connector.createSession()
+  }, [])
+
   return (
     <Column stretch>
       <StatusBar barStyle="light-content" />
@@ -110,7 +129,7 @@ function WalletScreen({
         >
           <SheetContainer>
             {currentSection === Section.wallet && (
-              <Wallets onAdd={onWalletAdd} onSelect={onWalletSelect} />
+              <Wallets onAdd={testWalletconnect} onSelect={onWalletSelect} />
             )}
             {currentSection === Section.transactions && (
               <Transactions onSelect={onTransactionSelect} />
