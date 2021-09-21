@@ -87,6 +87,7 @@ import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
 import accessImage from './access.png'
 import confettiImage from './confetti.png'
+import emptyDeFiImage from './emptyDeFi.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
 import logoBorderlessSmallImage from './logoBorderlessSmall.png'
@@ -188,4 +189,5 @@ export {
   logoBorderlessSmallImage,
   logoTitledImage,
   trustwalletSmallImage,
+  emptyDeFiImage,
 }

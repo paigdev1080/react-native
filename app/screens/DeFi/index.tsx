@@ -5,6 +5,7 @@ import { pick } from '@styled-system/props'
 import { StakeListItem } from 'components/blocks/ListItems'
 import { Column } from 'components/ui'
 
+import DeFiScreenEmptyState from './Empty'
 import Header from './Header'
 import SearchInput from './SearchInput'
 import { FlatList, ItemSeparator } from './styles'
@@ -12,7 +13,7 @@ import { FlatList, ItemSeparator } from './styles'
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 function DeFiScreen({ ...rest }: Props) {
-  const [stakes, setStakes] = useState(['', '', '', ''])
+  const [stakes, setStakes] = useState([])
 
   const generateArray = (n) => {
     const arr = new Array(n)
@@ -21,6 +22,7 @@ function DeFiScreen({ ...rest }: Props) {
     }
     return arr
   }
+
   useEffect(() => {
     setStakes(generateArray(5))
   }, [])
@@ -29,27 +31,31 @@ function DeFiScreen({ ...rest }: Props) {
 
   return (
     <Column stretch>
-      <Column {...pick(rest)} stretch>
-        <Header />
+      {stakes.length === 0 ? (
+        <DeFiScreenEmptyState />
+      ) : (
+        <Column {...pick(rest)} stretch>
+          <Header />
 
-        <Column mx={5} my={5} stretch>
-          <Column mb={5}>
-            <SearchInput
-              value={null}
-              onChangeValue={() => {}}
-              onFocus={() => {}}
-              onStickersPress={() => {}}
+          <Column mx={5} my={5} stretch>
+            <Column mb={5}>
+              <SearchInput
+                value={null}
+                onChangeValue={() => {}}
+                onFocus={() => {}}
+                onStickersPress={() => {}}
+              />
+            </Column>
+
+            <FlatList
+              ItemSeparatorComponent={ItemSeparator}
+              data={stakes}
+              keyExtractor={(item, index) => index.toString()}
+              renderItem={renderItem}
             />
           </Column>
-
-          <FlatList
-            ItemSeparatorComponent={ItemSeparator}
-            data={stakes}
-            keyExtractor={(item, index) => index.toString()}
-            renderItem={renderItem}
-          />
         </Column>
-      </Column>
+      )}
     </Column>
   )
 }
