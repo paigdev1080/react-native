@@ -6,7 +6,7 @@ import { Container } from './styles'
 
 function StakeListItem() {
   return (
-    <Container mx={5} my={5} pb={5} pt={6} px={5}>
+    <Container pb={5} pt={6} px={5}>
       <Row alignCenter justifyBetween>
         <Column>
           <Row alignCenter>

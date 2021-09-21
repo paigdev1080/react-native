@@ -8,6 +8,7 @@ import communicationPanelColors from './communicationPanel'
 import genericColors from './generic'
 import headerColors from './header'
 import indicatorColors from './indicator'
+import input from './input'
 import listColors from './list'
 import progressBarColors from './progressBar'
 import screenColors from './screen'
@@ -41,4 +42,5 @@ export default merge(
   userProfileColors,
   uiColors,
   progressBarColors,
+  input,
 )
