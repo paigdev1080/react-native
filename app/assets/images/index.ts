@@ -92,6 +92,7 @@ import lockImage from './lock.png'
 import logoImage from './logo.png'
 import logoBorderlessSmallImage from './logoBorderlessSmall.png'
 import logoTitledImage from './logoTitled.png'
+import swapDeFiImage from './swapDeFi.png'
 import trustwalletSmallImage from './trustwalletSmall.png'
 
 export {
@@ -188,6 +189,6 @@ export {
   logoImage,
   logoBorderlessSmallImage,
   logoTitledImage,
-  trustwalletSmallImage,
+  swapDeFiImage,
   emptyDeFiImage,
 }

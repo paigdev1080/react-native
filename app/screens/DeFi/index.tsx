@@ -10,10 +10,12 @@ import Header from './Header'
 import SearchInput from './SearchInput'
 import { FlatList, ItemSeparator } from './styles'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onStakeCoin?: () => void
+}
 
-function DeFiScreen({ ...rest }: Props) {
-  const [stakes, setStakes] = useState([])
+function DeFiScreen({ onStakeCoin, ...rest }: Props) {
+  const [stakes, setStakes] = useState<string[]>([])
 
   const generateArray = (n) => {
     const arr = new Array(n)
@@ -23,9 +25,7 @@ function DeFiScreen({ ...rest }: Props) {
     return arr
   }
 
-  useEffect(() => {
-    setStakes(generateArray(5))
-  }, [])
+  useEffect(() => setStakes(generateArray(5)), [])
 
   const renderItem = () => <StakeListItem />
 
@@ -35,12 +35,12 @@ function DeFiScreen({ ...rest }: Props) {
         <DeFiScreenEmptyState />
       ) : (
         <Column {...pick(rest)} stretch>
-          <Header />
+          <Header onPress={onStakeCoin} />
 
           <Column mx={5} my={5} stretch>
             <Column mb={5}>
               <SearchInput
-                value={null}
+                value=""
                 onChangeValue={() => {}}
                 onFocus={() => {}}
                 onStickersPress={() => {}}

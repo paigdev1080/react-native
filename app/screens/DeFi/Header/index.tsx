@@ -7,7 +7,11 @@ import { Column, Row, StatusBar, Text } from 'components/ui'
 import Button from './Button'
 import { Container } from './styles'
 
-function DeFiScreenHeader() {
+type Props = {
+  onPress?: () => void
+}
+
+function DeFiScreenHeader({ onPress }: Props) {
   return (
     <Container pb={5} pt={4}>
       <StatusBar barStyle="light-content" />
@@ -23,7 +27,7 @@ function DeFiScreenHeader() {
             </Text>
           </Column>
 
-          <Button title="+ Stake Coin" onPress={() => {}} />
+          <Button title="+ Stake Coin" onPress={onPress} />
         </Row>
       </SafeAreaView>
     </Container>

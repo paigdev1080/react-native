@@ -18,6 +18,7 @@ import {
   AttachmentsScreen,
   BlockedScreen,
   CreateConversationScreen,
+  DeFiSwapScreen,
   PrivacyScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
@@ -232,6 +233,15 @@ function MainNavigator() {
               onOpenConversation={handleOpenConversation}
             />
           )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiSwap}
+          options={{
+            header: () => null,
+          }}
+        >
+          {(props) => <DeFiSwapScreen {...props} />}
         </Stack.Screen>
 
         <Stack.Screen
