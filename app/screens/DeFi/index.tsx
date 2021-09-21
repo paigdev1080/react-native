@@ -1,19 +1,18 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
-import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
 import { StakeListItem } from 'components/blocks/ListItems'
 import { Column } from 'components/ui'
 
 import Header from './Header'
 import SearchInput from './SearchInput'
+import { FlatList, ItemSeparator } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 function DeFiScreen({ ...rest }: Props) {
-  const [layout, setLayout] = useState({ width: 0, height: 0 })
-  const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
+  const [stakes, setStakes] = useState(['', '', '', ''])
 
   const generateArray = (n) => {
     const arr = new Array(n)
@@ -22,28 +21,11 @@ function DeFiScreen({ ...rest }: Props) {
     }
     return arr
   }
-
-  const handleLayout = (event: any) => {
-    setLayout(event.nativeEvent.layout)
-  }
-
   useEffect(() => {
-    setDataProvider((prevState) => prevState.cloneWithRows(generateArray(5)))
+    setStakes(generateArray(5))
   }, [])
 
-  const layoutProvider = useMemo(
-    () =>
-      new LayoutProvider(
-        () => 1,
-        (type, dim) => {
-          dim.width = layout.width
-          dim.height = 170
-        },
-      ),
-    [layout],
-  )
-
-  const rowRenderer = () => <StakeListItem />
+  const renderItem = () => <StakeListItem />
 
   return (
     <Column stretch>
@@ -60,13 +42,12 @@ function DeFiScreen({ ...rest }: Props) {
             />
           </Column>
 
-          <Column stretch onLayout={handleLayout}>
-            <RecyclerListView
-              dataProvider={dataProvider}
-              layoutProvider={layoutProvider}
-              rowRenderer={rowRenderer}
-            />
-          </Column>
+          <FlatList
+            ItemSeparatorComponent={ItemSeparator}
+            data={stakes}
+            keyExtractor={(item, index) => index.toString()}
+            renderItem={renderItem}
+          />
         </Column>
       </Column>
     </Column>
