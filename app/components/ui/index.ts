@@ -3,6 +3,7 @@ import AudioBar from './AudioBar'
 import BillCutLine from './BillCutLine'
 import BottomSheet from './BottomSheet'
 import Checkbox from './Checkbox'
+import CircularProgressBar from './CircularProgressBar'
 import ConfirmButton from './ConfirmButton'
 import CurrencyIcon from './CurrencyIcon'
 import Dot from './Dot'
@@ -40,6 +41,7 @@ export {
   ProgressBar,
   Switch,
   TransactionStatusImage,
+  CircularProgressBar,
 }
 
 export { default as ActionSheet } from './ActionSheet'

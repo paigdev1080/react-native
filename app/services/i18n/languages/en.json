@@ -88,6 +88,9 @@
     }
   },
   "screen": {
+    "defiWalletStatus": {
+      "title": "BNB"
+    },
     "welcome": {
       "phrase": {
         "slogan": "That’s our great slogan…",

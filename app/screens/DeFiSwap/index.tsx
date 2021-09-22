@@ -12,12 +12,14 @@ import { Button, Column, Image, StatusBar, Text } from 'components/ui'
 import DeFiSwapPagination from './Pagination'
 import { Container } from './styles'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onBuyCoin?: () => void
+}
 
 const entries = ['', '', '', '']
 const windowWidth = Dimensions.get('window').width
 
-function DeFiSwapScreen({ ...rest }: Props) {
+function DeFiSwapScreen({ onBuyCoin, ...rest }: Props) {
   const [activeSlideIndex, setActiveSlideIndex] = React.useState(0)
 
   const renderItem = () => (
@@ -62,7 +64,7 @@ function DeFiSwapScreen({ ...rest }: Props) {
           </Column>
 
           <Column px={5}>
-            <Button title="+ BUY BNB" />
+            <Button title="+ BUY BNB" onPress={onBuyCoin} />
           </Column>
         </Column>
       </Container>

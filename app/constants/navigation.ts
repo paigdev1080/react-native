@@ -48,6 +48,7 @@ export enum Routes {
   DeFiNavigator = 'DeFiNavigator',
   DeFi = 'DeFi',
   DeFiSwap = 'DeFiSwap',
+  DeFiWalletStatus = 'DeFiWalletStatus',
 
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',

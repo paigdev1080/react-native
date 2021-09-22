@@ -19,6 +19,7 @@ import {
   BlockedScreen,
   CreateConversationScreen,
   DeFiSwapScreen,
+  DeFiWalletStatusScreen,
   PrivacyScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
@@ -151,6 +152,10 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleBuyCoin = useCallback(() => {
+    navigation.navigate(Routes.DeFiWalletStatus)
+  }, [navigation])
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
@@ -241,7 +246,17 @@ function MainNavigator() {
             header: () => null,
           }}
         >
-          {(props) => <DeFiSwapScreen {...props} />}
+          {(props) => <DeFiSwapScreen {...props} onBuyCoin={handleBuyCoin} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiWalletStatus}
+          options={{
+            title: t('screen.defiWalletStatus.title'),
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => <DeFiWalletStatusScreen {...props} />}
         </Stack.Screen>
 
         <Stack.Screen
