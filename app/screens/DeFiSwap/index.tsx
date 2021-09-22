@@ -21,7 +21,7 @@ function DeFiSwapScreen({ ...rest }: Props) {
   const [activeSlideIndex, setActiveSlideIndex] = React.useState(0)
 
   const renderItem = () => (
-    <Column pt={90} px={6} alignCenter>
+    <Column pt={110} px={6} alignCenter>
       <Text fontSize={18} alignCenter bold>
         In order to stake on Binance Smart Chain (BSC) you need to have token in which you can swap
         for staking
