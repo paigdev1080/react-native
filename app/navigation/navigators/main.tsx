@@ -18,6 +18,7 @@ import {
   AttachmentsScreen,
   BlockedScreen,
   CreateConversationScreen,
+  DeFiDetailScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
   PrivacyScreen,
@@ -257,6 +258,15 @@ function MainNavigator() {
           }}
         >
           {(props) => <DeFiWalletStatusScreen {...props} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiDetail}
+          options={{
+            header: () => null,
+          }}
+        >
+          {(props) => <DeFiDetailScreen {...props} />}
         </Stack.Screen>
 
         <Stack.Screen

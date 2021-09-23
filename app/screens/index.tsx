@@ -9,6 +9,7 @@ import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
 import DeFiScreen from './DeFi'
+import DeFiDetailScreen from './DeFiDetails'
 import DeFiSwapScreen from './DeFiSwap'
 import DeFiWalletStatusScreen from './DeFiWalletStatus'
 import MemoRestoreScreen from './MemoRestore'
@@ -40,6 +41,7 @@ export {
   CreateConversationScreen,
   DeFiScreen,
   DeFiSwapScreen,
+  DeFiDetailScreen,
   DeFiWalletStatusScreen,
   MemoRestoreScreen,
   MessageAttachmentsScreen,
