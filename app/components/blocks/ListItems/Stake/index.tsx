@@ -4,9 +4,13 @@ import { Column, CurrencyIcon, Row, Text } from 'components/ui'
 
 import { Container } from './styles'
 
-function StakeListItem() {
+type Props = {
+  onPress?: () => void
+}
+
+function StakeListItem({ onPress }: Props) {
   return (
-    <Container pb={5} pt={6} px={5}>
+    <Container pb={5} pt={6} px={5} onPress={onPress}>
       <Row alignCenter justifyBetween>
         <Column>
           <Row alignCenter>

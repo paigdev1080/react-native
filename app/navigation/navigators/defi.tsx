@@ -15,6 +15,10 @@ function DeFiNavigator() {
     navigation.navigate(Routes.DeFiSwap)
   }, [navigation])
 
+  const handleStakePress = useCallback(() => {
+    navigation.navigate(Routes.DeFiDetail)
+  }, [navigation])
+
   return (
     <Stack.Navigator
       headerMode="screen"
@@ -23,7 +27,9 @@ function DeFiNavigator() {
       }}
     >
       <Stack.Screen name={Routes.DeFi}>
-        {(props) => <DeFiScreen {...props} onStakeCoin={handleStakeCoin} />}
+        {(props) => (
+          <DeFiScreen {...props} onStakeCoin={handleStakeCoin} onStakePress={handleStakePress} />
+        )}
       </Stack.Screen>
     </Stack.Navigator>
   )

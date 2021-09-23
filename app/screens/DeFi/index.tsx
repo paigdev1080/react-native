@@ -12,9 +12,10 @@ import { FlatList, ItemSeparator } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onStakeCoin?: () => void
+  onStakePress?: () => void
 }
 
-function DeFiScreen({ onStakeCoin, ...rest }: Props) {
+function DeFiScreen({ onStakeCoin, onStakePress, ...rest }: Props) {
   const [stakes, setStakes] = useState<string[]>([])
 
   const generateArray = (n) => {
@@ -27,7 +28,7 @@ function DeFiScreen({ onStakeCoin, ...rest }: Props) {
 
   useEffect(() => setStakes(generateArray(5)), [])
 
-  const renderItem = () => <StakeListItem />
+  const renderItem = () => <StakeListItem onPress={onStakePress} />
 
   return (
     <Column stretch>
