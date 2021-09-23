@@ -13,9 +13,13 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 function DeFiWalletStatusScreen({ onBuyCoin, ...rest }: Props) {
   const [progress, setProgress] = useState({ seconds: 30, percentage: 100 })
+  const [refreshDisabled, setRefreshDiabled] = useState(true)
 
   useEffect(() => {
-    if (progress.seconds === 0) return
+    if (progress.seconds === 0) {
+      setRefreshDiabled(false)
+      return
+    }
 
     const interval = setInterval(() => {
       const updatedSeconds = progress.seconds - 1
@@ -62,7 +66,7 @@ function DeFiWalletStatusScreen({ onBuyCoin, ...rest }: Props) {
             </Column>
 
             <Column alignCenter>
-              <Button title="      Refresh      " disabled small />
+              <Button disabled={refreshDisabled} title="      Refresh      " small />
             </Column>
           </Column>
 
