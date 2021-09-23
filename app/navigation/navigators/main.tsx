@@ -32,6 +32,7 @@ import {
 
 import NotificationManager from 'components/blocks/NotificationManager'
 import {
+  DeFiDetailHeader,
   GenericHeader,
   RichTextHeader,
   UserGroupProfileHeader,
@@ -263,7 +264,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.DeFiDetail}
           options={{
-            header: () => null,
+            header: (props) => <DeFiDetailHeader {...props} />,
           }}
         >
           {(props) => <DeFiDetailScreen {...props} />}
