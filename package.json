@@ -70,6 +70,7 @@
     "mime": "2.5.2",
     "module-alias": "2.2.2",
     "multicoin-address-validator": "0.5.0",
+    "node-libs-browser": "2.2.1",
     "numeral": "2.0.6",
     "phoenix": "1.5.8",
     "qs": "6.10.1",
@@ -100,6 +101,7 @@
     "react-native-modal": "11.10.0",
     "react-native-onesignal": "4.0.8",
     "react-native-permissions": "3.0.3",
+    "react-native-randombytes": "3.6.1",
     "react-native-rate": "1.2.6",
     "react-native-reanimated": "2.1.0",
     "react-native-responsive-linechart": "5.7.1",
@@ -183,8 +185,5 @@
       "yarn stylelint",
       "prettier --config .prettierrc --write"
     ]
-  },
-  "_moduleAliases": {
-    "crypto": "react-native-crypto"
   }
 }
