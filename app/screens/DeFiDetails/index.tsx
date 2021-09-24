@@ -5,32 +5,19 @@ import { profitIcon } from 'assets/images'
 
 import { SafeAreaView } from 'services/safeArea'
 
-import { Button as DefaultBtn, Column, DashedLine, Image, Row, Text } from 'components/ui'
+import { Button as DefaultBtn, Column, Image, Row, Text } from 'components/ui'
 
 import Button from './Button'
-import { FlatList, ItemSeparator, Link } from './styles'
+import Chart from './Chart'
+import LinkItem from './LinkItem'
+import { FlatList, ItemSeparator } from './styles'
 import TransactionItem from './TransactionItem'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
-type LinkItemProps = {
-  text: string
-}
-
 const data = [{ type: 'swap' }, { type: 'credit' }, { type: 'debit' }]
 
 function DeFiDetailScreen({ ...rest }: Props) {
-  const LinkItem = ({ text }: LinkItemProps) => (
-    <Link>
-      <Column mb={3}>
-        <Text color="textSuccess" fontSize={12} pb={1.1}>
-          {text}
-        </Text>
-        <DashedLine />
-      </Column>
-    </Link>
-  )
-
   const renderItem = ({ item }) => <TransactionItem transactionType={item.type} />
 
   const TransactionList = () => (
@@ -48,29 +35,33 @@ function DeFiDetailScreen({ ...rest }: Props) {
       <Column fullHeight justifyBetween stretch>
         <Column mx={5}>
           {/* Stake balance & graph */}
-          <Column pb={18} pt={21}>
-            <Column pb={1}>
-              <Text color="textDustyGrey" fontSize={12}>
-                CAKE STAKED (COMPOUNDING)
-              </Text>
-            </Column>
-            <Row mb={2} mt={2} alignEnd>
-              <Text fontSize={18} medium>
-                245CAKE (+21)
-              </Text>
-              <Row pl={3} alignCenter>
-                <Image height={4.89} mr={1} source={profitIcon} width={8.79} />
-                <Text color="textJade" fontSize={12} medium>
-                  26.00%
+          <Row pb={18} pt={21} justifyBetween>
+            <Column>
+              <Column pb={1}>
+                <Text color="textDustyGrey" fontSize={12}>
+                  CAKE STAKED (COMPOUNDING)
                 </Text>
+              </Column>
+              <Row mb={2} mt={2} alignEnd>
+                <Text fontSize={18} medium>
+                  245CAKE (+21)
+                </Text>
+                <Row pl={3} alignCenter>
+                  <Image height={4.89} mr={1} source={profitIcon} width={8.79} />
+                  <Text color="textJade" fontSize={12} medium>
+                    26.00%
+                  </Text>
+                </Row>
               </Row>
-            </Row>
-            <Column pt={1}>
-              <Text color="textDustyGrey" fontSize={12}>
-                $2659 (+$256)
-              </Text>
+              <Column pt={1}>
+                <Text color="textDustyGrey" fontSize={12}>
+                  $2659 (+$256)
+                </Text>
+              </Column>
             </Column>
-          </Column>
+
+            <Chart color="textJade" />
+          </Row>
 
           {/* Stake more info */}
           <Column>
@@ -149,7 +140,7 @@ function DeFiDetailScreen({ ...rest }: Props) {
               Transaction
             </Text>
 
-            <TransactionList />
+            {/* <TransactionList /> */}
           </Column>
         </Column>
 

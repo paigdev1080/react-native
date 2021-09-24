@@ -1,16 +1,25 @@
 import React, { useMemo } from 'react'
+import { pick } from '@styled-system/props'
 import { Line, Svg } from 'react-native-svg'
+import { MarginProps } from 'styled-system'
 
 import { getColor, useTheme } from 'services/theme'
 
 import { Column } from 'components/ui'
 
-function DashedLine() {
+type Props = MarginProps & {
+  color?: string
+}
+
+function DashedLine({ color, ...rest }: Props) {
   const theme = useTheme()
-  const strokeColor = useMemo(() => getColor('background')({ theme }), [theme])
+  const strokeColor = useMemo(() => getColor(color ?? 'genericControlSecondary')({ theme }), [
+    color,
+    theme,
+  ])
 
   return (
-    <Column>
+    <Column {...pick(rest)}>
       <Svg height="1" width="100%">
         <Line
           stroke={strokeColor}
