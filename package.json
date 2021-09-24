@@ -68,6 +68,7 @@
     "lodash": "4.17.21",
     "luxon": "1.26.0",
     "mime": "2.5.2",
+    "module-alias": "2.2.2",
     "multicoin-address-validator": "0.5.0",
     "numeral": "2.0.6",
     "phoenix": "1.5.8",
@@ -80,6 +81,7 @@
     "react-native-bcrypt": "2.4.0",
     "react-native-circular-progress": "1.3.7",
     "react-native-config": "1.4.2",
+    "react-native-crypto": "2.2.0",
     "react-native-dynamic": "1.0.0",
     "react-native-email-link": "1.11.0",
     "react-native-fast-image": "8.3.7",
@@ -181,5 +183,8 @@
       "yarn stylelint",
       "prettier --config .prettierrc --write"
     ]
+  },
+  "_moduleAliases": {
+    "crypto": "react-native-crypto"
   }
 }

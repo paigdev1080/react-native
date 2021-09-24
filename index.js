@@ -1,3 +1,4 @@
+import 'module-alias/register'
 import 'react-native-gesture-handler'
 import 'config/global'
 
