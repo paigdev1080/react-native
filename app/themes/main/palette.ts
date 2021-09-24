@@ -41,6 +41,7 @@ const palette = {
   dodgerBlue: '#0073f7',
   dolphin: '#685f7f',
   ebonyClay: '#233041',
+  jade: '#00AB5E',
   lima: '#48e82e',
   manatee: '#949ba6',
   mirage: '#1c2939',

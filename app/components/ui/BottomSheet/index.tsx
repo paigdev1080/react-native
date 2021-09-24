@@ -8,10 +8,9 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Column } from 'components/ui/View'
 
-import { Background, CloseContainer, ContentHolder } from './styles'
-
 import Icon from '../Icon'
 import Text from '../Text'
+import { Background, CloseContainer, ContentHolder } from './styles'
 
 type Ref = {
   hide: () => void

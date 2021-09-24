@@ -43,6 +43,7 @@ import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
 import feedbackIcon from './icons/feedback.png'
+import foreignLinkIcon from './icons/foreignLink.png'
 import galleryIcon from './icons/gallery.png'
 import galleryPermissionIcon from './icons/galleryPermission.png'
 import infoIcon from './icons/info.png'
@@ -61,6 +62,7 @@ import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import playCircledIcon from './icons/playCircled.png'
 import plusIcon from './icons/plus.png'
+import profitIcon from './icons/profit.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
 import settingsBlockedIcon from './icons/settings/blocked.png'
@@ -111,6 +113,7 @@ export {
   arrowRightIcon,
   autoAppearanceIcon,
   backArrowIcon,
+  foreignLinkIcon,
   bellIcon,
   blockIcon,
   blockedUserIcon,
@@ -145,6 +148,7 @@ export {
   galleryPermissionIcon,
   infoIcon,
   lightAppearanceIcon,
+  profitIcon,
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,

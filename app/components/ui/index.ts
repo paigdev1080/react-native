@@ -6,6 +6,7 @@ import Checkbox from './Checkbox'
 import CircularProgressBar from './CircularProgressBar'
 import ConfirmButton from './ConfirmButton'
 import CurrencyIcon from './CurrencyIcon'
+import DashedLine from './DashedLine'
 import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
@@ -24,6 +25,7 @@ export {
   ActivityIndicator,
   AudioBar,
   BillCutLine,
+  DashedLine,
   BottomSheet,
   Checkbox,
   ConfirmButton,

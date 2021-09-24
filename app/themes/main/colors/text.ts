@@ -12,6 +12,7 @@ export default {
   textPlaceholder: palette.gray100,
   textAppGuide: palette.charcoal,
   textDustyGrey: palette.dustyGray,
+  textJade: palette.jade,
 
   textSuccess: palette.dodgerBlue,
   textDanger: palette.hardRed,
