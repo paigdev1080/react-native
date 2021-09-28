@@ -48,7 +48,7 @@ function DeFiDetailScreen({ ...rest }: Props) {
                     245CAKE (+21)
                   </Text>
                   <Row pl={3} alignCenter>
-                    <Image height={4.89} mr={1} source={profitIcon} width={8.79} />
+                    <Image height={5} mr={2} source={profitIcon} width={9} />
                     <Text color="textJade" fontSize={12} medium>
                       26.00%
                     </Text>
