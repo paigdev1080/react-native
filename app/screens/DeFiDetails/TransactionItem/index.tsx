@@ -26,9 +26,11 @@ function TransactionsItem({ transactionType }: Props) {
   }
 
   return (
-    <Row py={4} alignCenter justifyBetween>
+    <Row mx={5} py={4} alignCenter justifyBetween>
       <Row alignCenter>
-        <CurrencyIcon coin="bitcoin" mr={4} size={50} />
+        <Column>
+          <CurrencyIcon coin="bitcoin" mr={4} size={50} />
+        </Column>
         <Text fontSize={16} medium>
           CAKE
         </Text>
