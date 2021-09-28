@@ -40,6 +40,7 @@ const DebitIcon = () => (
   </IconContainer>
 )
 
+// TODO: Export swap icon from Figma
 const SwapIcon = () => (
   <IconContainer
     backgroundColor="screen.defiDetails.indicator.swap.backgroundColor"
