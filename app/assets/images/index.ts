@@ -7,6 +7,7 @@ import appGuideStayAlwaysImage from './appGuide/stayAlways.png'
 import appGuideWelcomeImage from './appGuide/welcome.png'
 import arrowIcon from './icons/arrow.png'
 import arrowBackIcon from './icons/arrowBack.png'
+import arrowExchangeIcon from './icons/arrowExchange.png'
 import arrowForwardIcon from './icons/arrowForward.png'
 import arrowIncomingIcon from './icons/arrowIncoming.png'
 import arrowOutgoingIcon from './icons/arrowOutgoing.png'
@@ -110,6 +111,7 @@ export {
   arrowBackIcon,
   arrowIncomingIcon,
   arrowOutgoingIcon,
+  arrowExchangeIcon,
   arrowRightIcon,
   autoAppearanceIcon,
   backArrowIcon,

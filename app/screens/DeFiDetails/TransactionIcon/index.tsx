@@ -2,7 +2,7 @@ import React from 'react'
 import { pick } from '@styled-system/props'
 import { MarginProps } from 'styled-system'
 
-import { arrowIncomingIcon, arrowOutgoingIcon } from 'assets/images'
+import { arrowExchangeIcon, arrowIncomingIcon, arrowOutgoingIcon } from 'assets/images'
 
 import { CurrencyIcon, Icon } from 'components/ui'
 
@@ -40,13 +40,12 @@ const DebitIcon = () => (
   </IconContainer>
 )
 
-// TODO: Export swap icon from Figma
 const SwapIcon = () => (
   <IconContainer
     backgroundColor="screen.defiDetails.indicator.swap.backgroundColor"
     borderColor="screen.defiDetails.indicator.swap.borderColor"
   >
-    {/* <Icon glyph={arrowOutgoingIcon} size={ARROW_ICON_SIZE} /> */}
+    <Icon glyph={arrowExchangeIcon} size={ARROW_ICON_SIZE} />
   </IconContainer>
 )
 
