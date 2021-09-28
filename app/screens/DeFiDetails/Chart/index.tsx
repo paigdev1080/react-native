@@ -43,6 +43,7 @@ function Chart({ color, ...rest }: Props) {
   ])
 
   const chartConfig = {
+    strokeWidth: 2,
     propsForBackgroundLines: {
       strokeWidth: 0,
     },
