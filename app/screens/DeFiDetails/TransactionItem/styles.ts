@@ -1,11 +1,10 @@
 import { TouchableOpacityProps } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { margin, MarginProps } from 'styled-system'
 
 type ContainerProps = TouchableOpacityProps & MarginProps
 
-export const Container = styled(TouchableOpacity).attrs({
+export const Container = styled.View.attrs({
   activeOpacity: 0.7,
   containerStyle: {
     flex: 1,

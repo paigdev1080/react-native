@@ -2,39 +2,38 @@ import React from 'react'
 import { pick } from '@styled-system/props'
 import { MarginProps } from 'styled-system'
 
-import { Column, CurrencyIcon, Row, Text } from 'components/ui'
+import { Column, Row, Text } from 'components/ui'
 
+import TransactionsIcon from '../TransactionIcon'
 import { Container } from './styles'
 
 type Props = MarginProps & {
   transactionType: string
 }
 
-function TransactionsItem({ transactionType, ...rest }: Props) {
-  const transactionTypeData = {
-    credit: {
-      color: 'textSuccess',
-      symbol: '+',
-      image: '',
-    },
-    debit: {
-      color: 'textDanger',
-      symbol: '-',
-      image: '',
-    },
-    swap: {
-      color: 'textSuccess',
-      symbol: '+',
-      image: '',
-    },
-  }
+const transactionTypeData = {
+  credit: {
+    color: 'textSuccess',
+    symbol: '+',
+    image: '',
+  },
+  debit: {
+    color: 'textDanger',
+    symbol: '-',
+    image: '',
+  },
+  swap: {
+    color: 'textSuccess',
+    symbol: '+',
+    image: '',
+  },
+}
 
+function TransactionsItem({ transactionType, ...rest }: Props) {
   return (
     <Container {...pick(rest)}>
       <Row alignCenter>
-        <Column>
-          <CurrencyIcon coin="bitcoin" mr={4} size={50} />
-        </Column>
+        <TransactionsIcon coin="bitcoin" mr={4} size={50} type={transactionType} />
         <Text fontSize={16} medium>
           CAKE
         </Text>
