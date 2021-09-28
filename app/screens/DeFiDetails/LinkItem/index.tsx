@@ -6,11 +6,12 @@ import { Link } from './styles'
 
 type Props = {
   text: string
+  onPress?: () => void
 }
 
-function LinkItem({ text }: Props) {
+function LinkItem({ text, onPress }: Props) {
   return (
-    <Link>
+    <Link onPress={onPress}>
       <Column mb={3}>
         <Text color="textSuccess" fontSize={0}>
           {text}
