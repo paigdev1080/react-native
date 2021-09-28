@@ -267,7 +267,11 @@ function MainNavigator() {
             header: (props) => <DeFiDetailHeader {...props} />,
           }}
         >
-          {(props) => <DeFiDetailScreen {...props} />}
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiDetailScreen {...props} />
+            </SafeAreaView>
+          )}
         </Stack.Screen>
 
         <Stack.Screen
