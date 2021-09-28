@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { ApolloProvider } from '@apollo/client'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Sentry from '@sentry/react-native'
+import { withWalletConnect } from '@walletconnect/react-native-dapp'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
 import { StoreContext } from 'storeon/react'
@@ -62,4 +64,16 @@ function App() {
   )
 }
 
-export default App
+export default withWalletConnect(App, {
+  clientMeta: {
+    description: 'Connect with WalletConnect',
+  },
+  redirectUrl: Config.linkingPrefixes[1], // TODO: temp
+  storageOptions: {
+    asyncStorage: AsyncStorage,
+  },
+  // renderQrcodeModal: ({ visible }: RenderQrcodeModalProps) => {
+  //   console.log('Modal', visible)
+  //   return null
+  // },
+})
