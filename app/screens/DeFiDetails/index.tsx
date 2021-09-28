@@ -18,7 +18,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string>
 const data = [{ type: 'swap' }, { type: 'credit' }, { type: 'debit' }, { type: 'swap' }]
 
 function DeFiDetailScreen({ ...rest }: Props) {
-  const renderItem = ({ item }) => <TransactionItem transactionType={item.type} />
+  const renderItem = ({ item }) => <TransactionItem mx={5} my={4} transactionType={item.type} />
 
   const TransactionList = () => (
     <FlatList

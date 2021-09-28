@@ -1,12 +1,14 @@
 import React from 'react'
+import { pick } from '@styled-system/props'
+import { MarginProps } from 'styled-system'
 
 import { Column, CurrencyIcon, Row, Text } from 'components/ui'
 
-type Props = {
+type Props = MarginProps & {
   transactionType: string
 }
 
-function TransactionsItem({ transactionType }: Props) {
+function TransactionsItem({ transactionType, ...rest }: Props) {
   const transactionTypeData = {
     credit: {
       color: 'textSuccess',
@@ -26,7 +28,7 @@ function TransactionsItem({ transactionType }: Props) {
   }
 
   return (
-    <Row mx={5} py={4} alignCenter justifyBetween>
+    <Row {...pick(rest)} alignCenter justifyBetween>
       <Row alignCenter>
         <Column>
           <CurrencyIcon coin="bitcoin" mr={4} size={50} />
