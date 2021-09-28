@@ -4,6 +4,8 @@ import { MarginProps } from 'styled-system'
 
 import { Column, CurrencyIcon, Row, Text } from 'components/ui'
 
+import { Container } from './styles'
+
 type Props = MarginProps & {
   transactionType: string
 }
@@ -28,7 +30,7 @@ function TransactionsItem({ transactionType, ...rest }: Props) {
   }
 
   return (
-    <Row {...pick(rest)} alignCenter justifyBetween>
+    <Container {...pick(rest)}>
       <Row alignCenter>
         <Column>
           <CurrencyIcon coin="bitcoin" mr={4} size={50} />
@@ -50,7 +52,7 @@ function TransactionsItem({ transactionType, ...rest }: Props) {
           12:50 12/12/2020
         </Text>
       </Column>
-    </Row>
+    </Container>
   )
 }
 
