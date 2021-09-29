@@ -19,6 +19,7 @@ import {
   BlockedScreen,
   CreateConversationScreen,
   DeFiDetailScreen,
+  DeFiStakeScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
   PrivacyScreen,
@@ -33,6 +34,7 @@ import {
 import NotificationManager from 'components/blocks/NotificationManager'
 import {
   DeFiDetailHeader,
+  DeFiStakeHeader,
   GenericHeader,
   RichTextHeader,
   UserGroupProfileHeader,
@@ -158,6 +160,14 @@ function MainNavigator() {
     navigation.navigate(Routes.DeFiWalletStatus)
   }, [navigation])
 
+  const handleStake = useCallback(() => {
+    navigation.navigate(Routes.DeFiStake)
+  }, [navigation])
+
+  const handleUnstake = useCallback(() => {
+    navigation.navigate(Routes.DeFiStake)
+  }, [navigation])
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
@@ -269,7 +279,18 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiDetailScreen {...props} />
+              <DeFiDetailScreen {...props} onStake={handleStake} onUnstake={handleUnstake} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStake}
+          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeScreen {...props} />
             </SafeAreaView>
           )}
         </Stack.Screen>

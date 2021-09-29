@@ -12,11 +12,14 @@ import LinkItem from './LinkItem'
 import { FlatList, ItemSeparator } from './styles'
 import TransactionItem from './TransactionItem'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onStake: () => void
+  onUnstake: () => void
+}
 
 const data = [{ type: 'swap' }, { type: 'credit' }, { type: 'debit' }]
 
-function DeFiDetailScreen({ ...rest }: Props) {
+function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
   const [helpVisible, setHelpVisible] = useState(false)
 
   const renderItem = ({ item }) => <TransactionItem mx={5} my={4} transactionType={item.type} />
@@ -170,9 +173,9 @@ function DeFiDetailScreen({ ...rest }: Props) {
         </Column>
 
         <Row mx={5} justifyBetween>
-          <DefaultBtn title="+ STAKE" stretch />
+          <DefaultBtn title="+ STAKE" stretch onPress={onStake} />
           <Row mx={3} />
-          <DefaultBtn title="- UNSTAKE" stretch />
+          <DefaultBtn title="- UNSTAKE" stretch onPress={onUnstake} />
         </Row>
       </Column>
 
