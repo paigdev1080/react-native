@@ -1,0 +1,45 @@
+import React from 'react'
+
+import { arrowExchangeIcon } from 'assets/images'
+
+import { Button, Column, Icon, Row, Text } from 'components/ui'
+
+import CurrencyCard from './CurrencyCard'
+import Input from './Input'
+import Tag from './Tag'
+
+function SwapTab() {
+  return (
+    <Column fullHeight justifyBetween>
+      <Column px={5}>
+        <Text fontSize={3} lineHeight={27} alignCenter bold>
+          In order to stake CAKE you{'\n'}need to swap it first
+        </Text>
+
+        <Row mb={7} mt={6} alignCenter justifyBetween>
+          <CurrencyCard coin="bitcoin" />
+          <Icon glyph={arrowExchangeIcon} size={28} tintColor="genericControlSecondary" />
+          <CurrencyCard coin="tron" />
+        </Row>
+
+        <Text fontSize={2} semiBold>
+          Amount
+        </Text>
+        <Input />
+        <Text fontSize={0}>Balance: 1.2356</Text>
+
+        <Row mt={5} justifyBetween>
+          <Tag title="25%" />
+          <Tag title="50%" />
+          <Tag title="70%" />
+          <Tag title="Use Max" />
+        </Row>
+      </Column>
+      <Column px={5}>
+        <Button title="SWAP" />
+      </Column>
+    </Column>
+  )
+}
+
+export default SwapTab

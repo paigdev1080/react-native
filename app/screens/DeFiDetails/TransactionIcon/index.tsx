@@ -45,7 +45,7 @@ const SwapIcon = () => (
     backgroundColor="screen.defiDetails.indicator.swap.backgroundColor"
     borderColor="screen.defiDetails.indicator.swap.borderColor"
   >
-    <Icon glyph={arrowExchangeIcon} size={ARROW_ICON_SIZE} />
+    <Icon glyph={arrowExchangeIcon} size={ARROW_ICON_SIZE} tintColor="textContrast" />
   </IconContainer>
 )
 
