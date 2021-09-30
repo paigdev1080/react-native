@@ -4,6 +4,7 @@ import { arrowExchangeIcon } from 'assets/images'
 
 import { Button, Column, Icon, Row, Text } from 'components/ui'
 
+import DeFiStakeSlider from '../../Slider'
 import CurrencyCard from './CurrencyCard'
 import Input from './Input'
 import Tag from './Tag'
@@ -22,13 +23,17 @@ function SwapTab() {
           <CurrencyCard coin="tron" />
         </Row>
 
-        <Text fontSize={2} semiBold>
-          Amount
-        </Text>
-        <Input />
-        <Text fontSize={0}>Balance: 1.2356</Text>
+        <Column mb={4}>
+          <Text fontSize={2} semiBold>
+            Amount
+          </Text>
+          <Input />
+          <Text fontSize={0}>Balance: 1.2356</Text>
+        </Column>
 
-        <Row mt={5} justifyBetween>
+        <DeFiStakeSlider />
+
+        <Row mt={7} justifyBetween>
           <Tag title="25%" />
           <Tag title="50%" />
           <Tag title="70%" />
