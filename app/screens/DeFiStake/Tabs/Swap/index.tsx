@@ -9,7 +9,11 @@ import CurrencyCard from './CurrencyCard'
 import Input from './Input'
 import Tag from './Tag'
 
-function SwapTab() {
+type Props = {
+  onSwapPress?: () => void
+}
+
+function SwapTab({ onSwapPress, ...rest }: Props) {
   return (
     <Column fullHeight justifyBetween>
       <Column px={5}>
@@ -41,7 +45,7 @@ function SwapTab() {
         </Row>
       </Column>
       <Column px={5}>
-        <Button title="SWAP" />
+        <Button title="SWAP" onPress={onSwapPress} />
       </Column>
     </Column>
   )

@@ -4,7 +4,11 @@ import { Button, Column, Row, Text } from 'components/ui'
 
 import { HalfWidth } from '../styles'
 
-function StakeTab() {
+type Props = {
+  onConfirmStakePress?: () => void
+}
+
+function StakeTab({ onConfirmStakePress, ...rest }: Props) {
   return (
     <Column fullHeight justifyBetween>
       <Column px={5}>
@@ -63,7 +67,7 @@ function StakeTab() {
         </Row>
       </Column>
       <Column px={5}>
-        <Button title="CONFIRM STAKE" />
+        <Button title="CONFIRM STAKE" onPress={onConfirmStakePress} />
       </Column>
     </Column>
   )

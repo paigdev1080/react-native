@@ -3,17 +3,25 @@ import React from 'react'
 import { Button, Column, Row, Text } from 'components/ui'
 
 import { HalfWidth } from '../styles'
+import SwapDetailIcon from './SwapDetailIcon'
 
-function UnlockStakingTab() {
+type Props = {
+  onUnlockPress?: () => void
+}
+
+function UnlockStakingTab({ onUnlockPress, ...rest }: Props) {
   return (
     <Column fullHeight justifyBetween>
       <Column px={5}>
         {/* Balance */}
         <Row mb={25} justifyCenter noShrink>
           <HalfWidth>
-            <Text color="textDustyGrey" fontSize={1}>
-              Balance
-            </Text>
+            <Row alignCenter>
+              <Text color="textDustyGrey" fontSize={1}>
+                Balance
+              </Text>
+              <SwapDetailIcon firstCoin="bitcoin" ml={3} secondCoin="bitcoin" />
+            </Row>
           </HalfWidth>
           <HalfWidth>
             <Text fontSize={1} semiBold>
@@ -85,7 +93,7 @@ function UnlockStakingTab() {
         </Row>
       </Column>
       <Column px={5}>
-        <Button title="UNLOCK STAKING" />
+        <Button title="UNLOCK STAKING" onPress={onUnlockPress} />
       </Column>
     </Column>
   )

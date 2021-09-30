@@ -13,4 +13,12 @@ export default {
       borderColor: '#d77d10',
     },
   },
+  pagination: {
+    active: {
+      backgroundColor: '#0073F7',
+    },
+    inactive: {
+      backgroundColor: '#CEE5FF',
+    },
+  },
 }
