@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { ApolloProvider } from '@apollo/client'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Sentry from '@sentry/react-native'
-import { withWalletConnect } from '@walletconnect/react-native-dapp'
+import { RenderQrcodeModalProps, withWalletConnect } from '@walletconnect/react-native-dapp'
+import { isBrowser, isMobile, isNode } from '@walletconnect/utils'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
 import { StoreContext } from 'storeon/react'
@@ -31,6 +32,7 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
+    console.log('is browswer', isBrowser(), isNode(), isMobile())
     Sentry.init({ dsn: Config.sentry.dsn })
   }, [])
 
@@ -65,15 +67,19 @@ function App() {
 }
 
 export default withWalletConnect(App, {
+  bridge: 'https://bridge.walletconnect.org',
   clientMeta: {
-    description: 'Connect with WalletConnect',
+    description: 'Connect with SappChat',
+    name: 'SappChat',
+    url: 'https://app.sappchat.com',
+    icons: ['https://sapp.b-cdn.net/wp-content/uploads/2021/04/logo.svg'],
   },
   redirectUrl: Config.linkingPrefixes[1], // TODO: temp
   storageOptions: {
     asyncStorage: AsyncStorage,
   },
-  // renderQrcodeModal: ({ visible }: RenderQrcodeModalProps) => {
-  //   console.log('Modal', visible)
+  // renderQrcodeModal: ({ visible, walletServices }: RenderQrcodeModalProps) => {
+  //   console.log('Modal', JSON.stringify(walletServices))
   //   return null
   // },
 })

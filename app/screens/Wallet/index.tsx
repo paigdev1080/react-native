@@ -1,8 +1,9 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { StatusBar } from 'react-native'
+import { Alert, StatusBar } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
+import WalletConnect from '@walletconnect/client'
 import { useWalletConnect } from '@walletconnect/react-native-dapp'
 import { MarginProps } from 'styled-system'
 
@@ -83,8 +84,25 @@ function WalletScreen({
     [onRequest, onSend],
   )
 
-  const testWalletconnect = useCallback(() => {
-    connector.connect({ chainId: 56 })
+  const testWalletconnect = useCallback(async () => {
+    try {
+      // if (connector.connected) await connector.killSession()
+      // await connector.createSession()
+      const result = await connector.connect({ chainId: 195 })
+      console.log('connect result', result)
+
+      const request = connector._formatRequest({
+        method: 'get_accounts',
+      })
+      console.log({ request })
+
+      const requestResult = await connector.sendCustomRequest(request)
+      Alert.alert('Accounts', JSON.stringify(requestResult))
+
+      await connector.killSession()
+    } catch (e) {
+      console.log({ e })
+    }
   }, [connector])
 
   return (
