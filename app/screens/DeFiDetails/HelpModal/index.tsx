@@ -24,7 +24,7 @@ function HelpModal({ visible, onHide, children }: Props) {
       onBackdropPress={onHide}
       onSwipeComplete={onHide}
     >
-      {/* <Handle /> */}
+      <Handle />
       <Content pb={insets?.bottom}>{children}</Content>
     </Modal>
   )
