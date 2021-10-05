@@ -6,7 +6,14 @@ import { arrowExchangeIcon, arrowIncomingIcon, arrowOutgoingIcon } from 'assets/
 
 import { CurrencyIcon, Icon } from 'components/ui'
 
-import { Container, GlyphContainer, IconContainer } from './styles'
+import {
+  Container,
+  GlyphContainer,
+  IconContainer,
+  SwapCurrencyIconBottom,
+  SwapCurrencyIconContainer,
+  SwapCurrencyIconTop,
+} from './styles'
 
 const ARROW_ICON_SIZE = 11
 
@@ -14,6 +21,12 @@ type Props = MarginProps & {
   size: number
   coin: string
   type: string
+}
+
+type SwapIconCurrencyProps = {
+  size: number
+  coinTop: string
+  coinBottom: string
 }
 
 const transactionType = {
@@ -40,6 +53,17 @@ const DebitIcon = () => (
   </IconContainer>
 )
 
+const SwapCurrencyIcon = ({ size, coinTop, coinBottom }: SwapIconCurrencyProps) => (
+  <SwapCurrencyIconContainer>
+    <SwapCurrencyIconTop>
+      <CurrencyIcon coin={coinTop} size={size} />
+    </SwapCurrencyIconTop>
+    <SwapCurrencyIconBottom>
+      <CurrencyIcon coin={coinBottom} size={size} />
+    </SwapCurrencyIconBottom>
+  </SwapCurrencyIconContainer>
+)
+
 const SwapIcon = () => (
   <IconContainer
     backgroundColor="screen.defiDetails.indicator.swap.backgroundColor"
@@ -52,7 +76,10 @@ const SwapIcon = () => (
 function TransactionsIcon({ type, coin, size, ...rest }: Props) {
   return (
     <Container size={size} {...pick(rest)}>
-      <CurrencyIcon coin={coin} size={size} />
+      {type === transactionType.swap && (
+        <SwapCurrencyIcon coinBottom={coin} coinTop={coin} size={32} />
+      )}
+      {type !== transactionType.swap && <CurrencyIcon coin={coin} size={size} />}
       <GlyphContainer>
         {type === transactionType.credit && <CreditIcon />}
         {type === transactionType.debit && <DebitIcon />}

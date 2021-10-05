@@ -14,6 +14,8 @@ import { getSpace } from 'services/theme'
 
 const ICON_CONTAINER_SIZE = 14
 
+const SWAP_ICON_CONTAINER_SIZE = 50
+
 type ContainerProps = MarginProps & SizeProps
 type IconContainerProps = BackgroundColorProps & BorderColorProps
 
@@ -52,4 +54,27 @@ export const IconContainer = styled.View<IconContainerProps>`
 
   ${backgroundColor}
   ${borderColor}
+`
+
+export const SwapCurrencyIconContainer = styled.View`
+  height: ${SWAP_ICON_CONTAINER_SIZE};
+  position: relative;
+`
+
+export const SwapCurrencyIconTop = styled.View`
+  position: absolute;
+  top: 0;
+  left: 0;
+  // Will be removed, it's just to show the icon is implemented properly
+  border: 1px solid blue;
+  border-radius: 20;
+`
+
+export const SwapCurrencyIconBottom = styled.View`
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  // Will be removed, it's just to show the icon is implemented properly
+  border: 1px solid red;
+  border-radius: 20;
 `
