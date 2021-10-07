@@ -3,7 +3,6 @@ import { Alert, StatusBar } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
-import WalletConnect from '@walletconnect/client'
 import { useWalletConnect } from '@walletconnect/react-native-dapp'
 import { MarginProps } from 'styled-system'
 
@@ -88,18 +87,23 @@ function WalletScreen({
     try {
       // if (connector.connected) await connector.killSession()
       // await connector.createSession()
-      const result = await connector.connect({ chainId: 195 })
-      console.log('connect result', result)
+      if (connector.connected) {
+        console.log('already connected')
+        connector.killSession()
+        return
+      }
+      const result = await connector.connect({ chainId: 56 })
+      console.log('connect result', result, 'rpc', connector.rpcUrl)
 
-      const request = connector._formatRequest({
-        method: 'get_accounts',
-      })
-      console.log({ request })
+      // const request = connector._formatRequest({
+      //   method: 'get_accounts',
+      // })
+      // console.log({ request })
+      //
+      // const requestResult = await connector.sendCustomRequest(request)
+      // Alert.alert('Accounts', JSON.stringify(requestResult))
 
-      const requestResult = await connector.sendCustomRequest(request)
-      Alert.alert('Accounts', JSON.stringify(requestResult))
-
-      await connector.killSession()
+      // await connector.killSession()
     } catch (e) {
       console.log({ e })
     }

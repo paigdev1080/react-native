@@ -131,7 +131,7 @@
     "use-debounce": "5.2.1",
     "uuid": "8.3.2",
     "validate.js": "0.13.1",
-    "web3": "1.5.3",
+    "web3": "1.6.0",
     "yarn": "1.22.11"
   },
   "devDependencies": {

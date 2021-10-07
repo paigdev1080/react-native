@@ -32,7 +32,7 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
-    console.log('is browswer', isBrowser(), isNode(), isMobile())
+    console.log('is browser', isBrowser(), isNode(), isMobile())
     Sentry.init({ dsn: Config.sentry.dsn })
   }, [])
 
@@ -72,7 +72,7 @@ export default withWalletConnect(App, {
     description: 'Connect with SappChat',
     name: 'SappChat',
     url: 'https://app.sappchat.com',
-    icons: ['https://sapp.b-cdn.net/wp-content/uploads/2021/04/logo.svg'],
+    icons: ['https://drive.google.com/file/d/1irRNy_gHMkSllUWq71saY36POEx5CAhW/view?usp=sharing'],
   },
   redirectUrl: Config.linkingPrefixes[1], // TODO: temp
   storageOptions: {
