@@ -6,6 +6,9 @@ module.exports = {
       'module-resolver',
       {
         root: ['./app'],
+        alias: {
+          crypto: 'react-native-crypto',
+        },
         extensions: ['.ios.js', '.android.js', '.js', '.ts', '.tsx', '.json'],
       },
     ],

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { pick } from '@styled-system/props'
 import { Rect, Svg } from 'react-native-svg'
 

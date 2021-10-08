@@ -29,6 +29,15 @@ export enum ChatMessageContentType {
   Text = 'TEXT',
 }
 
+export enum Coin {
+  ethereum = 'ethereum',
+  bitcoin = 'bitcoin',
+  tron = 'tron',
+  CAKE = 'CAKE',
+  BNB = 'BNB',
+  BEP20USDT = 'BEP20USDT',
+}
+
 // TODO: kinda mix of events and actions
 export enum Event {
   AttachmentListItemVideoContentStop = 'AttachmentListItemVideoContentStop',
