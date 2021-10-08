@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { ApolloProvider } from '@apollo/client'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Sentry from '@sentry/react-native'
-import { RenderQrcodeModalProps, withWalletConnect } from '@walletconnect/react-native-dapp'
-import { isBrowser, isMobile, isNode } from '@walletconnect/utils'
+import { withWalletConnect } from '@walletconnect/react-native-dapp'
+// import { isBrowser, isMobile, isNode } from '@walletconnect/utils'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
 import { StoreContext } from 'storeon/react'
@@ -32,7 +32,9 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
-    console.log('is browser', isBrowser(), isNode(), isMobile())
+    // TODO: make sure Walletconnect understands we're mobile app and not browser
+    // console.log('is browser', isBrowser(), isNode(), isMobile())
+    // --
     Sentry.init({ dsn: Config.sentry.dsn })
   }, [])
 
@@ -78,8 +80,4 @@ export default withWalletConnect(App, {
   storageOptions: {
     asyncStorage: AsyncStorage,
   },
-  // renderQrcodeModal: ({ visible, walletServices }: RenderQrcodeModalProps) => {
-  //   console.log('Modal', JSON.stringify(walletServices))
-  //   return null
-  // },
 })
