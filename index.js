@@ -1,3 +1,4 @@
+import './globals'
 import 'react-native-gesture-handler'
 import 'config/global'
 

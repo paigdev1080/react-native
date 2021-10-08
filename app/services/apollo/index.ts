@@ -1,5 +1,5 @@
 import { ApolloClient, ApolloLink, InMemoryCache, NormalizedCacheObject } from '@apollo/client'
-import AsyncStorage from '@react-native-community/async-storage'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { AsyncStorageWrapper, CachePersistor } from 'apollo3-cache-persist'
 
 import { createAuthLink, createErrorLink, createRequestLink, tokenRefreshLink } from './links'

@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { ApolloProvider } from '@apollo/client'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Sentry from '@sentry/react-native'
+import { withWalletConnect } from '@walletconnect/react-native-dapp'
+// import { isBrowser, isMobile, isNode } from '@walletconnect/utils'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import SplashScreen from 'react-native-splash-screen'
 import { StoreContext } from 'storeon/react'
@@ -29,6 +32,9 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
+    // TODO: make sure Walletconnect understands we're mobile app and not browser
+    // console.log('is browser', isBrowser(), isNode(), isMobile())
+    // --
     Sentry.init({ dsn: Config.sentry.dsn })
   }, [])
 
@@ -62,4 +68,16 @@ function App() {
   )
 }
 
-export default App
+export default withWalletConnect(App, {
+  bridge: 'https://bridge.walletconnect.org',
+  clientMeta: {
+    description: 'Connect with SappChat',
+    name: 'SappChat',
+    url: 'https://app.sappchat.com',
+    icons: ['https://drive.google.com/file/d/1irRNy_gHMkSllUWq71saY36POEx5CAhW/view?usp=sharing'],
+  },
+  redirectUrl: Config.linkingPrefixes[1], // TODO: temp
+  storageOptions: {
+    asyncStorage: AsyncStorage,
+  },
+})
