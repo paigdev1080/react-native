@@ -17,7 +17,7 @@ function ContactsWalletsScreenListItem({ contact, coin, onPress }: Props) {
   const data = useMemo(
     () => ({
       nickname: Utils.User.getNickname(contact.user),
-      walletAddress: Utils.User.getWalletAddress(contact.user, coin),
+      walletAddress: Utils.User.getWallet(contact.user, coin)?.address,
     }),
     [contact, coin],
   )

@@ -8,6 +8,7 @@ import { Column } from 'components/ui/View'
 
 import BitcoinIcon from './Bitcoin'
 import EthereumIcon from './Ethereum'
+import { Placeholder } from './styles'
 import TronIcon from './Tron'
 import { SizeProps } from './utils'
 
@@ -26,7 +27,7 @@ function CurrencyIcon({ coin, size, ...rest }: Props) {
       case COIN.tron:
         return <TronIcon size={size} />
       default:
-        return null
+        return <Placeholder size={size} />
     }
   }, [coin, size])
 

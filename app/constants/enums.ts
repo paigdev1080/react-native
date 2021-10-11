@@ -38,6 +38,10 @@ export enum Coin {
   BEP20USDT = 'BEP20USDT',
 }
 
+export enum StakingPool {
+  AutoCAKE = 'AutoCAKE',
+}
+
 // TODO: kinda mix of events and actions
 export enum Event {
   AttachmentListItemVideoContentStop = 'AttachmentListItemVideoContentStop',

@@ -84,7 +84,7 @@ function SendCoinsNavigator() {
         }
 
         const { amount, contact, wallet } = transactionParams
-        const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
+        const address = Utils.User.getWallet(contact.user, wallet.coin)?.address
         const transaction = await connector.sendTransaction({
           from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
           to: '0xa80240eb5d7e05d3f250cf000eec0891d00b51cc',

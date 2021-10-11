@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { Dimensions } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import Carousel from 'react-native-snap-carousel'
@@ -8,28 +8,30 @@ import { Column } from 'components/ui'
 import StakeTab from './Tabs/Stake'
 import SwapTab from './Tabs/Swap'
 import UnlockStakingTab from './Tabs/UnlockStaking'
-import { UnlockStakeModal } from './Modals'
 import DeFiStakePagination from './Pagination'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onConfirmStake: () => void
+  onFinish?: (result: any) => void
 }
 
 const windowWidth = Dimensions.get('window').width
 
-function DeFiStakeScreen({ onConfirmStake, ...rest }: Props) {
-  const carouselRef = useRef(null)
-  const [unlockStakModal, setUnlockStakModal] = React.useState(false)
-  const [dummy, setDummy] = React.useState(false)
+function DeFiStakeScreen({ onFinish }: Props) {
+  const carouselRef = useRef<any>(null)
   const [activeSlideIndex, setActiveSlideIndex] = React.useState(0)
+  const [amount, setAmount] = useState<string | undefined>(undefined)
+
+  const handleDemoFinish = useCallback((stake) => {
+    console.log({ stake })
+  }, [])
 
   const pages = [
     {
       title: 'Swap',
       render: (
         <SwapTab
-          onSwapPress={() => {
-            carouselRef?.current?.snapToItem(1, true)
+          onFinish={() => {
+            carouselRef.current?.snapToItem(1, true)
           }}
         />
       ),
@@ -38,19 +40,16 @@ function DeFiStakeScreen({ onConfirmStake, ...rest }: Props) {
       title: 'Unlock staking',
       render: (
         <UnlockStakingTab
-          onUnlockPress={() => {
-            if (!dummy) {
-              setUnlockStakModal(true)
-            } else {
-              carouselRef?.current?.snapToItem(2, true)
-            }
+          onFinish={(unlockedAmount) => {
+            setAmount(unlockedAmount)
+            carouselRef.current?.snapToItem(2, true)
           }}
         />
       ),
     },
     {
       title: 'Stake',
-      render: <StakeTab onConfirmStakePress={onConfirmStake} />,
+      render: <StakeTab amount={amount} onFinish={handleDemoFinish} />,
     },
   ]
 
@@ -74,22 +73,9 @@ function DeFiStakeScreen({ onConfirmStake, ...rest }: Props) {
           sliderWidth={windowWidth}
           enableMomentum
           enableSnap
-          onSnapToItem={(index) => {
-            setActiveSlideIndex(index)
-          }}
+          onSnapToItem={setActiveSlideIndex}
         />
       </Column>
-      <UnlockStakeModal
-        loading={false}
-        visible={unlockStakModal}
-        onAction={() => {
-          setDummy(true)
-          setUnlockStakModal(false)
-        }}
-        onClose={() => {
-          setUnlockStakModal(false)
-        }}
-      />
     </>
   )
 }

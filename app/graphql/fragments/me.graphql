@@ -1,5 +1,6 @@
 #import "./emailCredential.graphql"
 #import "./userProfile.graphql"
+#import "./wallet.graphql"
 
 fragment MeFields on User {
   id
@@ -15,5 +16,9 @@ fragment MeFields on User {
 
   primaryEmailCredential {
     ...EmailCredentialFields
+  }
+
+  wallets {
+    ...WalletFields
   }
 }

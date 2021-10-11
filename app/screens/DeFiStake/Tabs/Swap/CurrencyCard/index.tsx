@@ -10,7 +10,7 @@ type Props = {
   coin: string
 }
 
-function CurrencyCard({ coin, ...rest }: Props) {
+function CurrencyCard({ coin }: Props) {
   return (
     <Container px={8} py={3}>
       <Column>

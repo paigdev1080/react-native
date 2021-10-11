@@ -1,0 +1,25 @@
+#import "./deFiTransaction.graphql"
+#import "./stakingWizard.graphql"
+#import "./wallet.graphql"
+
+fragment StakeFields on Stake {
+  id
+  pool
+  walletId
+  totalAmount
+
+  wallet {
+    ...WalletFields
+  }
+
+  activeWizard {
+    ...StakingWizardFields
+  }
+
+  deFiTransactions {
+    ...DeFiTransactionFields
+  }
+
+  createdAt
+  updatedAt
+}

@@ -1,0 +1,10 @@
+fragment DeFiTransactionFields on DeFiTransaction {
+  id
+  txId
+  walletId
+  stakeId
+  stakingWizardId
+  kind
+  state
+  receipt
+}

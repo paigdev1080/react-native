@@ -32,6 +32,8 @@ export const COIN_SYMBOLS = {
   [COIN.bitcoin]: 'BTC',
   [COIN.ethereum]: 'ETH',
   [COIN.tron]: 'TRX',
+  [COIN.usdt]: 'USDT',
+  [COIN.cake]: 'CAKE',
 }
 
 export const ONBOARDING_STEP_LIST = [OnboardingStep.Profile]
@@ -50,3 +52,7 @@ export const TRUSTWALLET_APPSTORE_APP_URL =
   'https://apps.apple.com/us/app/trust-crypto-bitcoin-wallet/id1288339409'
 export const TRUSTWALLET_GOOGLE_APP_URL =
   'https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp'
+
+export const BSC_CHAIN_ID = 56
+export const DEMO_WALLET_ADDRESS = '0x10753266D93D7f712253407F744763Bb0F13E6fa'
+export const DEMO_FEE_WALLET_ADDRESS = '0xf2816a455d8672723Fb5C8E08758da8Bd4C747A3'

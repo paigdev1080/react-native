@@ -15,9 +15,11 @@ import Hyperlink from './Hyperlink'
 import ListItemCheckbox from './ListItemCheckbox'
 import OverlayCircles from './OverlayCircles'
 import PageControl from './PageControl'
+import Pill from './Pill'
 import PinInput from './PinInput'
 import Popup from './Popup'
 import ProgressBar from './ProgressBar'
+import Slider from './Slider'
 import Switch from './Switch'
 import TransactionStatusImage from './TransactionStatusImage'
 
@@ -28,6 +30,7 @@ export {
   DashedLine,
   BottomSheet,
   Checkbox,
+  CircularProgressBar,
   ConfirmButton,
   CurrencyIcon,
   Dot,
@@ -38,12 +41,13 @@ export {
   ListItemCheckbox,
   OverlayCircles,
   PageControl,
+  Pill,
   PinInput,
   Popup,
   ProgressBar,
+  Slider,
   Switch,
   TransactionStatusImage,
-  CircularProgressBar,
 }
 
 export { default as ActionSheet } from './ActionSheet'

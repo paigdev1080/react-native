@@ -11,11 +11,14 @@ const Stack = createStackNavigator()
 function DeFiNavigator() {
   const navigation = useNavigation()
 
-  const handleStakeCoin = useCallback(() => {
-    navigation.navigate(Routes.DeFiSwap)
+  const handleStake = useCallback(() => {
+    // NOTE: temp
+    // navigation.navigate(Routes.DeFiSwap)
+    // --
+    navigation.navigate(Routes.DeFiStake)
   }, [navigation])
 
-  const handleStakePress = useCallback(() => {
+  const handleStakeSelect = useCallback(() => {
     navigation.navigate(Routes.DeFiDetail)
   }, [navigation])
 
@@ -28,7 +31,7 @@ function DeFiNavigator() {
     >
       <Stack.Screen name={Routes.DeFi}>
         {(props) => (
-          <DeFiScreen {...props} onStakeCoin={handleStakeCoin} onStakePress={handleStakePress} />
+          <DeFiScreen {...props} onStake={handleStake} onStakeSelect={handleStakeSelect} />
         )}
       </Stack.Screen>
     </Stack.Navigator>

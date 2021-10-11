@@ -1,5 +1,5 @@
 import React from 'react'
-import { FlatList, View } from 'react-native'
+import { FlatList } from 'react-native'
 
 import { tickIcon } from 'assets/images'
 
@@ -26,7 +26,7 @@ function DeFiStakePagination({ activeSlideIndex, data }: Props) {
     </SeparatorContainer>
   )
 
-  const Indicator = ({ pageNumber, title, ...rest }: ActiveIndicatorProps) => (
+  const Indicator = ({ pageNumber, title }: ActiveIndicatorProps) => (
     <Column mb={4} alignCenter>
       <Container
         backgroundColor={

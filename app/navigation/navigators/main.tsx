@@ -164,7 +164,7 @@ function MainNavigator() {
     navigation.navigate(Routes.DeFiStake)
   }, [navigation])
 
-  const handleConfirmStake = useCallback(() => {
+  const handleDeFiStakeFinish = useCallback(() => {
     navigation.navigate(Routes.DeFi)
   }, [navigation])
 
@@ -294,7 +294,7 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiStakeScreen {...props} onConfirmStake={handleConfirmStake} />
+              <DeFiStakeScreen {...props} onFinish={handleDeFiStakeFinish} />
             </SafeAreaView>
           )}
         </Stack.Screen>

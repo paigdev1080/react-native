@@ -1,19 +1,70 @@
-import React from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 
 import { arrowExchangeIcon } from 'assets/images'
 
-import { Button, Column, Icon, Row, Text } from 'components/ui'
+import { COIN } from 'constants/wallet'
 
-import DeFiStakeSlider from '../../Slider'
+import t from 'services/i18n'
+import { showError, showSuccess } from 'services/toast'
+import { useWalletConnect } from 'services/walletconnect'
+import { getUSDTBalance } from 'services/web3/contracts'
+
+import Utils from 'utils'
+
+import { CurrencyInput } from 'components/blocks'
+import { Button, Column, Icon, Pill, Row, Slider, Text } from 'components/ui'
+
 import CurrencyCard from './CurrencyCard'
-import Input from './Input'
-import Tag from './Tag'
 
 type Props = {
-  onSwapPress?: () => void
+  onFinish?: () => void
 }
 
-function SwapTab({ onSwapPress, ...rest }: Props) {
+function SwapTab({ onFinish }: Props) {
+  const [swapApproved, setSwapApproved] = useState(false)
+  const [amount, setAmount] = useState<string | undefined>(undefined)
+  const [balance, setBalance] = useState('0')
+  const [loading, setLoading] = useState(false)
+
+  const { approve, swap } = useWalletConnect()
+
+  useEffect(() => {
+    getUSDTBalance().then(setBalance)
+  }, [])
+
+  const handleSwap = useCallback(async () => {
+    if (!amount || !Number(amount)) {
+      return
+    }
+
+    try {
+      setLoading(true)
+
+      if (!swapApproved) {
+        const approveTransaction = await approve(amount)
+
+        if (approveTransaction) {
+          setSwapApproved(true)
+          showSuccess({ title: 'Success', message: 'Swap approved' })
+        }
+
+        return
+      }
+
+      const swapTransaction = await swap(amount)
+      if (swapTransaction) {
+        onFinish?.()
+      }
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    } finally {
+      setLoading(false)
+    }
+  }, [amount, approve, swap, swapApproved, onFinish])
+
   return (
     <Column fullHeight justifyBetween>
       <Column px={5}>
@@ -22,31 +73,40 @@ function SwapTab({ onSwapPress, ...rest }: Props) {
         </Text>
 
         <Row mb={7} mt={6} alignCenter justifyBetween>
-          <CurrencyCard coin="bitcoin" />
+          <CurrencyCard coin={COIN.usdt} />
           <Icon glyph={arrowExchangeIcon} size={28} tintColor="genericControlSecondary" />
-          <CurrencyCard coin="tron" />
+          <CurrencyCard coin={COIN.cake} />
         </Row>
 
         <Column mb={4}>
           <Text fontSize={2} semiBold>
             Amount
           </Text>
-          <Input />
-          <Text fontSize={0}>Balance: 1.2356</Text>
+          <CurrencyInput
+            disabled={loading}
+            mt={6}
+            title="USDT"
+            value={amount}
+            onChange={setAmount}
+          />
+          <Text fontSize={0} mt={5}>
+            Balance: {balance}
+          </Text>
         </Column>
 
-        <DeFiStakeSlider />
+        <Slider />
 
         <Row mt={7} justifyBetween>
-          <Tag title="25%" />
-          <Tag title="50%" />
-          <Tag title="70%" />
-          <Tag title="Use Max" />
+          <Pill title="25%" />
+          <Pill title="50%" />
+          <Pill title="75%" />
+          <Pill title="Use Max" />
         </Row>
       </Column>
-      <Column px={5}>
-        <Button title="SWAP" onPress={onSwapPress} />
-      </Column>
+      <Row px={5}>
+        <Button loading={loading} title="SWAP" stretch onPress={handleSwap} />
+        <Button loading={loading} ml={3} title="SKIP" stretch onPress={onFinish} />
+      </Row>
     </Column>
   )
 }

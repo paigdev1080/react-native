@@ -3,7 +3,6 @@ import Modal from 'react-native-modal'
 
 import { accessImage, crossCircled2Icon } from 'assets/images'
 
-import { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 
 import { Button, Icon, Image, Text } from 'components/ui'
@@ -11,15 +10,15 @@ import { Button, Icon, Image, Text } from 'components/ui'
 import { CloseButton, Content, Styles } from './styles'
 
 type Props = {
+  amount?: number
+  coin?: string
   loading?: boolean
   visible?: boolean
   onAction?: () => void
   onClose?: () => void
 }
 
-function UnlockStakeModal({ loading, visible, onAction, onClose }: Props) {
-  const s = useScopedI18n('screen.settings.deactivateModal')
-
+function UnlockStakeModal({ amount, coin, loading, visible, onAction, onClose }: Props) {
   return (
     <Modal
       isVisible={visible}
@@ -39,7 +38,9 @@ function UnlockStakeModal({ loading, visible, onAction, onClose }: Props) {
           <Image mt={6} size={102} source={accessImage} />
           <Text mt={6} alignCenter>
             The unlock fee is non-refundable and cannot be changed after it is paid.
-            <Text bold>You are about to stake 245 CAKE</Text>
+            <Text bold>
+              You are about to stake {amount} {coin}
+            </Text>
           </Text>
 
           <Button
@@ -55,6 +56,10 @@ function UnlockStakeModal({ loading, visible, onAction, onClose }: Props) {
       </SafeAreaView>
     </Modal>
   )
+}
+
+UnlockStakeModal.defaultProps = {
+  coin: 'CAKE',
 }
 
 export default UnlockStakeModal

@@ -95,40 +95,13 @@ function WalletScreen({
     try {
       if (!connector.connected) {
         const result = await connector.connect({ chainId: 56 })
+        // eslint-disable-next-line no-console
         console.log('connect result', result, 'rpc', connector.rpcUrl)
         return
       }
-
-      // -- Approve swap
-      // const result = await connector.sendTransaction({
-      //   from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-      //   to: USDT.options.address,
-      //   data: USDT.methods
-      //     .approve(PancakeRouter.options.address, web3.utils.toWei('1'))
-      //     .encodeABI(),
-      // })
-      // console.log({ result })
-
-      const info = await TokensService.getTokenInfo(Coin.CAKE)
-      const amount = 0.25
-      const minAmount = amount / Number(info?.price ?? 0)
-
-      const swapResult = await connector.sendTransaction({
-        from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-        to: PancakeRouter.options.address,
-        data: PancakeRouter.methods
-          .swapExactTokensForTokens(
-            web3.utils.toWei(`${amount}`),
-            web3.utils.toWei(`${minAmount}`),
-            [USDT.options.address, CAKE.options.address],
-            '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-            Math.round(DateTime.utc().plus({ minute: 20 }).toSeconds()),
-          )
-          .encodeABI(),
-      })
-
-      console.log({ swapResult })
+      await connector.killSession()
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.log({ error })
     }
   }, [connector])

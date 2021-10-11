@@ -1,0 +1,7 @@
+#import "graphql/fragments/stake.graphql"
+
+query Stakes {
+  stakes {
+    ...StakeFields
+  }
+}

@@ -1,100 +1,124 @@
-import React from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
+import { useMutation } from '@apollo/client'
 
-import { Button, Column, Row, Text } from 'components/ui'
+import startStakingMutation from 'graphql/mutations/startStaking.graphql'
+import unlockStakingMutation from 'graphql/mutations/unlockStaking.graphql'
 
-import { HalfWidth } from '../styles'
-import SwapDetailIcon from './SwapDetailIcon'
+import { StakingPool } from 'constants/enums'
+import { COIN } from 'constants/wallet'
+
+import { useApp } from 'services/app'
+import t from 'services/i18n'
+import { showError } from 'services/toast'
+import { useWalletConnect } from 'services/walletconnect'
+import { getCAKEBalance } from 'services/web3/contracts'
+
+import Utils from 'utils'
+
+import { UnlockStakeModal } from 'screens/DeFiStake/Modals'
+
+import { CurrencyInput } from 'components/blocks'
+import { Button, Column, Pill, Row, Slider, Text } from 'components/ui'
 
 type Props = {
-  onUnlockPress?: () => void
+  onFinish?: (amount: string) => void
 }
 
-function UnlockStakingTab({ onUnlockPress, ...rest }: Props) {
+function UnlockStakingTab({ onFinish }: Props) {
+  const [amount, setAmount] = useState<string | undefined>(undefined)
+  const [balance, setBalance] = useState('0')
+  const [unlockStakeModalVisible, setUnlockStakeModalVisible] = useState(false)
+  const [stakingUnlocked, setStakingUnlocked] = useState(false)
+
+  const { viewer } = useApp()
+  const [startStaking] = useMutation(startStakingMutation)
+  const [unlockStaking] = useMutation(unlockStakingMutation)
+  const { collectFee } = useWalletConnect()
+
+  useEffect(() => {
+    getCAKEBalance().then(setBalance)
+  }, [])
+
+  const handleUnlockStaking = useCallback(async () => {
+    setUnlockStakeModalVisible(false)
+
+    const amountNumber = Number(amount)
+    if (!amount || !amountNumber) {
+      return
+    }
+
+    try {
+      const transactionId = await collectFee(amount)
+      const walletId = Utils.User.getWallet(viewer, COIN.cake)?.id
+      const startResult = await startStaking({
+        variables: {
+          walletId,
+          pool: StakingPool.AutoCAKE,
+          amount: amountNumber,
+        },
+      })
+      console.log({ startResult })
+
+      const unlockResult = await unlockStaking({
+        variables: {
+          walletId,
+          pool: StakingPool.AutoCAKE,
+          txId: transactionId,
+        },
+      })
+      console.log({ unlockResult })
+      setStakingUnlocked(true)
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [amount, collectFee, startStaking, unlockStaking, viewer])
+
+  const handleAction = useCallback(async () => {
+    if (!stakingUnlocked) {
+      setUnlockStakeModalVisible(true)
+      return
+    }
+    if (!amount) return
+
+    onFinish?.(amount)
+  }, [amount, stakingUnlocked, onFinish])
+
   return (
     <Column fullHeight justifyBetween>
       <Column px={5}>
-        {/* Balance */}
-        <Row mb={25} justifyCenter noShrink>
-          <HalfWidth>
-            <Row alignCenter>
-              <Text color="textDustyGrey" fontSize={1}>
-                Balance
-              </Text>
-              <SwapDetailIcon firstCoin="bitcoin" ml={3} secondCoin="bitcoin" />
-            </Row>
-          </HalfWidth>
-          <HalfWidth>
-            <Text fontSize={1} semiBold>
-              10 CAKE
-            </Text>
-            <Column pb={1} pt={2} />
-            <Text color="textDustyGrey" fontSize={1}>
-              = 121.63 USD
-            </Text>
-          </HalfWidth>
-        </Row>
-
-        {/* SappChat fee */}
-        <Row mb={25} justifyCenter noShrink>
-          <HalfWidth>
-            <Text color="textDustyGrey" fontSize={1}>
-              SappChat Fee
-            </Text>
-          </HalfWidth>
-          <HalfWidth>
-            <Text fontSize={1} semiBold>
-              1%
-            </Text>
-            <Column pb={1} pt={2} />
-            <Text fontSize={1} semiBold>
-              0.01 CAKE
-            </Text>
-            <Column pb={1} pt={2} />
-            <Text color="textDustyGrey" fontSize={1}>
-              = 2.5 USD
-            </Text>
-          </HalfWidth>
-        </Row>
-
-        {/* Transaction fee */}
-        <Row mb={25} justifyCenter noShrink>
-          <HalfWidth>
-            <Text color="textDustyGrey" fontSize={1}>
-              Transaction Fee
-            </Text>
-          </HalfWidth>
-          <HalfWidth>
-            <Text fontSize={1} semiBold>
-              0.01%
-            </Text>
-            <Column pb={1} pt={2} />
-            <Text fontSize={1} semiBold>
-              0.0003 ETH
-            </Text>
-            <Column pb={1} pt={2} />
-            <Text color="textDustyGrey" fontSize={1}>
-              = 0.01 USD
-            </Text>
-          </HalfWidth>
-        </Row>
-
-        {/* Time */}
-        <Row justifyCenter noShrink>
-          <HalfWidth>
-            <Text color="textDustyGrey" fontSize={1}>
-              Time
-            </Text>
-          </HalfWidth>
-          <HalfWidth>
-            <Text fontSize={1} semiBold>
-              12:12 15/12/2019
-            </Text>
-          </HalfWidth>
+        <Text fontSize={2} semiBold>
+          Amount
+        </Text>
+        <CurrencyInput disabled={false} mt={6} title="CAKE" value={amount} onChange={setAmount} />
+        <Text fontSize={0} mb={6} mt={5}>
+          Balance: {balance}
+        </Text>
+        <Slider />
+        <Row mt={7} justifyBetween>
+          <Pill title="25%" />
+          <Pill title="50%" />
+          <Pill title="75%" />
+          <Pill title="Use Max" />
         </Row>
       </Column>
       <Column px={5}>
-        <Button title="UNLOCK STAKING" onPress={onUnlockPress} />
+        <Button
+          disabled={!Number(amount)}
+          title={stakingUnlocked ? '+STAKE' : 'UNLOCK STAKING'}
+          onPress={handleAction}
+        />
       </Column>
+      <UnlockStakeModal
+        amount={Number(amount)}
+        visible={unlockStakeModalVisible}
+        onAction={handleUnlockStaking}
+        onClose={() => {
+          setUnlockStakeModalVisible(false)
+        }}
+      />
     </Column>
   )
 }
