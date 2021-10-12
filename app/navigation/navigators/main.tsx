@@ -19,6 +19,7 @@ import {
   BlockedScreen,
   CreateConversationScreen,
   DeFiDetailScreen,
+  DeFiStakeDepositScreen,
   DeFiStakeScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
@@ -61,6 +62,7 @@ type PushData = {
   type: 'chat'
 }
 
+// TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
@@ -160,16 +162,16 @@ function MainNavigator() {
     navigation.navigate(Routes.DeFiWalletStatus)
   }, [navigation])
 
-  const handleStake = useCallback(() => {
-    navigation.navigate(Routes.DeFiStake)
-  }, [navigation])
-
   const handleDeFiStakeFinish = useCallback(() => {
     navigation.navigate(Routes.DeFi)
   }, [navigation])
 
   const handleUnstake = useCallback(() => {
     navigation.navigate(Routes.DeFiStake)
+  }, [navigation])
+
+  const handleDeFiDetailStake = useCallback(() => {
+    navigation.navigate(Routes.DeFiStakeDeposit)
   }, [navigation])
 
   // TEMP
@@ -283,7 +285,11 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiDetailScreen {...props} onStake={handleStake} onUnstake={handleUnstake} />
+              <DeFiDetailScreen
+                {...props}
+                onStake={handleDeFiDetailStake}
+                onUnstake={handleUnstake}
+              />
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -295,6 +301,17 @@ function MainNavigator() {
           {(props) => (
             <SafeAreaView bottom>
               <DeFiStakeScreen {...props} onFinish={handleDeFiStakeFinish} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStakeDeposit}
+          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeDepositScreen {...props} />
             </SafeAreaView>
           )}
         </Stack.Screen>

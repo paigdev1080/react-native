@@ -7,17 +7,9 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Row, StatusBar, Text } from 'components/ui'
 
-import { ActionButton, ChevronIcon, CloseIcon, Container, Edge } from './styles'
+import { ActionButton, ChevronIcon, Container, Edge } from './styles'
 
-type Props = StackHeaderProps & {
-  scene: {
-    route?: {
-      params?: {
-        channelId?: string
-      }
-    }
-  }
-}
+type Props = StackHeaderProps
 
 function DeFiStakeHeader({ scene, previous, navigation }: Props) {
   const debouncedGoBack = useDebouncedCallback(() => {
@@ -26,37 +18,24 @@ function DeFiStakeHeader({ scene, previous, navigation }: Props) {
     }
   }, 50)
 
-  const renderBackButton = () => {
-    if (previous) {
-      return (
-        <Edge>
-          <ActionButton onPress={debouncedGoBack.callback}>
-            <ChevronIcon />
-          </ActionButton>
-        </Edge>
-      )
-    }
-
-    return null
-  }
-
-  const renderCrossButton = () => (
-    <Edge>
-      <CloseIcon />
-    </Edge>
-  )
-
   return (
     <Container pb={5} pt={4}>
       <StatusBar barStyle="light-content" />
-
       <SafeAreaView top>
         <Row mx={5} alignCenter justifyBetween>
-          {renderBackButton()}
+          {!!previous && (
+            <Edge>
+              <ActionButton onPress={debouncedGoBack.callback}>
+                <ChevronIcon />
+              </ActionButton>
+            </Edge>
+          )}
           <Text color="textContrast" fontSize={2} alignCenter semiBold>
             Stake Cake
           </Text>
-          {renderCrossButton()}
+          {/* TODO: temp */}
+          <Row />
+          {/* -- */}
         </Row>
       </SafeAreaView>
     </Container>

@@ -16,6 +16,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 const windowWidth = Dimensions.get('window').width
 
+// TODO: rename to DeFiStakeWizardScreen
 function DeFiStakeScreen({ onFinish }: Props) {
   const carouselRef = useRef<any>(null)
   const [activeSlideIndex, setActiveSlideIndex] = React.useState(0)

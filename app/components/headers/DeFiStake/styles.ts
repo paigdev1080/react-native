@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
 import { padding, PaddingProps } from 'styled-system'
 
-import { backArrowIcon, crossIcon } from 'assets/images'
+import { backArrowIcon } from 'assets/images'
 
 import { getColor, mapToTheme, ThemeProps } from 'services/theme'
 
@@ -16,9 +16,10 @@ type ContainerProps = PaddingProps & ThemeProps
 type ActionButtonProps = TouchableOpacityProps
 
 export const Container = styled.View<ContainerProps>`
-  ${padding}
-  background-color: ${mapToTheme('components.header.generic.background')};
   justify-content: center;
+  background-color: ${mapToTheme('components.header.generic.background')};
+
+  ${padding}
 `
 export const Edge = styled.View``
 
@@ -35,12 +36,4 @@ export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
 }))`
   width: 8px;
   height: 14px;
-`
-
-export const CloseIcon = styled(Icon).attrs((props: ThemeProps) => ({
-  glyph: crossIcon,
-  tintColor: getColor('header.chevronIcon.tintColor')(props),
-}))`
-  width: 11px;
-  height: 11px;
 `
