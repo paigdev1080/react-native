@@ -18,9 +18,17 @@ function DeFiNavigator() {
     navigation.navigate(Routes.DeFiStake)
   }, [navigation])
 
-  const handleStakeSelect = useCallback(() => {
-    navigation.navigate(Routes.DeFiDetail)
-  }, [navigation])
+  const handleStakeSelect = useCallback(
+    (stake: any) => {
+      navigation.navigate(Routes.DeFiDetail, {
+        stakeId: stake.id,
+        // TODO: remove
+        stake,
+        // --
+      })
+    },
+    [navigation],
+  )
 
   return (
     <Stack.Navigator

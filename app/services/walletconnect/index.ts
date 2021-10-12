@@ -1,16 +1,76 @@
 import { useCallback } from 'react'
+import { useMutation } from '@apollo/client'
 import { useWalletConnect as useDAppWalletConnect } from '@walletconnect/react-native-dapp'
 import { DateTime } from 'luxon'
 
-import { Coin } from 'constants/enums'
-import { DEMO_FEE_WALLET_ADDRESS, DEMO_WALLET_ADDRESS } from 'constants/values'
+import keyBy from 'lodash/keyBy'
 
+import addWalletsMutation from 'graphql/mutations/addWallets.graphql'
+import meQuery from 'graphql/queries/me.graphql'
+import walletsQuery from 'graphql/queries/wallets.graphql'
+
+import { Coin } from 'constants/enums'
+import { BSC_CHAIN_ID, DEMO_FEE_WALLET_ADDRESS, DEMO_WALLET_ADDRESS } from 'constants/values'
+import { COIN } from 'constants/wallet'
+
+import { useApp } from 'services/app'
 import TokensService from 'services/tokens'
 import web3 from 'services/web3'
 import { CAKE, CakeVault, PancakeRouter, USDT } from 'services/web3/contracts'
 
 function useWalletConnect() {
   const connector = useDAppWalletConnect()
+
+  const [addWallets] = useMutation(addWalletsMutation, {
+    refetchQueries: [{ query: meQuery }, { query: walletsQuery }],
+  })
+
+  const { viewer } = useApp()
+
+  const connect = useCallback(async () => {
+    if (connector.connected) {
+      return connector.accounts
+    }
+
+    const result = await connector.connect({ chainId: BSC_CHAIN_ID })
+    if (result.chainId !== BSC_CHAIN_ID) {
+      await connector.killSession()
+      throw new Error('Wrong chain ID') // TODO: use error code
+    }
+
+    return result.accounts
+  }, [connector])
+
+  const disconnect = useCallback(async () => {
+    if (!connector.connected) return
+
+    await connector.killSession()
+  }, [connector])
+
+  // TODO: not the best place. extract later
+  const createWalletsIfNeeded = useCallback(
+    async (accounts?: string[]) => {
+      const accountAddress = accounts?.[0] ?? connector.accounts[0]
+      if (!viewer?.wallets || !accountAddress) {
+        return undefined
+      }
+
+      const walletsByCoin = keyBy(viewer.wallets, (wallet) => wallet.coin)
+      const newWallets: any[] = []
+
+      if (!walletsByCoin[COIN.usdt]) {
+        newWallets.push({ coin: COIN.usdt, address: accountAddress })
+      }
+      if (!walletsByCoin[COIN.cake]) {
+        newWallets.push({ coin: COIN.cake, address: accountAddress })
+      }
+
+      const result = await addWallets({ variables: { wallets: newWallets } })
+      return result?.data?.addWallets
+    },
+    [addWallets, connector, viewer],
+  )
+  // --
 
   const estimateGas = useCallback(
     async (params) =>
@@ -104,7 +164,7 @@ function useWalletConnect() {
     [connector, estimateGas],
   )
 
-  return { connector, approve, swap, collectFee, stake }
+  return { connector, connect, disconnect, createWalletsIfNeeded, approve, swap, collectFee, stake }
 }
 
 export { useWalletConnect }

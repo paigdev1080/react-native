@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Dimensions } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import Carousel from 'react-native-snap-carousel'
@@ -20,10 +20,6 @@ function DeFiStakeScreen({ onFinish }: Props) {
   const carouselRef = useRef<any>(null)
   const [activeSlideIndex, setActiveSlideIndex] = React.useState(0)
   const [amount, setAmount] = useState<string | undefined>(undefined)
-
-  const handleDemoFinish = useCallback((stake) => {
-    console.log({ stake })
-  }, [])
 
   const pages = [
     {
@@ -49,7 +45,7 @@ function DeFiStakeScreen({ onFinish }: Props) {
     },
     {
       title: 'Stake',
-      render: <StakeTab amount={amount} onFinish={handleDemoFinish} />,
+      render: <StakeTab amount={amount} onFinish={onFinish} />,
     },
   ]
 

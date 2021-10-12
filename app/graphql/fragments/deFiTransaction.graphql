@@ -7,4 +7,7 @@ fragment DeFiTransactionFields on DeFiTransaction {
   kind
   state
   receipt
+
+  createdAt
+  updatedAt
 }

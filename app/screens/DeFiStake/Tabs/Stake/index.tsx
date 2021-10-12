@@ -3,6 +3,7 @@ import { useMutation } from '@apollo/client'
 import numeral from 'numeral'
 
 import stakeMutation from 'graphql/mutations/stake.graphql'
+import stakesQuery from 'graphql/queries/stakes.graphql'
 
 import { StakingPool } from 'constants/enums'
 import { COIN } from 'constants/wallet'
@@ -27,7 +28,7 @@ const CAKE_USDT = 18.737
 function StakeTab({ amount, onFinish }: Props) {
   const [balance, setBalance] = useState('0')
 
-  const [completeStake] = useMutation(stakeMutation)
+  const [completeStake] = useMutation(stakeMutation, { refetchQueries: [{ query: stakesQuery }] })
   const { viewer } = useApp()
   const { stake } = useWalletConnect()
 

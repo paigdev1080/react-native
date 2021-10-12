@@ -16,8 +16,9 @@ type ContainerProps = PaddingProps & ThemeProps
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
 export const Container = styled.View<ContainerProps>`
-  ${padding}
   background-color: ${mapToTheme('components.header.generic.background')};
+
+  ${padding}
 `
 export const Edge = styled.View``
 
@@ -25,7 +26,6 @@ export const ActionButton = styled(TouchableOpacity).attrs({
   hitSlop: Utils.Presentational.getHitSlop(12),
   activeOpacity: 0.7,
 })<ActionButtonProps>`
-  /* height: 100%; */
   align-items: center;
 
   ${margin}

@@ -12,19 +12,29 @@ import { Column } from 'components/ui'
 
 import DeFiScreenEmptyState from './Empty'
 import Header from './Header'
-import SearchInput from './SearchInput'
+// import SearchInput from './SearchInput'
 import { FlatList, ItemSeparator } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onStake?: () => void
-  onStakeSelect?: () => void
+  onStakeSelect?: (stake: any) => void
 }
 
 function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
   const { data, loading } = useQuery(stakesQuery, { fetchPolicy: 'cache-and-network' })
   const stakes = data?.stakes
 
-  const renderItem = useCallback(() => <StakeListItem onPress={onStakeSelect} />, [onStakeSelect])
+  const renderItem = useCallback(
+    ({ item }) => (
+      <StakeListItem
+        stake={item}
+        onPress={() => {
+          onStakeSelect?.(item)
+        }}
+      />
+    ),
+    [onStakeSelect],
+  )
 
   if (loading) {
     return null
@@ -41,28 +51,26 @@ function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
   }
 
   return (
-    <Column stretch>
-      <Column {...pick(rest)} stretch>
-        <Header onPress={onStake} />
+    <Column {...pick(rest)} stretch>
+      <Header onPress={onStake} />
 
-        <Column mx={5} my={5} stretch>
-          <Column mb={5}>
-            <SearchInput
-              value=""
-              onChangeValue={() => {}}
-              onFocus={() => {}}
-              onStickersPress={() => {}}
-            />
-          </Column>
+      {/* NOTE: search input temporary removed */}
+      {/* <Column mb={5}> */}
+      {/*  <SearchInput */}
+      {/*    value="" */}
+      {/*    onChangeValue={() => {}} */}
+      {/*    onFocus={() => {}} */}
+      {/*    onStickersPress={() => {}} */}
+      {/*  /> */}
+      {/* </Column> */}
 
-          <FlatList
-            ItemSeparatorComponent={ItemSeparator}
-            data={stakes}
-            keyExtractor={(item, index) => index.toString()}
-            renderItem={renderItem}
-          />
-        </Column>
-      </Column>
+      <FlatList
+        ItemSeparatorComponent={ItemSeparator}
+        data={stakes}
+        keyExtractor={(item, index) => index.toString()}
+        p={5}
+        renderItem={renderItem}
+      />
     </Column>
   )
 }

@@ -1,8 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 
-import tail from 'lodash/tail'
-
 import { trashIcon } from 'assets/images'
 
 import removeWalletsMutation from 'graphql/mutations/removeWallets.graphql'

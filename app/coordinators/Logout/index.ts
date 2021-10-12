@@ -7,6 +7,7 @@ import EventBus from 'services/eventBus'
 import { useScopedI18n } from 'services/i18n'
 import Shared from 'services/shared'
 import { clear } from 'services/store/session'
+import { useWalletConnect } from 'services/walletconnect'
 
 let INSTANCES_COUNT = 0
 const ACTION_HASH = {
@@ -14,9 +15,10 @@ const ACTION_HASH = {
 }
 
 function LogoutCoordinator() {
-  const callbackRef = useRef(null)
+  const callbackRef = useRef<any>(null)
 
   const s = useScopedI18n('coordinator.logout')
+  const { disconnect } = useWalletConnect()
 
   const reset = useCallback(() => {
     callbackRef.current = null
@@ -24,12 +26,13 @@ function LogoutCoordinator() {
 
   const logout = useCallback(() => {
     clear()
+    disconnect()
     Shared.getClient().clearStore()
 
     if (isFunction(callbackRef.current)) {
       callbackRef.current?.()
     }
-  }, [])
+  }, [disconnect])
 
   const start = useCallback(
     (callbackFn) => {

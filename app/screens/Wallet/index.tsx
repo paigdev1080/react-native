@@ -3,15 +3,11 @@ import { StatusBar } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
-import { useWalletConnect } from '@walletconnect/react-native-dapp'
-import { DateTime } from 'luxon'
 import { MarginProps } from 'styled-system'
 
-import { Coin } from 'constants/enums'
-
-import TokensService from 'services/tokens'
-import web3 from 'services/web3'
-import { CAKE, PancakeRouter, USDT } from 'services/web3/contracts'
+import t from 'services/i18n'
+import { showError } from 'services/toast'
+import { useWalletConnect } from 'services/walletconnect'
 
 import { SectionControl } from 'components/blocks'
 import Wallet from 'components/blocks/WalletList/Items/Wallet'
@@ -52,7 +48,7 @@ function WalletScreen({
   const [headerOpacity, setHeaderOpacity] = useState(1)
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
-  const connector = useWalletConnect()
+  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
 
   // TODO: localize
   const sections = useMemo(
@@ -93,18 +89,20 @@ function WalletScreen({
 
   const testWalletconnect = useCallback(async () => {
     try {
-      if (!connector.connected) {
-        const result = await connector.connect({ chainId: 56 })
-        // eslint-disable-next-line no-console
-        console.log('connect result', result, 'rpc', connector.rpcUrl)
+      if (connector.connected) {
+        onWalletAdd?.()
         return
       }
-      await connector.killSession()
+
+      const accounts = await connect()
+      await createWalletsIfNeeded(accounts)
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.log({ error })
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: error.message,
+      })
     }
-  }, [connector])
+  }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
 
   return (
     <Column stretch>

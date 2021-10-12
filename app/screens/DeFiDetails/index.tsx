@@ -1,9 +1,15 @@
-import React, { useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
+import { DateTime } from 'luxon'
+import numeral from 'numeral'
 
-import { profitIcon } from 'assets/images'
+// import { profitIcon } from 'assets/images'
+import { Coin } from 'constants/enums'
 
-import { Button as DefaultBtn, Column, Image, Row, Text } from 'components/ui'
+import TokensService from 'services/tokens'
+import { getCAKEInfo } from 'services/web3/contracts'
+
+import { Button as DefaultBtn, Column, /* Image, */ Row, Text } from 'components/ui'
 
 import Button from './Button'
 import Chart from './Chart'
@@ -13,25 +19,34 @@ import { FlatList, ItemSeparator } from './styles'
 import TransactionItem from './TransactionItem'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onStake: () => void
-  onUnstake: () => void
+  onStake?: () => void
+  onUnstake?: () => void
 }
 
 const data = [{ type: 'swap' }, { type: 'credit' }, { type: 'debit' }]
 
-function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
+function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
+  const [info, setInfo] = useState<any | undefined>(undefined)
+  const [cakeUsdt, setCakeUsdt] = useState(0)
   const [helpVisible, setHelpVisible] = useState(false)
 
-  const renderItem = ({ item }) => <TransactionItem mx={5} my={4} transactionType={item.type} />
+  const stake = route?.params?.stake // NOTE: temp
 
-  const TransactionList = () => (
-    <FlatList
-      ItemSeparatorComponent={ItemSeparator}
-      data={data}
-      keyExtractor={(item, index) => index.toString()}
-      mt={2}
-      renderItem={renderItem}
-    />
+  useEffect(() => {
+    // TODO: cache somewhere
+    TokensService.getTokenInfo(Coin.CAKE).then((result) => {
+      setCakeUsdt(Number(result?.price ?? 0))
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!stake?.wallet?.address) return
+    getCAKEInfo(stake.wallet.address).then(setInfo)
+  }, [stake])
+
+  const renderItem = useCallback(
+    ({ item }) => <TransactionItem mx={5} my={4} transactionType={item.type} />,
+    [],
   )
 
   return (
@@ -49,18 +64,19 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
                 </Column>
                 <Row mb={2} mt={2} alignEnd>
                   <Text fontSize={18} medium>
-                    245CAKE (+21)
+                    {numeral(info?.currentBalance).format('0,0.0000[00]')}CAKE
                   </Text>
-                  <Row pl={3} alignCenter>
-                    <Image height={5} mr={2} source={profitIcon} width={9} />
-                    <Text color="textJade" fontSize={12} medium>
-                      26.00%
-                    </Text>
-                  </Row>
+                  {/* NOTE: temporary disabling profit */}
+                  {/* <Row pl={3} alignCenter> */}
+                  {/*  <Image height={5} mr={2} source={profitIcon} width={9} /> */}
+                  {/*  <Text color="textJade" fontSize={12} medium> */}
+                  {/*    26.00% */}
+                  {/*  </Text> */}
+                  {/* </Row> */}
                 </Row>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    $2659 (+$256)
+                    ${numeral(cakeUsdt * Number(info?.currentBalance)).format('0,0.00[00]')}
                   </Text>
                 </Column>
               </Column>
@@ -77,7 +93,7 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
                     Total staked
                   </Text>
                   <Text color="textPrimary" fontSize={12} mt={2}>
-                    92,552,240 CAKE
+                    {numeral(info?.totalPoolStakedAmount).format('0,0')} CAKE CAKE
                   </Text>
                 </Column>
 
@@ -86,7 +102,7 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
                     Ends in
                   </Text>
                   <Text color="textPrimary" fontSize={12} mt={2}>
-                    1,772,739 blocks
+                    —
                   </Text>
                 </Column>
 
@@ -95,7 +111,7 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
                     APY
                   </Text>
                   <Text color="textPrimary" fontSize={12} mt={2}>
-                    96.68%
+                    —
                   </Text>
                 </Column>
               </Row>
@@ -119,42 +135,34 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
                 </Column>
                 <Column mb={2} mt={2}>
                   <Text fontSize={18} medium>
-                    0.03877
+                    {numeral(info?.profit).format('0,0.0000[00]')}
                   </Text>
                 </Column>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    $0.51
+                    ${numeral(cakeUsdt * Number(info?.profit)).format('0,0.00[00]')}
                   </Text>
                 </Column>
               </Column>
 
               <Row>
                 <Column alignEnd>
+                  {(info?.withdrawUnlockAt?.diff(DateTime.local()) ?? 0) > 0 && (
+                    <>
+                      <LinkItem
+                        text={`${numeral(info?.withdrawFee).format('0.[00]')}% unstaking fee until`}
+                      />
+                      <LinkItem
+                        text={`${info?.withdrawUnlockAt
+                          ?.diff(DateTime.local())
+                          .toFormat(`dd'd':hh'h':mm'm'`)}`}
+                      />
+                    </>
+                  )}
                   <LinkItem
-                    text="0.1% unstaking fee until"
-                    onPress={() => {
-                      setHelpVisible(true)
-                    }}
+                    text={`Performance Fee ${numeral(info?.performanceFee).format('0.[00]')}%`}
                   />
-                  <LinkItem
-                    text="2d:20h:8m"
-                    onPress={() => {
-                      setHelpVisible(true)
-                    }}
-                  />
-                  <LinkItem
-                    text="Perfomance Fee 2%"
-                    onPress={() => {
-                      setHelpVisible(true)
-                    }}
-                  />
-                  <LinkItem
-                    text=" SappChat Fee: 1%"
-                    onPress={() => {
-                      setHelpVisible(true)
-                    }}
-                  />
+                  <LinkItem text="SappChat Fee: 1%" />
                 </Column>
               </Row>
             </Row>
@@ -168,7 +176,13 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
               </Text>
             </Column>
 
-            <TransactionList />
+            <FlatList
+              ItemSeparatorComponent={ItemSeparator}
+              data={data}
+              keyExtractor={(item, index) => index.toString()}
+              mt={2}
+              renderItem={renderItem}
+            />
           </Column>
         </Column>
 
@@ -179,6 +193,7 @@ function DeFiDetailScreen({ onStake, onUnstake, ...rest }: Props) {
         </Row>
       </Column>
 
+      {/* TODO: not used atm. needs refactoring */}
       <HelpModal
         visible={helpVisible}
         onHide={() => {
