@@ -1,7 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
+
+import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 // import { profitIcon } from 'assets/images'
 import { Coin } from 'constants/enums'
@@ -17,7 +20,7 @@ import Chart from './Chart'
 import HelpModal from './HelpModal'
 import LinkItem from './LinkItem'
 // import { FlatList, ItemSeparator } from './styles'
-import TransactionItem from './TransactionItem'
+// import TransactionItem from './TransactionItem'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onStake?: () => void
@@ -25,14 +28,20 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onURLOpen?: (url: string) => void
 }
 
+// TODO: finish transaction list !!
 function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
   const [info, setInfo] = useState<any | undefined>(undefined)
   const [cakeUsdt, setCakeUsdt] = useState(0)
   const [helpVisible, setHelpVisible] = useState(false)
 
-  // TODO: temp. get stake from query rather than from route params
-  const stake = route?.params?.stake
-  // --
+  const { data: stakeData } = useQuery(stakeByPoolAndWalletQuery, {
+    variables: {
+      pool: route?.params?.pool,
+      walletId: route?.params?.walletId,
+    },
+    skip: !route?.params?.pool || !route?.params?.walletId,
+  })
+  const stake = stakeData?.stakeByPoolAndWallet
 
   useEffect(() => {
     // TODO: cache somewhere
@@ -48,12 +57,17 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
     getCAKEInfo(stake.wallet.address).then(setInfo)
   }, [stake])
 
-  const renderItem = useCallback(
-    ({ item }) => <TransactionItem mx={5} my={4} transactionType={item.type} />,
-    [],
-  )
+  const profitText = useMemo(() => {
+    const profitNumber = Number(info?.profit)
+    if (!profitNumber || profitNumber < 0.000001) return '—'
 
-  console.log('profit', typeof info?.profit)
+    return numeral(Number(profitNumber)).format('0,0.0000[00]')
+  }, [info])
+
+  // const renderItem = useCallback(
+  //   ({ item }) => <TransactionItem mx={5} my={4} transaction={item} />,
+  //   [],
+  // )
 
   return (
     <>
@@ -70,7 +84,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Column>
                 <Row mb={2} mt={2} alignEnd>
                   <Text fontSize={18} medium>
-                    {numeral(info?.currentBalance).format('0,0.0000[00]')}CAKE
+                    {numeral(stake?.totalAmount).format('0,0.0000[00]')}CAKE
                   </Text>
                   {/* NOTE: temporary disabling profit */}
                   {/* <Row pl={3} alignCenter> */}
@@ -82,7 +96,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Row>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    ${numeral(cakeUsdt * Number(info?.currentBalance)).format('0,0.00[00]')}
+                    ${numeral(cakeUsdt * Number(stake?.totalAmount)).format('0,0.00[00]')}
                   </Text>
                 </Column>
               </Column>
@@ -151,7 +165,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Column>
                 <Column mb={2} mt={2}>
                   <Text fontSize={18} medium>
-                    {numeral(Number('0.000000060288010481' ?? 0)).format('0,0.0000[00]') || '—'}
+                    {profitText}
                   </Text>
                 </Column>
                 <Column pt={1}>
@@ -185,21 +199,23 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
           </Column>
 
           {/* Transaction lists */}
-          {/* <Column> */}
-          {/*  <Column mx={5}> */}
-          {/*    <Text fontSize={16} semiBold> */}
-          {/*      Transaction */}
-          {/*    </Text> */}
-          {/*  </Column> */}
+          {/* TODO: doesn't work any good atm */}
+          {/* {!!stake?.deFiTransactions?.length && ( */}
+          {/*  <Column> */}
+          {/*    <Column mx={5}> */}
+          {/*      <Text fontSize={16} semiBold> */}
+          {/*        Transaction */}
+          {/*      </Text> */}
+          {/*    </Column> */}
 
-          {/*  <FlatList */}
-          {/*    ItemSeparatorComponent={ItemSeparator} */}
-          {/*    data={data} */}
-          {/*    keyExtractor={(item, index) => index.toString()} */}
-          {/*    mt={2} */}
-          {/*    renderItem={renderItem} */}
-          {/*  /> */}
-          {/* </Column> */}
+          {/*    <FlatList */}
+          {/*      ItemSeparatorComponent={ItemSeparator} */}
+          {/*      data={stake.deFiTransactions} */}
+          {/*      mt={2} */}
+          {/*      renderItem={renderItem} */}
+          {/*    /> */}
+          {/*  </Column> */}
+          {/* )} */}
         </Column>
 
         <Row px={5} justifyBetween>

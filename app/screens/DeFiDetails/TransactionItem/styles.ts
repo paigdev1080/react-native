@@ -10,10 +10,10 @@ export const Container = styled.View.attrs({
     flex: 1,
   },
 })<ContainerProps>`
-  flex: 1;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  height: 50;
+  height: 50px;
+
   ${margin}
 `

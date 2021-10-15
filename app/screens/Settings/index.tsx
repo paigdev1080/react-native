@@ -5,6 +5,7 @@ import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
 import {
+  crossIcon,
   settingsAboutIcon,
   settingsDarkModeIcon,
   settingsDeactivateIcon,
@@ -23,6 +24,7 @@ import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
 import { setAppearance, useTheme } from 'services/store/theme'
 import { showError } from 'services/toast'
+import { useWalletConnect } from 'services/walletconnect'
 
 import Utils from 'utils'
 
@@ -52,6 +54,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const { viewer } = useApp()
   const s = useScopedI18n('screen.settings')
   const { darkMode } = useTheme()
+  const { disconnect } = useWalletConnect()
 
   const [deactivate] = useMutation(deactivateMutation)
   const [reactivate] = useMutation(reactivateMutation)
@@ -132,6 +135,16 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
         renderIcon={() => <Icon glyph={settingsAboutIcon} size={20} />}
         title={s('button.about')}
         onPress={onAbout}
+      />
+
+      <SettingItem
+        px={6}
+        renderAccessory={renderDeactivateAccessory}
+        renderIcon={() => (
+          <Icon glyph={crossIcon} height={18} tintColor="genericControlSecondary" width={18} />
+        )}
+        title={s('button.disconnectWalletconnect')}
+        onPress={disconnect}
       />
 
       <SettingItem

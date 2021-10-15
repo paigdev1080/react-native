@@ -52,7 +52,7 @@ process.browser = false
 if (typeof Buffer === 'undefined') global.Buffer = require('buffer').Buffer
 
 // global.navigator.product = 'ReactNative'
-console.log('get doc', window.navigator)
+// console.log('get doc', window.navigator)
 
 // global.location = global.location || { port: 80 }
 const isDev = typeof __DEV__ === 'boolean' && __DEV__

@@ -64,6 +64,7 @@ function UnlockStakingTab({ onFinish }: Props) {
 
   useEffect(() => {
     NotificationManager.onNotification(NotificationKind.StakingUnlocked, (kind) => {
+      setLoading(false)
       if (amount && kind === NotificationKind.StakingUnlocked) {
         showSuccess({
           title: 'Success',
@@ -130,7 +131,7 @@ function UnlockStakingTab({ onFinish }: Props) {
       const balanceNumber = Number(balance)
       if (!balanceNumber || !percentage) return
 
-      setAmount(numeral(balanceNumber * Math.min(0.999999, percentage)).format('0.0000[00]'))
+      setAmount(numeral(balanceNumber * Math.min(0.9999999, percentage)).format('0.0000[00]'))
     },
     [balance],
   )

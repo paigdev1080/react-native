@@ -4,27 +4,33 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
+import { useWalletConnect } from 'services/walletconnect'
+
 import { DeFiScreen } from 'screens'
 
 const Stack = createStackNavigator()
 
 function DeFiNavigator() {
   const navigation = useNavigation()
+  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
 
-  const handleStake = useCallback(() => {
-    // NOTE: temp
-    // navigation.navigate(Routes.DeFiSwap)
-    // --
-    navigation.navigate(Routes.DeFiStake)
-  }, [navigation])
+  // TODO: temp and dirty
+  const handleStake = useCallback(async () => {
+    if (connector.connected) {
+      navigation.navigate(Routes.DeFiStake)
+      return
+    }
+
+    const accounts = await connect()
+    await createWalletsIfNeeded(accounts)
+  }, [connect, connector, createWalletsIfNeeded, navigation])
+  // --
 
   const handleStakeSelect = useCallback(
     (stake: any) => {
       navigation.navigate(Routes.DeFiDetail, {
-        stakeId: stake.id,
-        // TODO: remove
-        stake,
-        // --
+        pool: stake.pool,
+        walletId: stake.wallet?.id,
       })
     },
     [navigation],

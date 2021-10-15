@@ -10,6 +10,7 @@ import t from 'services/i18n'
 import MessageManager from 'services/message'
 import NotificationManager from 'services/NotificationManager'
 import { SafeAreaView } from 'services/safeArea'
+import { useWalletConnect } from 'services/walletconnect'
 
 import { useOneSignal } from 'hooks'
 
@@ -22,7 +23,6 @@ import {
   DeFiDetailScreen,
   DeFiStakeDepositScreen,
   DeFiStakeScreen,
-  DeFiStakeWithdrawConfirmationScreen,
   DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
@@ -68,6 +68,7 @@ type PushData = {
 function MainNavigator() {
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
+  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
 
   useOneSignal({
     userId: viewer?.id,
@@ -89,6 +90,21 @@ function MainNavigator() {
       }
     },
   })
+
+  // TODO: temp and dirty
+  const navigateWithWalletconnectCheck = useCallback(
+    async (route) => {
+      if (connector.connected) {
+        navigation.navigate(route)
+        return
+      }
+
+      const accounts = await connect()
+      await createWalletsIfNeeded(accounts)
+    },
+    [connect, connector, createWalletsIfNeeded, navigation],
+  )
+  // --
 
   const handleOpenConversation = useCallback(
     (channel?: Api.ChatChannel) => {
@@ -164,17 +180,13 @@ function MainNavigator() {
     navigation.navigate(Routes.DeFiWalletStatus)
   }, [navigation])
 
-  const handleDeFiStakeFinish = useCallback(() => {
-    navigation.navigate(Routes.DeFi)
-  }, [navigation])
-
   const handleDeFiDetailStake = useCallback(() => {
-    navigation.navigate(Routes.DeFiStake)
-  }, [navigation])
+    navigateWithWalletconnectCheck(Routes.DeFiStake)
+  }, [navigateWithWalletconnectCheck])
 
   const handleDeFiDetailUnstake = useCallback(() => {
-    navigation.navigate(Routes.DeFiStakeWithdraw)
-  }, [navigation])
+    navigateWithWalletconnectCheck(Routes.DeFiStakeWithdraw)
+  }, [navigateWithWalletconnectCheck])
 
   const handleDeFiDetailURLOpen = useCallback(
     (url: string) => {
@@ -336,17 +348,6 @@ function MainNavigator() {
           {(props) => (
             <SafeAreaView bottom>
               <DeFiStakeWithdrawScreen {...props} onFinish={navigation.goBack} />
-            </SafeAreaView>
-          )}
-        </Stack.Screen>
-
-        <Stack.Screen
-          name={Routes.DeFiStakeWithdrawConfirmation}
-          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
-        >
-          {(props) => (
-            <SafeAreaView bottom>
-              <DeFiStakeWithdrawConfirmationScreen {...props} />
             </SafeAreaView>
           )}
         </Stack.Screen>

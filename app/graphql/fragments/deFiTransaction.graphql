@@ -6,7 +6,7 @@ fragment DeFiTransactionFields on DeFiTransaction {
   stakingWizardId
   kind
   state
-  receipt
+  meta
 
   createdAt
   updatedAt

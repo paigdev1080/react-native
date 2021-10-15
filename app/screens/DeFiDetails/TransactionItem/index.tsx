@@ -1,6 +1,9 @@
 import React from 'react'
 import { pick } from '@styled-system/props'
+import { DateTime } from 'luxon'
 import { MarginProps } from 'styled-system'
+
+import { Coin } from 'constants/enums'
 
 import { Column, Row, Text } from 'components/ui'
 
@@ -8,7 +11,7 @@ import TransactionsIcon from '../TransactionIcon'
 import { Container } from './styles'
 
 type Props = MarginProps & {
-  transactionType: string
+  transaction?: any // TODO: add typing
 }
 
 const transactionTypeData = {
@@ -29,26 +32,25 @@ const transactionTypeData = {
   },
 }
 
-function TransactionsItem({ transactionType, ...rest }: Props) {
+function TransactionsItem({ transaction, ...rest }: Props) {
   return (
     <Container {...pick(rest)}>
       <Row alignCenter>
-        <TransactionsIcon coin="bitcoin" mr={4} size={50} type={transactionType} />
+        <TransactionsIcon coin={transaction?.coin} kind={transaction?.kind} mr={4} size={50} />
         <Text fontSize={16} medium>
           CAKE
         </Text>
       </Row>
       <Column alignEnd>
-        <Text color={transactionTypeData[transactionType].color} fontSize={16} semiBold>
-          {transactionTypeData[transactionType].symbol}0.125
-          <Text color={transactionTypeData[transactionType].color} fontSize={12}>
+        <Text fontSize={16} semiBold>
+          <Text color="textSuccess" fontSize={12}>
             {' '}
             CAKE
           </Text>
         </Text>
 
         <Text color="textDustyGrey" fontSize={14} mt={1}>
-          12:50 12/12/2020
+          {DateTime.fromISO(transaction?.updatedAt).toLocaleString(DateTime.DATETIME_MED)}
         </Text>
       </Column>
     </Container>

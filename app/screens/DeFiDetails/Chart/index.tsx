@@ -27,11 +27,15 @@ function Chart({ color, walletId, ...rest }: Props) {
 
   const chartData = useMemo(() => {
     const statistics: any[] = data?.stakeStatistics
-    if (!statistics) return undefined
+    if (!statistics?.length) return undefined
 
     return {
       labels: [],
-      datasets: [{ data: statistics.map((stat) => stat.staked).reverse() }],
+      datasets: [
+        {
+          data: statistics.map((stat) => stat.staked).reverse(),
+        },
+      ],
     }
   }, [data])
 

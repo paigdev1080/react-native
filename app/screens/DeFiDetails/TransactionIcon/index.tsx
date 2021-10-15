@@ -4,6 +4,8 @@ import { MarginProps } from 'styled-system'
 
 import { arrowExchangeIcon, arrowIncomingIcon, arrowOutgoingIcon } from 'assets/images'
 
+import { DeFiTransactionKind } from 'constants/enums'
+
 import { CurrencyIcon, Icon } from 'components/ui'
 
 import {
@@ -18,21 +20,15 @@ import {
 const ARROW_ICON_SIZE = 11
 
 type Props = MarginProps & {
-  size: number
   coin: string
-  type: string
+  kind?: DeFiTransactionKind
+  size: number
 }
 
 type SwapIconCurrencyProps = {
   size: number
   coinTop: string
   coinBottom: string
-}
-
-const transactionType = {
-  credit: 'credit',
-  debit: 'debit',
-  swap: 'swap',
 }
 
 const CreditIcon = () => (
@@ -73,17 +69,19 @@ const SwapIcon = () => (
   </IconContainer>
 )
 
-function TransactionsIcon({ type, coin, size, ...rest }: Props) {
+// TODO: rewrite !!!
+function TransactionsIcon({ coin, kind, size, ...rest }: Props) {
   return (
     <Container size={size} {...pick(rest)}>
-      {type === transactionType.swap && (
+      {kind === DeFiTransactionKind.Swap ? (
         <SwapCurrencyIcon coinBottom={coin} coinTop={coin} size={32} />
+      ) : (
+        <CurrencyIcon coin={coin} size={size} />
       )}
-      {type !== transactionType.swap && <CurrencyIcon coin={coin} size={size} />}
       <GlyphContainer>
-        {type === transactionType.credit && <CreditIcon />}
-        {type === transactionType.debit && <DebitIcon />}
-        {type === transactionType.swap && <SwapIcon />}
+        {kind === DeFiTransactionKind.Unstake && <CreditIcon />}
+        {kind === DeFiTransactionKind.Stake && <DebitIcon />}
+        {kind === DeFiTransactionKind.Swap && <SwapIcon />}
       </GlyphContainer>
     </Container>
   )

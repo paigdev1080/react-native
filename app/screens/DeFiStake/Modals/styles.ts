@@ -12,9 +12,6 @@ export const Styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  button: {
-    width: 220,
-  },
 })
 
 export const Content = styled.View<MarginProps>`
@@ -35,4 +32,15 @@ export const CloseButton = styled.TouchableOpacity<RightProps & TopProps>`
 
   ${right}
   ${top}
+`
+
+export const ActionButton = styled.TouchableOpacity<MarginProps>`
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 35px;
+  border-radius: ${getSpace(2)}px;
+  background-color: ${getColor('genericControlSecondary')};
+
+  ${margin}
 `

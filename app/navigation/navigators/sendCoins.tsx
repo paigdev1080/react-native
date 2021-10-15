@@ -1,7 +1,6 @@
 import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
-import { useWalletConnect } from '@walletconnect/react-native-dapp'
 
 import toNumber from 'lodash/toNumber'
 
@@ -35,7 +34,6 @@ function SendCoinsNavigator() {
   const [transactionParams, setTransactionParams] = useState<any>(undefined)
 
   const navigation = useNavigation()
-  const connector = useWalletConnect()
   const { checkPIN } = useUserInfo()
 
   const navigateToRoot = useCallback(() => {
@@ -67,11 +65,6 @@ function SendCoinsNavigator() {
 
   const handleConfirmPINFinish = useCallback(
     async (pin) => {
-      if (!connector.connected) {
-        console.log('not connected to WC')
-        return
-      }
-
       try {
         pinScreenRef.current?.setLoading(true)
 
@@ -85,14 +78,7 @@ function SendCoinsNavigator() {
 
         const { amount, contact, wallet } = transactionParams
         const address = Utils.User.getWallet(contact.user, wallet.coin)?.address
-        const transaction = await connector.sendTransaction({
-          from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-          to: '0xa80240eb5d7e05d3f250cf000eec0891d00b51cc',
-          // value: 0,
-          data: '0x4641257d',
-        })
-        console.log({ transaction })
-        // await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
+        await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
 
         pinScreenRef.current?.reset()
         pinScreenRef.current?.setLoading(false)
@@ -105,7 +91,7 @@ function SendCoinsNavigator() {
         })
       }
     },
-    [checkPIN, connector, navigation, transactionParams],
+    [checkPIN, navigation, transactionParams],
   )
 
   const handleWalletsWalletSelect = useCallback(

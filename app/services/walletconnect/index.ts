@@ -184,8 +184,7 @@ function useWalletConnect() {
         data: CakeVault.methods.withdraw(withdrawShares).encodeABI(),
       })
 
-      const transactionId = await connector.sendTransaction(transactionParams)
-      return transactionId
+      return connector.sendTransaction(transactionParams)
     },
     [address, connector, estimateGas],
   )

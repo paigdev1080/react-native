@@ -4,22 +4,23 @@ import Modal from 'react-native-modal'
 
 import { accessImage, crossCircled2Icon } from 'assets/images'
 
+import { Coin } from 'constants/enums'
+
 import { SafeAreaView } from 'services/safeArea'
 
-import { Button, Icon, Image, Text } from 'components/ui'
+import { Icon, Image, Text } from 'components/ui'
 
-import { CloseButton, Content, Styles } from './styles'
+import { ActionButton, CloseButton, Content, Styles } from './styles'
 
 type Props = {
   amount?: number
   coin?: string
-  loading?: boolean
   visible?: boolean
   onAction?: () => void
   onClose?: () => void
 }
 
-function UnlockStakeModal({ amount, coin, loading, visible, onAction, onClose }: Props) {
+function UnlockStakeModal({ amount, coin, visible, onAction, onClose }: Props) {
   return (
     <Modal
       isVisible={visible}
@@ -44,15 +45,9 @@ function UnlockStakeModal({ amount, coin, loading, visible, onAction, onClose }:
             </Text>
           </Text>
 
-          <Button
-            loading={loading}
-            mt={6}
-            style={Styles.button}
-            title="I agree"
-            small
-            tertiary
-            onPress={onAction}
-          />
+          <ActionButton mt={6} onPress={onAction}>
+            <Text color="textContrast">I agree</Text>
+          </ActionButton>
         </Content>
       </SafeAreaView>
     </Modal>
@@ -60,7 +55,7 @@ function UnlockStakeModal({ amount, coin, loading, visible, onAction, onClose }:
 }
 
 UnlockStakeModal.defaultProps = {
-  coin: 'CAKE',
+  coin: Coin.CAKE,
 }
 
 export default UnlockStakeModal

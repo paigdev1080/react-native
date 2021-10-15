@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
 import { useSubscription } from '@apollo/client'
 
 import chatUserQuery from 'graphql/queries/chat/user.graphql'
+import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 import stakesQuery from 'graphql/queries/stakes.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 import notificationsSubscription from 'graphql/subscriptions/notifications.graphql'
@@ -45,14 +45,21 @@ function NotificationManager() {
       const notification = subscriptionData?.data?.notifications
       if (!notification) return
 
-      console.log('notification', notification.kind)
-
       if (STAKES_REFETCH_NOTIFICATION_KINDS.has(notification.kind)) {
-        console.log('refetching data')
         client.query({ query: stakesQuery, fetchPolicy: 'network-only' })
+
+        if (notification.payload?.walletId && notification.payload?.pool) {
+          client.query({
+            query: stakeByPoolAndWalletQuery,
+            variables: {
+              pool: notification.payload.pool,
+              walletId: notification.payload.walletId,
+            },
+            fetchPolicy: 'network-only',
+          })
+        }
       }
 
-      console.log('should trigger')
       EventBus.trigger(notificationActionName(notification.kind), notification.kind, notification)
     },
   })
@@ -66,14 +73,6 @@ function NotificationManager() {
       client.query({ query: chatUserQuery, variables: { id: userId }, fetchPolicy: 'network-only' })
     },
   })
-
-  useEffect(() => {
-    console.log('notification mount')
-
-    return () => {
-      console.log('notification unmount')
-    }
-  }, [])
 
   return null
 }

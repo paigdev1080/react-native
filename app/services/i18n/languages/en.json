@@ -405,6 +405,7 @@
         "darkMode": "Dark mode",
         "privacy": "Security and Privacy",
         "language": "Language",
+        "disconnectWalletconnect": "Disconnect Walletconnect",
         "deactivate": "Deactivate account",
         "reactivate": "Deactivation at",
         "logOut": "Log out"

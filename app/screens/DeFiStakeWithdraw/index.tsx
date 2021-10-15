@@ -57,6 +57,8 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
 
   useEffect(() => {
     NotificationManager.onNotification(NotificationKind.UnstakeCompleted, (kind) => {
+      setLoading(false)
+
       if (amount && kind === NotificationKind.UnstakeCompleted) {
         showSuccess({
           title: 'Success',
@@ -83,7 +85,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
       if (!currentBalance || !percentage) return
 
       setAmount(
-        numeral(Number(info.currentBalance) * Math.min(0.999999, percentage)).format('0.0000[00]'),
+        numeral(Number(info.currentBalance) * Math.min(0.9999999, percentage)).format('0.0000[00]'),
       )
     },
     [info],

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import numeral from 'numeral'
 
 import { arrowExchangeIcon } from 'assets/images'
 
@@ -31,6 +32,16 @@ function SwapTab({ onFinish }: Props) {
   useEffect(() => {
     getUSDTBalance().then(setBalance)
   }, [])
+
+  const handleAmountPercentageChange = useCallback(
+    (percentage) => {
+      const balanceNumber = Number(balance)
+      if (!balanceNumber || !percentage) return
+
+      setAmount(numeral(balanceNumber * Math.min(0.9999999, percentage)).format('0.0000[00]'))
+    },
+    [balance],
+  )
 
   const handleSwap = useCallback(async () => {
     if (!amount || !Number(amount)) {
@@ -94,7 +105,7 @@ function SwapTab({ onFinish }: Props) {
           </Text>
         </Column>
 
-        <CurrencyAmountInput />
+        <CurrencyAmountInput onChange={handleAmountPercentageChange} />
       </Column>
       <Row px={5}>
         <Button loading={loading} title="SWAP" stretch onPress={handleSwap} />
