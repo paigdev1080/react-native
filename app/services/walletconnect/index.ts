@@ -156,6 +156,18 @@ function useWalletConnect() {
     [address, connector, estimateGas],
   )
 
+  const approveStake = useCallback(async () => {
+    const transactionParams = await estimateGas({
+      from: address,
+      to: CAKE.options.address,
+      data: CAKE.methods
+        .approve(CakeVault.options.address, web3.utils.toBN(2).pow(web3.utils.toBN(192)))
+        .encodeABI(),
+    })
+
+    return connector.sendTransaction(transactionParams)
+  }, [address, connector, estimateGas])
+
   const stake = useCallback(
     async (amount: string) => {
       const transactionParams = await estimateGas({
@@ -197,6 +209,7 @@ function useWalletConnect() {
     approve,
     swap,
     collectFee,
+    approveStake,
     stake,
     withdraw,
   }

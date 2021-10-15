@@ -1,6 +1,15 @@
 import { StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
-import { margin, MarginProps, right, RightProps, top, TopProps } from 'styled-system'
+import {
+  margin,
+  MarginProps,
+  padding,
+  PaddingProps,
+  right,
+  RightProps,
+  top,
+  TopProps,
+} from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
@@ -23,13 +32,14 @@ export const Content = styled.View<MarginProps>`
   ${margin}
 `
 
-export const CloseButton = styled.TouchableOpacity<RightProps & TopProps>`
+export const CloseButton = styled.TouchableOpacity<PaddingProps & RightProps & TopProps>`
   position: absolute;
   align-items: flex-end;
   justify-content: center;
-  width: 40px;
-  height: 36px;
+  width: 64px;
+  height: 52px;
 
+  ${padding}
   ${right}
   ${top}
 `

@@ -1,3 +1,4 @@
+import AllowStakeModal from './AllowStakeModal'
 import UnlockStakeModal from './UnlockStakeModal'
 
-export { UnlockStakeModal }
+export { AllowStakeModal, UnlockStakeModal }

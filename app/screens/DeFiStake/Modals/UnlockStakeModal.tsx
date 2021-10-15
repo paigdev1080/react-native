@@ -31,7 +31,7 @@ function UnlockStakeModal({ amount, coin, visible, onAction, onClose }: Props) {
     >
       <SafeAreaView style={Styles.safeArea} bottom top>
         <Content mx={6}>
-          <CloseButton right={5} top={3} onPress={onClose}>
+          <CloseButton pr={5} right={0} top={0} onPress={onClose}>
             <Icon glyph={crossCircled2Icon} size={20} />
           </CloseButton>
           <Text fontSize={3} numberOfLines={1} semiBold>
@@ -39,7 +39,7 @@ function UnlockStakeModal({ amount, coin, visible, onAction, onClose }: Props) {
           </Text>
           <Image mt={6} size={102} source={accessImage} />
           <Text mt={6} alignCenter>
-            The unlock fee is non-refundable and cannot be changed after it is paid.
+            The unlock fee is non-refundable and cannot be changed after it is paid.{' '}
             <Text bold>
               You are about to stake {numeral(amount).format('0.0000[00]')} {coin}
             </Text>

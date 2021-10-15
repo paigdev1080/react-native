@@ -147,7 +147,7 @@ function UnlockStakingTab({ onFinish }: Props) {
   }, [amount, stakingUnlocked, onFinish])
 
   return (
-    <Column fullHeight justifyBetween>
+    <Column justifyBetween stretch>
       <Column px={5}>
         <Text fontSize={2} semiBold>
           Amount

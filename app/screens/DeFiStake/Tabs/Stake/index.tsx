@@ -14,9 +14,11 @@ import NotificationManager from 'services/NotificationManager'
 import { showError, showSuccess } from 'services/toast'
 import TokensService from 'services/tokens'
 import { useWalletConnect } from 'services/walletconnect'
-import { getCAKEInfo } from 'services/web3/contracts'
+import { getCAKEInfo, isCakeVaultAmountAllowed } from 'services/web3/contracts'
 
 import Utils from 'utils'
+
+import { AllowStakeModal } from 'screens/DeFiStake/Modals'
 
 import { Button, Column, Row, Text } from 'components/ui'
 
@@ -29,10 +31,11 @@ function StakeTab({ amount, onFinish }: Props) {
   const [loading, setLoading] = useState(false)
   const [balance, setBalance] = useState('0')
   const [cakeUsdt, setCakeUsdt] = useState(0)
+  const [allowanceModalVisible, setAllowanceModalVisible] = useState(false)
 
   const [completeStake] = useMutation(stakeMutation, { refetchQueries: [{ query: stakesQuery }] })
   const { viewer } = useApp()
-  const { stake } = useWalletConnect()
+  const { approveStake, stake } = useWalletConnect()
   const walletAddress = Utils.User.getWallet(viewer, Coin.CAKE)?.address
 
   useEffect(() => {
@@ -71,16 +74,23 @@ function StakeTab({ amount, onFinish }: Props) {
   }, [onFinish])
 
   const handleAction = useCallback(async () => {
-    if (!amount) return
+    const wallet = Utils.User.getWallet(viewer, COIN.cake)
+    if (!amount || !wallet) return
 
     try {
       setLoading(true)
 
+      const stakingAllowed = await isCakeVaultAmountAllowed(wallet.address, amount)
+      if (!stakingAllowed) {
+        setAllowanceModalVisible(true)
+        return
+      }
+
       const transactionId = await stake(amount)
-      const walletId = Utils.User.getWallet(viewer, COIN.cake)?.id
+
       await completeStake({
         variables: {
-          walletId,
+          walletId: wallet.id,
           pool: StakingPool.AutoCAKE,
           txId: transactionId,
         },
@@ -99,8 +109,29 @@ function StakeTab({ amount, onFinish }: Props) {
     }
   }, [amount, completeStake, stake, viewer])
 
+  const handleAllowanceModalFinish = useCallback(
+    async (confirmation: boolean) => {
+      setAllowanceModalVisible(false)
+      if (!confirmation) {
+        setLoading(false)
+      }
+
+      try {
+        await approveStake()
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      } finally {
+        setLoading(false)
+      }
+    },
+    [approveStake],
+  )
+
   return (
-    <Column fullHeight justifyBetween>
+    <Column justifyBetween stretch>
       <Column px={5}>
         {/* Balance */}
         <Row justifyCenter noShrink>
@@ -159,6 +190,7 @@ function StakeTab({ amount, onFinish }: Props) {
       <Column px={5}>
         <Button loading={loading} title="CONFIRM STAKE" onPress={handleAction} />
       </Column>
+      <AllowStakeModal visible={allowanceModalVisible} onFinish={handleAllowanceModalFinish} />
     </Column>
   )
 }
