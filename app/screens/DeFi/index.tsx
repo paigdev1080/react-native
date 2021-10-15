@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
@@ -8,7 +8,7 @@ import stakesQuery from 'graphql/queries/stakes.graphql'
 import { SafeAreaView } from 'services/safeArea'
 
 import { StakeListItem } from 'components/blocks/ListItems'
-import { Column } from 'components/ui'
+import { Column, RefreshControl } from 'components/ui'
 
 import DeFiScreenEmptyState from './Empty'
 import Header from './Header'
@@ -21,7 +21,9 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 }
 
 function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
-  const { data, loading } = useQuery(stakesQuery, { fetchPolicy: 'cache-and-network' })
+  const [refreshing, setRefreshing] = useState(false)
+
+  const { data, loading, refetch } = useQuery(stakesQuery, { fetchPolicy: 'cache-and-network' })
   const stakes = data?.stakes
 
   const renderItem = useCallback(
@@ -36,7 +38,13 @@ function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
     [onStakeSelect],
   )
 
-  if (loading) {
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true)
+    await refetch()
+    setRefreshing(false)
+  }, [refetch])
+
+  if (!data && loading) {
     return null
   }
 
@@ -69,6 +77,7 @@ function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
         data={stakes}
         keyExtractor={(item, index) => index.toString()}
         p={5}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
         renderItem={renderItem}
       />
     </Column>

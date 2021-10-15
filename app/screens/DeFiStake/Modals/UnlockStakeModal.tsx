@@ -1,4 +1,5 @@
 import React from 'react'
+import numeral from 'numeral'
 import Modal from 'react-native-modal'
 
 import { accessImage, crossCircled2Icon } from 'assets/images'
@@ -39,7 +40,7 @@ function UnlockStakeModal({ amount, coin, loading, visible, onAction, onClose }:
           <Text mt={6} alignCenter>
             The unlock fee is non-refundable and cannot be changed after it is paid.
             <Text bold>
-              You are about to stake {amount} {coin}
+              You are about to stake {numeral(amount).format('0.0000[00]')} {coin}
             </Text>
           </Text>
 

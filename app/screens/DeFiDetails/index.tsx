@@ -5,6 +5,7 @@ import numeral from 'numeral'
 
 // import { profitIcon } from 'assets/images'
 import { Coin } from 'constants/enums'
+import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL } from 'constants/values'
 
 import TokensService from 'services/tokens'
 import { getCAKEInfo } from 'services/web3/contracts'
@@ -15,22 +16,23 @@ import Button from './Button'
 import Chart from './Chart'
 import HelpModal from './HelpModal'
 import LinkItem from './LinkItem'
-import { FlatList, ItemSeparator } from './styles'
+// import { FlatList, ItemSeparator } from './styles'
 import TransactionItem from './TransactionItem'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onStake?: () => void
   onUnstake?: () => void
+  onURLOpen?: (url: string) => void
 }
 
-const data = [{ type: 'swap' }, { type: 'credit' }, { type: 'debit' }]
-
-function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
+function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
   const [info, setInfo] = useState<any | undefined>(undefined)
   const [cakeUsdt, setCakeUsdt] = useState(0)
   const [helpVisible, setHelpVisible] = useState(false)
 
-  const stake = route?.params?.stake // NOTE: temp
+  // TODO: temp. get stake from query rather than from route params
+  const stake = route?.params?.stake
+  // --
 
   useEffect(() => {
     // TODO: cache somewhere
@@ -40,6 +42,8 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
   }, [])
 
   useEffect(() => {
+    // TODO: there should be good way to get wallet info by coin type from somewhere
+    //  even without using `useApp` hook
     if (!stake?.wallet?.address) return
     getCAKEInfo(stake.wallet.address).then(setInfo)
   }, [stake])
@@ -48,6 +52,8 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
     ({ item }) => <TransactionItem mx={5} my={4} transactionType={item.type} />,
     [],
   )
+
+  console.log('profit', typeof info?.profit)
 
   return (
     <>
@@ -81,7 +87,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
                 </Column>
               </Column>
 
-              <Chart color="textJade" />
+              <Chart color="textJade" walletId={stake?.wallet?.id} />
             </Row>
 
             {/* Stake more info */}
@@ -93,7 +99,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
                     Total staked
                   </Text>
                   <Text color="textPrimary" fontSize={12} mt={2}>
-                    {numeral(info?.totalPoolStakedAmount).format('0,0')} CAKE CAKE
+                    {numeral(info?.totalPoolStakedAmount).format('0,0')} CAKE
                   </Text>
                 </Column>
 
@@ -120,9 +126,19 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
 
             {/* Buttons */}
             <Row mb={35} mt={15} justifyBetween>
-              <Button title="Explorer" />
+              <Button
+                title="Explorer"
+                onPress={() => {
+                  onURLOpen?.(`${BSC_SCAN_WALLET_ADDRESS_URL}${stake?.wallet?.address}`)
+                }}
+              />
               <Row mx={3} />
-              <Button title="Project site" />
+              <Button
+                title="Project site"
+                onPress={() => {
+                  onURLOpen?.(PANCAKE_SWAP_URL)
+                }}
+              />
             </Row>
 
             {/* Stake links */}
@@ -135,7 +151,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
                 </Column>
                 <Column mb={2} mt={2}>
                   <Text fontSize={18} medium>
-                    {numeral(info?.profit).format('0,0.0000[00]')}
+                    {numeral(Number('0.000000060288010481' ?? 0)).format('0,0.0000[00]') || '—'}
                   </Text>
                 </Column>
                 <Column pt={1}>
@@ -169,24 +185,24 @@ function DeFiDetailScreen({ route, onStake, onUnstake }: Props) {
           </Column>
 
           {/* Transaction lists */}
-          <Column>
-            <Column mx={5}>
-              <Text fontSize={16} semiBold>
-                Transaction
-              </Text>
-            </Column>
+          {/* <Column> */}
+          {/*  <Column mx={5}> */}
+          {/*    <Text fontSize={16} semiBold> */}
+          {/*      Transaction */}
+          {/*    </Text> */}
+          {/*  </Column> */}
 
-            <FlatList
-              ItemSeparatorComponent={ItemSeparator}
-              data={data}
-              keyExtractor={(item, index) => index.toString()}
-              mt={2}
-              renderItem={renderItem}
-            />
-          </Column>
+          {/*  <FlatList */}
+          {/*    ItemSeparatorComponent={ItemSeparator} */}
+          {/*    data={data} */}
+          {/*    keyExtractor={(item, index) => index.toString()} */}
+          {/*    mt={2} */}
+          {/*    renderItem={renderItem} */}
+          {/*  /> */}
+          {/* </Column> */}
         </Column>
 
-        <Row mx={5} justifyBetween>
+        <Row px={5} justifyBetween>
           <DefaultBtn title="+ STAKE" stretch onPress={onStake} />
           <Row mx={3} />
           <DefaultBtn title="- UNSTAKE" stretch onPress={onUnstake} />

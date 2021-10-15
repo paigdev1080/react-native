@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import RNRangeSlider from 'rn-range-slider'
 
 import Label from './Label'
@@ -7,21 +7,24 @@ import Rail from './Rail'
 import RailSelected from './RailSelected'
 import Thumb from './Thumb'
 
-function Slider() {
-  const [, setHigh] = useState(0)
+type Props = {
+  disabled?: boolean
+  value?: number
+  onChange?: (value: number) => void
+}
 
+function Slider({ disabled, value, onChange }: Props) {
   const renderThumb = useCallback(() => <Thumb />, [])
   const renderRail = useCallback(() => <Rail />, [])
   const renderRailSelected = useCallback(() => <RailSelected />, [])
-  const renderLabel = useCallback((value) => <Label text={value} />, [])
+  const renderLabel = useCallback((labelValue) => <Label text={labelValue} />, [])
   const renderNotch = useCallback(() => <Notch />, [])
-  const handleValueChange = useCallback((value) => {
-    setHigh(value)
-  }, [])
 
   return (
     <RNRangeSlider
+      disabled={disabled}
       floatingLabel={false}
+      low={value}
       max={100}
       min={0}
       renderLabel={renderLabel}
@@ -31,7 +34,7 @@ function Slider() {
       renderThumb={renderThumb}
       step={1}
       disableRange
-      onValueChanged={handleValueChange}
+      onValueChanged={onChange}
     />
   )
 }

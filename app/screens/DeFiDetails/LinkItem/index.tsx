@@ -16,7 +16,7 @@ function LinkItem({ text, onPress }: Props) {
         <Text color="textSuccess" fontSize={0}>
           {text}
         </Text>
-        <Column mb={1.1} />
+        <Column mb={1} />
         <DashedLine color="textSuccess" />
       </Column>
     </Link>

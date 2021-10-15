@@ -11,8 +11,8 @@ import { getUSDTBalance } from 'services/web3/contracts'
 
 import Utils from 'utils'
 
-import { CurrencyInput } from 'components/blocks'
-import { Button, Column, Icon, Pill, Row, Slider, Text } from 'components/ui'
+import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
+import { Button, Column, Icon, Row, Text } from 'components/ui'
 
 import CurrencyCard from './CurrencyCard'
 
@@ -94,14 +94,7 @@ function SwapTab({ onFinish }: Props) {
           </Text>
         </Column>
 
-        <Slider />
-
-        <Row mt={7} justifyBetween>
-          <Pill title="25%" />
-          <Pill title="50%" />
-          <Pill title="75%" />
-          <Pill title="Use Max" />
-        </Row>
+        <CurrencyAmountInput />
       </Column>
       <Row px={5}>
         <Button loading={loading} title="SWAP" stretch onPress={handleSwap} />

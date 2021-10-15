@@ -1,0 +1,15 @@
+#import "graphql/fragments/stake.graphql"
+
+mutation Unstake(
+  $walletId: ID!
+  $pool: StakingPool!
+  $txId: String!
+) {
+  unstake(
+    walletId: $walletId
+    pool: $pool
+    txId: $txId
+  ) {
+    ...StakeFields
+  }
+}

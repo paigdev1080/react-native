@@ -23,7 +23,7 @@ function DeFiScreenHeader({ onPress }: Props) {
               Last 7d Profit:
             </Text>
             <Text color="textContrast" fontSize={6} mt={2} bold>
-              $0
+              —
             </Text>
           </Column>
 

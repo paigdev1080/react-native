@@ -1,3 +1,4 @@
+// TODO: duplicate of `Coin` from `constants/enums`
 export const COIN = {
   bitcoin: 'bitcoin',
   ethereum: 'ethereum',

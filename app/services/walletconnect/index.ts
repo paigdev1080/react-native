@@ -1,6 +1,7 @@
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useMutation } from '@apollo/client'
 import { useWalletConnect as useDAppWalletConnect } from '@walletconnect/react-native-dapp'
+import { ITxData } from '@walletconnect/types'
 import { DateTime } from 'luxon'
 
 import keyBy from 'lodash/keyBy'
@@ -10,13 +11,15 @@ import meQuery from 'graphql/queries/me.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
 
 import { Coin } from 'constants/enums'
-import { BSC_CHAIN_ID, DEMO_FEE_WALLET_ADDRESS, DEMO_WALLET_ADDRESS } from 'constants/values'
+import { BSC_CHAIN_ID, FEE_WALLET_ADDRESS } from 'constants/values'
 import { COIN } from 'constants/wallet'
 
 import { useApp } from 'services/app'
 import TokensService from 'services/tokens'
 import web3 from 'services/web3'
-import { CAKE, CakeVault, PancakeRouter, USDT } from 'services/web3/contracts'
+import { CAKE, CakeVault, getCAKEInfo, PancakeRouter, USDT } from 'services/web3/contracts'
+
+import Utils from 'utils'
 
 function useWalletConnect() {
   const connector = useDAppWalletConnect()
@@ -26,6 +29,12 @@ function useWalletConnect() {
   })
 
   const { viewer } = useApp()
+
+  // TODO: temp solution
+  const address = useMemo(() => Utils.User.getWallet(viewer, Coin.BEP20USDT)?.address ?? '', [
+    viewer,
+  ])
+  // --
 
   const connect = useCallback(async () => {
     if (connector.connected) {
@@ -72,27 +81,34 @@ function useWalletConnect() {
   )
   // --
 
-  const estimateGas = useCallback(
-    async (params) =>
-      // NOTE: doubling it just to be sure. will change it later
-      (await web3.eth.estimateGas({ ...params })) * 2,
-    [],
-  )
+  const estimateGas = useCallback(async (params): Promise<ITxData> => {
+    const transactionCount = await web3.eth.getTransactionCount(params.from)
+    const transactionParams = {
+      ...params,
+      nonce: transactionCount,
+    }
+
+    const gasLimit = (await web3.eth.estimateGas(transactionParams)) * 2
+    return {
+      ...params,
+      nonce: transactionCount,
+      gasLimit,
+    }
+  }, [])
 
   const approve = useCallback(
     async (amount: string) => {
-      const transactionParams = {
-        from: DEMO_WALLET_ADDRESS,
+      const transactionParams = await estimateGas({
+        from: address,
         to: USDT.options.address,
         data: USDT.methods
           .approve(PancakeRouter.options.address, web3.utils.toWei(amount))
           .encodeABI(),
-      }
-      const gasLimit = await estimateGas(transactionParams)
+      })
 
-      return connector.sendTransaction({ ...transactionParams, gasLimit })
+      return connector.sendTransaction(transactionParams)
     },
-    [connector, estimateGas],
+    [address, connector, estimateGas],
   )
 
   const swap = useCallback(
@@ -103,24 +119,23 @@ function useWalletConnect() {
       const info = await TokensService.getTokenInfo(Coin.CAKE)
       const minAmountNumber = (amountNumber / Number(info?.price ?? 0)) * 0.99
 
-      const transactionsParams = {
-        from: DEMO_WALLET_ADDRESS,
+      const transactionsParams = await estimateGas({
+        from: address,
         to: PancakeRouter.options.address,
         data: PancakeRouter.methods
           .swapExactTokensForTokens(
             web3.utils.toWei(amount),
             web3.utils.toWei(`${minAmountNumber}`),
             [USDT.options.address, CAKE.options.address],
-            DEMO_WALLET_ADDRESS,
+            address,
             Math.round(DateTime.utc().plus({ minute: 15 }).toSeconds()),
           )
           .encodeABI(),
-      }
-      const gasLimit = await estimateGas(transactionsParams)
+      })
 
-      return connector.sendTransaction({ ...transactionsParams, gasLimit })
+      return connector.sendTransaction(transactionsParams)
     },
-    [connector, estimateGas],
+    [address, connector, estimateGas],
   )
 
   const collectFee = useCallback(
@@ -128,43 +143,64 @@ function useWalletConnect() {
       const amountNumber = Number(amount)
       if (!amountNumber) return undefined
 
-      console.log('collect fee', {
-        from: DEMO_WALLET_ADDRESS,
+      const transactionParams = await estimateGas({
+        from: address,
         to: CAKE.options.address,
         data: CAKE.methods
-          .transfer(DEMO_FEE_WALLET_ADDRESS, web3.utils.toWei(`${amountNumber * 0.01}`))
+          .transfer(FEE_WALLET_ADDRESS, web3.utils.toWei(`${amountNumber * 0.01}`))
           .encodeABI(),
       })
 
-      const transactionParams = {
-        from: DEMO_WALLET_ADDRESS,
-        to: CAKE.options.address,
-        data: CAKE.methods
-          .transfer(DEMO_FEE_WALLET_ADDRESS, web3.utils.toWei(`${amountNumber * 0.01}`))
-          .encodeABI(),
-      }
-      const gasLimit = await estimateGas(transactionParams)
-
-      return connector.sendTransaction({ ...transactionParams, gasLimit })
+      return connector.sendTransaction(transactionParams)
     },
-    [connector, estimateGas],
+    [address, connector, estimateGas],
   )
 
   const stake = useCallback(
     async (amount: string) => {
-      const transactionParams = {
-        from: DEMO_WALLET_ADDRESS,
+      const transactionParams = await estimateGas({
+        from: address,
         to: CakeVault.options.address,
         data: CakeVault.methods.deposit(web3.utils.toWei(amount)).encodeABI(),
-      }
-      const gasLimit = await estimateGas(transactionParams)
+      })
 
-      return connector.sendTransaction({ ...transactionParams, gasLimit })
+      return connector.sendTransaction(transactionParams)
     },
-    [connector, estimateGas],
+    [address, connector, estimateGas],
   )
 
-  return { connector, connect, disconnect, createWalletsIfNeeded, approve, swap, collectFee, stake }
+  const withdraw = useCallback(
+    async (amount: string) => {
+      const info = await getCAKEInfo(address)
+      const withdrawShares = web3.utils
+        .toBN(web3.utils.toWei(amount))
+        .mul(info.totalShares)
+        .div(info.balanceOf)
+        .toString()
+
+      const transactionParams = await estimateGas({
+        from: address,
+        to: CakeVault.options.address,
+        data: CakeVault.methods.withdraw(withdrawShares).encodeABI(),
+      })
+
+      const transactionId = await connector.sendTransaction(transactionParams)
+      return transactionId
+    },
+    [address, connector, estimateGas],
+  )
+
+  return {
+    connector,
+    connect,
+    disconnect,
+    createWalletsIfNeeded,
+    approve,
+    swap,
+    collectFee,
+    stake,
+    withdraw,
+  }
 }
 
 export { useWalletConnect }

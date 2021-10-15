@@ -28,6 +28,7 @@ async function getCAKEInfo(address: string) {
   const cakeAtLastUserAction = web3.utils.toBN(userInfo.cakeAtLastUserAction)
   const currentBalance = shares.mul(balanceOf).div(totalShares)
 
+  // TODO: unify response types
   return {
     totalPoolStakedAmount: web3.utils.fromWei(balanceOfResult),
     performanceFee: Number(performanceFee) / 100,
@@ -37,6 +38,10 @@ async function getCAKEInfo(address: string) {
     }),
     currentBalance: web3.utils.fromWei(currentBalance),
     profit: web3.utils.fromWei(currentBalance.sub(cakeAtLastUserAction)),
+    // --
+    shares,
+    totalShares,
+    balanceOf,
   }
 }
 

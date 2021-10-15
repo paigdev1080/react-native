@@ -1,0 +1,7 @@
+#import "graphql/fragments/stake.graphql"
+
+query StakeByPoolAndWallet($walletId: ID!, $pool: StakingPool!) {
+  stakeByPoolAndWallet(walletId: $walletId, pool: $pool) {
+    ...StakeFields
+  }
+}

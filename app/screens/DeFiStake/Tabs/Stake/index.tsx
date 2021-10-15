@@ -5,14 +5,16 @@ import numeral from 'numeral'
 import stakeMutation from 'graphql/mutations/stake.graphql'
 import stakesQuery from 'graphql/queries/stakes.graphql'
 
-import { StakingPool } from 'constants/enums'
+import { Coin, NotificationKind, StakingPool } from 'constants/enums'
 import { COIN } from 'constants/wallet'
 
 import { useApp } from 'services/app'
 import t from 'services/i18n'
-import { showError } from 'services/toast'
+import NotificationManager from 'services/NotificationManager'
+import { showError, showSuccess } from 'services/toast'
+import TokensService from 'services/tokens'
 import { useWalletConnect } from 'services/walletconnect'
-import { getCAKEBalance } from 'services/web3/contracts'
+import { getCAKEInfo } from 'services/web3/contracts'
 
 import Utils from 'utils'
 
@@ -20,44 +22,82 @@ import { Button, Column, Row, Text } from 'components/ui'
 
 type Props = {
   amount?: string
-  onFinish?: (result: any) => void // TODO: add stake typing
+  onFinish?: () => void
 }
 
-const CAKE_USDT = 18.737
-
 function StakeTab({ amount, onFinish }: Props) {
+  const [loading, setLoading] = useState(false)
   const [balance, setBalance] = useState('0')
+  const [cakeUsdt, setCakeUsdt] = useState(0)
 
   const [completeStake] = useMutation(stakeMutation, { refetchQueries: [{ query: stakesQuery }] })
   const { viewer } = useApp()
   const { stake } = useWalletConnect()
+  const walletAddress = Utils.User.getWallet(viewer, Coin.CAKE)?.address
 
   useEffect(() => {
-    getCAKEBalance().then(setBalance)
-  }, [])
+    if (walletAddress) {
+      getCAKEInfo(walletAddress).then((result) => {
+        setBalance(result.currentBalance)
+      })
+    }
+
+    TokensService.getTokenInfo(Coin.CAKE).then((result) => {
+      setCakeUsdt(Number(result?.price ?? 0))
+    })
+  }, [walletAddress])
+
+  useEffect(() => {
+    NotificationManager.onNotification(NotificationKind.StakeCompleted, (kind) => {
+      if (kind === NotificationKind.StakeCompleted) {
+        showSuccess({
+          title: 'Success',
+          message: 'Staking confirmed',
+        })
+        onFinish?.()
+        return
+      }
+
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: 'Something went wrong',
+      })
+      setLoading(false)
+    })
+
+    return () => {
+      NotificationManager.offNotification(NotificationKind.StakeCompleted)
+    }
+  }, [onFinish])
 
   const handleAction = useCallback(async () => {
     if (!amount) return
 
     try {
+      setLoading(true)
+
       const transactionId = await stake(amount)
       const walletId = Utils.User.getWallet(viewer, COIN.cake)?.id
-      const stakeResult = await completeStake({
+      await completeStake({
         variables: {
           walletId,
           pool: StakingPool.AutoCAKE,
           txId: transactionId,
         },
       })
-
-      onFinish?.(stakeResult?.data?.stake)
+      showSuccess({
+        title: 'Please wait',
+        message: 'Processing transaction',
+      })
     } catch (error) {
+      setLoading(false)
+
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [amount, completeStake, stake, viewer, onFinish])
+  }, [amount, completeStake, stake, viewer])
 
   return (
     <Column fullHeight justifyBetween>
@@ -71,11 +111,11 @@ function StakeTab({ amount, onFinish }: Props) {
           </Column>
           <Column stretch>
             <Text fontSize={1} semiBold>
-              {numeral(balance).format('0.0000[0000]')} CAKE
+              {numeral(balance).format('0.0000[00]')} CAKE
             </Text>
             <Column pb={1} pt={2} />
             <Text color="textDustyGrey" fontSize={1}>
-              = {numeral(Number(balance) * CAKE_USDT).format('0.00[00]')} USD
+              = {numeral(Number(balance) * cakeUsdt).format('0.00')} USD
             </Text>
           </Column>
         </Row>
@@ -93,7 +133,7 @@ function StakeTab({ amount, onFinish }: Props) {
             </Text>
             <Column pb={1} pt={2} />
             <Text color="textDustyGrey" fontSize={1}>
-              = {numeral(Number(amount) * CAKE_USDT).format('0.00[00]')} USD
+              = {numeral(Number(amount) * cakeUsdt).format('0.00')} USD
             </Text>
           </Column>
         </Row>
@@ -107,17 +147,17 @@ function StakeTab({ amount, onFinish }: Props) {
           </Column>
           <Column stretch>
             <Text fontSize={1} semiBold>
-              {numeral(Number(amount) + Number(balance)).format('0.0000[0000]')} CAKE
+              {numeral(Number(amount) + Number(balance)).format('0.0000[00]')} CAKE
             </Text>
             <Column pb={1} pt={2} />
             <Text color="textDustyGrey" fontSize={1}>
-              = {numeral((Number(amount) + Number(balance)) * CAKE_USDT).format('0.00[00]')} USD
+              = {numeral((Number(amount) + Number(balance)) * cakeUsdt).format('0.00')} USD
             </Text>
           </Column>
         </Row>
       </Column>
       <Column px={5}>
-        <Button title="CONFIRM STAKE" onPress={handleAction} />
+        <Button loading={loading} title="CONFIRM STAKE" onPress={handleAction} />
       </Column>
     </Column>
   )

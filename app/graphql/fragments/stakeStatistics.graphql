@@ -1,0 +1,5 @@
+fragment StakeStatisticsFields on StakeStatistics {
+  staked
+  priceUSD
+  date
+}

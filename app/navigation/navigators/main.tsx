@@ -8,6 +8,7 @@ import { useApp } from 'services/app'
 import ChatManager from 'services/chat'
 import t from 'services/i18n'
 import MessageManager from 'services/message'
+import NotificationManager from 'services/NotificationManager'
 import { SafeAreaView } from 'services/safeArea'
 
 import { useOneSignal } from 'hooks'
@@ -21,6 +22,8 @@ import {
   DeFiDetailScreen,
   DeFiStakeDepositScreen,
   DeFiStakeScreen,
+  DeFiStakeWithdrawConfirmationScreen,
+  DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
   PrivacyScreen,
@@ -32,7 +35,6 @@ import {
   WebScreen,
 } from 'screens'
 
-import NotificationManager from 'components/blocks/NotificationManager'
 import {
   DeFiDetailHeader,
   DeFiStakeHeader,
@@ -166,21 +168,31 @@ function MainNavigator() {
     navigation.navigate(Routes.DeFi)
   }, [navigation])
 
-  const handleUnstake = useCallback(() => {
+  const handleDeFiDetailStake = useCallback(() => {
     navigation.navigate(Routes.DeFiStake)
   }, [navigation])
 
-  const handleDeFiDetailStake = useCallback(() => {
-    navigation.navigate(Routes.DeFiStakeDeposit)
+  const handleDeFiDetailUnstake = useCallback(() => {
+    navigation.navigate(Routes.DeFiStakeWithdraw)
   }, [navigation])
+
+  const handleDeFiDetailURLOpen = useCallback(
+    (url: string) => {
+      // TODO: duplicate of `handleAttachmentsURLPresent`. refactor
+      navigation.navigate(Routes.Web, {
+        uri: url,
+      })
+    },
+    [navigation],
+  )
 
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    // navigation.navigate(Routes.ConversationNavigator, {
-    //   screen: Routes.Conversation,
-    //   params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
-    // })
+    //   navigation.navigate(Routes.DeFiStake, {
+    //     // screen: Routes.DeFiStakeWithdraw,
+    //     // params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
+    //   })
     // }, 250)
   }, [navigation])
   // --
@@ -288,7 +300,8 @@ function MainNavigator() {
               <DeFiDetailScreen
                 {...props}
                 onStake={handleDeFiDetailStake}
-                onUnstake={handleUnstake}
+                onURLOpen={handleDeFiDetailURLOpen}
+                onUnstake={handleDeFiDetailUnstake}
               />
             </SafeAreaView>
           )}
@@ -300,7 +313,7 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiStakeScreen {...props} onFinish={handleDeFiStakeFinish} />
+              <DeFiStakeScreen {...props} onFinish={navigation.goBack} />
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -312,6 +325,28 @@ function MainNavigator() {
           {(props) => (
             <SafeAreaView bottom>
               <DeFiStakeDepositScreen {...props} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStakeWithdraw}
+          options={{ header: (props) => <RichTextHeader {...props} />, title: 'Unstake' }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeWithdrawScreen {...props} onFinish={navigation.goBack} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStakeWithdrawConfirmation}
+          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeWithdrawConfirmationScreen {...props} />
             </SafeAreaView>
           )}
         </Stack.Screen>

@@ -55,4 +55,7 @@ export const TRUSTWALLET_GOOGLE_APP_URL =
 
 export const BSC_CHAIN_ID = 56
 export const DEMO_WALLET_ADDRESS = '0x10753266D93D7f712253407F744763Bb0F13E6fa'
-export const DEMO_FEE_WALLET_ADDRESS = '0xf2816a455d8672723Fb5C8E08758da8Bd4C747A3'
+export const FEE_WALLET_ADDRESS = '0x549f836A60044D1Da953A0F8C33E15739669a1A7'
+
+export const PANCAKE_SWAP_URL = 'https://pancakeswap.finance/'
+export const BSC_SCAN_WALLET_ADDRESS_URL = 'https://bscscan.com/address/'

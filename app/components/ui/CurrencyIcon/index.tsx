@@ -7,9 +7,11 @@ import { COIN } from 'constants/wallet'
 import { Column } from 'components/ui/View'
 
 import BitcoinIcon from './Bitcoin'
+import CakeIcon from './Cake'
 import EthereumIcon from './Ethereum'
 import { Placeholder } from './styles'
 import TronIcon from './Tron'
+import USDTIcon from './USDT'
 import { SizeProps } from './utils'
 
 type Props = MarginProps &
@@ -22,10 +24,14 @@ function CurrencyIcon({ coin, size, ...rest }: Props) {
     switch (coin) {
       case COIN.bitcoin:
         return <BitcoinIcon size={size} />
+      case COIN.cake:
+        return <CakeIcon size={size} />
       case COIN.ethereum:
         return <EthereumIcon size={size} />
       case COIN.tron:
         return <TronIcon size={size} />
+      case COIN.usdt:
+        return <USDTIcon size={size} />
       default:
         return <Placeholder size={size} />
     }

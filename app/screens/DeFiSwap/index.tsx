@@ -19,7 +19,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 const entries = ['', '', '', '']
 const windowWidth = Dimensions.get('window').width
 
-function DeFiSwapScreen({ onBuyCoin, ...rest }: Props) {
+function DeFiSwapScreen({ onBuyCoin }: Props) {
   const [activeSlideIndex, setActiveSlideIndex] = React.useState(0)
 
   const renderItem = () => (

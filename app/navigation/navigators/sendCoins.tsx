@@ -68,7 +68,7 @@ function SendCoinsNavigator() {
   const handleConfirmPINFinish = useCallback(
     async (pin) => {
       if (!connector.connected) {
-        console.log('no connected to WC')
+        console.log('not connected to WC')
         return
       }
 

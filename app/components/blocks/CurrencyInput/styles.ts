@@ -16,6 +16,14 @@ export const Container = styled.View<ContainerProps>`
   ${margin}
 `
 
+export const Content = styled.View`
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  overflow: hidden;
+`
+
 export const LabelContainer = styled.View`
   position: absolute;
   left: 15px;

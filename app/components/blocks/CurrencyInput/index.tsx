@@ -1,18 +1,20 @@
 import React, { useCallback } from 'react'
 import { pick } from '@styled-system/props'
+import numeral from 'numeral'
 
-import { Row, Text } from 'components/ui'
+import { Text } from 'components/ui'
 
-import { Container, ContainerProps, LabelContainer, TextInput } from './styles'
+import { Container, ContainerProps, Content, LabelContainer, TextInput } from './styles'
 
 type Props = ContainerProps & {
   disabled?: boolean
+  exchangeRate?: number // TODO: add currency param instead
   title?: string
   value?: string
   onChange?: (value: string) => void
 }
 
-function CurrencyInput({ disabled, title, value, onChange, ...rest }: Props) {
+function CurrencyInput({ disabled, exchangeRate, title, value, onChange, ...rest }: Props) {
   const handleChangeText = useCallback(
     (text) => {
       // NOTE: temp workaround for iOS
@@ -24,7 +26,7 @@ function CurrencyInput({ disabled, title, value, onChange, ...rest }: Props) {
 
   return (
     <Container {...pick(rest)}>
-      <Row alignCenter justifyBetween>
+      <Content>
         <Text color="textSuccess" semiBold>
           {title}
         </Text>
@@ -35,9 +37,13 @@ function CurrencyInput({ disabled, title, value, onChange, ...rest }: Props) {
           onChangeText={handleChangeText}
         />
         {/* NOTE: for demo purposes */}
-        {!!value && <Text color="textDustyGrey">= {value} USD</Text>}
+        {!!value && (
+          <Text color="textDustyGrey">
+            = {numeral(Number(value) * (exchangeRate ?? 1)).format('0.00')} USD
+          </Text>
+        )}
         {/* -- */}
-      </Row>
+      </Content>
 
       <LabelContainer>
         <Text color="textPlaceholder" fontSize={0}>

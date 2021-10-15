@@ -53,6 +53,7 @@ export enum Routes {
   DeFiStake = 'DeFiStake',
   DeFiStakeDeposit = 'DeFiStakeDeposit',
   DeFiStakeWithdraw = 'DeFiStakeWithdraw',
+  DeFiStakeWithdrawConfirmation = 'DeFiStakeWithdrawConfirmation',
 
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',
