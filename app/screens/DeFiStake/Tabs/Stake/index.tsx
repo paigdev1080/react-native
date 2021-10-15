@@ -87,7 +87,6 @@ function StakeTab({ amount, onFinish }: Props) {
       }
 
       const transactionId = await stake(amount)
-
       await completeStake({
         variables: {
           walletId: wallet.id,
@@ -95,13 +94,13 @@ function StakeTab({ amount, onFinish }: Props) {
           txId: transactionId,
         },
       })
+
       showSuccess({
         title: 'Please wait',
         message: 'Processing transaction',
       })
     } catch (error) {
       setLoading(false)
-
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
