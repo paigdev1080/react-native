@@ -57,6 +57,7 @@ function useWalletConnect() {
   }, [connector])
 
   // TODO: not the best place. extract later
+  // TODO: refactor all copypastes of this function usage in the project
   const createWalletsIfNeeded = useCallback(
     async (accounts?: string[]) => {
       const accountAddress = accounts?.[0] ?? connector.accounts[0]

@@ -88,6 +88,7 @@ import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
+import walletconnectSmallIcon from './icons/walletconnectSmall.png'
 import accessImage from './access.png'
 import confettiImage from './confetti.png'
 import emptyDeFiImage from './emptyDeFi.png'
@@ -187,8 +188,11 @@ export {
   transactionPendingIcon,
   trashIcon,
   trashBinIcon,
+  emptyDeFiImage,
+  trustwalletSmallImage,
   userAvatarIcon,
   userAvatarDarkIcon,
+  walletconnectSmallIcon,
   accessImage,
   confettiImage,
   lockImage,
@@ -196,5 +200,4 @@ export {
   logoBorderlessSmallImage,
   logoTitledImage,
   swapDeFiImage,
-  emptyDeFiImage,
 }

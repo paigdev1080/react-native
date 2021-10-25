@@ -60,34 +60,14 @@ function StakeListItem({ stake, onPress }: Props) {
 
       <Column backgroundColor="list.border.color" height={1} mb={5} mt={5} />
 
-      <Row alignCenter justifyBetween>
-        <Column>
-          <Text color="textDustyGrey" fontSize={12}>
-            Total staked
-          </Text>
-          <Text color="textPrimary" fontSize={12} mt={2}>
-            {numeral(totalStakedAmount).format('0,0')} CAKE
-          </Text>
-        </Column>
-
-        <Column>
-          <Text color="textDustyGrey" fontSize={12}>
-            Ends in
-          </Text>
-          <Text color="textPrimary" fontSize={12} mt={2}>
-            —
-          </Text>
-        </Column>
-
-        <Column>
-          <Text color="textDustyGrey" fontSize={12}>
-            APY
-          </Text>
-          <Text color="textPrimary" fontSize={12} mt={2}>
-            —
-          </Text>
-        </Column>
-      </Row>
+      <Column>
+        <Text color="textDustyGrey" fontSize={12}>
+          Total staked
+        </Text>
+        <Text color="textPrimary" fontSize={12} mt={2}>
+          {numeral(totalStakedAmount).format('0,0')} CAKE
+        </Text>
+      </Column>
     </Container>
   )
 }

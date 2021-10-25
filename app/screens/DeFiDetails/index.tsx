@@ -106,36 +106,16 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
 
             {/* Stake more info */}
             <Column>
-              <Column backgroundColor="list.border.color" height={1} mb={18} />
-              <Row alignCenter justifyBetween>
-                <Column>
-                  <Text color="textDustyGrey" fontSize={12}>
-                    Total staked
-                  </Text>
-                  <Text color="textPrimary" fontSize={12} mt={2}>
-                    {numeral(info?.totalPoolStakedAmount).format('0,0')} CAKE
-                  </Text>
-                </Column>
-
-                <Column>
-                  <Text color="textDustyGrey" fontSize={12}>
-                    Ends in
-                  </Text>
-                  <Text color="textPrimary" fontSize={12} mt={2}>
-                    —
-                  </Text>
-                </Column>
-
-                <Column>
-                  <Text color="textDustyGrey" fontSize={12}>
-                    APY
-                  </Text>
-                  <Text color="textPrimary" fontSize={12} mt={2}>
-                    —
-                  </Text>
-                </Column>
-              </Row>
-              <Column backgroundColor="list.border.color" height={1} mt={15} />
+              <Column backgroundColor="list.border.color" height={1} />
+              <Column mt={5}>
+                <Text color="textDustyGrey" fontSize={12}>
+                  Total staked
+                </Text>
+                <Text color="textPrimary" fontSize={12} mt={2}>
+                  {numeral(info?.totalPoolStakedAmount).format('0,0')} CAKE
+                </Text>
+              </Column>
+              <Column backgroundColor="list.border.color" height={1} mt={5} />
             </Column>
 
             {/* Buttons */}

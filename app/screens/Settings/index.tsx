@@ -1,17 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import { Alert } from 'react-native'
 import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
 import {
-  crossIcon,
   settingsAboutIcon,
   settingsDarkModeIcon,
   settingsDeactivateIcon,
   // settingsLanguageIcon,
   settingsLogOutIcon,
   settingsPrivacyIcon,
+  walletconnectSmallIcon,
 } from 'assets/images'
 
 import deactivateMutation from 'graphql/mutations/deactivate.graphql'
@@ -54,7 +55,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const { viewer } = useApp()
   const s = useScopedI18n('screen.settings')
   const { darkMode } = useTheme()
-  const { disconnect } = useWalletConnect()
+  const { connect, connector, createWalletsIfNeeded, disconnect } = useWalletConnect()
 
   const [deactivate] = useMutation(deactivateMutation)
   const [reactivate] = useMutation(reactivateMutation)
@@ -68,6 +69,12 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const handleModeChange = useCallback((nextValue) => {
     setAppearance(nextValue ? ThemeAppearance.Dark : ThemeAppearance.Light)
   }, [])
+
+  const renderWalletconnectAccessory = useCallback(() => {
+    if (!connector.connected) return <></>
+
+    return <Text color="genericControlSecondary">{s('phrase.connected')}</Text>
+  }, [connector, s])
 
   const renderDeactivateAccessory = useCallback(() => {
     if (!viewer?.deactivationAt) return <></>
@@ -99,6 +106,30 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     },
     [deactivate, reactivate],
   )
+
+  const handleWalletconnectAction = useCallback(async () => {
+    if (!connector.connected) {
+      const accounts = await connect()
+      await createWalletsIfNeeded(accounts)
+      return
+    }
+
+    Alert.alert(
+      s('disconnectWalletconnectAlert.title'),
+      s('disconnectWalletconnectAlert.message'),
+      [
+        {
+          text: s('disconnectWalletconnectAlert.button.ok'),
+          onPress: disconnect,
+        },
+        {
+          text: s('disconnectWalletconnectAlert.button.cancel'),
+          style: 'cancel',
+          onPress: () => {},
+        },
+      ],
+    )
+  }, [connect, connector, createWalletsIfNeeded, disconnect, s])
 
   useEffect(() => {
     navigation.setOptions({
@@ -139,12 +170,10 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
       <SettingItem
         px={6}
-        renderAccessory={renderDeactivateAccessory}
-        renderIcon={() => (
-          <Icon glyph={crossIcon} height={18} tintColor="genericControlSecondary" width={18} />
-        )}
-        title={s('button.disconnectWalletconnect')}
-        onPress={disconnect}
+        renderAccessory={renderWalletconnectAccessory}
+        renderIcon={() => <Icon glyph={walletconnectSmallIcon} height={20} width={18} />}
+        title={s('button.walletconnect')}
+        onPress={handleWalletconnectAction}
       />
 
       <SettingItem

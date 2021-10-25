@@ -3,8 +3,10 @@ import numeral from 'numeral'
 
 import { arrowExchangeIcon } from 'assets/images'
 
+import { Coin } from 'constants/enums'
 import { COIN } from 'constants/wallet'
 
+import { useApp } from 'services/app'
 import t from 'services/i18n'
 import { showError, showSuccess } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
@@ -27,11 +29,14 @@ function SwapTab({ onFinish }: Props) {
   const [balance, setBalance] = useState('0')
   const [loading, setLoading] = useState(false)
 
+  const { viewer } = useApp()
   const { approve, swap } = useWalletConnect()
+  const wallet = Utils.User.getWallet(viewer, Coin.CAKE)
 
   useEffect(() => {
-    getUSDTBalance().then(setBalance)
-  }, [])
+    if (!wallet?.address) return
+    getUSDTBalance(wallet.address).then(setBalance)
+  }, [wallet])
 
   const handleAmountPercentageChange = useCallback(
     (percentage) => {

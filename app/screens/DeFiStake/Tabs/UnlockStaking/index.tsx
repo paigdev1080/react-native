@@ -49,11 +49,14 @@ function UnlockStakingTab({ onFinish }: Props) {
   })
 
   useEffect(() => {
-    getCAKEBalance().then(setBalance)
+    if (wallet) {
+      getCAKEBalance(wallet.address).then(setBalance)
+    }
+
     TokensService.getTokenInfo(Coin.CAKE).then((result) => {
       setCakeUsdt(Number(result?.price ?? 0))
     })
-  }, [])
+  }, [wallet])
 
   useEffect(() => {
     const activeWizard = stakeData?.stakeByPoolAndWallet?.activeWiazrd

@@ -46,7 +46,7 @@ function WalletListItem({ disabled, wallet, width, onLongPress, onPress }: Props
 
       <Row alignCenter stretch>
         <Text color="textContrast" fontSize={2} numberOfLines={1} bold stretch>
-          {numeral(balance).format('0,0.0000[00000]')}
+          {numeral(balance).format('0,0.0000[00]')}
         </Text>
 
         <Text color="textContrast" fontSize={0} ml={2} medium>
