@@ -46,7 +46,14 @@ export enum Routes {
   WalletAdd = 'WalletAdd',
 
   DeFiNavigator = 'DeFiNavigator',
-  DeFiCountdown = 'DeFiCountdown',
+  DeFi = 'DeFi',
+  DeFiSwap = 'DeFiSwap',
+  DeFiWalletStatus = 'DeFiWalletStatus',
+  DeFiDetail = 'DeFiDetail',
+  DeFiStake = 'DeFiStake',
+  DeFiStakeDeposit = 'DeFiStakeDeposit',
+  DeFiStakeWithdraw = 'DeFiStakeWithdraw',
+  DeFiStakeWithdrawConfirmation = 'DeFiStakeWithdrawConfirmation',
 
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',

@@ -35,20 +35,26 @@ function useWalletValue() {
   ])
 
   const { balance: bitcoinBalance } = useWalletBalance(walletsByCoin[COIN.bitcoin])
+  const { balance: cakeBalance } = useWalletBalance(walletsByCoin[COIN.cake])
   const { balance: ethereumBalance } = useWalletBalance(walletsByCoin[COIN.ethereum])
   const { balance: tronBalance } = useWalletBalance(walletsByCoin[COIN.tron])
+  const { balance: usdtBalance } = useWalletBalance(walletsByCoin[COIN.usdt])
 
   const loadValue = useCallback(async () => {
     const bitcoinPrice = await fetchPrice(COIN.bitcoin)
+    const cakePrice = await fetchPrice(COIN.cake)
     const ethereumPrice = await fetchPrice(COIN.ethereum)
     const tronPrice = await fetchPrice(COIN.tron)
+    const usdtPrice = 1 // NOTE: yeah. right
 
     setValue(
       (bitcoinBalance ?? 0) * (bitcoinPrice ?? 0) +
+        (cakeBalance ?? 0) * (cakePrice ?? 0) +
         (ethereumBalance ?? 0) * (ethereumPrice ?? 0) +
-        (tronBalance ?? 0) * (tronPrice ?? 0),
+        (tronBalance ?? 0) * (tronPrice ?? 0) +
+        (usdtBalance ?? 0) * (usdtPrice ?? 0),
     )
-  }, [bitcoinBalance, ethereumBalance, tronBalance])
+  }, [bitcoinBalance, cakeBalance, ethereumBalance, tronBalance, usdtBalance])
 
   useEffect(() => {
     loadValue()

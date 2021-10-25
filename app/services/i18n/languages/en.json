@@ -88,6 +88,9 @@
     }
   },
   "screen": {
+    "defiWalletStatus": {
+      "title": "BNB"
+    },
     "welcome": {
       "phrase": {
         "slogan": "That’s our great slogan…",
@@ -397,14 +400,26 @@
     },
     "settings": {
       "title": "Settings",
+      "phrase": {
+        "connected": "Connected"
+      },
       "button": {
         "about": "About this app",
         "darkMode": "Dark mode",
         "privacy": "Security and Privacy",
         "language": "Language",
+        "walletconnect": "Walletconnect",
         "deactivate": "Deactivate account",
         "reactivate": "Deactivation at",
         "logOut": "Log out"
+      },
+      "disconnectWalletconnectAlert": {
+        "title": "Disconnect Walletconnect",
+        "message": "Are you sure?",
+        "button": {
+          "cancel": "Cancel",
+          "ok": "Disconnect"
+        }
       },
       "deactivateModal": {
         "title": "Before you deactivate…",

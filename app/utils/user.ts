@@ -4,11 +4,11 @@ function getNickname(user?: Api.User | Api.ChatUser | Api.Viewer): string | unde
   return user?.contact?.nickname || user?.profile?.nickname || user?.login
 }
 
-function getWalletAddress(user?: Api.User, coin?: App.Coin): string | undefined {
-  return find(user?.wallets, (wallet) => wallet.coin === coin)?.address
+function getWallet(user?: Api.User | Api.Viewer, coin?: App.Coin): Api.Wallet | undefined {
+  return find(user?.wallets, (wallet) => wallet.coin === coin)
 }
 
 export default {
   getNickname,
-  getWalletAddress,
+  getWallet,
 }

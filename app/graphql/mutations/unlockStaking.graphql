@@ -1,0 +1,15 @@
+#import "graphql/fragments/stakingWizard.graphql"
+
+mutation UnlockStaking(
+  $walletId: ID!
+  $pool: StakingPool!
+  $txId: String!
+) {
+  unlockStaking(
+    walletId: $walletId
+    pool: $pool
+    txId: $txId
+  ) {
+    ...StakingWizardFields
+  }
+}

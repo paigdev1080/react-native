@@ -8,7 +8,9 @@ import { useApp } from 'services/app'
 import ChatManager from 'services/chat'
 import t from 'services/i18n'
 import MessageManager from 'services/message'
+import NotificationManager from 'services/NotificationManager'
 import { SafeAreaView } from 'services/safeArea'
+import { useWalletConnect } from 'services/walletconnect'
 
 import { useOneSignal } from 'hooks'
 
@@ -18,6 +20,12 @@ import {
   AttachmentsScreen,
   BlockedScreen,
   CreateConversationScreen,
+  DeFiDetailScreen,
+  DeFiStakeDepositScreen,
+  DeFiStakeScreen,
+  DeFiStakeWithdrawScreen,
+  DeFiSwapScreen,
+  DeFiWalletStatusScreen,
   PrivacyScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
@@ -27,8 +35,9 @@ import {
   WebScreen,
 } from 'screens'
 
-import NotificationManager from 'components/blocks/NotificationManager'
 import {
+  DeFiDetailHeader,
+  DeFiStakeHeader,
   GenericHeader,
   RichTextHeader,
   UserGroupProfileHeader,
@@ -55,9 +64,11 @@ type PushData = {
   type: 'chat'
 }
 
+// TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
+  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
 
   useOneSignal({
     userId: viewer?.id,
@@ -79,6 +90,21 @@ function MainNavigator() {
       }
     },
   })
+
+  // TODO: temp and dirty
+  const navigateWithWalletconnectCheck = useCallback(
+    async (route) => {
+      if (connector.connected) {
+        navigation.navigate(route)
+        return
+      }
+
+      const accounts = await connect()
+      await createWalletsIfNeeded(accounts)
+    },
+    [connect, connector, createWalletsIfNeeded, navigation],
+  )
+  // --
 
   const handleOpenConversation = useCallback(
     (channel?: Api.ChatChannel) => {
@@ -150,13 +176,35 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleBuyCoin = useCallback(() => {
+    navigation.navigate(Routes.DeFiWalletStatus)
+  }, [navigation])
+
+  const handleDeFiDetailStake = useCallback(() => {
+    navigateWithWalletconnectCheck(Routes.DeFiStake)
+  }, [navigateWithWalletconnectCheck])
+
+  const handleDeFiDetailUnstake = useCallback(() => {
+    navigateWithWalletconnectCheck(Routes.DeFiStakeWithdraw)
+  }, [navigateWithWalletconnectCheck])
+
+  const handleDeFiDetailURLOpen = useCallback(
+    (url: string) => {
+      // TODO: duplicate of `handleAttachmentsURLPresent`. refactor
+      navigation.navigate(Routes.Web, {
+        uri: url,
+      })
+    },
+    [navigation],
+  )
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    // navigation.navigate(Routes.ConversationNavigator, {
-    //   screen: Routes.Conversation,
-    //   params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
-    // })
+    //   navigation.navigate(Routes.DeFiStake, {
+    //     // screen: Routes.DeFiStakeWithdraw,
+    //     // params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
+    //   })
     // }, 250)
   }, [navigation])
   // --
@@ -231,6 +279,76 @@ function MainNavigator() {
               onDeleteChannel={handleUserProfileDeleteChannel}
               onOpenConversation={handleOpenConversation}
             />
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiSwap}
+          options={{
+            header: () => null,
+          }}
+        >
+          {(props) => <DeFiSwapScreen {...props} onBuyCoin={handleBuyCoin} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiWalletStatus}
+          options={{
+            title: t('screen.defiWalletStatus.title'),
+            header: (props) => <RichTextHeader {...props} />,
+          }}
+        >
+          {(props) => <DeFiWalletStatusScreen {...props} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiDetail}
+          options={{
+            header: (props) => <DeFiDetailHeader {...props} />,
+          }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiDetailScreen
+                {...props}
+                onStake={handleDeFiDetailStake}
+                onURLOpen={handleDeFiDetailURLOpen}
+                onUnstake={handleDeFiDetailUnstake}
+              />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStake}
+          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeScreen {...props} onFinish={navigation.goBack} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStakeDeposit}
+          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeDepositScreen {...props} />
+            </SafeAreaView>
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.DeFiStakeWithdraw}
+          options={{ header: (props) => <RichTextHeader {...props} />, title: 'Unstake' }}
+        >
+          {(props) => (
+            <SafeAreaView bottom>
+              <DeFiStakeWithdrawScreen {...props} onFinish={navigation.goBack} />
+            </SafeAreaView>
           )}
         </Stack.Screen>
 

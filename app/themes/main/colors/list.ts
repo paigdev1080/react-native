@@ -4,6 +4,12 @@ import palette from '../palette'
 
 export default {
   list: {
+    border: {
+      color: palette.gray60,
+    },
+    background: {
+      color: palette.white,
+    },
     separator: {
       bg: palette.gray80,
     },

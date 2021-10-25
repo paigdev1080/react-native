@@ -1,0 +1,15 @@
+#import "graphql/fragments/stakingWizard.graphql"
+
+mutation StartStaking(
+  $walletId: ID!
+  $pool: StakingPool!
+  $amount: Float!
+) {
+  startStaking(
+    walletId: $walletId
+    pool: $pool
+    amount: $amount
+  ) {
+    ...StakingWizardFields
+  }
+}

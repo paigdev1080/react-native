@@ -5,6 +5,8 @@ import isNil from 'lodash/isNil'
 
 import { COIN } from 'constants/wallet'
 
+import { getCAKEBalance, getUSDTBalance } from 'services/web3/contracts'
+
 function requestURL(wallet: Api.Wallet): string | undefined {
   switch (wallet.coin) {
     case COIN.bitcoin:
@@ -31,8 +33,16 @@ function processResponse(data: any, wallet: Api.Wallet): number | undefined {
   }
 }
 
-const fetcher = (url, wallet) =>
-  axios.get(url).then((response) => processResponse(response.data, wallet))
+const fetcher = (url, wallet) => {
+  if (wallet.coin === COIN.cake) {
+    return getCAKEBalance(wallet.address).then((result) => Number(result))
+  }
+  if (wallet.coin === COIN.usdt) {
+    return getUSDTBalance(wallet.address).then((result) => Number(result))
+  }
+
+  return axios.get(url).then((response) => processResponse(response.data, wallet))
+}
 
 function useWalletBalance(wallet?: Api.Wallet) {
   const { data: balance, error } = useSWR(wallet ? [requestURL(wallet), wallet] : null, fetcher)

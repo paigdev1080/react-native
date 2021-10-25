@@ -38,6 +38,41 @@ export enum Coin {
   BEP20USDT = 'BEP20USDT',
 }
 
+export enum StakingPool {
+  AutoCAKE = 'AutoCAKE',
+}
+
+export enum Timeframe {
+  Year = 'year',
+  Quarter = 'quarter',
+  Month = 'month',
+  Week = 'week',
+  Day = 'day',
+}
+
+export enum NotificationKind {
+  ContactCreated = 'contactCreated',
+  DeFiTransactionFailed = 'deFiTransactionFailed',
+  InviteCreated = 'inviteCreated',
+  RequestAccepted = 'requestAccepted',
+  RequestCreated = 'requestCreated',
+  RequestDeclined = 'requestDeclined',
+  SpentApproved = 'spentApproved',
+  StakeCompleted = 'stakeCompleted',
+  StakingUnlocked = 'stakingUnlocked',
+  Swapped = 'swapped',
+  TransactionCreated = 'transactionCreated',
+  UnstakeCompleted = 'unstakeCompleted',
+}
+
+export enum DeFiTransactionKind {
+  ApproveSpent = 'approveSpent',
+  InternalFee = 'internalFee',
+  Stake = 'stake',
+  Swap = 'swap',
+  Unstake = 'unstake',
+}
+
 // TODO: kinda mix of events and actions
 export enum Event {
   AttachmentListItemVideoContentStop = 'AttachmentListItemVideoContentStop',

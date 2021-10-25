@@ -2,6 +2,8 @@ import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
 import CommunicationPanel from './CommunicationPanel'
 import ConversationList from './ConversationList'
+import CurrencyAmountInput from './CurrencyAmountInput'
+import CurrencyInput from './CurrencyInput'
 import EyeButton from './EyeButton'
 import GifSearch from './GifSearch'
 import ImageModal from './ImageModal'
@@ -27,6 +29,8 @@ export {
   AttachmentsPreview,
   CommunicationPanel,
   ConversationList,
+  CurrencyAmountInput,
+  CurrencyInput,
   EyeButton,
   GifSearch,
   ImageModal,

@@ -1,0 +1,7 @@
+fragment StakingWizardFields on StakingWizard {
+  id
+  stakeId
+  amount
+  internalFeeCollected
+  completedAt
+}

@@ -1,7 +1,15 @@
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { UIActivityIndicator } from 'react-native-indicators'
 import styled, { css } from 'styled-components/native'
-import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-system'
+import {
+  margin,
+  MarginProps,
+  padding,
+  PaddingProps,
+  styleFn,
+  width,
+  WidthProps,
+} from 'styled-system'
 
 import { mapToTheme, styles, ThemeProps } from 'services/theme'
 
@@ -55,7 +63,7 @@ const containerStretchStyle: styleFn = ({ stretch }) =>
     flex: 1,
   }
 
-export type ContainerProps = MarginProps & PaddingProps
+export type ContainerProps = MarginProps & PaddingProps & WidthProps
 
 export const Container = styled(TouchableWithoutFeedback).attrs((props) => ({
   containerStyle: {
@@ -76,6 +84,7 @@ export const Container = styled(TouchableWithoutFeedback).attrs((props) => ({
   border-color: ${mapToTheme('components.button.container.border.color')};
   padding-horizontal: ${mapToTheme('components.button.container.paddingHorizontal')};
 
+  ${width}
   ${containerDisabledCss}
   ${containerOutlineCss}
   ${containerPressedCss}

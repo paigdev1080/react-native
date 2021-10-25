@@ -8,7 +8,14 @@ import CheckMemoScreen from './CheckMemo'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateConversationScreen from './CreateConversation'
-import DeFiCountdownScreen from './DeFiCountdown'
+import DeFiScreen from './DeFi'
+import DeFiDetailScreen from './DeFiDetails'
+import DeFiStakeScreen from './DeFiStake'
+import DeFiStakeDepositScreen from './DeFiStakeDeposit'
+import DeFiStakeWithdrawScreen from './DeFiStakeWithdraw'
+import DeFiStakeWithdrawConfirmationScreen from './DeFiStakeWithdrawConfirmation'
+import DeFiSwapScreen from './DeFiSwap'
+import DeFiWalletStatusScreen from './DeFiWalletStatus'
 import MemoRestoreScreen from './MemoRestore'
 import MessageAttachmentsScreen from './MessageAttachments'
 import PINScreen from './PIN'
@@ -36,7 +43,14 @@ export {
   ContactsWalletsScreen,
   ConversationScreen,
   CreateConversationScreen,
-  DeFiCountdownScreen,
+  DeFiScreen,
+  DeFiSwapScreen,
+  DeFiStakeScreen,
+  DeFiStakeDepositScreen,
+  DeFiStakeWithdrawScreen,
+  DeFiStakeWithdrawConfirmationScreen,
+  DeFiDetailScreen,
+  DeFiWalletStatusScreen,
   MemoRestoreScreen,
   MessageAttachmentsScreen,
   PINScreen,

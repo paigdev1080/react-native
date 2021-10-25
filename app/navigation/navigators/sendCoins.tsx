@@ -67,11 +67,6 @@ function SendCoinsNavigator() {
 
   const handleConfirmPINFinish = useCallback(
     async (pin) => {
-      if (!connector.connected) {
-        console.log('no connected to WC')
-        return
-      }
-
       try {
         pinScreenRef.current?.setLoading(true)
 
@@ -84,15 +79,8 @@ function SendCoinsNavigator() {
         }
 
         const { amount, contact, wallet } = transactionParams
-        const address = Utils.User.getWalletAddress(contact.user, wallet.coin)
-        const transaction = await connector.sendTransaction({
-          from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-          to: '0xa80240eb5d7e05d3f250cf000eec0891d00b51cc',
-          // value: 0,
-          data: '0x4641257d',
-        })
-        console.log({ transaction })
-        // await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
+        const address = Utils.User.getWallet(contact.user, wallet.coin)?.address
+        await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
 
         pinScreenRef.current?.reset()
         pinScreenRef.current?.setLoading(false)

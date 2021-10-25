@@ -18,6 +18,9 @@ export default {
       color: {
         default: palette.night60,
       },
+      alertnativeColor: {
+        default: palette.gray60,
+      },
     },
   },
   stack: {

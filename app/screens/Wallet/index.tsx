@@ -3,15 +3,14 @@ import { StatusBar } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
-import { useWalletConnect } from '@walletconnect/react-native-dapp'
-import { DateTime } from 'luxon'
+
+
 import { MarginProps } from 'styled-system'
 
-import { Coin } from 'constants/enums'
+import t from 'services/i18n'
+import { showError } from 'services/toast'
+import { useWalletConnect } from 'services/walletconnect'
 
-import TokensService from 'services/tokens'
-import web3 from 'services/web3'
-import { CAKE, PancakeRouter, USDT } from 'services/web3/contracts'
 
 import { SectionControl } from 'components/blocks'
 import Wallet from 'components/blocks/WalletList/Items/Wallet'
@@ -52,7 +51,8 @@ function WalletScreen({
   const [headerOpacity, setHeaderOpacity] = useState(1)
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
-  const connector = useWalletConnect()
+  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
+
 
   // TODO: localize
   const sections = useMemo(
@@ -93,45 +93,21 @@ function WalletScreen({
 
   const testWalletconnect = useCallback(async () => {
     try {
-      if (!connector.connected) {
-        const result = await connector.connect({ chainId: 56 })
-        console.log('connect result', result, 'rpc', connector.rpcUrl)
+      if (connector.connected) {
+        onWalletAdd?.()
         return
       }
 
-      // -- Approve swap
-      // const result = await connector.sendTransaction({
-      //   from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-      //   to: USDT.options.address,
-      //   data: USDT.methods
-      //     .approve(PancakeRouter.options.address, web3.utils.toWei('1'))
-      //     .encodeABI(),
-      // })
-      // console.log({ result })
-
-      const info = await TokensService.getTokenInfo(Coin.CAKE)
-      const amount = 0.25
-      const minAmount = amount / Number(info?.price ?? 0)
-
-      const swapResult = await connector.sendTransaction({
-        from: '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-        to: PancakeRouter.options.address,
-        data: PancakeRouter.methods
-          .swapExactTokensForTokens(
-            web3.utils.toWei(`${amount}`),
-            web3.utils.toWei(`${minAmount}`),
-            [USDT.options.address, CAKE.options.address],
-            '0x10753266D93D7f712253407F744763Bb0F13E6fa',
-            Math.round(DateTime.utc().plus({ minute: 20 }).toSeconds()),
-          )
-          .encodeABI(),
-      })
-
-      console.log({ swapResult })
+      const accounts = await connect()
+      await createWalletsIfNeeded(accounts)
     } catch (error) {
-      console.log({ error })
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: error.message,
+      })
     }
-  }, [connector])
+  }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
+
 
   return (
     <Column stretch>

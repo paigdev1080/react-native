@@ -3,8 +3,10 @@ import AudioBar from './AudioBar'
 import BillCutLine from './BillCutLine'
 import BottomSheet from './BottomSheet'
 import Checkbox from './Checkbox'
+import CircularProgressBar from './CircularProgressBar'
 import ConfirmButton from './ConfirmButton'
 import CurrencyIcon from './CurrencyIcon'
+import DashedLine from './DashedLine'
 import Dot from './Dot'
 import FlatList from './FlatList'
 import GradientButton from './GradientButton'
@@ -13,9 +15,11 @@ import Hyperlink from './Hyperlink'
 import ListItemCheckbox from './ListItemCheckbox'
 import OverlayCircles from './OverlayCircles'
 import PageControl from './PageControl'
+import Pill from './Pill'
 import PinInput from './PinInput'
 import Popup from './Popup'
 import ProgressBar from './ProgressBar'
+import Slider from './Slider'
 import Switch from './Switch'
 import TransactionStatusImage from './TransactionStatusImage'
 
@@ -23,8 +27,10 @@ export {
   ActivityIndicator,
   AudioBar,
   BillCutLine,
+  DashedLine,
   BottomSheet,
   Checkbox,
+  CircularProgressBar,
   ConfirmButton,
   CurrencyIcon,
   Dot,
@@ -35,9 +41,11 @@ export {
   ListItemCheckbox,
   OverlayCircles,
   PageControl,
+  Pill,
   PinInput,
   Popup,
   ProgressBar,
+  Slider,
   Switch,
   TransactionStatusImage,
 }

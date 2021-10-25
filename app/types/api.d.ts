@@ -7,6 +7,7 @@ declare namespace Api {
     profile: UserProfile
     onboardingCompleted: boolean
     deactivationAt?: string
+    wallets?: Wallet[]
   }
 
   type User = {

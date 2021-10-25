@@ -27,7 +27,7 @@ function TransactionSetupScreenChooseContactButton({
   const data = useMemo(
     () => ({
       nickname: Utils.User.getNickname(contact?.user),
-      walletAddress: Utils.User.getWalletAddress(contact?.user, coin),
+      walletAddress: Utils.User.getWallet(contact?.user, coin)?.address,
     }),
     [coin, contact],
   )

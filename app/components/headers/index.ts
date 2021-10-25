@@ -1,4 +1,6 @@
 import ConversationHeader from './Conversation'
+import DeFiDetailHeader from './DeFiDetail'
+import DeFiStakeHeader from './DeFiStake'
 import GenericHeader from './Generic'
 import MessageAttachmentsHeader from './MessageAttachments'
 import RichTextHeader from './RichText'
@@ -16,4 +18,6 @@ export {
   UserProfileHeader,
   UserGroupProfileHeader,
   UtilityHeader,
+  DeFiDetailHeader,
+  DeFiStakeHeader,
 }

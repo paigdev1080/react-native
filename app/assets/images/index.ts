@@ -7,6 +7,7 @@ import appGuideStayAlwaysImage from './appGuide/stayAlways.png'
 import appGuideWelcomeImage from './appGuide/welcome.png'
 import arrowIcon from './icons/arrow.png'
 import arrowBackIcon from './icons/arrowBack.png'
+import arrowExchangeIcon from './icons/arrowExchange.png'
 import arrowForwardIcon from './icons/arrowForward.png'
 import arrowIncomingIcon from './icons/arrowIncoming.png'
 import arrowOutgoingIcon from './icons/arrowOutgoing.png'
@@ -43,6 +44,7 @@ import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
 import feedbackIcon from './icons/feedback.png'
+import foreignLinkIcon from './icons/foreignLink.png'
 import galleryIcon from './icons/gallery.png'
 import galleryPermissionIcon from './icons/galleryPermission.png'
 import infoIcon from './icons/info.png'
@@ -61,6 +63,7 @@ import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
 import playCircledIcon from './icons/playCircled.png'
 import plusIcon from './icons/plus.png'
+import profitIcon from './icons/profit.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
 import settingsBlockedIcon from './icons/settings/blocked.png'
@@ -85,12 +88,15 @@ import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
+import walletconnectSmallIcon from './icons/walletconnectSmall.png'
 import accessImage from './access.png'
 import confettiImage from './confetti.png'
+import emptyDeFiImage from './emptyDeFi.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
 import logoBorderlessSmallImage from './logoBorderlessSmall.png'
 import logoTitledImage from './logoTitled.png'
+import swapDeFiImage from './swapDeFi.png'
 import trustwalletSmallImage from './trustwalletSmall.png'
 
 export {
@@ -106,9 +112,11 @@ export {
   arrowBackIcon,
   arrowIncomingIcon,
   arrowOutgoingIcon,
+  arrowExchangeIcon,
   arrowRightIcon,
   autoAppearanceIcon,
   backArrowIcon,
+  foreignLinkIcon,
   bellIcon,
   blockIcon,
   blockedUserIcon,
@@ -143,6 +151,7 @@ export {
   galleryPermissionIcon,
   infoIcon,
   lightAppearanceIcon,
+  profitIcon,
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,
@@ -179,13 +188,16 @@ export {
   transactionPendingIcon,
   trashIcon,
   trashBinIcon,
+  emptyDeFiImage,
+  trustwalletSmallImage,
   userAvatarIcon,
   userAvatarDarkIcon,
+  walletconnectSmallIcon,
   accessImage,
   confettiImage,
   lockImage,
   logoImage,
   logoBorderlessSmallImage,
   logoTitledImage,
-  trustwalletSmallImage,
+  swapDeFiImage,
 }

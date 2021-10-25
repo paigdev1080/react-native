@@ -1,0 +1,15 @@
+#import "graphql/fragments/stakeStatistics.graphql"
+
+query StakeStatistics(
+  $walletId: ID!
+  $pool: StakingPool!
+  $timeframe: Timeframe!
+) {
+  stakeStatistics(
+    walletId: $walletId
+    pool: $pool
+    timeframe: $timeframe
+  ) {
+    ...StakeStatisticsFields
+  }
+}
