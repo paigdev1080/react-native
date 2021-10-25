@@ -1,6 +1,7 @@
 import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
+import { useWalletConnect } from '@walletconnect/react-native-dapp'
 
 import toNumber from 'lodash/toNumber'
 
@@ -34,6 +35,7 @@ function SendCoinsNavigator() {
   const [transactionParams, setTransactionParams] = useState<any>(undefined)
 
   const navigation = useNavigation()
+  const connector = useWalletConnect()
   const { checkPIN } = useUserInfo()
 
   const navigateToRoot = useCallback(() => {
@@ -91,7 +93,7 @@ function SendCoinsNavigator() {
         })
       }
     },
-    [checkPIN, navigation, transactionParams],
+    [checkPIN, connector, navigation, transactionParams],
   )
 
   const handleWalletsWalletSelect = useCallback(
