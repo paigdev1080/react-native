@@ -90,8 +90,6 @@ function WalletScreen({
   const testWalletconnect = useCallback(async () => {
     try {
       if (connector.connected) {
-        connector.killSession()
-        return
         onWalletAdd?.()
         return
       }
