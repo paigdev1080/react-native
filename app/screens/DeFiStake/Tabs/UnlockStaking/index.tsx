@@ -103,13 +103,14 @@ function UnlockStakingTab({ onFinish }: Props) {
     try {
       setLoading(true)
 
-      const transactionId = await collectFee(amount)
+      const fixedAmount = amountNumber.toFixed(12)
+      const transactionId = await collectFee(fixedAmount)
       const walletId = Utils.User.getWallet(viewer, COIN.cake)?.id
       await startStaking({
         variables: {
           walletId,
           pool: StakingPool.AutoCAKE,
-          amount: amountNumber,
+          amount: Number(fixedAmount),
         },
       })
       const unlockResult = await unlockStaking({
@@ -125,7 +126,7 @@ function UnlockStakingTab({ onFinish }: Props) {
           title: 'Success',
           message: 'Staking unlocked',
         })
-        onFinish?.(amount)
+        onFinish?.(fixedAmount)
       } else {
         showSuccess({
           title: 'Please wait',

@@ -72,6 +72,10 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
   //   [],
   // )
 
+  // TODO: add proper utility function to check for minor balances
+  const unstakeDisabled = Number(Utils.Currency.format(stake?.totalAmount ?? 0, 'long')) < 0.000001
+  // --
+
   return (
     <>
       <Column fullHeight justifyBetween stretch>
@@ -211,7 +215,12 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
         <Row px={5} justifyBetween>
           <DefaultBtn title="+ STAKE" stretch onPress={onStake} />
           <Row mx={3} />
-          <DefaultBtn title="- UNSTAKE" stretch onPress={handleUnstake} />
+          <DefaultBtn
+            disabled={unstakeDisabled}
+            title="- UNSTAKE"
+            stretch
+            onPress={handleUnstake}
+          />
         </Row>
       </Column>
       <SystemFeeModal
