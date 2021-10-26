@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
@@ -7,7 +7,7 @@ import numeral from 'numeral'
 import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 // import { profitIcon } from 'assets/images'
-import { Coin } from 'constants/enums'
+import { Coin, StakingPool } from 'constants/enums'
 import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL, SYSTEM_FEE } from 'constants/values'
 
 import TokensService from 'services/tokens'
@@ -26,7 +26,7 @@ import LinkItem from './LinkItem'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onStake?: () => void
-  onUnstake?: () => void
+  onUnstake?: (pool: StakingPool, walletId: string) => void
   onURLOpen?: (url: string) => void
 }
 
@@ -44,6 +44,14 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
     skip: !route?.params?.pool || !route?.params?.walletId,
   })
   const stake = stakeData?.stakeByPoolAndWallet
+
+  const handleUnstake = useCallback(() => {
+    const pool = route?.params?.pool
+    const walletId = route?.params?.walletId
+    if (!pool || !walletId) return
+
+    onUnstake?.(pool, walletId)
+  }, [route, onUnstake])
 
   useEffect(() => {
     // TODO: cache somewhere
@@ -203,7 +211,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
         <Row px={5} justifyBetween>
           <DefaultBtn title="+ STAKE" stretch onPress={onStake} />
           <Row mx={3} />
-          <DefaultBtn title="- UNSTAKE" stretch onPress={onUnstake} />
+          <DefaultBtn title="- UNSTAKE" stretch onPress={handleUnstake} />
         </Row>
       </Column>
       <SystemFeeModal

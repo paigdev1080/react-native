@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Keyboard, Pressable } from 'react-native'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
@@ -23,6 +23,8 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: rename to DeFiStakeWizardScreen
 function DeFiStakeScreen({ onFinish }: Props) {
+  const stakeUpdatedAtRef = useRef<string | undefined>(undefined)
+
   const [activeSlideIndex, setActiveSlideIndex] = useState(0)
   const [amount, setAmount] = useState<string | undefined>(undefined)
 
@@ -37,12 +39,16 @@ function DeFiStakeScreen({ onFinish }: Props) {
   })
 
   useEffect(() => {
-    const activeWizard = stakeData?.stakeByPoolAndWallet?.activeWizard
-    if (activeWizard?.internalFeeCollected) {
-      setAmount(activeWizard.amount.toString())
+    const stake = stakeData?.stakeByPoolAndWallet
+    if (stake?.activeWizard?.internalFeeCollected) {
+      setAmount(stake.activeWizard.amount.toString())
       setActiveSlideIndex(2)
+    } else if (stake?.activeWizard) {
+      setActiveSlideIndex(1)
     }
-  }, [stakeData])
+
+    stakeUpdatedAtRef.current = stake?.updatedAt
+  }, [stakeData, onFinish])
 
   // TODO: remove this shit
   const pages = useMemo(

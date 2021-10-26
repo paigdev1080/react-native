@@ -86,7 +86,7 @@ function StakeTab({ amount, onFinish }: Props) {
       }
 
       const transactionId = await stake(amount)
-      await completeStake({
+      const stakeResult = await completeStake({
         variables: {
           walletId: wallet.id,
           pool: StakingPool.AutoCAKE,
@@ -94,10 +94,19 @@ function StakeTab({ amount, onFinish }: Props) {
         },
       })
 
-      showSuccess({
-        title: 'Please wait',
-        message: 'Processing transaction',
-      })
+      const resultStake = stakeResult?.data?.stake
+      if (resultStake && !resultStake.activeWizard) {
+        showSuccess({
+          title: 'Success',
+          message: 'Staking confirmed',
+        })
+        onFinish?.()
+      } else {
+        showSuccess({
+          title: 'Please wait',
+          message: 'Processing transaction',
+        })
+      }
     } catch (error) {
       setLoading(false)
       showError({
@@ -105,7 +114,7 @@ function StakeTab({ amount, onFinish }: Props) {
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [amount, completeStake, stake, viewer])
+  }, [amount, completeStake, stake, viewer, onFinish])
 
   const handleAllowanceModalFinish = useCallback(
     async (confirmation: boolean) => {

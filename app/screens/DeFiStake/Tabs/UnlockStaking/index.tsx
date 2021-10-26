@@ -112,7 +112,7 @@ function UnlockStakingTab({ onFinish }: Props) {
           amount: amountNumber,
         },
       })
-      await unlockStaking({
+      const unlockResult = await unlockStaking({
         variables: {
           walletId,
           pool: StakingPool.AutoCAKE,
@@ -120,10 +120,18 @@ function UnlockStakingTab({ onFinish }: Props) {
         },
       })
 
-      showSuccess({
-        title: 'Please wait',
-        message: 'Processing transaction',
-      })
+      if (unlockResult?.data?.unlockStaking?.internalFeeCollected) {
+        showSuccess({
+          title: 'Success',
+          message: 'Staking unlocked',
+        })
+        onFinish?.(amount)
+      } else {
+        showSuccess({
+          title: 'Please wait',
+          message: 'Processing transaction',
+        })
+      }
     } catch (error) {
       setLoading(false)
       showError({
@@ -131,7 +139,7 @@ function UnlockStakingTab({ onFinish }: Props) {
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [amount, collectFee, startStaking, unlockStaking, viewer])
+  }, [amount, collectFee, startStaking, unlockStaking, viewer, onFinish])
 
   const handleAmountPercentageChange = useCallback(
     (percentage) => {
