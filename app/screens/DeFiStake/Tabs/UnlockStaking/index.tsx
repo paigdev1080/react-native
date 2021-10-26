@@ -7,6 +7,7 @@ import unlockStakingMutation from 'graphql/mutations/unlockStaking.graphql'
 import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 import { Coin, NotificationKind, StakingPool } from 'constants/enums'
+import { SYSTEM_FEE } from 'constants/values'
 import { COIN } from 'constants/wallet'
 
 import { useApp } from 'services/app'
@@ -19,9 +20,11 @@ import { getCAKEBalance } from 'services/web3/contracts'
 
 import Utils from 'utils'
 
+import LinkItem from 'screens/DeFiDetails/LinkItem' // TODO: extract
 import { UnlockStakeModal } from 'screens/DeFiStake/Modals'
 
 import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
+import { SystemFeeModal } from 'components/blocks/modals'
 import { Button, Column, Text } from 'components/ui'
 
 type Props = {
@@ -35,6 +38,7 @@ function UnlockStakingTab({ onFinish }: Props) {
   const [cakeUsdt, setCakeUsdt] = useState(0)
   const [unlockStakeModalVisible, setUnlockStakeModalVisible] = useState(false)
   const [stakingUnlocked, setStakingUnlocked] = useState(false)
+  const [systemFeeModalVisible, setSystemFeeModalVisible] = useState(false)
 
   const { viewer } = useApp()
   const { collectFee } = useWalletConnect()
@@ -167,6 +171,13 @@ function UnlockStakingTab({ onFinish }: Props) {
           Balance: {numeral(balance).format('0.0000[00]')}
         </Text>
         <CurrencyAmountInput disabled={loading} onChange={handleAmountPercentageChange} />
+        <LinkItem
+          mt={5}
+          text={`SappChat Fee: ${numeral(SYSTEM_FEE).format('0%')}`}
+          onPress={() => {
+            setSystemFeeModalVisible(true)
+          }}
+        />
       </Column>
       <Column px={5}>
         <Button
@@ -182,6 +193,12 @@ function UnlockStakingTab({ onFinish }: Props) {
         onAction={handleUnlockStaking}
         onClose={() => {
           setUnlockStakeModalVisible(false)
+        }}
+      />
+      <SystemFeeModal
+        visible={systemFeeModalVisible}
+        onHide={() => {
+          setSystemFeeModalVisible(false)
         }}
       />
     </Column>

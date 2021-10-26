@@ -114,7 +114,7 @@ function SwapTab({ onFinish }: Props) {
       </Column>
       <Row px={5}>
         <Button loading={loading} title="SWAP" stretch onPress={handleSwap} />
-        <Button loading={loading} ml={3} title="SKIP" stretch onPress={onFinish} />
+        <Button loading={loading} ml={3} title="CONTINUE" stretch onPress={onFinish} />
       </Row>
     </Column>
   )

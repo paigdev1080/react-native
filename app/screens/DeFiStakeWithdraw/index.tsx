@@ -159,7 +159,6 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
               </>
             )}
             <LinkItem text={`Performance Fee ${numeral(info?.performanceFee).format('0.[00]')}%`} />
-            <LinkItem text="SappChat Fee: 1%" />
           </Column>
         </Column>
 

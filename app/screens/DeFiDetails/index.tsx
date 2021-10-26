@@ -8,16 +8,16 @@ import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.grap
 
 // import { profitIcon } from 'assets/images'
 import { Coin } from 'constants/enums'
-import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL } from 'constants/values'
+import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL, SYSTEM_FEE } from 'constants/values'
 
 import TokensService from 'services/tokens'
 import { getCAKEInfo } from 'services/web3/contracts'
 
+import { SystemFeeModal } from 'components/blocks/modals'
 import { Button as DefaultBtn, Column, /* Image, */ Row, Text } from 'components/ui'
 
 import Button from './Button'
 import Chart from './Chart'
-import HelpModal from './HelpModal'
 import LinkItem from './LinkItem'
 // import { FlatList, ItemSeparator } from './styles'
 // import TransactionItem from './TransactionItem'
@@ -32,7 +32,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
   const [info, setInfo] = useState<any | undefined>(undefined)
   const [cakeUsdt, setCakeUsdt] = useState(0)
-  const [helpVisible, setHelpVisible] = useState(false)
+  const [systemFeeModalVisible, setSystemFeeModalVisible] = useState(false)
 
   const { data: stakeData } = useQuery(stakeByPoolAndWalletQuery, {
     variables: {
@@ -172,7 +172,12 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                   <LinkItem
                     text={`Performance Fee ${numeral(info?.performanceFee).format('0.[00]')}%`}
                   />
-                  <LinkItem text="SappChat Fee: 1%" />
+                  <LinkItem
+                    text={`SappChat Fee: ${numeral(SYSTEM_FEE).format('0%')}`}
+                    onPress={() => {
+                      setSystemFeeModalVisible(true)
+                    }}
+                  />
                 </Column>
               </Row>
             </Row>
@@ -204,25 +209,12 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
           <DefaultBtn title="- UNSTAKE" stretch onPress={onUnstake} />
         </Row>
       </Column>
-
-      {/* TODO: not used atm. needs refactoring */}
-      <HelpModal
-        visible={helpVisible}
+      <SystemFeeModal
+        visible={systemFeeModalVisible}
         onHide={() => {
-          setHelpVisible(false)
+          setSystemFeeModalVisible(false)
         }}
-      >
-        <Column>
-          <Text fontSize={2} alignCenter bold>
-            SappChat Fee: 1%
-          </Text>
-          <Column my={3} />
-          <Text color="textDustyGrey" fontSize={1}>
-            Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia
-            consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.
-          </Text>
-        </Column>
-      </HelpModal>
+      />
     </>
   )
 }

@@ -1,23 +1,23 @@
 import React from 'react'
+import { pick } from '@styled-system/props'
 
 import { Column, DashedLine, Text } from 'components/ui'
 
-import { Link } from './styles'
+import { Link, LinkProps } from './styles'
 
-type Props = {
+type Props = LinkProps & {
   text: string
   onPress?: () => void
 }
 
-function LinkItem({ text, onPress }: Props) {
+function LinkItem({ text, onPress, ...rest }: Props) {
   return (
-    <Link onPress={onPress}>
-      <Column mb={3}>
+    <Link {...pick(rest)} onPress={onPress}>
+      <Column>
         <Text color="textSuccess" fontSize={0}>
           {text}
         </Text>
-        <Column mb={1} />
-        <DashedLine color="textSuccess" />
+        <DashedLine color="textSuccess" mt={1} />
       </Column>
     </Link>
   )
