@@ -10,7 +10,7 @@ import { useApp } from 'services/app'
 import t from 'services/i18n'
 import { showError, showSuccess } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
-import { getUSDTBalance } from 'services/web3/contracts'
+import { getCAKEBalance, getUSDTBalance } from 'services/web3/contracts'
 
 import Utils from 'utils'
 
@@ -26,7 +26,8 @@ type Props = {
 function SwapTab({ onFinish }: Props) {
   const [swapApproved, setSwapApproved] = useState(false)
   const [amount, setAmount] = useState<string | undefined>(undefined)
-  const [balance, setBalance] = useState('0')
+  const [usdtBalance, setUSDTBalance] = useState('0')
+  const [cakeBalance, setCakeBalance] = useState('0')
   const [loading, setLoading] = useState(false)
 
   const { viewer } = useApp()
@@ -35,17 +36,18 @@ function SwapTab({ onFinish }: Props) {
 
   useEffect(() => {
     if (!wallet?.address) return
-    getUSDTBalance(wallet.address).then(setBalance)
+    getUSDTBalance(wallet.address).then(setUSDTBalance)
+    getCAKEBalance(wallet.address).then(setCakeBalance)
   }, [wallet])
 
   const handleAmountPercentageChange = useCallback(
     (percentage) => {
-      const balanceNumber = Number(balance)
+      const balanceNumber = Number(usdtBalance)
       if (!balanceNumber || !percentage) return
 
       setAmount(numeral(balanceNumber * Math.min(0.9999999, percentage)).format('0.0000[00]'))
     },
-    [balance],
+    [usdtBalance],
   )
 
   const handleSwap = useCallback(async () => {
@@ -89,9 +91,15 @@ function SwapTab({ onFinish }: Props) {
         </Text>
 
         <Row mb={7} mt={6} alignCenter justifyBetween>
-          <CurrencyCard coin={COIN.usdt} />
+          <Column alignCenter>
+            <CurrencyCard coin={COIN.usdt} />
+            <Text mt={3}>{Utils.Currency.format(usdtBalance, 'long')}</Text>
+          </Column>
           <Icon glyph={arrowExchangeIcon} size={28} tintColor="genericControlSecondary" />
-          <CurrencyCard coin={COIN.cake} />
+          <Column alignCenter>
+            <CurrencyCard coin={COIN.cake} />
+            <Text mt={3}>{Utils.Currency.format(cakeBalance, 'long')}</Text>
+          </Column>
         </Row>
 
         <Column mb={4}>
@@ -105,16 +113,13 @@ function SwapTab({ onFinish }: Props) {
             value={amount}
             onChange={setAmount}
           />
-          <Text fontSize={0} mt={5}>
-            Balance: {balance}
-          </Text>
         </Column>
 
         <CurrencyAmountInput onChange={handleAmountPercentageChange} />
       </Column>
       <Row px={5}>
         <Button loading={loading} title="SWAP" stretch onPress={handleSwap} />
-        <Button loading={loading} ml={3} title="SKIP" stretch onPress={onFinish} />
+        <Button loading={loading} ml={3} title="CONTINUE" stretch onPress={onFinish} />
       </Row>
     </Column>
   )

@@ -1,9 +1,17 @@
+import { StyleSheet } from 'react-native'
 import styled from 'styled-components/native'
 import { padding, PaddingProps } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
 const HEADER_BORDER_RADIUS = 20
+
+export const Styles = StyleSheet.create({
+  modal: {
+    justifyContent: 'flex-end',
+    margin: 0,
+  },
+})
 
 export const Handle = styled.View`
   height: 5px;
@@ -22,7 +30,3 @@ export const Content = styled.View<PaddingProps>`
 
   ${padding}
 `
-
-export const ActivityIndicator = styled.ActivityIndicator.attrs((props) => ({
-  color: getColor('genericPrimary')(props),
-}))``

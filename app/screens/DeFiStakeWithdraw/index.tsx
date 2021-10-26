@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Keyboard, Pressable } from 'react-native'
-import { useMutation } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
 
 import unstakeMutation from 'graphql/mutations/unstake.graphql'
+import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 import { Coin, NotificationKind, StakingPool } from 'constants/enums'
 import { DEMO_WALLET_ADDRESS } from 'constants/values'
@@ -35,9 +36,14 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
   const [amount, setAmount] = useState<string | undefined>(undefined)
   const [cakeUsdt, setCakeUsdt] = useState(0)
 
-  // TODO: temp. get stake from query rather than from route params
-  const stake = route?.params?.stake
-  // --
+  const { data: stakeData } = useQuery(stakeByPoolAndWalletQuery, {
+    variables: {
+      pool: route?.params?.pool,
+      walletId: route?.params?.walletId,
+    },
+    skip: !route?.params?.pool || !route?.params?.walletId,
+  })
+  const stake = stakeData?.stakeByPoolAndWallet
 
   const [unstake] = useMutation(unstakeMutation)
   const { viewer } = useApp()
@@ -51,7 +57,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
   }, [])
 
   useEffect(() => {
-    // if (!stake?.wallet?.address) return
+    if (!stake?.wallet?.address) return
     getCAKEInfo(stake?.wallet?.address ?? DEMO_WALLET_ADDRESS).then(setInfo)
   }, [stake])
 
@@ -99,7 +105,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
       setLoading(true)
 
       const transactionId = await withdraw(amount)
-      await unstake({
+      const result = await unstake({
         variables: {
           walletId,
           pool: StakingPool.AutoCAKE,
@@ -107,10 +113,19 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
         },
       })
 
-      showSuccess({
-        title: 'Please wait',
-        message: 'Processing transaction',
-      })
+      const resultStake = result?.data?.unstake
+      if (resultStake && resultStake.updatedAt !== stake?.updatedAt) {
+        showSuccess({
+          title: 'Success',
+          message: 'Unstake complete',
+        })
+        onFinish?.()
+      } else {
+        showSuccess({
+          title: 'Please wait',
+          message: 'Processing transaction',
+        })
+      }
     } catch (error) {
       setLoading(false)
       showError({
@@ -118,7 +133,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
         message: error.message,
       })
     }
-  }, [amount, unstake, viewer, withdraw])
+  }, [amount, stake, unstake, viewer, withdraw, onFinish])
 
   const actionButtonDisabled =
     !Number(amount) || Number(amount) > (Number(info?.currentBalance) ?? 0)
@@ -140,7 +155,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
               onChange={setAmount}
             />
             <Text fontSize={0} mb={6} mt={5}>
-              Balance: {numeral(info?.currentBalance).format('0,0.0000[00]')}
+              Balance: {Utils.Currency.format(info?.currentBalance, 'long')}
             </Text>
             <CurrencyAmountInput onChange={handleAmountPercentageChange} />
           </Column>
@@ -159,7 +174,6 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
               </>
             )}
             <LinkItem text={`Performance Fee ${numeral(info?.performanceFee).format('0.[00]')}%`} />
-            <LinkItem text="SappChat Fee: 1%" />
           </Column>
         </Column>
 

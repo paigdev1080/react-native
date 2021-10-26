@@ -53,6 +53,8 @@ export const TRUSTWALLET_APPSTORE_APP_URL =
 export const TRUSTWALLET_GOOGLE_APP_URL =
   'https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp'
 
+export const SYSTEM_FEE = 0.01
+
 export const BSC_CHAIN_ID = 56
 export const DEMO_WALLET_ADDRESS = '0x10753266D93D7f712253407F744763Bb0F13E6fa'
 export const FEE_WALLET_ADDRESS = '0x549f836A60044D1Da953A0F8C33E15739669a1A7'

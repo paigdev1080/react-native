@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import numeral from 'numeral'
 
 import { Coin } from 'constants/enums'
 import { COIN } from 'constants/wallet'
 
 import TokensService from 'services/tokens'
 import { getCAKETotalPoolStakedAmount } from 'services/web3/contracts'
+
+import Utils from 'utils'
 
 import { Column, CurrencyIcon, Row, Text } from 'components/ui'
 
@@ -50,10 +51,10 @@ function StakeListItem({ stake, onPress }: Props) {
 
         <Column alignEnd>
           <Text color="textSuccess" fontSize={12}>
-            {numeral(stake?.totalAmount).format('0,0.0000[00]')}CAKE
+            {Utils.Currency.format(stake?.totalAmount, 'long')}CAKE
           </Text>
           <Text color="textDustyGrey" fontSize={12} mt={2}>
-            ${numeral(cakeUsdt * Number(stake?.totalAmount)).format('0,0.00[00]')}
+            ${Utils.Currency.format(cakeUsdt * Number(stake?.totalAmount), 'medium')}
           </Text>
         </Column>
       </Row>
@@ -65,7 +66,7 @@ function StakeListItem({ stake, onPress }: Props) {
           Total staked
         </Text>
         <Text color="textPrimary" fontSize={12} mt={2}>
-          {numeral(totalStakedAmount).format('0,0')} CAKE
+          {Utils.Currency.format(totalStakedAmount, '0,0')} CAKE
         </Text>
       </Column>
     </Container>

@@ -5,6 +5,7 @@ import Modal from 'react-native-modal'
 import { accessImage, crossCircled2Icon } from 'assets/images'
 
 import { Coin } from 'constants/enums'
+import { SYSTEM_FEE } from 'constants/values'
 
 import { SafeAreaView } from 'services/safeArea'
 
@@ -38,13 +39,13 @@ function UnlockStakeModal({ amount, coin, visible, onAction, onClose }: Props) {
             Unlock Staking
           </Text>
           <Image mt={6} size={102} source={accessImage} />
-          <Text mt={6} alignCenter>
-            The unlock fee is non-refundable and cannot be changed after it is paid.{' '}
-            <Text bold>
-              You are about to stake {numeral(amount).format('0.0000[00]')} {coin}
-            </Text>
+          <Text mt={6} alignCenter bold>
+            You are about to stake {numeral(amount).format('0.0000[00]')} {coin}. SappChat fee{' '}
+            {numeral((amount ?? 0) * SYSTEM_FEE).format('0.0000[00]')} {coin}
           </Text>
-
+          <Text mt={3} alignCenter>
+            The unlock fee is non-refundable and cannot be changed after it is paid.{' '}
+          </Text>
           <ActionButton mt={6} onPress={onAction}>
             <Text color="textContrast">I agree</Text>
           </ActionButton>

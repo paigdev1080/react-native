@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
@@ -7,24 +7,26 @@ import numeral from 'numeral'
 import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 // import { profitIcon } from 'assets/images'
-import { Coin } from 'constants/enums'
-import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL } from 'constants/values'
+import { Coin, StakingPool } from 'constants/enums'
+import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL, SYSTEM_FEE } from 'constants/values'
 
 import TokensService from 'services/tokens'
 import { getCAKEInfo } from 'services/web3/contracts'
 
+import Utils from 'utils'
+
+import { SystemFeeModal } from 'components/blocks/modals'
 import { Button as DefaultBtn, Column, /* Image, */ Row, Text } from 'components/ui'
 
 import Button from './Button'
 import Chart from './Chart'
-import HelpModal from './HelpModal'
 import LinkItem from './LinkItem'
 // import { FlatList, ItemSeparator } from './styles'
 // import TransactionItem from './TransactionItem'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onStake?: () => void
-  onUnstake?: () => void
+  onUnstake?: (pool: StakingPool, walletId: string) => void
   onURLOpen?: (url: string) => void
 }
 
@@ -32,7 +34,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
   const [info, setInfo] = useState<any | undefined>(undefined)
   const [cakeUsdt, setCakeUsdt] = useState(0)
-  const [helpVisible, setHelpVisible] = useState(false)
+  const [systemFeeModalVisible, setSystemFeeModalVisible] = useState(false)
 
   const { data: stakeData } = useQuery(stakeByPoolAndWalletQuery, {
     variables: {
@@ -42,6 +44,14 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
     skip: !route?.params?.pool || !route?.params?.walletId,
   })
   const stake = stakeData?.stakeByPoolAndWallet
+
+  const handleUnstake = useCallback(() => {
+    const pool = route?.params?.pool
+    const walletId = route?.params?.walletId
+    if (!pool || !walletId) return
+
+    onUnstake?.(pool, walletId)
+  }, [route, onUnstake])
 
   useEffect(() => {
     // TODO: cache somewhere
@@ -57,17 +67,14 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
     getCAKEInfo(stake.wallet.address).then(setInfo)
   }, [stake])
 
-  const profitText = useMemo(() => {
-    const profitNumber = Number(info?.profit)
-    if (!profitNumber || profitNumber < 0.000001) return '—'
-
-    return numeral(Number(profitNumber)).format('0,0.0000[00]')
-  }, [info])
-
   // const renderItem = useCallback(
   //   ({ item }) => <TransactionItem mx={5} my={4} transaction={item} />,
   //   [],
   // )
+
+  // TODO: add proper utility function to check for minor balances
+  const unstakeDisabled = Number(Utils.Currency.format(stake?.totalAmount ?? 0, 'long')) < 0.000001
+  // --
 
   return (
     <>
@@ -84,7 +91,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Column>
                 <Row mb={2} mt={2} alignEnd>
                   <Text fontSize={18} medium>
-                    {numeral(stake?.totalAmount).format('0,0.0000[00]')}CAKE
+                    {Utils.Currency.format(stake?.totalAmount, 'long')}CAKE
                   </Text>
                   {/* NOTE: temporary disabling profit */}
                   {/* <Row pl={3} alignCenter> */}
@@ -96,7 +103,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Row>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    ${numeral(cakeUsdt * Number(stake?.totalAmount)).format('0,0.00[00]')}
+                    ${Utils.Currency.format(cakeUsdt * Number(stake?.totalAmount), 'medium')}
                   </Text>
                 </Column>
               </Column>
@@ -145,12 +152,12 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Column>
                 <Column mb={2} mt={2}>
                   <Text fontSize={18} medium>
-                    {profitText}
+                    {Utils.Currency.format(info?.profit, 'long')}
                   </Text>
                 </Column>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    ${numeral(cakeUsdt * Number(info?.profit)).format('0,0.00[00]')}
+                    ${Utils.Currency.format(cakeUsdt * Number(info?.profit), 'medium')}
                   </Text>
                 </Column>
               </Column>
@@ -163,6 +170,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                         text={`${numeral(info?.withdrawFee).format('0.[00]')}% unstaking fee until`}
                       />
                       <LinkItem
+                        my={2}
                         text={`${info?.withdrawUnlockAt
                           ?.diff(DateTime.local())
                           .toFormat(`dd'd':hh'h':mm'm'`)}`}
@@ -172,7 +180,13 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                   <LinkItem
                     text={`Performance Fee ${numeral(info?.performanceFee).format('0.[00]')}%`}
                   />
-                  <LinkItem text="SappChat Fee: 1%" />
+                  <LinkItem
+                    mt={2}
+                    text={`SappChat Fee: ${numeral(SYSTEM_FEE).format('0%')}`}
+                    onPress={() => {
+                      setSystemFeeModalVisible(true)
+                    }}
+                  />
                 </Column>
               </Row>
             </Row>
@@ -201,28 +215,20 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
         <Row px={5} justifyBetween>
           <DefaultBtn title="+ STAKE" stretch onPress={onStake} />
           <Row mx={3} />
-          <DefaultBtn title="- UNSTAKE" stretch onPress={onUnstake} />
+          <DefaultBtn
+            disabled={unstakeDisabled}
+            title="- UNSTAKE"
+            stretch
+            onPress={handleUnstake}
+          />
         </Row>
       </Column>
-
-      {/* TODO: not used atm. needs refactoring */}
-      <HelpModal
-        visible={helpVisible}
+      <SystemFeeModal
+        visible={systemFeeModalVisible}
         onHide={() => {
-          setHelpVisible(false)
+          setSystemFeeModalVisible(false)
         }}
-      >
-        <Column>
-          <Text fontSize={2} alignCenter bold>
-            SappChat Fee: 1%
-          </Text>
-          <Column my={3} />
-          <Text color="textDustyGrey" fontSize={1}>
-            Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia
-            consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.
-          </Text>
-        </Column>
-      </HelpModal>
+      />
     </>
   )
 }

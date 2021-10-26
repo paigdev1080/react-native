@@ -93,9 +93,9 @@ function MainNavigator() {
 
   // TODO: temp and dirty
   const navigateWithWalletconnectCheck = useCallback(
-    async (route) => {
+    async (route, params?: any) => {
       if (connector.connected) {
-        navigation.navigate(route)
+        navigation.navigate(route, params)
         return
       }
 
@@ -184,9 +184,15 @@ function MainNavigator() {
     navigateWithWalletconnectCheck(Routes.DeFiStake)
   }, [navigateWithWalletconnectCheck])
 
-  const handleDeFiDetailUnstake = useCallback(() => {
-    navigateWithWalletconnectCheck(Routes.DeFiStakeWithdraw)
-  }, [navigateWithWalletconnectCheck])
+  const handleDeFiDetailUnstake = useCallback(
+    (pool, walletId) => {
+      navigateWithWalletconnectCheck(Routes.DeFiStakeWithdraw, {
+        pool,
+        walletId,
+      })
+    },
+    [navigateWithWalletconnectCheck],
+  )
 
   const handleDeFiDetailURLOpen = useCallback(
     (url: string) => {

@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useMutation } from '@apollo/client'
-import numeral from 'numeral'
 
 import stakeMutation from 'graphql/mutations/stake.graphql'
 import stakesQuery from 'graphql/queries/stakes.graphql'
@@ -87,7 +86,7 @@ function StakeTab({ amount, onFinish }: Props) {
       }
 
       const transactionId = await stake(amount)
-      await completeStake({
+      const stakeResult = await completeStake({
         variables: {
           walletId: wallet.id,
           pool: StakingPool.AutoCAKE,
@@ -95,10 +94,19 @@ function StakeTab({ amount, onFinish }: Props) {
         },
       })
 
-      showSuccess({
-        title: 'Please wait',
-        message: 'Processing transaction',
-      })
+      const resultStake = stakeResult?.data?.stake
+      if (resultStake && !resultStake.activeWizard) {
+        showSuccess({
+          title: 'Success',
+          message: 'Staking confirmed',
+        })
+        onFinish?.()
+      } else {
+        showSuccess({
+          title: 'Please wait',
+          message: 'Processing transaction',
+        })
+      }
     } catch (error) {
       setLoading(false)
       showError({
@@ -106,7 +114,7 @@ function StakeTab({ amount, onFinish }: Props) {
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [amount, completeStake, stake, viewer])
+  }, [amount, completeStake, stake, viewer, onFinish])
 
   const handleAllowanceModalFinish = useCallback(
     async (confirmation: boolean) => {
@@ -141,11 +149,11 @@ function StakeTab({ amount, onFinish }: Props) {
           </Column>
           <Column stretch>
             <Text fontSize={1} semiBold>
-              {numeral(balance).format('0.0000[00]')} CAKE
+              {Utils.Currency.format(balance, 'long')} CAKE
             </Text>
             <Column pb={1} pt={2} />
             <Text color="textDustyGrey" fontSize={1}>
-              = {numeral(Number(balance) * cakeUsdt).format('0.00')} USD
+              = {Utils.Currency.format(Number(balance) * cakeUsdt, 'short')} USD
             </Text>
           </Column>
         </Row>
@@ -159,11 +167,11 @@ function StakeTab({ amount, onFinish }: Props) {
           </Column>
           <Column stretch>
             <Text fontSize={1} semiBold>
-              {amount} CAKE
+              {Utils.Currency.format(amount, 'long')} CAKE
             </Text>
             <Column pb={1} pt={2} />
             <Text color="textDustyGrey" fontSize={1}>
-              = {numeral(Number(amount) * cakeUsdt).format('0.00')} USD
+              = {Utils.Currency.format(Number(amount) * cakeUsdt, 'short')} USD
             </Text>
           </Column>
         </Row>
@@ -177,11 +185,11 @@ function StakeTab({ amount, onFinish }: Props) {
           </Column>
           <Column stretch>
             <Text fontSize={1} semiBold>
-              {numeral(Number(amount) + Number(balance)).format('0.0000[00]')} CAKE
+              {Utils.Currency.format(Number(amount) + Number(balance), 'long')} CAKE
             </Text>
             <Column pb={1} pt={2} />
             <Text color="textDustyGrey" fontSize={1}>
-              = {numeral((Number(amount) + Number(balance)) * cakeUsdt).format('0.00')} USD
+              = {Utils.Currency.format((Number(amount) + Number(balance)) * cakeUsdt, 'short')} USD
             </Text>
           </Column>
         </Row>
