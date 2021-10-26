@@ -140,7 +140,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
               onChange={setAmount}
             />
             <Text fontSize={0} mb={6} mt={5}>
-              Balance: {numeral(info?.currentBalance).format('0,0.0000[00]')}
+              Balance: {Utils.Currency.format(info?.currentBalance, 'long')}
             </Text>
             <CurrencyAmountInput onChange={handleAmountPercentageChange} />
           </Column>

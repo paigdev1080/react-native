@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
@@ -12,6 +12,8 @@ import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL, SYSTEM_FEE } from 'const
 
 import TokensService from 'services/tokens'
 import { getCAKEInfo } from 'services/web3/contracts'
+
+import Utils from 'utils'
 
 import { SystemFeeModal } from 'components/blocks/modals'
 import { Button as DefaultBtn, Column, /* Image, */ Row, Text } from 'components/ui'
@@ -57,13 +59,6 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
     getCAKEInfo(stake.wallet.address).then(setInfo)
   }, [stake])
 
-  const profitText = useMemo(() => {
-    const profitNumber = Number(info?.profit)
-    if (!profitNumber || profitNumber < 0.000001) return '—'
-
-    return numeral(Number(profitNumber)).format('0,0.0000[00]')
-  }, [info])
-
   // const renderItem = useCallback(
   //   ({ item }) => <TransactionItem mx={5} my={4} transaction={item} />,
   //   [],
@@ -84,7 +79,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Column>
                 <Row mb={2} mt={2} alignEnd>
                   <Text fontSize={18} medium>
-                    {numeral(stake?.totalAmount).format('0,0.0000[00]')}CAKE
+                    {Utils.Currency.format(stake?.totalAmount, 'long')}CAKE
                   </Text>
                   {/* NOTE: temporary disabling profit */}
                   {/* <Row pl={3} alignCenter> */}
@@ -96,7 +91,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Row>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    ${numeral(cakeUsdt * Number(stake?.totalAmount)).format('0,0.00[00]')}
+                    ${Utils.Currency.format(cakeUsdt * Number(stake?.totalAmount), 'medium')}
                   </Text>
                 </Column>
               </Column>
@@ -145,12 +140,12 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                 </Column>
                 <Column mb={2} mt={2}>
                   <Text fontSize={18} medium>
-                    {profitText}
+                    {Utils.Currency.format(info?.profit, 'long')}
                   </Text>
                 </Column>
                 <Column pt={1}>
                   <Text color="textDustyGrey" fontSize={12}>
-                    ${numeral(cakeUsdt * Number(info?.profit)).format('0,0.00[00]')}
+                    ${Utils.Currency.format(cakeUsdt * Number(info?.profit), 'medium')}
                   </Text>
                 </Column>
               </Column>
@@ -163,6 +158,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                         text={`${numeral(info?.withdrawFee).format('0.[00]')}% unstaking fee until`}
                       />
                       <LinkItem
+                        my={2}
                         text={`${info?.withdrawUnlockAt
                           ?.diff(DateTime.local())
                           .toFormat(`dd'd':hh'h':mm'm'`)}`}
@@ -173,6 +169,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
                     text={`Performance Fee ${numeral(info?.performanceFee).format('0.[00]')}%`}
                   />
                   <LinkItem
+                    mt={2}
                     text={`SappChat Fee: ${numeral(SYSTEM_FEE).format('0%')}`}
                     onPress={() => {
                       setSystemFeeModalVisible(true)
