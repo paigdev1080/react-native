@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import * as Sentry from '@sentry/react-native'
 import numeral from 'numeral'
 
 import { arrowExchangeIcon } from 'assets/images'
@@ -60,7 +61,9 @@ function SwapTab({ onFinish }: Props) {
 
       if (!swapApproved) {
         const approveTransaction = await approve(amount)
-
+        Sentry.captureMessage(
+          JSON.stringify({ event: 'approveSwap', transactionId: approveTransaction }),
+        )
         if (approveTransaction) {
           setSwapApproved(true)
           showSuccess({ title: 'Success', message: 'Swap approved' })
@@ -70,10 +73,12 @@ function SwapTab({ onFinish }: Props) {
       }
 
       const swapTransaction = await swap(amount)
+      Sentry.captureMessage(JSON.stringify({ event: 'swap', transactionId: swapTransaction }))
       if (swapTransaction) {
         onFinish?.()
       }
     } catch (error) {
+      Sentry.captureException({ user: viewer, error })
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -81,7 +86,7 @@ function SwapTab({ onFinish }: Props) {
     } finally {
       setLoading(false)
     }
-  }, [amount, approve, swap, swapApproved, onFinish])
+  }, [amount, approve, swap, swapApproved, viewer, onFinish])
 
   return (
     <Column justifyBetween stretch>

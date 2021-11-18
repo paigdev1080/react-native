@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Keyboard, Pressable } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
+import * as Sentry from '@sentry/react-native'
 import { DateTime } from 'luxon'
 import numeral from 'numeral'
 
@@ -105,6 +106,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
       setLoading(true)
 
       const transactionId = await withdraw(amount)
+      Sentry.captureMessage(JSON.stringify({ event: 'withdraw', transactionId }))
       const result = await unstake({
         variables: {
           walletId,
@@ -128,6 +130,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
       }
     } catch (error) {
       setLoading(false)
+      Sentry.captureException({ user: viewer, error })
       showError({
         title: t('common.toastMessage.error.title'),
         message: error.message,
