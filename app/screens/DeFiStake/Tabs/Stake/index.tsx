@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useMutation } from '@apollo/client'
+import * as Sentry from '@sentry/react-native'
 
 import stakeMutation from 'graphql/mutations/stake.graphql'
 import stakesQuery from 'graphql/queries/stakes.graphql'
@@ -86,6 +87,7 @@ function StakeTab({ amount, onFinish }: Props) {
       }
 
       const transactionId = await stake(amount)
+      Sentry.captureMessage(JSON.stringify({ event: 'stake', transactionId }))
       const stakeResult = await completeStake({
         variables: {
           walletId: wallet.id,
@@ -109,6 +111,7 @@ function StakeTab({ amount, onFinish }: Props) {
       }
     } catch (error) {
       setLoading(false)
+      Sentry.captureException({ user: viewer, error })
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

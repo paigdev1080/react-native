@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
+import * as Sentry from '@sentry/react-native'
 import numeral from 'numeral'
 
 import startStakingMutation from 'graphql/mutations/startStaking.graphql'
@@ -105,6 +106,7 @@ function UnlockStakingTab({ onFinish }: Props) {
 
       const fixedAmount = amountNumber.toFixed(12)
       const transactionId = await collectFee(fixedAmount)
+      Sentry.captureMessage(JSON.stringify({ event: 'collectFee', transactionId }))
       const walletId = Utils.User.getWallet(viewer, COIN.cake)?.id
       await startStaking({
         variables: {
@@ -135,6 +137,7 @@ function UnlockStakingTab({ onFinish }: Props) {
       }
     } catch (error) {
       setLoading(false)
+      Sentry.captureException({ user: viewer, error })
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
