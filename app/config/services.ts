@@ -37,6 +37,10 @@ const sentry = {
   dsn: Secrets.SENTRY_DSN,
 }
 
+const walletConnect = {
+  defiFeeWalletAddress: Secrets.DEFI_FEE_WALLET_ADDRESS,
+}
+
 export default {
   api,
   app,
@@ -45,4 +49,5 @@ export default {
   linkingPrefixes,
   oneSignal,
   sentry,
+  walletConnect,
 }

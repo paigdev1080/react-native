@@ -10,7 +10,6 @@ import unstakeMutation from 'graphql/mutations/unstake.graphql'
 import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 import { Coin, NotificationKind, StakingPool } from 'constants/enums'
-import { DEMO_WALLET_ADDRESS } from 'constants/values'
 
 import { useApp } from 'services/app'
 import t from 'services/i18n'
@@ -59,7 +58,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
 
   useEffect(() => {
     if (!stake?.wallet?.address) return
-    getCAKEInfo(stake?.wallet?.address ?? DEMO_WALLET_ADDRESS).then(setInfo)
+    getCAKEInfo(stake.wallet.address).then(setInfo)
   }, [stake])
 
   useEffect(() => {

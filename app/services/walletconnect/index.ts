@@ -10,8 +10,10 @@ import addWalletsMutation from 'graphql/mutations/addWallets.graphql'
 import meQuery from 'graphql/queries/me.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
 
+import ServicesConfig from 'config/services'
+
 import { Coin } from 'constants/enums'
-import { BSC_CHAIN_ID, FEE_WALLET_ADDRESS } from 'constants/values'
+import { BSC_CHAIN_ID } from 'constants/values'
 import { COIN } from 'constants/wallet'
 
 import { useApp } from 'services/app'
@@ -148,7 +150,10 @@ function useWalletConnect() {
         from: address,
         to: CAKE.options.address,
         data: CAKE.methods
-          .transfer(FEE_WALLET_ADDRESS, web3.utils.toWei(`${amountNumber * 0.01}`))
+          .transfer(
+            ServicesConfig.walletConnect.defiFeeWalletAddress,
+            web3.utils.toWei(`${amountNumber * 0.01}`),
+          )
           .encodeABI(),
       })
 
