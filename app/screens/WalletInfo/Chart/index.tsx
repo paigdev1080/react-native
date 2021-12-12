@@ -3,7 +3,7 @@ import { Area, Chart, Line, Tooltip, VerticalAxis } from 'react-native-responsiv
 
 import { getColor, useTheme } from 'services/theme'
 
-import { Column } from 'components/ui'
+import { Column, Text } from 'components/ui'
 
 import IntervalSelection from './IntervalSelection'
 import { Interval, useChartData } from './utils'
@@ -39,7 +39,27 @@ function WalletInfoScreenChart({ wallet }: Props) {
     })
   }, [])
 
-  const { data: chartData } = useChartData(interval, wallet)
+  const { data: chartData, dataLoaded: chartDataLoaded, loading: chartDataLoading } = useChartData(
+    interval,
+    wallet,
+  )
+
+  if (!chartDataLoaded) {
+    return null
+  }
+
+  if (!chartData) {
+    return (
+      <Column height={200} alignCenter justifyCenter>
+        <Text fontSize={2} semiBold>
+          No transactions
+        </Text>
+        <Text color="textSecondary" mt={2}>
+          We&apos;ll display your transactions chart here
+        </Text>
+      </Column>
+    )
+  }
 
   return (
     <Column stretch>

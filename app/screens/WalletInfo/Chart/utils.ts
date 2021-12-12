@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLazyQuery } from '@apollo/client'
 import { DateTime } from 'luxon'
 
@@ -104,7 +104,13 @@ export function processData(
 }
 
 export function useChartData(interval: Interval, wallet?: Api.Wallet) {
-  const [loadTransactions, { data: transactionsData, loading }] = useLazyQuery(transactionsQuery)
+  const [dataLoaded, setDataLoaded] = useState(false)
+
+  const [loadTransactions, { data: transactionsData, loading }] = useLazyQuery(transactionsQuery, {
+    onCompleted: () => {
+      setDataLoaded(true)
+    },
+  })
   const { viewer } = useApp()
   const { balance } = useWalletBalance(wallet)
 
@@ -126,5 +132,5 @@ export function useChartData(interval: Interval, wallet?: Api.Wallet) {
     [balance, transactionsData, viewer],
   )
 
-  return { data, loading }
+  return { data, dataLoaded, loading }
 }

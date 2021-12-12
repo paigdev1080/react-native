@@ -641,19 +641,14 @@
         "info": {
           "camera": "We need an access to the gallery on your phone in order to attach the media files",
           "imageLibrary": "We need an access to the gallery on your phone in order to attach the media files",
-          "microphone": "We need an access to the microphone on your phone record audio messages"
+          "microphone": "We need an access to the microphone so you can share your voice messages with your friends"
         }
       },
       "button": {
-        "decline": {
-          "camera": "Not now",
-          "imageLibrary": "Not now",
-          "microphone": "Not now"
-        },
-        "confirm": {
-          "camera": "Allow",
-          "imageLibrary": "Allow",
-          "microphone": "Allow"
+        "continue": {
+          "camera": "Continue",
+          "imageLibrary": "Continue",
+          "microphone": "Continue"
         }
       }
     }
