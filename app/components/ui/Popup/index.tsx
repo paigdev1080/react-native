@@ -12,13 +12,21 @@ const WINDOW_WIDTH = Dimensions.get('window').width
 
 type Props = SpaceProps &
   LayoutProps & {
+    backdropCloseDisabled?: boolean
     contentFullSizeThreshold?: number
     visible?: boolean
     onClose?: () => void
     children?: JSX.Element | JSX.Element[]
   }
 
-function Popup({ contentFullSizeThreshold, children, visible, onClose, ...rest }: Props) {
+function Popup({
+  backdropCloseDisabled,
+  contentFullSizeThreshold,
+  children,
+  visible,
+  onClose,
+  ...rest
+}: Props) {
   const [contentFullSize, setContentFullSize] = useState(false)
 
   const handleContentLayout = useCallback(
@@ -32,12 +40,17 @@ function Popup({ contentFullSizeThreshold, children, visible, onClose, ...rest }
     [contentFullSizeThreshold],
   )
 
+  const handleBackdropPress = useCallback(() => {
+    if (backdropCloseDisabled) return
+    onClose?.()
+  }, [backdropCloseDisabled, onClose])
+
   return (
     <Modal
       animationIn="fadeIn"
       animationOut="fadeOut"
       backdropOpacity={1.0}
-      customBackdrop={<Backdrop onPress={onClose} />}
+      customBackdrop={<Backdrop onPress={handleBackdropPress} />}
       isVisible={visible}
       style={styles.modal}
     >
@@ -49,6 +62,7 @@ function Popup({ contentFullSizeThreshold, children, visible, onClose, ...rest }
 }
 
 Popup.defaultProps = {
+  backdropCloseDisabled: false,
   children: undefined,
   contentFullSizeThreshold: 24,
   visible: false,

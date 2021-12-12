@@ -18,16 +18,10 @@ export const INFO = {
   [Type.Microphone]: 'phrase.info.microphone',
 }
 
-export const CONFIRM = {
-  [Type.Camera]: 'button.confirm.camera',
-  [Type.ImageLibrary]: 'button.confirm.imageLibrary',
-  [Type.Microphone]: 'button.confirm.microphone',
-}
-
-export const DECLINE = {
-  [Type.Camera]: 'button.decline.camera',
-  [Type.ImageLibrary]: 'button.decline.imageLibrary',
-  [Type.Microphone]: 'button.decline.microphone',
+export const CONTINUE = {
+  [Type.Camera]: 'button.continue.camera',
+  [Type.ImageLibrary]: 'button.continue.imageLibrary',
+  [Type.Microphone]: 'button.continue.microphone',
 }
 
 export const ICON = {

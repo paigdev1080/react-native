@@ -39,7 +39,7 @@ function WalletInfoScreen({ route, onBack, onTransactionSelect, ...rest }: Props
       { value: Section.transactions, label: 'Transactions' },
       {
         value: Section.chart,
-        label: 'Price Chart',
+        label: 'Chart',
       },
     ],
     [],

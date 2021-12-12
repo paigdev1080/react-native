@@ -6,6 +6,7 @@ import { Button } from './styles'
 
 const HEIGHT = 32
 
+// TODO: get rid of raw rest spread. replace with `pick` instead
 function ConfirmButton({ title, color, ...rest }) {
   return (
     <Button {...rest} height={HEIGHT}>

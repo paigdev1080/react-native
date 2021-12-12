@@ -6,7 +6,7 @@ import { useScopedI18n } from 'services/i18n'
 
 import { ConfirmButton, OverlayCircles, Popup, Row, Text } from 'components/ui'
 
-import { CONFIRM, DECLINE, ICON, INFO, TITLE, Type } from './constants'
+import { CONTINUE, ICON, INFO, TITLE, Type } from './constants'
 import { CircleContainer } from './styles'
 
 type Props = {
@@ -26,7 +26,15 @@ function PermissionPopup({ type, visible, onClose }: Props) {
   )
 
   return (
-    <Popup pb={6} pt={6} px={6} visible={visible} width={320} onClose={handleButtonPress(false)}>
+    <Popup
+      pb={6}
+      pt={6}
+      px={6}
+      visible={visible}
+      width={320}
+      backdropCloseDisabled
+      onClose={handleButtonPress(false)}
+    >
       {ICON[type] && (
         <CircleContainer mb={6} mt={3}>
           <OverlayCircles iconProps={ICON[type]} top={4} />
@@ -40,15 +48,9 @@ function PermissionPopup({ type, visible, onClose }: Props) {
       </Text>
       <Row alignCenter>
         <ConfirmButton
-          color="genericControlSecondary"
-          mr={4}
-          title={s(DECLINE[type])}
-          secondary
-          onPress={handleButtonPress(false)}
-        />
-        <ConfirmButton
           color="textContrast"
-          title={s(CONFIRM[type])}
+          title={s(CONTINUE[type])}
+          width={180}
           tertiary
           onPress={handleButtonPress(true)}
         />
