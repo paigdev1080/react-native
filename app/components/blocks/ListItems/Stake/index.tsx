@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { useQuery } from '@apollo/client'
 
-import { Coin } from 'constants/enums'
+import stakingPoolQuery from 'graphql/queries/stakingPool.graphql'
+
+import { Coin, StakingPool } from 'constants/enums'
 import { COIN } from 'constants/wallet'
 
 import TokensService from 'services/tokens'
@@ -20,6 +23,10 @@ type Props = {
 function StakeListItem({ stake, onPress }: Props) {
   const [totalStakedAmount, setTotalStakedAmount] = useState('0')
   const [cakeUsdt, setCakeUsdt] = useState(0)
+
+  const { data: stakingPoolData } = useQuery(stakingPoolQuery, {
+    variables: { name: StakingPool.AutoCAKE },
+  })
 
   useEffect(() => {
     // TODO: cache somewhere
@@ -61,14 +68,24 @@ function StakeListItem({ stake, onPress }: Props) {
 
       <Column backgroundColor="list.border.color" height={1} mb={5} mt={5} />
 
-      <Column>
-        <Text color="textDustyGrey" fontSize={12}>
-          Total staked
-        </Text>
-        <Text color="textPrimary" fontSize={12} mt={2}>
-          {Utils.Currency.format(totalStakedAmount, '0,0')} CAKE
-        </Text>
-      </Column>
+      <Row justifyBetween>
+        <Column>
+          <Text color="textDustyGrey" fontSize={12}>
+            Total staked
+          </Text>
+          <Text color="textPrimary" fontSize={12} mt={2}>
+            {Utils.Currency.format(totalStakedAmount, '0,0')} CAKE
+          </Text>
+        </Column>
+        <Column>
+          <Text color="textDustyGrey" fontSize={12}>
+            APY
+          </Text>
+          <Text color="textPrimary" fontSize={12} mt={2}>
+            {Utils.Currency.format(stakingPoolData?.stakingPool?.apy, '0,0.00')}%
+          </Text>
+        </Column>
+      </Row>
     </Container>
   )
 }

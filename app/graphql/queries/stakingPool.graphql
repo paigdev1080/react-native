@@ -1,0 +1,7 @@
+#import "graphql/fragments/pool.graphql"
+
+query StakingPool($name: StakingPool!) {
+  stakingPool(name: $name) {
+    ...PoolFields
+  }
+}
