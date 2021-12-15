@@ -1,0 +1,10 @@
+fragment PoolFields on Pool {
+  id
+  name
+  meta
+  apy
+  apr
+
+  createdAt
+  updatedAt
+}

@@ -208,7 +208,7 @@ function MainNavigator() {
   useEffect(() => {
     // setTimeout(() => {
     //   navigation.navigate(Routes.DeFiStake, {
-    //     // screen: Routes.DeFiStakeWithdraw,
+    //     screen: Routes.DeFi,
     //     // params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
     //   })
     // }, 250)
