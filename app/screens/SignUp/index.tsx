@@ -66,6 +66,9 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
           allowEmpty: false,
           message: `^${s('form.error.pinRequired')}`,
         },
+        length: {
+          is: 6
+        }
       },
       [FormFields.ConfirmPIN]: {
         presence: {
