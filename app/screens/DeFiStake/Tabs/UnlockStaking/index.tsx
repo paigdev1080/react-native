@@ -27,12 +27,18 @@ import { UnlockStakeModal } from 'screens/DeFiStake/Modals'
 import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
 import { SystemFeeModal } from 'components/blocks/modals'
 import { Button, Column, Text } from 'components/ui'
+import CancelStakeModal from "../../Modals/CancelStakeModal";
+import {useDebouncedCallback} from "use-debounce";
+import {StackActions} from "@react-navigation/native";
+import {Routes} from "../../../../constants/navigation";
 
 type Props = {
-  onFinish?: (amount: string) => void
+  onFinish?: (amount: string) => void,
+  cancelStakeVisibleEmitter: any
+  navigation: any
 }
 
-function UnlockStakingTab({ onFinish }: Props) {
+function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: Props) {
   const [loading, setLoading] = useState(false)
   const [amount, setAmount] = useState<string | undefined>(undefined)
   const [balance, setBalance] = useState('0')
@@ -40,6 +46,14 @@ function UnlockStakingTab({ onFinish }: Props) {
   const [unlockStakeModalVisible, setUnlockStakeModalVisible] = useState(false)
   const [stakingUnlocked, setStakingUnlocked] = useState(false)
   const [systemFeeModalVisible, setSystemFeeModalVisible] = useState(false)
+
+  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
+
+  useEffect(() => {
+    cancelStakeVisibleEmitter.addListener('cancelStakeVisibleChanged', (event) => {
+      setCancelStakeModalVisible(event);
+    });
+  }, [cancelStakeModalVisible]);
 
   const { viewer } = useApp()
   const { collectFee } = useWalletConnect()
@@ -145,6 +159,11 @@ function UnlockStakingTab({ onFinish }: Props) {
     }
   }, [amount, collectFee, startStaking, unlockStaking, viewer, onFinish])
 
+  const handleCancelStaking = () => {
+    setCancelStakeModalVisible(false);
+    navigation.dispatch({ ...StackActions.pop() })
+  };
+
   const handleAmountPercentageChange = useCallback(
     (percentage) => {
       const balanceNumber = Number(balance)
@@ -192,6 +211,7 @@ function UnlockStakingTab({ onFinish }: Props) {
         />
       </Column>
       <Column px={5}>
+        <Text>{ cancelStakeModalVisible }</Text>
         <Button
           disabled={!Number(amount)}
           loading={loading}
@@ -205,6 +225,13 @@ function UnlockStakingTab({ onFinish }: Props) {
         onAction={handleUnlockStaking}
         onClose={() => {
           setUnlockStakeModalVisible(false)
+        }}
+      />
+      <CancelStakeModal
+        visible={cancelStakeModalVisible}
+        onAction={handleCancelStaking}
+        onClose={() => {
+          setCancelStakeModalVisible(false)
         }}
       />
       <SystemFeeModal

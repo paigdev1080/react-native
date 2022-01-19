@@ -8,10 +8,18 @@ import { SafeAreaView } from 'services/safeArea'
 import { Row, StatusBar, Text } from 'components/ui'
 
 import { ActionButton, ChevronIcon, Container, Edge } from './styles'
+import { Button, Column } from 'components/ui'
 
-type Props = StackHeaderProps
 
-function DeFiStakeHeader({ scene, previous, navigation }: Props) {
+type Props = {
+  scene: any,
+  previous: any,
+  navigation: any,
+  onPressCancelStake?: () => void
+}
+
+
+function DeFiStakeHeader({ scene, previous, navigation, onPressCancelStake }: Props) {
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation.isFocused() && navigation.canGoBack()) {
       navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
@@ -33,8 +41,13 @@ function DeFiStakeHeader({ scene, previous, navigation }: Props) {
           <Text color="textContrast" fontSize={2} alignCenter semiBold>
             Stake Cake
           </Text>
-          {/* TODO: temp */}
           <Row />
+
+          <Button
+            title={'Cancel'}
+            onPress={onPressCancelStake}
+          />
+          {/* TODO: temp */}
           {/* -- */}
         </Row>
       </SafeAreaView>

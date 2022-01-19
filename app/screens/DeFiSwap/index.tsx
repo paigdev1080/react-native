@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect, useState} from 'react'
 import { Dimensions } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import Carousel from 'react-native-snap-carousel'
@@ -11,6 +11,8 @@ import { Button, Column, Image, StatusBar, Text } from 'components/ui'
 
 import DeFiSwapPagination from './Pagination'
 import { Container } from './styles'
+import CancelStakeModal from "../DeFiStake/Modals/CancelStakeModal";
+import {StackActions} from "@react-navigation/native";
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onBuyCoin?: () => void

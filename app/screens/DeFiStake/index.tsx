@@ -19,10 +19,12 @@ import { Container } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: () => void
+  cancelStakeVisibleEmitter?: any
+  navigation: any
 }
 
 // TODO: rename to DeFiStakeWizardScreen
-function DeFiStakeScreen({ onFinish }: Props) {
+function DeFiStakeScreen({ onFinish, cancelStakeVisibleEmitter, navigation }: Props) {
   const stakeUpdatedAtRef = useRef<string | undefined>(undefined)
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0)
@@ -74,6 +76,8 @@ function DeFiStakeScreen({ onFinish }: Props) {
         <DeFiStakePagination activeSlideIndex={activeSlideIndex} data={pages} />
         {activeSlideIndex === 0 && (
           <SwapTab
+            navigation={navigation}
+            cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
             onFinish={() => {
               setActiveSlideIndex(1)
             }}
@@ -81,6 +85,8 @@ function DeFiStakeScreen({ onFinish }: Props) {
         )}
         {activeSlideIndex === 1 && (
           <UnlockStakingTab
+            navigation={navigation}
+            cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
             onFinish={(unlockedAmount) => {
               setAmount(unlockedAmount)
               setActiveSlideIndex(2)

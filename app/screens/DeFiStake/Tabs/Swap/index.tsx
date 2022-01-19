@@ -19,12 +19,16 @@ import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
 import { Button, Column, Icon, Row, Text } from 'components/ui'
 
 import CurrencyCard from './CurrencyCard'
+import {StackActions} from "@react-navigation/native";
+import CancelStakeModal from "../../Modals/CancelStakeModal";
 
 type Props = {
   onFinish?: () => void
+  navigation: any
+  cancelStakeVisibleEmitter: any
 }
 
-function SwapTab({ onFinish }: Props) {
+function SwapTab({ onFinish, navigation, cancelStakeVisibleEmitter }: Props) {
   const [swapApproved, setSwapApproved] = useState(false)
   const [amount, setAmount] = useState<string | undefined>(undefined)
   const [usdtBalance, setUSDTBalance] = useState('0')
@@ -34,6 +38,18 @@ function SwapTab({ onFinish }: Props) {
   const { viewer } = useApp()
   const { approve, swap } = useWalletConnect()
   const wallet = Utils.User.getWallet(viewer, Coin.CAKE)
+
+  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
+  useEffect(() => {
+    cancelStakeVisibleEmitter.addListener('cancelStakeVisibleChanged', (event) => {
+      setCancelStakeModalVisible(event);
+    });
+  }, [cancelStakeModalVisible]);
+  const handleCancelStaking = () => {
+    setCancelStakeModalVisible(false);
+    navigation.dispatch({ ...StackActions.pop() })
+  };
+
 
   useEffect(() => {
     if (!wallet?.address) return
@@ -126,6 +142,14 @@ function SwapTab({ onFinish }: Props) {
         <Button loading={loading} title="SWAP" stretch onPress={handleSwap} />
         <Button loading={loading} ml={3} title="CONTINUE" stretch onPress={onFinish} />
       </Row>
+
+      <CancelStakeModal
+        visible={cancelStakeModalVisible}
+        onAction={handleCancelStaking}
+        onClose={() => {
+          setCancelStakeModalVisible(false)
+        }}
+      />
     </Column>
   )
 }

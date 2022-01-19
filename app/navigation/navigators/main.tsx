@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, {useCallback, useEffect, useState} from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -55,6 +55,7 @@ import SendCoinsNavigator from './sendCoins'
 import SystemMessageNavigator from './systemMessage'
 import TabsNavigator from './tabs'
 import TransactionDetailNavigator from './transactionDetail'
+import EventEmitter from 'events'
 
 const Stack = createStackNavigator()
 
@@ -215,6 +216,8 @@ function MainNavigator() {
   }, [navigation])
   // --
 
+  let cancelStakeVisibleEmitter = new EventEmitter();
+
   return (
     <>
       <Stack.Navigator
@@ -327,11 +330,11 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStake}
-          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+          options={{ header: (props) => <DeFiStakeHeader onPressCancelStake={() => cancelStakeVisibleEmitter.emit("cancelStakeVisibleChanged", true)} {...props} /> }}
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiStakeScreen {...props} onFinish={navigation.goBack} />
+              <DeFiStakeScreen {...props} cancelStakeVisibleEmitter={cancelStakeVisibleEmitter} onFinish={navigation.goBack} />
             </SafeAreaView>
           )}
         </Stack.Screen>
