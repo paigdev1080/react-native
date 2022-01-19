@@ -28,9 +28,7 @@ import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
 import { SystemFeeModal } from 'components/blocks/modals'
 import { Button, Column, Text } from 'components/ui'
 import CancelStakeModal from "../../Modals/CancelStakeModal";
-import {useDebouncedCallback} from "use-debounce";
 import {StackActions} from "@react-navigation/native";
-import {Routes} from "../../../../constants/navigation";
 
 type Props = {
   onFinish?: (amount: string) => void,
@@ -159,10 +157,10 @@ function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: P
     }
   }, [amount, collectFee, startStaking, unlockStaking, viewer, onFinish])
 
-  const handleCancelStaking = () => {
+  const handleCancelStaking = useCallback(() => {
     setCancelStakeModalVisible(false);
     navigation.dispatch({ ...StackActions.pop() })
-  };
+  }, [cancelStakeModalVisible]);
 
   const handleAmountPercentageChange = useCallback(
     (percentage) => {

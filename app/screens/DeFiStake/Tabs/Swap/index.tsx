@@ -45,10 +45,10 @@ function SwapTab({ onFinish, navigation, cancelStakeVisibleEmitter }: Props) {
       setCancelStakeModalVisible(event);
     });
   }, [cancelStakeModalVisible]);
-  const handleCancelStaking = () => {
+  const handleCancelStaking = useCallback(() => {
     setCancelStakeModalVisible(false);
     navigation.dispatch({ ...StackActions.pop() })
-  };
+  }, [cancelStakeModalVisible]);
 
 
   useEffect(() => {
