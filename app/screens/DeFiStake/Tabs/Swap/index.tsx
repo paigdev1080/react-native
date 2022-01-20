@@ -19,13 +19,16 @@ import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
 import { Button, Column, Icon, Row, Text } from 'components/ui'
 
 import CurrencyCard from './CurrencyCard'
-import {StackActions} from "@react-navigation/native";
+import {NavigationHelpers, ParamListBase, StackActions} from "@react-navigation/native";
 import CancelStakeModal from "../../Modals/CancelStakeModal";
+import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
+import EventEmitter from "events";
+
 
 type Props = {
   onFinish?: () => void
-  navigation: any
-  cancelStakeVisibleEmitter: any
+  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+  cancelStakeVisibleEmitter: EventEmitter
 }
 
 function SwapTab({ onFinish, navigation, cancelStakeVisibleEmitter }: Props) {

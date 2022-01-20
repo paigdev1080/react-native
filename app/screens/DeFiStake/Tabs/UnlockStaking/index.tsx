@@ -28,12 +28,14 @@ import { CurrencyAmountInput, CurrencyInput } from 'components/blocks'
 import { SystemFeeModal } from 'components/blocks/modals'
 import { Button, Column, Text } from 'components/ui'
 import CancelStakeModal from "../../Modals/CancelStakeModal";
-import {StackActions} from "@react-navigation/native";
+import {NavigationHelpers, ParamListBase, StackActions} from "@react-navigation/native";
+import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
+import EventEmitter from "events";
 
 type Props = {
   onFinish?: (amount: string) => void,
-  cancelStakeVisibleEmitter: any
-  navigation: any
+  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+  cancelStakeVisibleEmitter: EventEmitter
 }
 
 function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: Props) {

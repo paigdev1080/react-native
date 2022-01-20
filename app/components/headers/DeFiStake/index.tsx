@@ -1,5 +1,5 @@
 import React from 'react'
-import { StackActions } from '@react-navigation/native'
+import {NavigationHelpers, ParamListBase, StackActions} from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
@@ -9,12 +9,13 @@ import { Row, StatusBar, Text } from 'components/ui'
 
 import { ActionButton, ChevronIcon, Container, Edge } from './styles'
 import { Button, Column } from 'components/ui'
+import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
 
 
 type Props = {
   scene: any,
   previous: any,
-  navigation: any,
+  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
   onPressCancelStake?: () => void
 }
 

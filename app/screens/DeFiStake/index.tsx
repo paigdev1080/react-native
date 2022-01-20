@@ -16,11 +16,14 @@ import SwapTab from './Tabs/Swap'
 import UnlockStakingTab from './Tabs/UnlockStaking'
 import DeFiStakePagination from './Pagination'
 import { Container } from './styles'
+import {NavigationHelpers, ParamListBase} from "@react-navigation/native";
+import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
+import EventEmitter from "events";
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: () => void
-  cancelStakeVisibleEmitter?: any
-  navigation: any
+  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+  cancelStakeVisibleEmitter?: EventEmitter
 }
 
 // TODO: rename to DeFiStakeWizardScreen

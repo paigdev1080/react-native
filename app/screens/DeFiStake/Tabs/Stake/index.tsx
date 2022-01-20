@@ -22,13 +22,15 @@ import { AllowStakeModal } from 'screens/DeFiStake/Modals'
 
 import { Button, Column, Row, Text } from 'components/ui'
 import CancelStakeModal from "../../Modals/CancelStakeModal";
-import {StackActions} from "@react-navigation/native";
+import {NavigationHelpers, ParamListBase, StackActions} from "@react-navigation/native";
+import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
+import EventEmitter from "events";
 
 type Props = {
   amount?: string
   onFinish?: () => void
-  navigation: any,
-  cancelStakeVisibleEmitter: any
+  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
+  cancelStakeVisibleEmitter: EventEmitter
 }
 
 function StakeTab({ amount, onFinish, navigation, cancelStakeVisibleEmitter }: Props) {
