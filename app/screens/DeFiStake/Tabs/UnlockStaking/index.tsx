@@ -160,7 +160,7 @@ function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: P
   const handleCancelStaking = useCallback(() => {
     setCancelStakeModalVisible(false);
     navigation.dispatch({ ...StackActions.pop() })
-  }, [cancelStakeModalVisible]);
+  }, []);
 
   const handleAmountPercentageChange = useCallback(
     (percentage) => {

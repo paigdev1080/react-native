@@ -93,7 +93,13 @@ function DeFiStakeScreen({ onFinish, cancelStakeVisibleEmitter, navigation }: Pr
             }}
           />
         )}
-        {activeSlideIndex === 2 && <StakeTab amount={amount} onFinish={onFinish} />}
+        {activeSlideIndex === 2 && (
+          <StakeTab
+            navigation={navigation}
+            cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
+            amount={amount} onFinish={onFinish}
+          />
+        )}
       </Container>
     </Pressable>
   )
