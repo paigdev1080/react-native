@@ -29,8 +29,8 @@ import EventEmitter from "events";
 type Props = {
   amount?: string
   onFinish?: () => void
-  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
-  cancelStakeVisibleEmitter: EventEmitter
+  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
+  cancelStakeVisibleEmitter?: EventEmitter
 }
 
 function StakeTab({ amount, onFinish, navigation, cancelStakeVisibleEmitter }: Props) {
@@ -47,13 +47,13 @@ function StakeTab({ amount, onFinish, navigation, cancelStakeVisibleEmitter }: P
 
   const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
   useEffect(() => {
-    cancelStakeVisibleEmitter.addListener('cancelStakeVisibleChanged', (event) => {
+    cancelStakeVisibleEmitter?.addListener('cancelStakeVisibleChanged', (event) => {
       setCancelStakeModalVisible(event);
     });
   }, [cancelStakeModalVisible]);
   const handleCancelStaking = useCallback(() => {
     setCancelStakeModalVisible(false);
-    navigation.dispatch({ ...StackActions.pop() })
+    navigation?.dispatch({ ...StackActions.pop() })
   }, []);
 
   useEffect(() => {

@@ -15,15 +15,15 @@ import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typ
 type Props = {
   scene: any,
   previous: any,
-  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
+  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
   onPressCancelStake?: () => void
 }
 
 
 function DeFiStakeHeader({ scene, previous, navigation, onPressCancelStake }: Props) {
   const debouncedGoBack = useDebouncedCallback(() => {
-    if (navigation.isFocused() && navigation.canGoBack()) {
-      navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
+    if (navigation?.isFocused() && navigation?.canGoBack()) {
+      navigation?.dispatch({ ...StackActions.pop(), source: scene.route.key })
     }
   }, 50)
 

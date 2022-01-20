@@ -22,7 +22,7 @@ import EventEmitter from "events";
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: () => void
-  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
   cancelStakeVisibleEmitter?: EventEmitter
 }
 

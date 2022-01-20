@@ -34,8 +34,8 @@ import EventEmitter from "events";
 
 type Props = {
   onFinish?: (amount: string) => void,
-  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
-  cancelStakeVisibleEmitter: EventEmitter
+  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+  cancelStakeVisibleEmitter?: EventEmitter
 }
 
 function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: Props) {
@@ -50,7 +50,7 @@ function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: P
   const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
 
   useEffect(() => {
-    cancelStakeVisibleEmitter.addListener('cancelStakeVisibleChanged', (event) => {
+    cancelStakeVisibleEmitter?.addListener('cancelStakeVisibleChanged', (event) => {
       setCancelStakeModalVisible(event);
     });
   }, [cancelStakeModalVisible]);
@@ -161,7 +161,7 @@ function UnlockStakingTab({ onFinish, cancelStakeVisibleEmitter, navigation }: P
 
   const handleCancelStaking = useCallback(() => {
     setCancelStakeModalVisible(false);
-    navigation.dispatch({ ...StackActions.pop() })
+    navigation?.dispatch({ ...StackActions.pop() })
   }, []);
 
   const handleAmountPercentageChange = useCallback(
