@@ -1,20 +1,20 @@
 import React, {useCallback, useEffect, useState} from 'react'
-import { useNavigation } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
+import {useNavigation} from '@react-navigation/native'
+import {createStackNavigator} from '@react-navigation/stack'
 
-import { Routes } from 'constants/navigation'
+import {Routes} from 'constants/navigation'
 
-import { useApp } from 'services/app'
+import {useApp} from 'services/app'
 import ChatManager from 'services/chat'
 import t from 'services/i18n'
 import MessageManager from 'services/message'
 import NotificationManager from 'services/NotificationManager'
-import { SafeAreaView } from 'services/safeArea'
-import { useWalletConnect } from 'services/walletconnect'
+import {SafeAreaView} from 'services/safeArea'
+import {useWalletConnect} from 'services/walletconnect'
 
-import { useOneSignal } from 'hooks'
+import {useOneSignal} from 'hooks'
 
-import { LogoutCoordinator } from 'coordinators'
+import {LogoutCoordinator} from 'coordinators'
 
 import {
   AttachmentsScreen,
@@ -67,9 +67,9 @@ type PushData = {
 
 // TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
-  const { viewer } = useApp()
+  const {viewer} = useApp()
   const navigation = useNavigation<any>()
-  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
+  const {connector, connect, createWalletsIfNeeded} = useWalletConnect()
 
   useOneSignal({
     userId: viewer?.id,
@@ -83,7 +83,7 @@ function MainNavigator() {
         case 'chat':
           navigation.navigate(Routes.ConversationNavigator, {
             screen: Routes.Conversation,
-            params: { channelId: data.id },
+            params: {channelId: data.id},
           })
           break
         default:
@@ -111,7 +111,7 @@ function MainNavigator() {
     (channel?: Api.ChatChannel) => {
       navigation.replace(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
-        params: { channelId: channel?.id },
+        params: {channelId: channel?.id},
       })
     },
     [navigation],
@@ -119,7 +119,7 @@ function MainNavigator() {
 
   const handleAttachmentsOpen = useCallback(
     (channelId: string) => {
-      navigation.navigate(Routes.Attachments, { channelId })
+      navigation.navigate(Routes.Attachments, {channelId})
     },
     [navigation],
   )
@@ -144,7 +144,7 @@ function MainNavigator() {
 
   const handleUserGroupProfileShowMembers = useCallback(
     (channelId: string) => {
-      navigation.navigate(Routes.UserGroupMembers, { channelId })
+      navigation.navigate(Routes.UserGroupMembers, {channelId})
     },
     [navigation],
   )
@@ -158,7 +158,7 @@ function MainNavigator() {
   }, [navigation])
 
   const handleUserGroupMembersSearch = useCallback(() => {
-    navigation.navigate(Routes.UserSearch, { referrer: Routes.UserGroupMembers })
+    navigation.navigate(Routes.UserSearch, {referrer: Routes.UserGroupMembers})
   }, [navigation])
 
   const handleUserSearchPick = useCallback(
@@ -172,7 +172,7 @@ function MainNavigator() {
 
   const handleAttachmentsURLPresent = useCallback(
     (url) => {
-      navigation.navigate(Routes.Web, { uri: url })
+      navigation.navigate(Routes.Web, {uri: url})
     },
     [navigation],
   )
@@ -226,19 +226,19 @@ function MainNavigator() {
           header: () => null,
         }}
       >
-        <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
-        <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
-        <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
-        <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
-        <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator} />
-        <Stack.Screen component={EditProfileNavigator} name={Routes.EditProfileNavigator} />
-        <Stack.Screen component={SystemMessageNavigator} name={Routes.SystemMessageNavigator} />
+        <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator}/>
+        <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator}/>
+        <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator}/>
+        <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator}/>
+        <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator}/>
+        <Stack.Screen component={EditProfileNavigator} name={Routes.EditProfileNavigator}/>
+        <Stack.Screen component={SystemMessageNavigator} name={Routes.SystemMessageNavigator}/>
         <Stack.Screen
           component={TransactionDetailNavigator}
           name={Routes.TransactionDetailNavigator}
         />
-        <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator} />
-        <Stack.Screen component={ChangePINNavigator} name={Routes.ChangePINNavigator} />
+        <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator}/>
+        <Stack.Screen component={ChangePINNavigator} name={Routes.ChangePINNavigator}/>
 
         <Stack.Screen
           name={Routes.UserSearch}
@@ -246,7 +246,7 @@ function MainNavigator() {
             header: (props) => <UtilityHeader {...props} />,
           }}
         >
-          {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick} />}
+          {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick}/>}
         </Stack.Screen>
 
         <Stack.Screen
@@ -297,7 +297,7 @@ function MainNavigator() {
             header: () => null,
           }}
         >
-          {(props) => <DeFiSwapScreen {...props} onBuyCoin={handleBuyCoin} />}
+          {(props) => <DeFiSwapScreen {...props} onBuyCoin={handleBuyCoin}/>}
         </Stack.Screen>
 
         <Stack.Screen
@@ -330,15 +330,17 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStake}
-          options={{ header: (props) => <DeFiStakeHeader {...props}
-              onPressCancelStake={() => cancelStakeVisibleEmitter.emit("cancelStakeVisibleChanged", true)}
-            /> }}
+          options={{
+            header: (props) => <DeFiStakeHeader {...props}
+                                                onPressCancelStake={() => cancelStakeVisibleEmitter.emit("cancelStakeVisibleChanged", true)}
+            />
+          }}
         >
           {(props) => (
             <SafeAreaView bottom>
               <DeFiStakeScreen {...props}
-                 cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
-                 onFinish={navigation.goBack}
+                               cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
+                               onFinish={navigation.goBack}
               />
             </SafeAreaView>
           )}
@@ -346,7 +348,7 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStakeDeposit}
-          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+          options={{header: (props) => <DeFiStakeHeader {...props} />}}
         >
           {(props) => (
             <SafeAreaView bottom>
@@ -357,11 +359,11 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStakeWithdraw}
-          options={{ header: (props) => <RichTextHeader {...props} />, title: 'Unstake' }}
+          options={{header: (props) => <RichTextHeader {...props} />, title: 'Unstake'}}
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiStakeWithdrawScreen {...props} onFinish={navigation.goBack} />
+              <DeFiStakeWithdrawScreen {...props} onFinish={navigation.goBack}/>
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -390,7 +392,7 @@ function MainNavigator() {
             header: (props) => <RichTextHeader {...props} />,
           }}
         >
-          {(props) => <UserGroupMembersScreen {...props} onSearch={handleUserGroupMembersSearch} />}
+          {(props) => <UserGroupMembersScreen {...props} onSearch={handleUserGroupMembersSearch}/>}
         </Stack.Screen>
 
         <Stack.Screen
@@ -400,7 +402,7 @@ function MainNavigator() {
           }}
         >
           {(props) => (
-            <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation} />
+            <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation}/>
           )}
         </Stack.Screen>
 
@@ -413,7 +415,7 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <AttachmentsScreen {...props} onURLPresent={handleAttachmentsURLPresent} />
+              <AttachmentsScreen {...props} onURLPresent={handleAttachmentsURLPresent}/>
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -421,13 +423,13 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.WalletAdd}
           options={{
-            header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+            header: (props) => <GenericHeader {...props} onBack={navigation.goBack}/>,
             title: t('screen.walletAdd.title'),
           }}
         >
           {(props) => (
             <SafeAreaView bottom>
-              <WalletAddScreen {...props} onFinish={navigation.goBack} />
+              <WalletAddScreen {...props} onFinish={navigation.goBack}/>
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -446,10 +448,10 @@ function MainNavigator() {
         </Stack.Screen>
       </Stack.Navigator>
 
-      <LogoutCoordinator />
-      <ChatManager />
-      <MessageManager />
-      <NotificationManager />
+      <LogoutCoordinator/>
+      <ChatManager/>
+      <MessageManager/>
+      <NotificationManager/>
     </>
   )
 }

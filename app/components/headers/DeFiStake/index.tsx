@@ -7,8 +7,16 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Row, StatusBar, Text } from 'components/ui'
 
-import { ActionButton, ChevronIcon, Container, Edge } from './styles'
-import { Button, Column } from 'components/ui'
+import {
+  ActionButton,
+  ActionButtonAtMiddle,
+  CancelText,
+  ChevronIcon,
+  Container,
+  Edge,
+  EndingEdge,
+  StartingEdge
+} from './styles'
 import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
 
 
@@ -31,26 +39,24 @@ function DeFiStakeHeader({ scene, previous, navigation, onPressCancelStake }: Pr
     <Container pb={5} pt={4}>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
-        <Row mx={5} alignCenter justifyBetween>
-          {!!previous && (
-            <Edge>
-              <ActionButton onPress={debouncedGoBack.callback}>
-                <ChevronIcon />
-              </ActionButton>
-            </Edge>
-          )}
-          <Text color="textContrast" fontSize={2} alignCenter semiBold>
-            Stake Cake
-          </Text>
-          <Row />
+            <Row fullWidth justifyCenter>
+              {!!previous && (
+                <StartingEdge>
+                  <ActionButtonAtMiddle onPress={debouncedGoBack.callback}>
+                    <ChevronIcon />
+                  </ActionButtonAtMiddle>
+                </StartingEdge>
+              )}
+              <Text color="textContrast" fontSize={16} numberOfLines={1} semiBold>
+                Stake Cake
+              </Text>
+              <EndingEdge>
+                <ActionButton mr={4} onPress={onPressCancelStake}>
+                  <Text color="textContrast">Cancel</Text>
+                </ActionButton>
+              </EndingEdge>
+            </Row>
 
-          <Button
-            title={'Cancel'}
-            onPress={onPressCancelStake}
-          />
-          {/* TODO: temp */}
-          {/* -- */}
-        </Row>
       </SafeAreaView>
     </Container>
   )
