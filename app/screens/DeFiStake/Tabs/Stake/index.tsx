@@ -21,19 +21,13 @@ import Utils from 'utils'
 import { AllowStakeModal } from 'screens/DeFiStake/Modals'
 
 import { Button, Column, Row, Text } from 'components/ui'
-import CancelStakeModal from "../../Modals/CancelStakeModal";
-import {NavigationHelpers, ParamListBase, StackActions} from "@react-navigation/native";
-import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
-import EventEmitter from "events";
 
 type Props = {
   amount?: string
   onFinish?: () => void
-  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>,
-  cancelStakeVisibleEmitter?: EventEmitter
 }
 
-function StakeTab({ amount, onFinish, navigation, cancelStakeVisibleEmitter }: Props) {
+function StakeTab({ amount, onFinish }: Props) {
   const [loading, setLoading] = useState(false)
   const [balance, setBalance] = useState('0')
   const [cakeUsdt, setCakeUsdt] = useState(0)
@@ -43,18 +37,6 @@ function StakeTab({ amount, onFinish, navigation, cancelStakeVisibleEmitter }: P
   const { viewer } = useApp()
   const { approveStake, stake } = useWalletConnect()
   const walletAddress = Utils.User.getWallet(viewer, Coin.CAKE)?.address
-
-
-  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
-  useEffect(() => {
-    cancelStakeVisibleEmitter?.addListener('cancelStakeVisibleChanged', (event) => {
-      setCancelStakeModalVisible(event);
-    });
-  }, [cancelStakeModalVisible]);
-  const handleCancelStaking = useCallback(() => {
-    setCancelStakeModalVisible(false);
-    navigation?.dispatch({ ...StackActions.pop() })
-  }, []);
 
   useEffect(() => {
     if (walletAddress) {
@@ -219,14 +201,6 @@ function StakeTab({ amount, onFinish, navigation, cancelStakeVisibleEmitter }: P
         <Button loading={loading} title="CONFIRM STAKE" onPress={handleAction} />
       </Column>
       <AllowStakeModal visible={allowanceModalVisible} onFinish={handleAllowanceModalFinish} />
-
-      <CancelStakeModal
-        visible={cancelStakeModalVisible}
-        onAction={handleCancelStaking}
-        onClose={() => {
-          setCancelStakeModalVisible(false)
-        }}
-      />
     </Column>
   )
 }

@@ -16,18 +16,13 @@ import SwapTab from './Tabs/Swap'
 import UnlockStakingTab from './Tabs/UnlockStaking'
 import DeFiStakePagination from './Pagination'
 import { Container } from './styles'
-import {NavigationHelpers, ParamListBase} from "@react-navigation/native";
-import {BottomTabNavigationEventMap} from "@react-navigation/bottom-tabs/lib/typescript/src/types";
-import EventEmitter from "events";
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: () => void
-  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
-  cancelStakeVisibleEmitter?: EventEmitter
 }
 
 // TODO: rename to DeFiStakeWizardScreen
-function DeFiStakeScreen({ onFinish, cancelStakeVisibleEmitter, navigation }: Props) {
+function DeFiStakeScreen({ onFinish }: Props) {
   const stakeUpdatedAtRef = useRef<string | undefined>(undefined)
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0)
@@ -79,8 +74,6 @@ function DeFiStakeScreen({ onFinish, cancelStakeVisibleEmitter, navigation }: Pr
         <DeFiStakePagination activeSlideIndex={activeSlideIndex} data={pages} />
         {activeSlideIndex === 0 && (
           <SwapTab
-            navigation={navigation}
-            cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
             onFinish={() => {
               setActiveSlideIndex(1)
             }}
@@ -88,21 +81,13 @@ function DeFiStakeScreen({ onFinish, cancelStakeVisibleEmitter, navigation }: Pr
         )}
         {activeSlideIndex === 1 && (
           <UnlockStakingTab
-            navigation={navigation}
-            cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
             onFinish={(unlockedAmount) => {
               setAmount(unlockedAmount)
               setActiveSlideIndex(2)
             }}
           />
         )}
-        {activeSlideIndex === 2 && (
-          <StakeTab
-            navigation={navigation}
-            cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
-            amount={amount} onFinish={onFinish}
-          />
-        )}
+        {activeSlideIndex === 2 && <StakeTab amount={amount} onFinish={onFinish} />}
       </Container>
     </Pressable>
   )
