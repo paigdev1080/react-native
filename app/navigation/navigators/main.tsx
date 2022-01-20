@@ -330,11 +330,16 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStake}
-          options={{ header: (props) => <DeFiStakeHeader onPressCancelStake={() => cancelStakeVisibleEmitter.emit("cancelStakeVisibleChanged", true)} {...props} /> }}
+          options={{ header: (props) => <DeFiStakeHeader {...props}
+              onPressCancelStake={() => cancelStakeVisibleEmitter.emit("cancelStakeVisibleChanged", true)}
+            /> }}
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiStakeScreen {...props} cancelStakeVisibleEmitter={cancelStakeVisibleEmitter} onFinish={navigation.goBack} />
+              <DeFiStakeScreen {...props}
+                 cancelStakeVisibleEmitter={cancelStakeVisibleEmitter}
+                 onFinish={navigation.goBack}
+              />
             </SafeAreaView>
           )}
         </Stack.Screen>
