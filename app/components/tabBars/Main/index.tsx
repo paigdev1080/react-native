@@ -1,14 +1,6 @@
 import React, { useCallback } from 'react'
-import {
-  BottomTabDescriptorMap,
-  BottomTabNavigationEventMap,
-} from '@react-navigation/bottom-tabs/lib/typescript/src/types'
-import {
-  CommonActions,
-  NavigationHelpers,
-  ParamListBase,
-  TabNavigationState,
-} from '@react-navigation/native'
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs'
+import { CommonActions } from '@react-navigation/native'
 
 import map from 'lodash/map'
 
@@ -19,11 +11,13 @@ import { Row } from 'components/ui'
 import { Container } from './styles'
 import TabItem from './TabItem'
 
-type Props = {
-  state: TabNavigationState<ParamListBase>
-  descriptors: BottomTabDescriptorMap
-  navigation: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+// TODO: this doesn't work
+type MainTabBarOptions = {
+  tabBarIconGlyph: number
+  tabBarIconProps: Record<string, any>
 }
+// --
+type Props = BottomTabBarProps<MainTabBarOptions>
 
 function MainTabBar({ state, descriptors, navigation }: Props) {
   const handleTabPress = useCallback(

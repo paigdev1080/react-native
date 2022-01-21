@@ -33,11 +33,6 @@ export const Bubble = styled.TouchableOpacity.attrs({
   ${bubbleIncomingCss}
 `
 
-export const Content = styled(Text)`
-  line-height: 21px;
-  color: ${getColor('chat.userMessageItem.content.color')};
-`
-
 export const Time = styled(Text)`
   color: ${getColor('chat.userMessageItem.time.color')};
 `
