@@ -153,6 +153,7 @@
         "error": {
           "loginRequired": "Login is required",
           "pinRequired": "PIN is required",
+          "pinConstraint": "PIN should be {{pinLength}} length",
           "confirmPINRequired": "PIN confirmation is required",
           "confirmPINNotEqual": "PINs are not equal"
         }
