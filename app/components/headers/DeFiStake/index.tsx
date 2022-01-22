@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
-import { BottomTabNavigationEventMap } from '@react-navigation/bottom-tabs/lib/typescript/src/types'
-import { NavigationHelpers, ParamListBase, StackActions } from '@react-navigation/native'
+import { StackActions } from '@react-navigation/native'
+import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
 import { SafeAreaView } from 'services/safeArea'
@@ -10,10 +10,22 @@ import { Row, StatusBar, Text } from 'components/ui'
 
 import { ActionButton, ChevronIcon, Container } from './styles'
 
-type Props = {
-  scene: any
-  previous: any
-  navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
+type Props = StackHeaderProps & {
+  scene: {
+    descriptor: {
+      options: {
+        title?: string
+        description?: string
+        renderAccessory?: ({
+          tintColor,
+          activeTintColor,
+        }: {
+          tintColor: string
+          activeTintColor: string
+        }) => void
+      }
+    }
+  }
   onCancelStake?: () => void
 }
 
