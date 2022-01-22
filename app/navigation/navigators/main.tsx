@@ -71,6 +71,7 @@ function MainNavigator() {
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
+  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
 
   useOneSignal({
     userId: viewer?.id,
@@ -217,14 +218,13 @@ function MainNavigator() {
   }, [navigation])
   // --
 
-  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
   const handleCancelStake = useCallback(() => {
     setCancelStakeModalVisible(true)
   }, [])
 
   const handleCancelStaking = useCallback(() => {
     setCancelStakeModalVisible(false)
-    navigation?.dispatch({ ...StackActions.pop() })
+    navigation?.goBack()
   }, [navigation])
 
   return (
@@ -340,9 +340,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.DeFiStake}
           options={{
-            header: (props) => (
-              <DeFiStakeHeader {...props} onPressCancelStake={handleCancelStake} />
-            ),
+            header: (props) => <DeFiStakeHeader {...props} onCancelStake={handleCancelStake} />,
           }}
         >
           {(props) => (

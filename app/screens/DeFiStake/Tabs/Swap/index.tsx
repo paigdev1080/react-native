@@ -34,6 +34,7 @@ function SwapTab({ onFinish }: Props) {
   const { viewer } = useApp()
   const { approve, swap } = useWalletConnect()
   const wallet = Utils.User.getWallet(viewer, Coin.CAKE)
+
   useEffect(() => {
     if (!wallet?.address) return
     getUSDTBalance(wallet.address).then(setUSDTBalance)

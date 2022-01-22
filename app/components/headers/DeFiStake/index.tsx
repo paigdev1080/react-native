@@ -1,30 +1,23 @@
 import React from 'react'
+import { View } from 'react-native'
 import { BottomTabNavigationEventMap } from '@react-navigation/bottom-tabs/lib/typescript/src/types'
 import { NavigationHelpers, ParamListBase, StackActions } from '@react-navigation/native'
-import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
 import { SafeAreaView } from 'services/safeArea'
 
 import { Row, StatusBar, Text } from 'components/ui'
 
-import {
-  ActionButton,
-  ActionButtonAtMiddle,
-  ChevronIcon,
-  Container,
-  EndingEdge,
-  StartingEdge,
-} from './styles'
+import { ActionButton, ChevronIcon, Container } from './styles'
 
 type Props = {
   scene: any
   previous: any
   navigation?: NavigationHelpers<ParamListBase, BottomTabNavigationEventMap>
-  onPressCancelStake?: () => void
+  onCancelStake?: () => void
 }
 
-function DeFiStakeHeader({ scene, previous, navigation, onPressCancelStake }: Props) {
+function DeFiStakeHeader({ scene, previous, navigation, onCancelStake }: Props) {
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation?.isFocused() && navigation?.canGoBack()) {
       navigation?.dispatch({ ...StackActions.pop(), source: scene.route.key })
@@ -37,20 +30,20 @@ function DeFiStakeHeader({ scene, previous, navigation, onPressCancelStake }: Pr
       <SafeAreaView top>
         <Row fullWidth justifyCenter>
           {!!previous && (
-            <StartingEdge>
-              <ActionButtonAtMiddle onPress={debouncedGoBack.callback}>
+            <View left={16} position="absolute" top={7}>
+              <ActionButton onPress={debouncedGoBack.callback}>
                 <ChevronIcon />
-              </ActionButtonAtMiddle>
-            </StartingEdge>
+              </ActionButton>
+            </View>
           )}
-          <Text color="textContrast" fontSize={16} numberOfLines={1} semiBold>
+          <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold>
             Stake Cake
           </Text>
-          <EndingEdge>
-            <ActionButton mr={4} onPress={onPressCancelStake}>
+          <View position="absolute" right={16}>
+            <ActionButton onPress={onCancelStake}>
               <Text color="textContrast">Cancel</Text>
             </ActionButton>
-          </EndingEdge>
+          </View>
         </Row>
       </SafeAreaView>
     </Container>
