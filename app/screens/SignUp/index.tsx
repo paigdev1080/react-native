@@ -70,7 +70,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
         },
         length: {
           is: PIN_LENGTH,
-          message: `^${s('form.error.pinConstraint', {
+          message: `^${s('form.error.pinIncorrectLength', {
             pinLength: PIN_LENGTH,
           })}`,
         },
