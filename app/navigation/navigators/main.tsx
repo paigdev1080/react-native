@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -34,6 +34,7 @@ import {
   WalletAddScreen,
   WebScreen,
 } from 'screens'
+import CancelStakeModal from 'screens/DeFiStake/Modals/CancelStakeModal'
 
 import {
   DeFiDetailHeader,
@@ -66,6 +67,8 @@ type PushData = {
 
 // TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
+  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
+
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
@@ -215,6 +218,15 @@ function MainNavigator() {
   }, [navigation])
   // --
 
+  const handleStakeCancel = useCallback(() => {
+    setCancelStakeModalVisible(true)
+  }, [])
+
+  const handleStakingCancel = useCallback(() => {
+    setCancelStakeModalVisible(false)
+    navigation?.goBack()
+  }, [navigation])
+
   return (
     <>
       <Stack.Navigator
@@ -327,7 +339,9 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStake}
-          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+          options={{
+            header: (props) => <DeFiStakeHeader {...props} onStakeCancel={handleStakeCancel} />,
+          }}
         >
           {(props) => (
             <SafeAreaView bottom>
@@ -442,6 +456,13 @@ function MainNavigator() {
       <ChatManager />
       <MessageManager />
       <NotificationManager />
+      <CancelStakeModal
+        visible={cancelStakeModalVisible}
+        onAction={handleStakingCancel}
+        onClose={() => {
+          setCancelStakeModalVisible(false)
+        }}
+      />
     </>
   )
 }
