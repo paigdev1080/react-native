@@ -1,6 +1,6 @@
 import { TouchableOpacity, TouchableOpacityProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
-import { margin, padding, PaddingProps, styleFn } from 'styled-system'
+import { padding, PaddingProps, styleFn } from 'styled-system'
 
 import { backArrowIcon } from 'assets/images'
 
@@ -23,7 +23,7 @@ export const Container = styled.View<ContainerProps>`
 
   ${padding}
 `
-const actionButtonLeftCss: styleFn = ({ left }) =>
+const actionButtonLeftCss: styleFn = ({ left }: ActionButtonProps) =>
   left &&
   css`
     left: ${getSpace(5)}px;
@@ -32,6 +32,7 @@ const actionButtonLeftCss: styleFn = ({ left }) =>
 const actionButtonRightCss: styleFn = ({ right }: ActionButtonProps) =>
   right &&
   css`
+    align-items: flex-end;
     right: ${getSpace(5)}px;
   `
 
@@ -41,10 +42,9 @@ export const ActionButton = styled(TouchableOpacity).attrs({
 })<ActionButtonProps>`
   position: absolute;
   justify-content: center;
-  height: 28px;
-
-  ${margin}
-  ${padding}
+  min-width: 40px;
+  top: 0;
+  bottom: 0;
 
   ${actionButtonLeftCss}
   ${actionButtonRightCss}
@@ -54,6 +54,6 @@ export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
   glyph: backArrowIcon,
   tintColor: getColor('header.chevronIcon.tintColor')(props),
 }))`
-  width: 8px;
+  width: 9px;
   height: 14px;
 `

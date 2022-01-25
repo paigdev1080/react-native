@@ -67,10 +67,11 @@ type PushData = {
 
 // TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
+  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
+
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
-  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
 
   useOneSignal({
     userId: viewer?.id,
@@ -345,13 +346,6 @@ function MainNavigator() {
           {(props) => (
             <SafeAreaView bottom>
               <DeFiStakeScreen {...props} onFinish={navigation.goBack} />
-              <CancelStakeModal
-                visible={cancelStakeModalVisible}
-                onAction={handleStakingCancel}
-                onClose={() => {
-                  setCancelStakeModalVisible(false)
-                }}
-              />
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -462,6 +456,13 @@ function MainNavigator() {
       <ChatManager />
       <MessageManager />
       <NotificationManager />
+      <CancelStakeModal
+        visible={cancelStakeModalVisible}
+        onAction={handleStakingCancel}
+        onClose={() => {
+          setCancelStakeModalVisible(false)
+        }}
+      />
     </>
   )
 }

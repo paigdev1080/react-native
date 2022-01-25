@@ -10,21 +10,6 @@ import { Row, StatusBar, Text } from 'components/ui'
 import { ActionButton, ChevronIcon, Container } from './styles'
 
 type Props = StackHeaderProps & {
-  scene: {
-    descriptor: {
-      options: {
-        title?: string
-        description?: string
-        renderAccessory?: ({
-          tintColor,
-          activeTintColor,
-        }: {
-          tintColor: string
-          activeTintColor: string
-        }) => void
-      }
-    }
-  }
   onStakeCancel?: () => void
 }
 

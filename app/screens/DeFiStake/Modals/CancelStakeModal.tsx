@@ -15,6 +15,7 @@ type Props = {
   onClose?: () => void
 }
 
+// TODO: localize !!!!
 function CancelStakeModal({ visible, onAction, onClose }: Props) {
   return (
     <Modal
@@ -34,8 +35,8 @@ function CancelStakeModal({ visible, onAction, onClose }: Props) {
           </Text>
           <Image mt={6} size={102} source={accessImage} />
           <Text mt={6} alignCenter bold>
-            If you cancel the commission {"\n"}
-            won't be returned.
+            If you cancel the commission {'\n'}
+            won&apos;t be returned.
           </Text>
           <ActionButton mt={6} onPress={onAction}>
             <Text color="textContrast">Cancel anyway</Text>
