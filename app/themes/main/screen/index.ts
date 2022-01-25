@@ -1,3 +1,4 @@
+import createConversation from './createConversation'
 import defiDetails from './defiDetails'
 import editProfile from './editProfile'
 import transaction from './transaction'
@@ -8,4 +9,5 @@ export default {
   transaction,
   wallet,
   defiDetails,
+  createConversation,
 }

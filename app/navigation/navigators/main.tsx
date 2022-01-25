@@ -34,6 +34,8 @@ import {
   WalletAddScreen,
   WebScreen,
 } from 'screens'
+import ChannelSettings from 'screens/ChannelSettings'
+import CreateChannelScreen from 'screens/CreateChannel'
 
 import {
   DeFiDetailHeader,
@@ -47,6 +49,7 @@ import {
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
+import ChannelNavigator from './channel'
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
 import RequestCoinsNavigator from './requestCoins'
@@ -110,6 +113,16 @@ function MainNavigator() {
     (channel?: Api.ChatChannel) => {
       navigation.replace(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
+
+  const handleOpenChannel = useCallback(
+    (channel?: Api.ChatChannel) => {
+      navigation.navigate(Routes.ChannelNavigator, {
+        screen: Routes.Channel,
         params: { channelId: channel?.id },
       })
     },
@@ -214,6 +227,14 @@ function MainNavigator() {
     // }, 250)
   }, [navigation])
   // --
+  const handleSetDescription = useCallback(
+    (channelName) => {
+      navigation.navigate(Routes.ChannelSettings, {
+        channelName,
+      })
+    },
+    [navigation],
+  )
 
   return (
     <>
@@ -225,6 +246,7 @@ function MainNavigator() {
       >
         <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
+        <Stack.Screen component={ChannelNavigator} name={Routes.ChannelNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
         <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator} />
@@ -394,6 +416,26 @@ function MainNavigator() {
           {(props) => (
             <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation} />
           )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.CreateChannel}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+            title: 'Create new channel',
+          }}
+        >
+          {(props) => <CreateChannelScreen onSetDescription={handleSetDescription} {...props} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.ChannelSettings}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+            title: 'Channel Settings',
+          }}
+        >
+          {(props) => <ChannelSettings onOpenChannel={handleOpenChannel} {...props} />}
         </Stack.Screen>
 
         <Stack.Screen

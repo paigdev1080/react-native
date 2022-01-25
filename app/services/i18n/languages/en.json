@@ -287,6 +287,9 @@
     "walletAdd": {
       "title": "Add Wallet"
     },
+    "channel": {
+      "title": "Channel"
+    },
     "createConversation": {
       "phrase": {
         "newMessage": "New Message",

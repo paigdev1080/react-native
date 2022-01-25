@@ -73,6 +73,7 @@ function ConversationScreen({
   })
 
   const channel = cData?.channel
+
   const isGroup = channel?.kind === ChatChannelKind.Group
   const isDM = channel?.kind === ChatChannelKind.Direct
   const inputValue = eMessage?.content || ''
