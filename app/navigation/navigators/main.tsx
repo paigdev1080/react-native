@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
-import EventEmitter from 'events'
 
 import { Routes } from 'constants/navigation'
 
@@ -218,11 +217,11 @@ function MainNavigator() {
   }, [navigation])
   // --
 
-  const handleCancelStake = useCallback(() => {
+  const handleStakeCancel = useCallback(() => {
     setCancelStakeModalVisible(true)
   }, [])
 
-  const handleCancelStaking = useCallback(() => {
+  const handleStakingCancel = useCallback(() => {
     setCancelStakeModalVisible(false)
     navigation?.goBack()
   }, [navigation])
@@ -340,7 +339,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.DeFiStake}
           options={{
-            header: (props) => <DeFiStakeHeader {...props} onCancelStake={handleCancelStake} />,
+            header: (props) => <DeFiStakeHeader {...props} onStakeCancel={handleStakeCancel} />,
           }}
         >
           {(props) => (
@@ -348,7 +347,7 @@ function MainNavigator() {
               <DeFiStakeScreen {...props} onFinish={navigation.goBack} />
               <CancelStakeModal
                 visible={cancelStakeModalVisible}
-                onAction={handleCancelStaking}
+                onAction={handleStakingCancel}
                 onClose={() => {
                   setCancelStakeModalVisible(false)
                 }}

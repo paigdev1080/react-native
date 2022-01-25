@@ -25,10 +25,10 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  onCancelStake?: () => void
+  onStakeCancel?: () => void
 }
 
-function DeFiStakeHeader({ scene, previous, navigation, onCancelStake }: Props) {
+function DeFiStakeHeader({ scene, previous, navigation, onStakeCancel }: Props) {
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation?.isFocused() && navigation?.canGoBack()) {
       navigation?.dispatch({ ...StackActions.pop(), source: scene.route.key })
@@ -48,7 +48,7 @@ function DeFiStakeHeader({ scene, previous, navigation, onCancelStake }: Props) 
           <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold>
             Stake Cake
           </Text>
-          <ActionButton right onPress={onCancelStake}>
+          <ActionButton right onPress={onStakeCancel}>
             <Text color="textContrast">Cancel</Text>
           </ActionButton>
         </Row>

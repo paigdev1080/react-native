@@ -1,6 +1,6 @@
 import { TouchableOpacity, TouchableOpacityProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
-import { margin, padding, PaddingProps, styleFn, width } from 'styled-system'
+import { margin, padding, PaddingProps, styleFn } from 'styled-system'
 
 import { backArrowIcon } from 'assets/images'
 
@@ -42,7 +42,6 @@ export const ActionButton = styled(TouchableOpacity).attrs({
   position: absolute;
   justify-content: center;
   height: 28px;
-  width: 60px;
 
   ${margin}
   ${padding}
