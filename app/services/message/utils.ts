@@ -69,7 +69,7 @@ function constructChatMessage(
     channelId,
     userId: user.id,
     user,
-    contentType: 'ATTACHMENT',
+    contentType: 'attachment',
     content: '',
     createdAt: DateTime.local().toISO(),
     transactionId: null,

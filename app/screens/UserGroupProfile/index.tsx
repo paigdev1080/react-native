@@ -244,7 +244,7 @@ function UserGroupProfileScreen({
 
   const muted = cData?.channel?.muted
   const isCreator = viewer?.id === cData?.channel?.creatorId
-  const name = Utils.Chat.getConversationName(cData.channel, viewer)
+  const name = Utils.Chat.getConversationName(cData.channel, viewer as any)
 
   const renderSubsection = () => {
     if (!channelId) return null

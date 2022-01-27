@@ -44,7 +44,7 @@ function ContactItem({ contact, selected, selectable, onPress, onToggleSelection
             labelColorString={contact.user.id}
             size={50}
           />
-          <Icon glyph={doneIcon} size={17} style={{ position: 'absolute', right: 0, bottom: 0 }} />
+          <Icon bottom={0} glyph={doneIcon} position="absolute" right={0} size={17} />
         </View>
       )) || (
         <UserImage

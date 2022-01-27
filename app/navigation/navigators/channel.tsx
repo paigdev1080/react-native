@@ -126,7 +126,11 @@ function ChannelNavigator({ route }) {
         name={Routes.ChannelInfo}
         options={{
           header: (props) => (
-            <ChannelInfoHeader channelId={route.params?.params?.channelId} {...props} />
+            <ChannelInfoHeader
+              channelId={route.params?.params?.channelId}
+              onChannelInfo={() => {}}
+              {...props}
+            />
           ),
         }}
       >

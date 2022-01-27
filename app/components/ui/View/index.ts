@@ -1,3 +1,4 @@
+import { Symbol } from 'react-native-svg'
 import styled, { css } from 'styled-components/native'
 import { color, ColorProps, layout, LayoutProps, space, SpaceProps, styleFn } from 'styled-system'
 

@@ -33,7 +33,7 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  onChannelInfo: () => void
+  onChannelInfo: (event) => void
 }
 
 function ChannelInfoHeader({

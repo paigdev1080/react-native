@@ -30,7 +30,7 @@ function getFormErrors<Values>(
       const fieldState = form.getFieldState(field)
 
       if (fieldState) {
-        const error = getError(fieldState, options.checkDirty)
+        const error = getError(fieldState as any, options.checkDirty)
         if (error) return set(acc, field, error)
       }
 
