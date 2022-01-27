@@ -70,7 +70,7 @@ declare global {
           user,
           contentType: 'ATTACHMENT',
           content: '',
-          insertedAt: DateTime.local().toISO(),
+          createdAt: DateTime.local().toISO(),
           transactionId: null,
           requestCryptoId: null,
           systemKind: null,

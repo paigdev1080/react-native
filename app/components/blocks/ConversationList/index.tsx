@@ -1,5 +1,6 @@
 /* eslint no-param-reassign: 0 */
 import React, { useEffect, useMemo, useState } from 'react'
+import { BackHandler } from 'react-native'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
 import isEmpty from 'lodash/isEmpty'

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect } from 'react'
+import { BackHandler } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 

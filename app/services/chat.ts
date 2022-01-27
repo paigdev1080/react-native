@@ -14,7 +14,7 @@ import messageEditedSubscription from 'graphql/subscriptions/chat/messageEdited.
 import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
 
 const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, erase = false) => {
-  const entity = { __typename: 'ChatChannel', id: message.channelId }
+  const entity = { __typename: 'ChatChannel', channelId: message.channelId }
   const lastMessageRef = erase
     ? null
     : cache.writeFragment({
@@ -42,7 +42,10 @@ function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.C
 }
 
 const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnreadCounter) => {
-  const entity = { __typename: 'ChatChannel', id: unreadCounter.channelId }
+  const entity = {
+    __typename: 'ChatChannel',
+    id: unreadCounter.channelId,
+  }
 
   cache.modify({
     id: cache.identify(entity),
@@ -75,7 +78,7 @@ const removeChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query:
   cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
 }
 
-const cQuery = { query: channelsQuery, variables: { first: 20 } }
+const cQuery = { query: channelsQuery, variables: { limit: 20 } }
 
 function ChatManager() {
   useSubscription(messageCreatedSubscription, {

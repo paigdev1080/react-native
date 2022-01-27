@@ -19,16 +19,14 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-const cQuery = { query: channelsQuery, variables: { first: 20 } }
-
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const { data, networkStatus, fetchMore } = useQuery(cQuery.query, {
-    variables: cQuery.variables,
+  const { data, networkStatus, fetchMore } = useQuery(channelsQuery, {
+    variables: { limit: 20, cursor: null },
     notifyOnNetworkStatusChange: true,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
   })
 
-  const cursor = data?.channels?.lastCursor
+  const cursor = data?.channels?.cursor.next
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const handleLoadMore = useCallback(() => {
@@ -38,16 +36,16 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
 
     fetchMore({
       variables: {
-        after: cursor,
+        cursor,
       },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { channels, lastCursor: nextCursor } = fetchMoreResult.channels
+        const { channels, cursor: nextCursor } = fetchMoreResult.channels
 
         return merge({}, prev, {
           channels: {
-            lastCursor: nextCursor,
-            channels: concat(prev.channels.channels, channels),
+            cursor: nextCursor.next,
+            channels: concat(prev.channels.rows, channels),
           },
         })
       },
@@ -57,7 +55,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   return (
     <Column stretch>
       <ConversationList
-        channels={data?.channels.channels || []}
+        channels={data?.channels?.rows || []}
         loadingMore={loadingMore}
         onLoadMore={handleLoadMore}
         onOpenConversation={onOpenConversation}

@@ -2,16 +2,6 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
-import styled from 'styled-components/native'
-import {
-  margin,
-  MarginProps,
-  padding,
-  PaddingProps,
-  styleFn,
-  width,
-  WidthProps,
-} from 'styled-system'
 
 import includes from 'lodash/includes'
 import isEmpty from 'lodash/isEmpty'
@@ -62,20 +52,15 @@ function ContactList({
     return <Column stretch onLayout={handleLayout} />
   }
 
-  const rowRenderer = (type: any, item: Api.Contact) => {
-    console.log(includes(selectedIds, item.user?.id))
-    console.log(item.user?.id)
-    console.log('selectedIds', selectedIds)
-    return (
-      <ContactItem
-        contact={item}
-        selectable={selectable}
-        selected={includes(selectedIds, item.user?.id)}
-        onPress={onItemPress}
-        onToggleSelection={onItemToggleSelection}
-      />
-    )
-  }
+  const rowRenderer = (type: any, item: Api.Contact) => (
+    <ContactItem
+      contact={item}
+      selectable={selectable}
+      selected={includes(selectedIds, item.user?.id)}
+      onPress={onItemPress}
+      onToggleSelection={onItemToggleSelection}
+    />
+  )
 
   return (
     <Column stretch onLayout={handleLayout}>

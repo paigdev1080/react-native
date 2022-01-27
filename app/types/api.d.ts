@@ -70,8 +70,8 @@ declare namespace Api {
     __typename: 'ChatChannel'
     id: string
     name: string
-    kind: 'DIRECT' | 'GROUP'
-    insertedAt: string
+    kind: 'direct' | 'group'
+    createdAt: string
     hasUnreadMessages: boolean
     unreadCount: number
     participants: ChatParticipant[]
@@ -160,7 +160,7 @@ declare namespace Api {
 
     contentType: 'TEXT' | 'ATTACHMENT'
 
-    insertedAt: string
+    createdAt: string
 
     transactionId: string | null
 

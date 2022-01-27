@@ -1,9 +1,9 @@
 #import "graphql/fragments/chat/channel.graphql"
 
 mutation ChatCreateChannel(
-  $kind: ChannelKind!
+  $kind: ChatChannelKind!
   $name: String
-  $participants: [ChatParticipantInput]
+  $participants: [ChatParticipantInput!]!
 ) {
   createChannel(kind: $kind, name: $name, participants: $participants) {
     ...ChatChannelFields

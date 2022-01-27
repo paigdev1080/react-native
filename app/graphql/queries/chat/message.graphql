@@ -1,6 +1,6 @@
 #import "graphql/fragments/chat/message.graphql"
 
-query ChatMessage($id: UUID4!) {
+query ChatMessage($id: ID!) {
   message(id: $id) {
     ...ChatMessageFields
   }

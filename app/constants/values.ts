@@ -24,8 +24,8 @@ export enum OnboardingStep {
 }
 
 export enum ChatChannelKind {
-  Direct = 'DIRECT',
-  Group = 'GROUP',
+  Direct = 'direct',
+  Group = 'group',
 }
 
 export const COIN_SYMBOLS = {

@@ -8,7 +8,7 @@ fragment ChatMessageFields on ChatMessage {
   channelId
   content
   contentType
-  insertedAt
+  createdAt
   systemKind
   transactionId
   requestCryptoId

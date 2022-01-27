@@ -15,7 +15,7 @@ export function useRouteParams(params?: any) {
   const { viewer } = useApp()
 
   const { data: channelData } = useQuery(channelQuery, {
-    variables: { id: params?.channelId },
+    variables: { channelId: params?.channelId },
     skip: !params?.channelId,
   })
   const { data: userData } = useQuery(userQuery, {

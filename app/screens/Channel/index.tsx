@@ -63,13 +63,14 @@ function ChannelScreen({
     loadMore,
     loadingMore,
     createMessage,
+    createMessageIncludingAttachment,
     editMessage,
     deleteMessage,
     sendAttachment,
   } = useChannelMessages(channelId)
 
   const { data: cData } = useQuery(channelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
   })
 
   const channel = cData?.channel
@@ -91,13 +92,13 @@ function ChannelScreen({
   }, [hasUnreadMessages, readMessages])
 
   const handleSendMessage = useCallback(
-    async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
+    async (content?: string, contentType: ChatMessageContentType = ChatMessageContentType.Text) => {
       try {
         if (eMessage) {
           setEMessage(null)
           await editMessage(eMessage, content)
         } else {
-          await createMessage(content, attachments, contentType)
+          await createMessage(content, contentType)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {
@@ -108,6 +109,30 @@ function ChannelScreen({
       }
     },
     [eMessage, editMessage, createMessage],
+  )
+
+  const handleSendMessageIncludingAttachment = useCallback(
+    async (
+      content?: string,
+      attachments?: any[],
+      contentType: ChatMessageContentType = ChatMessageContentType.Text,
+    ) => {
+      try {
+        if (eMessage) {
+          setEMessage(null)
+          await editMessage(eMessage, content)
+        } else {
+          await createMessageIncludingAttachment(content, attachments, contentType)
+          listRef.current?.scrollToBottom()
+        }
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [eMessage, editMessage, createMessageIncludingAttachment],
   )
 
   const handleDeleteMessage = useCallback(
@@ -147,7 +172,11 @@ function ChannelScreen({
         )
         if (!attachments.length) return
 
-        await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+        await handleSendMessageIncludingAttachment(
+          undefined,
+          attachments,
+          ChatMessageContentType.Attachment,
+        )
       } catch (error) {
         showError({
           title: 'Error',
@@ -155,7 +184,7 @@ function ChannelScreen({
         })
       }
     },
-    [handleSendMessage, channelId],
+    [handleSendMessageIncludingAttachment, channelId],
   )
 
   const handleMessageInputFocus = useCallback(() => {
@@ -170,7 +199,7 @@ function ChannelScreen({
   const handleGifSelect = useCallback(
     async (item: GiphyItem) => {
       setStickersPresented(false)
-      await handleSendMessage(
+      await handleSendMessageIncludingAttachment(
         undefined,
         [
           {
@@ -181,7 +210,7 @@ function ChannelScreen({
         ChatMessageContentType.Attachment,
       )
     },
-    [handleSendMessage],
+    [handleSendMessageIncludingAttachment],
   )
 
   const handleApplicationsAction = useCallback(

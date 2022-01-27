@@ -25,7 +25,7 @@ function ChannelInfoScreen({ channelId: channelIdProp }) {
   const channelId = channelIdProp
 
   const { data } = useQuery(chatChannelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
     skip: !channelId,
   })
 
@@ -71,7 +71,7 @@ function ChannelInfoScreen({ channelId: channelIdProp }) {
         <Text>Private</Text>
       </Row>
 
-      <Divider border=".5 #e8e8e8" mb={5} />
+      <Divider border="0.5px solid #e8e8e8" mb={5} />
 
       <Row>
         <InviteLink channelOptions={channelOptions} />

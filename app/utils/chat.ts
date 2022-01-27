@@ -27,7 +27,7 @@ const getParticipantsOnline = (participants: Api.ChatParticipant[]) =>
   some(participants, 'user.online')
 
 const getRelativeTime = (message: Api.ChatMessage) => {
-  const lDT = DateTime.fromISO(message.insertedAt)
+  const lDT = DateTime.fromISO(message.createdAt)
   const rDT = DateTime.local()
 
   const sameDate = lDT.hasSame(rDT, 'day')
@@ -42,8 +42,8 @@ const getRelativeTime = (message: Api.ChatMessage) => {
 const isSameDate = (messageA: App.ChatMessage, messageB: App.ChatMessage | null) => {
   if (!messageB) return false
 
-  const lDT = DateTime.fromISO(messageA.insertedAt)
-  const rDT = DateTime.fromISO(messageB.insertedAt)
+  const lDT = DateTime.fromISO(messageA.createdAt)
+  const rDT = DateTime.fromISO(messageB.createdAt)
 
   return lDT.hasSame(rDT, 'day')
 }
@@ -51,8 +51,8 @@ const isSameDate = (messageA: App.ChatMessage, messageB: App.ChatMessage | null)
 const isSameTime = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null) => {
   if (!messageB) return false
 
-  const lTime = DateTime.fromISO(messageA.insertedAt).toLocaleString(DateTime.TIME_SIMPLE)
-  const rTime = DateTime.fromISO(messageB.insertedAt).toLocaleString(DateTime.TIME_SIMPLE)
+  const lTime = DateTime.fromISO(messageA.createdAt).toLocaleString(DateTime.TIME_SIMPLE)
+  const rTime = DateTime.fromISO(messageB.createdAt).toLocaleString(DateTime.TIME_SIMPLE)
 
   return lTime === rTime
 }
@@ -64,7 +64,9 @@ const isLastRead = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null)
   !!messageA?.read && !messageB?.read
 
 const isUnread = (channel: Api.ChatChannel, message: Api.ChatMessage) =>
-  !channel.lastReadAt || message.insertedAt > channel.lastReadAt
+  !channel.lastReadAt ||
+  message.createdAt > channel.lastReadAt ||
+  (channel.lastReadAt === null && message.createdAt)
 
 const isUserAdmin = (channel?: Api.ChatChannel, user?: Api.User | Api.Viewer) =>
   some(

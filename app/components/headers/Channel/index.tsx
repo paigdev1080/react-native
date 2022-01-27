@@ -48,7 +48,7 @@ function ChannelHeader({
   const channelId = channelIdProp ?? scene.route?.params?.channelId
 
   const { data } = useQuery(chatChannelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
     skip: !channelId,
   })
 
