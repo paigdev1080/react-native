@@ -15,7 +15,6 @@ async function main() {
       noExport: true,
       typesPrefix: 'Schema',
       declarationKind: 'interface',
-      maybeValue: 'T',
     },
   }
 
