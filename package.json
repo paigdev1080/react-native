@@ -10,6 +10,7 @@
     "android:run:production": "ENVFILE=.env.production npx react-native run-android --variant=productionDebug",
     "ios:run": "npx react-native run-ios --scheme \"Staging\" --simulator=\"iPhone 12 Pro\"",
     "ios:run:production": "npx react-native run-ios --scheme \"Production\"",
+    "codegen:graphql": "NODE_ENV=staging node scripts/codegenGraphQL.js",
     "lint": "eslint 'app/**/*.{js,ts,tsx}' --fix",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
     "clean:android": "cd ./android && ./gradlew clean && ./gradlew cleanBuildCache",
@@ -141,6 +142,10 @@
   },
   "devDependencies": {
     "@bam.tech/react-native-graphql-transformer": "0.1.5",
+    "@graphql-codegen/cli": "2.4.0",
+    "@graphql-codegen/schema-ast": "2.4.1",
+    "@graphql-codegen/typescript": "2.4.2",
+    "@startupcraft/dotenv-config": "1.0.1",
     "@types/faker": "5.5.5",
     "@types/i18n-js": "3.8.0",
     "@types/isaac": "0.0.0",
