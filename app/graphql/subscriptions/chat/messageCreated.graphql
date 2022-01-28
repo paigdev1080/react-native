@@ -1,7 +1,7 @@
 #import "graphql/fragments/chat/message.graphql"
 
-subscription ChatMessageCreated {
-  messageCreated {
+subscription ChatMessageCreated($channelId: ID) {
+  messageCreated(channelId: $channelId) {
     ...ChatMessageFields
   }
 }

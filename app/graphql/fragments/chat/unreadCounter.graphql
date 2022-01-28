@@ -1,5 +1,12 @@
+#import "./channel.graphql"
+
 fragment ChatUnreadCounterFields on ChatUnreadCounter {
+  kind
   channelId
-  hasUnreadMessages
   unreadCount
+  hasUnreadMessages
+
+  channel {
+    ...ChatChannelFields
+  }
 }

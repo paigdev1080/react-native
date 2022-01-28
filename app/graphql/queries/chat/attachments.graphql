@@ -1,4 +1,5 @@
 #import "graphql/fragments/chat/attachment.graphql"
+#import "graphql/fragments/chat/cursor.graphql"
 
 query ChatAttachments(
   $channelId: ID!
@@ -17,7 +18,9 @@ query ChatAttachments(
     rows {
       ...ChatAttachmentFields
     }
-    cursor{hasPrevious, hasNext, previous, next}
+    cursor {
+      ...ChatCursorFields
+    }
     totalCount
   }
 }

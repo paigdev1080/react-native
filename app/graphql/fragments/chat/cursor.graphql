@@ -1,0 +1,6 @@
+fragment ChatCursorFields on ChatCursor {
+  hasPrevious
+  hasNext
+  previous
+  next
+}
