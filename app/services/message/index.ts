@@ -111,12 +111,12 @@ function useChannelMessages(channelId?: string) {
       variables: { cursor },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { messages: nextMessage, cursor: nextCursor } = fetchMoreResult.messages
+        const { rows: nextMessage, cursor: nextCursor } = fetchMoreResult.messages
 
         return merge({}, prev, {
           messages: {
             cursor: nextCursor.next,
-            messages: concat(prev.messages.rows, nextMessage),
+            rows: concat(prev.messages.rows, nextMessage),
           },
         })
       },
