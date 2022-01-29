@@ -7,6 +7,7 @@ import find from 'lodash/find'
 import merge from 'lodash/merge'
 
 import createMessageMutation from 'graphql/mutations/chat/createMessage.graphql'
+import createMessageIncludingAttachmentMutation from 'graphql/mutations/chat/createMessageIncludingAttachment.graphql'
 import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
 import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
@@ -129,6 +130,8 @@ function useChannelMessages(channelId?: string) {
 
   // -- Mutations
   const [createMessage] = useMutation(createMessageMutation)
+  const [createMessageIncludingAttachment] = useMutation(createMessageIncludingAttachmentMutation)
+
   const [editMessage] = useMutation(editMessageMutation)
   const [deleteMessage] = useMutation(deleteMessageMutation)
 
@@ -152,12 +155,12 @@ function useChannelMessages(channelId?: string) {
         })
       }
 
-      await createMessage({
+      await createMessageIncludingAttachment({
         variables: { channelId, content, attachments: allAttachments, contentType },
       })
       setUploadMessages(removeLast)
     },
-    [channelId, createMessage],
+    [channelId, createMessageIncludingAttachment],
   )
 
   const editMessageCallback = useCallback(
