@@ -18,6 +18,7 @@ type Props = MarginProps &
   PositionProps & {
     glyph: number | Source
     tintColor?: string
+    third: boolean
   }
 
 const Icon = ({ glyph, ...restProps }: Partial<Props>) => (

@@ -6,20 +6,16 @@ import debounce from 'lodash/debounce'
 import GiphyService, { Item as GiphyItem } from 'services/giphy'
 
 import { SectionControl } from 'components/blocks'
+import GifSearchContainer from 'components/blocks/GifSearchContainer'
+import { StyledContainerProps } from 'components/blocks/GifSearchContainer/styles'
 import { Column, Row, Text } from 'components/ui'
 
 import Item from './Item'
-import {
-  Container,
-  ContainerProps,
-  FlatList,
-  INTER_ITEM_OFFSET,
-  ItemSeparator,
-  SearchInput,
-} from './styles'
+import { FlatList, INTER_ITEM_OFFSET, ItemSeparator, SearchInput } from './styles'
 
-type Props = ContainerProps & {
+type Props = StyledContainerProps & {
   onSelect?: (item: GiphyItem) => void
+  stickersPresentedWideOpened?: boolean
 }
 
 const NUM_COLUMNS = 3
@@ -27,7 +23,7 @@ const ITEMS_LIMIT = NUM_COLUMNS * 7
 const SEARCH_DEBOUNCE = 550
 
 // TODO: localize
-function GifSearch({ onSelect, ...rest }: Props) {
+function GifSearch({ onSelect, stickersPresentedWideOpened, ...rest }: Props) {
   const [itemSize, setItemSize] = useState(0)
   const [trendingItems, setTrendingItems] = useState<GiphyItem[] | undefined>(undefined)
   const [query, setQuery] = useState<string | undefined>(undefined)
@@ -70,7 +66,7 @@ function GifSearch({ onSelect, ...rest }: Props) {
   }, [query, delayedQuery])
 
   return (
-    <Container {...pick(rest)}>
+    <GifSearchContainer {...pick(rest)} stickersPresentedWideOpened={stickersPresentedWideOpened}>
       {/* NOTE: only one section for now */}
       <SectionControl items={[{ label: 'GIFs', value: 'gifs' }]} />
       {/* -- */}
@@ -93,7 +89,7 @@ function GifSearch({ onSelect, ...rest }: Props) {
         renderItem={renderItem}
         onLayout={handleListLayout}
       />
-    </Container>
+    </GifSearchContainer>
   )
 }
 

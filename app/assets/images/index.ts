@@ -23,8 +23,10 @@ import cameraFilledIcon from './icons/cameraFilled.png'
 import channelIcon from './icons/channeIcon.png'
 import checkmarkIcon from './icons/checkmark.png'
 import checkmarkSmallIcon from './icons/checkmarkSmall.png'
+import chevronDownIcon from './icons/chevronDown.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
 import chevronRightIcon from './icons/chevronRight.png'
+import chevronUpIcon from './icons/chevronUp.png'
 import communicationPanelChatIcon from './icons/communicationPanel/chat.png'
 import communicationPanelVideoCallIcon from './icons/communicationPanel/videoCall.png'
 import communicationPanelVoiceCallIcon from './icons/communicationPanel/voiceCall.png'
@@ -136,6 +138,8 @@ export {
   chevronRightIcon,
   channelIcon,
   copyIcon,
+  chevronUpIcon,
+  chevronDownIcon,
   communicationPanelChatIcon,
   communicationPanelVideoCallIcon,
   communicationPanelVoiceCallIcon,

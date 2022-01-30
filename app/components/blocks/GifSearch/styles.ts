@@ -1,18 +1,9 @@
 import styled from 'styled-components/native'
-import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
+import { margin, MarginProps } from 'styled-system'
 
 import { getColor, getSpace } from 'services/theme'
 
-export type ContainerProps = MarginProps & PaddingProps
-
 export const INTER_ITEM_OFFSET = 2
-
-export const Container = styled.View<ContainerProps>`
-  height: 250px;
-
-  ${margin}
-  ${padding}
-`
 
 export const SearchInput = styled.TextInput.attrs({
   textAlign: 'center',

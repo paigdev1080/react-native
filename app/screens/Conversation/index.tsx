@@ -51,9 +51,15 @@ function ConversationScreen({
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
   const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
 
-  const [stickersPresented, setStickersPresented] = useState(false)
+  const [stickersPresented, setStickersPresented] = useState<boolean>(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
+
+  const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState<boolean>(false)
+
+  const handleStickersPresentedWideOpenedChanged = (value) => {
+    setStickersPresentedWideOpened(value)
+  }
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -282,10 +288,13 @@ function ConversationScreen({
             <MessageInput
               editing={!!eMessage}
               ref={inputRef}
+              stickersPresented={stickersPresented}
+              stickersPresentedWideOpened={stickersPresentedWideOpened}
               value={inputValue}
               onCancelInput={handleCancelInput}
               onRecordingFinish={handleRecordingFinish}
               onSendMessage={handleSendMessage}
+              onStickersPresentedWideOpenedChanged={handleStickersPresentedWideOpenedChanged}
               onStickersPress={handleStickersPress}
               onTextInputFocus={handleMessageInputFocus}
             />
@@ -295,7 +304,13 @@ function ConversationScreen({
                 onAction={handleApplicationsAction}
               />
             )}
-            {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
+            {stickersPresented && (
+              <GifSearch
+                mt={2}
+                stickersPresentedWideOpened={stickersPresentedWideOpened}
+                onSelect={handleGifSelect}
+              />
+            )}
           </Column>
 
           <AttachmentModal
