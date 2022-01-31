@@ -16,10 +16,12 @@ import {
 } from 'screens'
 import ChannelScreen from 'screens/Channel'
 import ChannelInfoScreen from 'screens/ChannelInfo'
+import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
 import { ConversationHeader, MessageAttachmentsHeader, RichTextHeader } from 'components/headers'
 import ChannelHeader from 'components/headers/Channel'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
+import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
 
 const Stack = createStackNavigator()
 
@@ -95,19 +97,20 @@ function ChannelNavigator({ route }) {
     <Stack.Navigator
       headerMode="float"
       screenOptions={{
-        header: (props) => (
-          <ChannelHeader
-            onChannelInfo={handleChannelInfo}
-            {...props}
-            channelId={route.params?.params?.channelId}
-          />
-        ),
+
       }}
     >
       <Stack.Screen
         name={Routes.Channel}
         options={{
           title: t('screen.channel.title'),
+          header: (props) => (
+            <ChannelHeader
+              onChannelInfo={handleChannelInfo}
+              {...props}
+              channelId={route.params?.params?.channelId}
+            />
+          ),
         }}
       >
         {(props) => (
@@ -135,6 +138,23 @@ function ChannelNavigator({ route }) {
         }}
       >
         {(props) => <ChannelInfoScreen channelId={route.params?.params?.channelId} {...props} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.EditChannelInfo}
+        options={{
+          header: (props) => (
+            <EditChannelInfoHeader
+              channelId={route.params?.params?.channelId}
+              onChannelInfo={() => {}}
+              {...props}
+            />
+          ),
+        }}
+      >
+        {(props) => (
+          <EditChannelInfoScreen channelId={route.params?.params?.channelId} {...props} />
+        )}
       </Stack.Screen>
 
       <Stack.Screen

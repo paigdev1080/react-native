@@ -79,6 +79,10 @@ function ChannelInfoHeader({
     [channelId, data, isGroup, user],
   )
 
+  const handleEditChannelInfo = () => {
+    navigation.navigate(Routes.EditChannelInfo, { channelId })
+  }
+
   // TODO: refactor this. remove navigation, use callbacks instead
   const handleProfile = useCallback(() => {
     if (isGroup) {
@@ -105,11 +109,11 @@ function ChannelInfoHeader({
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
-            <BackButton disabled={!previous} onPress={debouncedGoBack.callback}>
+            <BackButton position="absolute" left={0} top={3} disabled={!previous} onPress={debouncedGoBack.callback}>
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>
             <ButtonContainer position="absolute" right={4}>
-              <HeaderButton onPress={handleProfile}>
+              <HeaderButton onPress={handleEditChannelInfo}>
                 <Icon glyph={editIcon} size={20} tintColor="header.actionIcon.tintColor" />
               </HeaderButton>
               <HeaderButton onPress={handleProfile}>

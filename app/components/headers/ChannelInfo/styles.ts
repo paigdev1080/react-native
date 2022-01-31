@@ -23,6 +23,7 @@ export const BackButton = styled.TouchableOpacity.attrs({
   align-items: center;
 
   ${margin}
+  ${position}
 `
 
 type ButtonContainerProps = PositionProps

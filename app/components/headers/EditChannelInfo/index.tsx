@@ -1,0 +1,127 @@
+import React, { useCallback, useMemo } from 'react'
+import { TouchableOpacity } from 'react-native'
+import { useQuery } from '@apollo/client'
+import { StackActions } from '@react-navigation/native'
+import { StackHeaderProps } from '@react-navigation/stack'
+import { useDebouncedCallback } from 'use-debounce/lib'
+
+import head from 'lodash/head'
+
+import { editIcon, infoIcon, moreVertIcon, tickIcon } from 'assets/images'
+
+import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+
+import { Routes } from 'constants/navigation'
+import { ChatChannelKind } from 'constants/values'
+
+import { useApp } from 'services/app'
+import { SafeAreaView } from 'services/safeArea'
+
+import Utils from 'utils'
+
+import { UserImage } from 'components/blocks'
+import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
+
+import { BackButton, ButtonContainer, ChevronIcon, Container, Details } from './styles'
+
+type Props = StackHeaderProps & {
+  channelId?: string
+  scene: {
+    route?: {
+      params?: {
+        channelId?: string
+      }
+    }
+  }
+  onChannelInfo: (event) => void
+}
+
+function EditChannelInfoHeader({
+  channelId: channelIdProp,
+  scene,
+  previous,
+  navigation,
+  onChannelInfo,
+}: Props) {
+  const { viewer } = useApp()
+
+  const channelId = channelIdProp ?? scene.route?.params?.channelId
+
+  const { data } = useQuery(chatChannelQuery, {
+    variables: { channelId },
+    skip: !channelId,
+  })
+
+  const { isGroup, name, online, user, participants } = useMemo(() => {
+    if (!data || !viewer) return {}
+
+    const participantsInner = Utils.Chat.getOtherParticipants(data?.channel, viewer)
+    return {
+      isGroup: data?.channel?.kind === ChatChannelKind.Group,
+      participants: participantsInner,
+      name: Utils.Chat.getConversationName(data?.channel, viewer),
+      online: Utils.Chat.getParticipantsOnline(participants),
+      user: head(participantsInner)?.user,
+    }
+  }, [data, viewer])
+
+  const debouncedGoBack = useDebouncedCallback(() => {
+    if (navigation.isFocused() && navigation.canGoBack()) {
+      navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
+    }
+  }, 50)
+
+  const avatar = useMemo(
+    () => ({
+      image: isGroup ? data?.channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
+      labelColorString: isGroup ? channelId : user?.id,
+    }),
+    [channelId, data, isGroup, user],
+  )
+
+  // TODO: refactor this. remove navigation, use callbacks instead
+  const handleProfile = useCallback(() => {
+    if (isGroup) {
+      navigation.navigate(Routes.UserGroupProfile, { channelId })
+    } else {
+      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
+    }
+  }, [channelId, isGroup, navigation, user])
+
+  if (!data || !viewer) {
+    return (
+      <Container>
+        <StatusBar barStyle="light-content" />
+        <SafeAreaView top>
+          <Column height={56} pt={2} px={5} />
+        </SafeAreaView>
+      </Container>
+    )
+  }
+
+  return (
+    <Container>
+      <StatusBar barStyle="light-content" />
+      <SafeAreaView top>
+        <Column height={56} pt={2} px={5} justifyCenter>
+          <Row height={40} justifyCenter>
+            <BackButton position="absolute" left={0} top={3} disabled={!previous} onPress={debouncedGoBack.callback}>
+              {!!previous && <ChevronIcon mr={4} />}
+            </BackButton>
+            <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
+              Edit
+            </Text>
+
+            <ButtonContainer position="absolute" right={4} top={0}>
+              <HeaderButton onPress={handleProfile}>
+                <Icon glyph={tickIcon} size={20} tintColor="header.actionIcon.tintColor" />
+              </HeaderButton>
+            </ButtonContainer>
+          </Row>
+        </Column>
+      </SafeAreaView>
+    </Container>
+  )
+}
+
+export default EditChannelInfoHeader
