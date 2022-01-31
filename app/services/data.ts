@@ -49,6 +49,7 @@ function fetcher(attachment?: App.ChatAttachment) {
 
     const filename = attachmentFilename(attachment)
     const exists = await FS.exists(filename)
+
     if (!exists) {
       const response = await axios.get(attachment.content.url, { responseType: 'arraybuffer' })
       // eslint-disable-next-line no-underscore-dangle

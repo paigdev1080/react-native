@@ -29,10 +29,11 @@ type Props = {
   loadingMore: boolean
   messages: App.ChatMessage[]
   showAvatar: boolean
-  onAttachmentPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
+  onAttachmentPresent?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
   onDeleteMessage: (message: Api.ChatMessage) => void
   onEditMessage: (message: Api.ChatMessage) => void
   onLoadMore: () => void
+  onMessageReply?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
   onURLPresent?: (url: string) => void
 }
@@ -67,13 +68,13 @@ const MessageList = forwardRef<Ref, Props>(
       onDeleteMessage,
       onEditMessage,
       onLoadMore,
+      onMessageReply,
       onSystemMessageAction,
       onURLPresent,
     },
     ref,
   ) => {
     const listRef = useRef<any>()
-    const attachmentSheetRef = useRef<any>(null)
     const messageSheetRef = useRef<any>(null)
     const [currentAttachment, setCurrentAttachment] = useState<Api.ChatAttachment | undefined>(
       undefined,
@@ -146,23 +147,12 @@ const MessageList = forwardRef<Ref, Props>(
     )
 
     const handleMessageActions = useCallback(
-      (message: Api.ChatMessage) => () => {
-        if (message.userId !== viewer?.id) return
-
+      (message: Api.ChatMessage) => (attachment?: Api.ChatAttachment) => {
         setCurrentMessage(message)
+        setCurrentAttachment(attachment)
         messageSheetRef.current?.show()
       },
-      [viewer],
-    )
-
-    const handleAttachmentActions = useCallback(
-      (attachment: Api.ChatAttachment) => {
-        if (attachment.message.userId !== viewer?.id) return
-
-        setCurrentAttachment(attachment)
-        attachmentSheetRef.current?.show()
-      },
-      [viewer],
+      [],
     )
 
     const handleAttachmentPresent = useCallback(
@@ -203,7 +193,6 @@ const MessageList = forwardRef<Ref, Props>(
                 nextMessage={nextItemUserBased ? nextItem.data : null}
                 showAvatar={item.showAvatar}
                 viewer={viewer}
-                onAttachmentActions={handleAttachmentActions}
                 onAttachmentPresent={handleAttachmentPresent(item.data)}
                 onMessageActions={handleMessageActions(item.data)}
                 onURLPresent={onURLPresent}
@@ -239,7 +228,6 @@ const MessageList = forwardRef<Ref, Props>(
 
       [
         data,
-        handleAttachmentActions,
         handleAttachmentPresent,
         handleMessageActions,
         viewer,
@@ -248,34 +236,52 @@ const MessageList = forwardRef<Ref, Props>(
       ],
     )
 
-    const attachmentSheetOptions = useMemo(
-      () => [
-        {
-          label: 'Delete',
-          onPress: handleDeleteAttachment,
-        },
-      ],
-      [handleDeleteAttachment],
-    )
-
     const messageSheetOptions = useMemo(() => {
       if (!currentMessage) return []
 
-      return [
-        {
-          label: s('action.message.option.editMessage'),
-          onPress: () => {
-            onEditMessage?.(currentMessage)
-          },
-        },
-        {
+      // TODO: add proper typing
+      const result: any[] = []
+
+      if (currentMessage.userId === viewer?.id) {
+        if (currentAttachment) {
+          result.push({
+            label: s('action.message.option.deleteAttachment'),
+            onPress: handleDeleteAttachment,
+          })
+        }
+
+        result.push({
           label: s('action.message.option.deleteMessage'),
           onPress: () => {
             onDeleteMessage?.(currentMessage)
           },
-        },
-      ]
-    }, [currentMessage, s, onDeleteMessage, onEditMessage])
+        })
+        result.push({
+          label: s('action.message.option.editMessage'),
+          onPress: () => {
+            onEditMessage?.(currentMessage)
+          },
+        })
+      } else {
+        result.push({
+          label: s('action.message.option.reply'),
+          onPress: () => {
+            onMessageReply?.(currentMessage, currentAttachment)
+          },
+        })
+      }
+
+      return result
+    }, [
+      currentAttachment,
+      currentMessage,
+      handleDeleteAttachment,
+      viewer,
+      s,
+      onDeleteMessage,
+      onEditMessage,
+      onMessageReply,
+    ])
 
     const renderFooter = useCallback(() => {
       if (!loadingMore) return null
@@ -303,8 +309,6 @@ const MessageList = forwardRef<Ref, Props>(
           onEndReached={onLoadMore}
           onEndReachedThreshold={0.4}
         />
-
-        <ActionSheet options={attachmentSheetOptions} ref={attachmentSheetRef} title="Attachment" />
         <ActionSheet
           options={messageSheetOptions}
           ref={messageSheetRef}

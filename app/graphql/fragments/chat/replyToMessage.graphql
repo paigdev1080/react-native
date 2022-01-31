@@ -1,0 +1,29 @@
+#import "./attachment.graphql"
+#import "./user.graphql"
+
+fragment ReplyToChatMessageFields on ChatMessage {
+  id
+  userId
+  channelId
+
+  content
+  contentType
+  createdAt
+  kind
+  systemKind
+  transactionId
+  requestCryptoId
+  read
+  edited
+
+  attachments {
+    ...ChatAttachmentFields
+  }
+
+  user {
+    ...ChatUserFields
+  }
+
+  createdAt
+  updatedAt
+}
