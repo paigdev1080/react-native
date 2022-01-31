@@ -24,6 +24,7 @@ export const Container = styled.View<ContainerProps>`
 
 type ContentProps = LinearGradientProps & {
   secondary: boolean
+  third: boolean
   small: boolean
   square: boolean
   disabled: boolean

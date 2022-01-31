@@ -25,7 +25,7 @@ import { GradientButton, Icon, Row, Text } from 'components/ui'
 
 import Audio from './Audio'
 import Composer from './Composer'
-import { EditMessage } from './styles'
+import { ChevronDownIcon, ChevronUpIcon, EditMessage } from './styles'
 
 type Props = {
   editing: boolean
@@ -35,6 +35,9 @@ type Props = {
   onSendMessage?: (message: string) => void
   onStickersPress?: () => void
   onTextInputFocus?: () => void
+  onStickersPresentedWideOpenedChanged?: (value: any) => void
+  stickersPresented?: boolean
+  stickersPresentedWideOpened?: boolean
 }
 
 type Ref = {
@@ -57,6 +60,9 @@ const MessageInput = forwardRef<Ref, Props>(
       onSendMessage,
       onStickersPress,
       onTextInputFocus,
+      onStickersPresentedWideOpenedChanged,
+      stickersPresented,
+      stickersPresentedWideOpened,
     }: Props,
     ref,
   ) => {
@@ -80,10 +86,18 @@ const MessageInput = forwardRef<Ref, Props>(
         if (value || editing) {
           return <Icon glyph={arrowForwardIcon} size={14} tintColor={tintColor} />
         }
+        if (stickersPresented && stickersPresentedWideOpened === false) {
+          return <ChevronUpIcon third />
+        }
+        if (stickersPresented && stickersPresentedWideOpened === true) {
+          return <ChevronDownIcon third />
+        }
 
-        return <Icon glyph={microphoneSmallIcon} height={18} tintColor={tintColor} width={14} />
+        return (
+          <Icon glyph={microphoneSmallIcon} height={18} tintColor={tintColor} width={14} third />
+        )
       },
-      [editing, value],
+      [editing, value, stickersPresented, stickersPresentedWideOpened],
     )
 
     const handleAction = useCallback(() => {
@@ -94,6 +108,11 @@ const MessageInput = forwardRef<Ref, Props>(
     }, [message, onSendMessage])
 
     const handleButtonPressIn = useCallback(() => {
+      if (stickersPresented) {
+        onStickersPresentedWideOpenedChanged?.(!stickersPresentedWideOpened)
+        return
+      }
+
       if (message || editing) return
 
       AudioRecorderCoordinator.start({
@@ -113,7 +132,14 @@ const MessageInput = forwardRef<Ref, Props>(
           setRecordingCancelling(false)
         },
       })
-    }, [editing, message, onRecordingFinish])
+    }, [
+      editing,
+      message,
+      onRecordingFinish,
+      onStickersPresentedWideOpenedChanged,
+      stickersPresented,
+      stickersPresentedWideOpened,
+    ])
 
     const handleButtonPressOut = useCallback(() => {
       if (message || editing || !recordingAudio) return
@@ -162,7 +188,8 @@ const MessageInput = forwardRef<Ref, Props>(
           <GradientButton
             icon={renderButtonIcon}
             ml={4}
-            secondary
+            secondary={!stickersPresented}
+            third={stickersPresented}
             small
             square
             onPress={handleAction}

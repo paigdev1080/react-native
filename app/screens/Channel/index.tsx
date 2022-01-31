@@ -290,7 +290,7 @@ function ChannelScreen({
                 onAction={handleApplicationsAction}
               />
             )}
-            {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
+            {stickersPresented && <GifSearch onSelect={handleGifSelect} />}
           </Column>
 
           <AttachmentModal

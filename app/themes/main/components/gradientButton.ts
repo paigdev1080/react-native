@@ -10,6 +10,7 @@ export default {
     colors: {
       secondary: [palette.tarawera, palette.veniceBlue],
       disabled: [palette.silverChalice, palette.silverChalice],
+      third: [palette.white, palette.white],
       default: [palette.blueRibbon, palette.azureRadiance],
     },
     borderRadius: {
@@ -19,6 +20,8 @@ export default {
   },
   icon: {
     tintColor: {
+      secondary: palette.white,
+      third: palette.silverChalice,
       default: palette.white,
       disabled: palette.slateGray,
     },

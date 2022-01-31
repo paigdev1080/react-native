@@ -1,0 +1,17 @@
+#import "graphql/fragments/chat/message.graphql"
+
+mutation ChatCreateMessageIncludingAttachment(
+  $channelId: ID!
+  $content: String
+  $contentType: ChatMessageContentType!
+  $attachments: [ChatAttachmentInput!]
+) {
+  createMessage(
+    channelId: $channelId
+    content: $content
+    contentType: $contentType
+    attachments: $attachments
+  ) {
+    ...ChatMessageFields
+  }
+}

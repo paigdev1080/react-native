@@ -29,7 +29,7 @@ function addMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: an
     return
   }
 
-  const messages = concat(message, data.messages.messages)
+  const messages = concat(message, data.messages.rows)
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
@@ -40,7 +40,7 @@ function removeMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query:
     return
   }
 
-  const messages = reject(data.messages.messages, { id: message.id })
+  const messages = reject(data.messages.rows, { id: message.id })
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
 }
 
@@ -51,7 +51,7 @@ function updateMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query:
     return
   }
 
-  const messages = map(data.messages.messages, (messageItem) =>
+  const messages = map(data.messages.rows, (messageItem) =>
     messageItem.id === message.id ? message : messageItem,
   )
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })

@@ -62,7 +62,13 @@ function ConversationScreen({
   const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
+  const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState(false)
+  const [screenHeight, setScreenHeight] = useState<number | undefined>(undefined)
   const [messageReplyData, setMessageReplyData] = useState<MessageReplyData | undefined>(undefined)
+
+  const handleStickersPresentedWideOpenedChanged = useCallback((value) => {
+    setStickersPresentedWideOpened(value)
+  }, [])
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -72,6 +78,7 @@ function ConversationScreen({
     loadMore,
     loadingMore,
     createMessage,
+    createMessageIncludingAttachment,
     editMessage,
     deleteMessage,
     sendAttachment,
@@ -125,6 +132,30 @@ function ConversationScreen({
     [eMessage, editMessage, createMessage, messageReplyData],
   )
 
+  const handleSendMessageIncludingAttachment = useCallback(
+    async (
+      content?: string,
+      attachments: any[] = [],
+      contentType: ChatMessageContentType = ChatMessageContentType.Text,
+    ) => {
+      try {
+        if (eMessage) {
+          setEMessage(null)
+          await editMessage(eMessage, content)
+        } else {
+          await createMessageIncludingAttachment(content, attachments, contentType)
+          listRef.current?.scrollToBottom()
+        }
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [eMessage, editMessage, createMessageIncludingAttachment],
+  )
+
   const handleDeleteMessage = useCallback(
     async (message: Api.ChatMessage) => {
       try {
@@ -169,7 +200,11 @@ function ConversationScreen({
         )
         if (!attachments.length) return
 
-        await handleSendMessage(undefined, attachments, ChatMessageContentType.Attachment)
+        await handleSendMessageIncludingAttachment(
+          undefined,
+          attachments,
+          ChatMessageContentType.Attachment,
+        )
       } catch (error) {
         showError({
           title: 'Error',
@@ -177,7 +212,7 @@ function ConversationScreen({
         })
       }
     },
-    [handleSendMessage, channelId],
+    [handleSendMessageIncludingAttachment, channelId],
   )
 
   const handleMessageInputFocus = useCallback(() => {
@@ -192,7 +227,7 @@ function ConversationScreen({
   const handleGifSelect = useCallback(
     async (item: GiphyItem) => {
       setStickersPresented(false)
-      await handleSendMessage(
+      await handleSendMessageIncludingAttachment(
         undefined,
         [
           {
@@ -203,7 +238,7 @@ function ConversationScreen({
         ChatMessageContentType.Attachment,
       )
     },
-    [handleSendMessage],
+    [handleSendMessageIncludingAttachment],
   )
 
   const handleApplicationsAction = useCallback(
@@ -253,8 +288,12 @@ function ConversationScreen({
     [bottom],
   )
 
+  const handleContainerLayout = useCallback((event) => {
+    setScreenHeight(event?.nativeEvent?.layout?.height)
+  }, [])
+
   return (
-    <Column stretch>
+    <Column stretch onLayout={handleContainerLayout}>
       <MessageList
         loadingMore={loadingMore}
         messages={messages || []}
@@ -285,10 +324,13 @@ function ConversationScreen({
             <MessageInput
               editing={!!eMessage}
               ref={inputRef}
+              stickersPresented={stickersPresented}
+              stickersPresentedWideOpened={stickersPresentedWideOpened}
               value={inputValue}
               onCancelInput={handleCancelInput}
               onRecordingFinish={handleRecordingFinish}
               onSendMessage={handleSendMessage}
+              onStickersPresentedWideOpenedChanged={handleStickersPresentedWideOpenedChanged}
               onStickersPress={handleStickersPress}
               onTextInputFocus={handleMessageInputFocus}
             />
@@ -298,7 +340,13 @@ function ConversationScreen({
                 onAction={handleApplicationsAction}
               />
             )}
-            {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
+            {stickersPresented && (
+              <GifSearch
+                screenHeight={screenHeight}
+                stickersPresentedWideOpened={stickersPresentedWideOpened}
+                onSelect={handleGifSelect}
+              />
+            )}
           </Column>
           <AttachmentModal
             attachment={modalAttachment}
