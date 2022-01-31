@@ -136,16 +136,23 @@ function useChannelMessages(channelId?: string) {
   const [deleteMessage] = useMutation(deleteMessageMutation)
 
   const createMessageCallback = useCallback(
-    async (content?: string, contentType?: ChatMessageContentType) => {
+    async (content?: string, contentType?: ChatMessageContentType, replyToId?: string) => {
       await createMessage({
-        variables: { channelId, content, contentType },
+        variables: { channelId, content, contentType, replyToId },
       })
     },
     [channelId, createMessage],
   )
 
+  // TODO: rename it back and put back all the functionality !!!
   const createMessageIncludingAttachmentCallback = useCallback(
-    async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
+    async (
+      // TODO: need proper typing for arguments here
+      content?: string,
+      attachments?: any[],
+      contentType?: ChatMessageContentType,
+      replyToId?: string,
+    ) => {
       const allAttachments = attachments ? [...attachments] : []
       const firstLink = Utils.String.getFirstLink(content)
       if (firstLink) {
@@ -156,12 +163,13 @@ function useChannelMessages(channelId?: string) {
       }
 
       await createMessageIncludingAttachment({
-        variables: { channelId, content, attachments: allAttachments, contentType },
+        variables: { channelId, content, attachments: allAttachments, contentType, replyToId },
       })
       setUploadMessages(removeLast)
     },
     [channelId, createMessageIncludingAttachment],
   )
+  // --
 
   const editMessageCallback = useCallback(
     async (message: Api.ChatMessage, content?: string) => {
@@ -230,7 +238,6 @@ function useChannelMessages(channelId?: string) {
   useSubscription(messageCreatedSubscription, {
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
-      console.log({ subscriptionData })
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
     },
   })

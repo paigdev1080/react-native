@@ -1,4 +1,5 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Platform } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
@@ -15,7 +16,6 @@ import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
 import { useChannelMessages } from 'services/message'
-import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 import { showError } from 'services/toast'
 
@@ -29,8 +29,16 @@ import {
   MessageApplications,
   MessageInput,
   MessageList,
+  MessageReplyPreview,
 } from 'components/blocks'
 import { Column } from 'components/ui'
+
+import Styles from './styles'
+
+interface MessageReplyData {
+  message: Api.ChatMessage
+  attachment?: App.ChatAttachment
+}
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onMessageAttachmentsPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
@@ -56,6 +64,7 @@ function ConversationScreen({
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
   const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState(false)
   const [screenHeight, setScreenHeight] = useState<number | undefined>(undefined)
+  const [messageReplyData, setMessageReplyData] = useState<MessageReplyData | undefined>(undefined)
 
   const handleStickersPresentedWideOpenedChanged = useCallback((value) => {
     setStickersPresentedWideOpened(value)
@@ -109,7 +118,8 @@ function ConversationScreen({
           setEMessage(null)
           await editMessage(eMessage, content)
         } else {
-          await createMessage(content, contentType)
+          await createMessage(content, contentType, messageReplyData?.message.id)
+          setMessageReplyData(undefined)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {
@@ -119,7 +129,7 @@ function ConversationScreen({
         })
       }
     },
-    [eMessage, editMessage, createMessage],
+    [eMessage, editMessage, createMessage, messageReplyData],
   )
 
   const handleSendMessageIncludingAttachment = useCallback(
@@ -167,6 +177,13 @@ function ConversationScreen({
   const handleCancelInput = useCallback(() => {
     setEMessage(null)
   }, [])
+
+  const handleMessageReply = useCallback(
+    (message: Api.ChatMessage, attachment?: App.ChatAttachment) => {
+      setMessageReplyData({ message, attachment })
+    },
+    [],
+  )
 
   const handleRecordingFinish = useCallback(
     async (filepath: string, duration?: number) => {
@@ -262,10 +279,14 @@ function ConversationScreen({
     [onMessageAttachmentsPresent],
   )
 
-  const renderSpacer = () =>
-    invokeForPlatform({
-      ios: () => <KeyboardSpacer topSpacing={-bottom} />,
-    })
+  const spacer = useMemo(
+    () =>
+      Platform.select({
+        ios: <KeyboardSpacer topSpacing={-bottom} />,
+        default: null,
+      }),
+    [bottom],
+  )
 
   const handleContainerLayout = useCallback((event) => {
     setScreenHeight(event?.nativeEvent?.layout?.height)
@@ -282,12 +303,23 @@ function ConversationScreen({
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
         onLoadMore={loadMore}
+        onMessageReply={handleMessageReply}
         onSystemMessageAction={onSystemMessageAction}
         onURLPresent={onURLPresent}
       />
 
       <Column backgroundColor="backgroundAccent">
-        <SafeAreaView style={{ width: '100%' }} bottom>
+        <SafeAreaView style={Styles.safeArea} bottom>
+          {!!messageReplyData && (
+            <MessageReplyPreview
+              attachment={messageReplyData.attachment}
+              message={messageReplyData.message}
+              borderTop
+              onCancel={() => {
+                setMessageReplyData(undefined)
+              }}
+            />
+          )}
           <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
             <MessageInput
               editing={!!eMessage}
@@ -310,14 +342,12 @@ function ConversationScreen({
             )}
             {stickersPresented && (
               <GifSearch
-                mt={2}
                 screenHeight={screenHeight}
                 stickersPresentedWideOpened={stickersPresentedWideOpened}
                 onSelect={handleGifSelect}
               />
             )}
           </Column>
-
           <AttachmentModal
             attachment={modalAttachment}
             visible={!!modalAttachment}
@@ -326,8 +356,7 @@ function ConversationScreen({
             }}
           />
         </SafeAreaView>
-
-        {renderSpacer()}
+        {spacer}
       </Column>
     </Column>
   )

@@ -1,6 +1,5 @@
 #import "./attachment.graphql"
-#import "./contact.graphql"
-#import "./image.graphql"
+#import "./replyToMessage.graphql"
 #import "./user.graphql"
 
 fragment ChatMessageFields on ChatMessage {
@@ -24,6 +23,10 @@ fragment ChatMessageFields on ChatMessage {
 
   user {
     ...ChatUserFields
+  }
+
+  replyTo {
+    ...ReplyToChatMessageFields
   }
 
   createdAt

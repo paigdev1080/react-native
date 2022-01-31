@@ -1,11 +1,13 @@
 import React, { useMemo } from 'react'
 import { pick } from '@styled-system/props'
 import linkify from 'linkify-it'
-import { MarginProps, PaddingProps } from 'styled-system'
+import { FontSizeProps, LineHeightProps, MarginProps, PaddingProps } from 'styled-system'
 
 import Text from 'components/ui/Text'
 
-type Props = MarginProps &
+type Props = FontSizeProps &
+  LineHeightProps &
+  MarginProps &
   PaddingProps & {
     children?: string
     onURLPress?: (url: string) => void

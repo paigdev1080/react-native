@@ -72,6 +72,7 @@ import photoLibraryIcon from './icons/photoLibrary.png'
 import playCircledIcon from './icons/playCircled.png'
 import plusIcon from './icons/plus.png'
 import profitIcon from './icons/profit.png'
+import replyArrowIcon from './icons/replyArrow.png'
 import searchIcon from './icons/search.png'
 import settingsAboutIcon from './icons/settings/about.png'
 import settingsBlockedIcon from './icons/settings/blocked.png'
@@ -168,6 +169,7 @@ export {
   infoIcon,
   lightAppearanceIcon,
   profitIcon,
+  replyArrowIcon,
   listSelectionIcon,
   lockIcon,
   lockFilledIcon,

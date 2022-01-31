@@ -7,6 +7,8 @@ import upperCase from 'lodash/upperCase'
 
 import { lockIcon, personIcon } from 'assets/images'
 
+import { PIN_LENGTH } from 'constants/values'
+
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
@@ -65,6 +67,12 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
         presence: {
           allowEmpty: false,
           message: `^${s('form.error.pinRequired')}`,
+        },
+        length: {
+          is: PIN_LENGTH,
+          message: `^${s('form.error.pinIncorrectLength', {
+            pinLength: PIN_LENGTH,
+          })}`,
         },
       },
       [FormFields.ConfirmPIN]: {

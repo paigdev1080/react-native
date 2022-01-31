@@ -26,7 +26,7 @@ function AttachmentsPreview({ channelId, itemsCount, onViewMore, ...rest }: Prop
   const { data } = useQuery(attachmentsQuery, {
     variables: {
       channelId,
-      first: itemsCount,
+      limit: itemsCount,
       kinds: [
         ChatAttachmentKind.Animation,
         ChatAttachmentKind.Image,

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import { DateTime } from 'luxon'
 
 import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
@@ -13,137 +13,50 @@ import { Column, Hyperlink, Icon, Row } from 'components/ui'
 
 import Audio from './Audio'
 import ImageVideo from './ImageVideo'
-import { ATTACHMENT_SIZE, Bubble, Content, Time } from './styles'
+import ReplyToMessage from './ReplyToMessage'
+import { ATTACHMENT_SIZE, Bubble, Time } from './styles'
 
 type Props = {
   message: App.ChatMessage
   nextMessage: App.ChatMessage | null
   showAvatar: boolean
   viewer?: Api.Viewer
-  onAttachmentActions?: (attachment: App.ChatAttachment) => void
-  onAttachmentPresent?: (attachment?: App.ChatAttachment) => void
-  onMessageActions?: () => void
+  onAttachmentPresent?: (attachment: App.ChatAttachment) => void
+  onMessageActions?: (attachment?: App.ChatAttachment) => void
   onURLPresent?: (url: string) => void
 }
 
-// TODO: refactor
 function UserMessageItem({
   message,
   nextMessage,
   showAvatar,
   viewer,
-  onAttachmentActions,
   onAttachmentPresent,
   onMessageActions,
   onURLPresent,
 }: Props) {
-  const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-  const sameUser = Utils.Chat.isSameUser(message, nextMessage)
-  const incoming = message.userId !== viewer?.id
-  const nickname = Utils.User.getNickname(message.user)
+  const info = useMemo(
+    () => ({
+      sameDate: Utils.Chat.isSameDate(message, nextMessage),
+      sameUser: Utils.Chat.isSameUser(message, nextMessage),
+      incoming: message.userId !== viewer?.id,
+      nickname: Utils.User.getNickname(message.user),
+    }),
+    [message, nextMessage, viewer],
+  )
 
-  const renderRead = useCallback(() => {
-    if (incoming) return null
-
-    if (message.read) {
-      return (
-        <Icon
-          glyph={doubleTickIcon}
-          ml={2}
-          size={13}
-          tintColor="chat.userMessageItem.readIndicator.tintColor"
-        />
-      )
+  const content = useMemo(() => {
+    // TODO: hotfix for stupidity
+    if (
+      message.content === '📷 Image' ||
+      message.content === '📹 Video' ||
+      message.content === '🎤 Audio'
+    ) {
+      return null
     }
 
-    return (
-      <Icon
-        glyph={tickIcon}
-        ml={2}
-        size={11}
-        tintColor="chat.userMessageItem.readIndicator.tintColor"
-      />
-    )
-  }, [incoming, message])
-
-  const renderMeta = useCallback(
-    () => (
-      <Row mt={2} alignCenter>
-        <Time fontSize={0}>
-          {DateTime.fromISO(message?.createdAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
-        </Time>
-
-        {message.edited && (
-          <Icon
-            glyph={pencil2Icon}
-            ml={2}
-            size={10}
-            tintColor="chat.userMessageItem.editedIndicator.tintColor"
-          />
-        )}
-
-        {renderRead()}
-      </Row>
-    ),
-    [message, renderRead],
-  )
-
-  const renderAttachments = useCallback(
-    (attachments) => {
-      if (
-        attachments[0]?.kind === ChatAttachmentKind.Image ||
-        attachments[0]?.kind === ChatAttachmentKind.Video
-      ) {
-        return (
-          <ImageVideo
-            attachments={attachments}
-            onLongPress={onAttachmentActions}
-            onPress={onAttachmentPresent}
-          />
-        )
-      }
-
-      if (attachments[0]?.kind === ChatAttachmentKind.Link) {
-        return null
-      }
-
-      return (
-        <Column>
-          {attachments.map((attachment, index) => {
-            if (attachment.kind === ChatAttachmentKind.Animation) {
-              return (
-                <AttachmentListItem
-                  attachment={attachment}
-                  dimensions={{ size: ATTACHMENT_SIZE }}
-                  key={attachment.id}
-                  mt={index > 0 ? 2 : 0}
-                  rounded
-                  onLongPress={() => {
-                    onAttachmentActions?.(attachment)
-                  }}
-                  onPress={() => {
-                    onAttachmentPresent?.(attachment)
-                  }}
-                />
-              )
-            }
-
-            return (
-              <Audio
-                attachment={attachment}
-                incoming={incoming}
-                key={attachment.id}
-                onLongPress={() => {
-                  onAttachmentActions?.(attachment)
-                }}
-              />
-            )
-          })}
-        </Column>
-      )
-    },
-    [incoming, onAttachmentActions, onAttachmentPresent],
-  )
+    return message.content
+  }, [message])
 
   const linkAttachment = useMemo(() => {
     const attachment = message.attachments?.[0]
@@ -165,37 +78,125 @@ function UserMessageItem({
     )
   }, [message, onURLPresent])
 
+  const mediaAttachments = useMemo(() => {
+    const attachment = message.attachments?.[0]
+
+    switch (attachment?.kind) {
+      case ChatAttachmentKind.Image:
+      case ChatAttachmentKind.Video:
+        return (
+          <ImageVideo
+            attachments={message.attachments}
+            onLongPress={onMessageActions}
+            onPress={onAttachmentPresent}
+          />
+        )
+      case ChatAttachmentKind.Animation:
+        return (
+          <AttachmentListItem
+            attachment={attachment}
+            dimensions={{ size: ATTACHMENT_SIZE }}
+            key={attachment.id}
+            rounded
+            onLongPress={() => {
+              onMessageActions?.(attachment)
+            }}
+            onPress={() => {
+              onAttachmentPresent?.(attachment)
+            }}
+          />
+        )
+      case ChatAttachmentKind.Audio:
+        return (
+          <Audio
+            attachment={attachment}
+            incoming={info.incoming}
+            key={attachment.id}
+            onLongPress={() => {
+              onMessageActions?.(attachment)
+            }}
+          />
+        )
+      default:
+        return null
+    }
+  }, [info, message, onAttachmentPresent, onMessageActions])
+
+  const readStatus = useMemo(() => {
+    if (info.incoming) return null
+
+    if (message.read) {
+      return (
+        <Icon
+          glyph={doubleTickIcon}
+          ml={2}
+          size={13}
+          tintColor="chat.userMessageItem.readIndicator.tintColor"
+        />
+      )
+    }
+
+    return (
+      <Icon
+        glyph={tickIcon}
+        ml={2}
+        size={11}
+        tintColor="chat.userMessageItem.readIndicator.tintColor"
+      />
+    )
+  }, [info, message])
+
+  const meta = useMemo(
+    () => (
+      <Row mt={2} alignCenter>
+        <Time fontSize={0}>
+          {DateTime.fromISO(message?.createdAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+        </Time>
+
+        {message.edited && (
+          <Icon
+            glyph={pencil2Icon}
+            ml={2}
+            size={10}
+            tintColor="chat.userMessageItem.editedIndicator.tintColor"
+          />
+        )}
+
+        {readStatus}
+      </Row>
+    ),
+    [message, readStatus],
+  )
+
+  // TODO: these margins don't belong here
   return (
     <Row
-      mb={sameDate ? (sameUser ? 2 : 3) : 3} // eslint-disable-line no-nested-ternary
+      mb={info.sameDate ? (info.sameUser ? 2 : 3) : 3} // eslint-disable-line no-nested-ternary
       mx={5}
-      pl={incoming ? 0 : 8}
-      pr={incoming ? 8 : 0}
+      pl={info.incoming ? 0 : 8}
+      pr={info.incoming ? 8 : 0}
     >
-      {incoming && showAvatar && (
+      {info.incoming && showAvatar && (
         <UserImage
           image={message.user?.profile?.avatar?.medium?.url}
-          label={nickname}
+          label={info.nickname}
           labelColorString={message.userId}
           mr={3}
           size={32}
         />
       )}
-
-      <Column alignEnd={!incoming} alignStart={incoming} stretch>
+      <Column alignEnd={!info.incoming} alignStart={info.incoming} stretch>
         <Row alignEnd>
-          {!!message.content && (
-            <Bubble incoming={incoming} px={3} py={4} onLongPress={onMessageActions}>
-              <Content fontSize={2} lineHeight={1}>
-                <Hyperlink onURLPress={onURLPresent}>{message.content}</Hyperlink>
-              </Content>
+          {!!content && (
+            <Bubble incoming={info.incoming} px={3} py={4} onLongPress={() => onMessageActions?.()}>
+              <ReplyToMessage mb={1} message={message.replyTo} />
+              <Hyperlink onURLPress={onURLPresent}>{content}</Hyperlink>
               {linkAttachment}
             </Bubble>
           )}
         </Row>
-
-        {message.attachments.length ? renderAttachments(message.attachments) : null}
-        {renderMeta()}
+        {mediaAttachments}
+        {meta}
       </Column>
     </Row>
   )

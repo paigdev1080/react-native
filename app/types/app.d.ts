@@ -36,6 +36,8 @@ declare global {
 
       public attachmentUriMap?: Map<string, ChatAttachment>
 
+      public replyTo?: Api.ChatMessage
+
       public reportProgress?: (progress: UploadProgress) => void
 
       // TODO: useless ???
