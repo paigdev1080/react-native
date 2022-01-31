@@ -62,7 +62,13 @@ function ConversationScreen({
   const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
+  const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState(false)
+  const [screenHeight, setScreenHeight] = useState<number | undefined>(undefined)
   const [messageReplyData, setMessageReplyData] = useState<MessageReplyData | undefined>(undefined)
+
+  const handleStickersPresentedWideOpenedChanged = useCallback((value) => {
+    setStickersPresentedWideOpened(value)
+  }, [])
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -282,8 +288,12 @@ function ConversationScreen({
     [bottom],
   )
 
+  const handleContainerLayout = useCallback((event) => {
+    setScreenHeight(event?.nativeEvent?.layout?.height)
+  }, [])
+
   return (
-    <Column stretch>
+    <Column stretch onLayout={handleContainerLayout}>
       <MessageList
         loadingMore={loadingMore}
         messages={messages || []}
@@ -314,10 +324,13 @@ function ConversationScreen({
             <MessageInput
               editing={!!eMessage}
               ref={inputRef}
+              stickersPresented={stickersPresented}
+              stickersPresentedWideOpened={stickersPresentedWideOpened}
               value={inputValue}
               onCancelInput={handleCancelInput}
               onRecordingFinish={handleRecordingFinish}
               onSendMessage={handleSendMessage}
+              onStickersPresentedWideOpenedChanged={handleStickersPresentedWideOpenedChanged}
               onStickersPress={handleStickersPress}
               onTextInputFocus={handleMessageInputFocus}
             />
@@ -327,7 +340,13 @@ function ConversationScreen({
                 onAction={handleApplicationsAction}
               />
             )}
-            {stickersPresented && <GifSearch mt={2} onSelect={handleGifSelect} />}
+            {stickersPresented && (
+              <GifSearch
+                screenHeight={screenHeight}
+                stickersPresentedWideOpened={stickersPresentedWideOpened}
+                onSelect={handleGifSelect}
+              />
+            )}
           </Column>
           <AttachmentModal
             attachment={modalAttachment}

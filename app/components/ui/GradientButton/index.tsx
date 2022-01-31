@@ -9,6 +9,7 @@ type Props = MarginProps & {
   disabled?: boolean
   icon: ({ tintColor: string }) => JSX.Element
   secondary?: boolean
+  third?: boolean
   small?: boolean
   square?: boolean
   onPress?: () => void
@@ -21,6 +22,7 @@ function GradientButton({
   icon,
   disabled = false,
   secondary = false,
+  third = false,
   small = false,
   square = false,
   onPress,
@@ -64,7 +66,13 @@ function GradientButton({
       onResponderStart={handlePressIn}
       onStartShouldSetResponder={() => true}
     >
-      <Content disabled={disabled} secondary={secondary} small={small} square={square}>
+      <Content
+        disabled={disabled}
+        secondary={secondary}
+        small={small}
+        square={square}
+        third={third}
+      >
         {icon({ tintColor: iconTintColor({ disabled, theme }) })}
       </Content>
     </Container>

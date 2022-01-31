@@ -9,6 +9,7 @@ import genericColors from './generic'
 import headerColors from './header'
 import indicatorColors from './indicator'
 import input from './input'
+import messageInput from './messageInput'
 import listColors from './list'
 import progressBarColors from './progressBar'
 import screenColors from './screen'
@@ -32,6 +33,7 @@ export default merge(
   headerColors,
   indicatorColors,
   listColors,
+  messageInput,
   screenColors,
   settingsColors,
   socialButtonColors,
