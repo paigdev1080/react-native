@@ -21,36 +21,35 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   const { data, networkStatus, fetchMore } = useQuery(channelsQuery, {
-    variables: { limit: 20, cursor: null },
+    variables: { limit: 10, cursor: null },
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'network-only',
   })
 
-  const cursor = data?.channels?.cursor.next
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const handleLoadMore = useCallback(() => {
-    if (!cursor || loadingMore) {
+    const cursor = data?.channels?.cursor
+    if (!cursor?.next || loadingMore) {
       return
     }
 
     fetchMore({
       variables: {
-        cursor,
+        cursor: cursor.next,
       },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { channels, cursor: nextCursor } = fetchMoreResult.channels
-
+        const { rows, cursor: nextCursor } = fetchMoreResult?.channels ?? {}
         return merge({}, prev, {
           channels: {
-            cursor: nextCursor.next,
-            channels: concat(prev.channels.rows, channels),
+            cursor: nextCursor,
+            rows: concat(prev.channels.rows, rows ?? []),
           },
         })
       },
     })
-  }, [cursor, loadingMore, fetchMore])
+  }, [data, loadingMore, fetchMore])
 
   return (
     <Column stretch>
