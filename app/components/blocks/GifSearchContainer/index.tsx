@@ -1,18 +1,14 @@
-import React, { ReactChildren } from 'react'
+import React from 'react'
 
 import { StyledContainer } from './styles'
 
-type GifSearchContainerProps = {
-  children: ReactChildren
+type Props = {
+  children: JSX.Element
   stickersPresentedWideOpened?: boolean
   screenHeight?: number
 }
 
-function GifSearchContainer({
-  children,
-  screenHeight,
-  stickersPresentedWideOpened,
-}: GifSearchContainerProps) {
+function GifSearchContainer({ children, screenHeight, stickersPresentedWideOpened }: Props) {
   return (
     <StyledContainer
       screenHeight={screenHeight}

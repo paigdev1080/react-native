@@ -1,27 +1,29 @@
 import styled, { css } from 'styled-components/native'
-import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-system'
+import { styleFn } from 'styled-system'
 
-export type StyledContainerProps = MarginProps &
-  PaddingProps & {
-    stickersPresentedWideOpened?: boolean
-    screenHeight?: number
-  }
+export type StyledContainerProps = {
+  stickersPresentedWideOpened?: boolean
+  screenHeight?: number
+}
 
-const styledContainerWideOpenedCss: styleFn = ({ stickersPresentedWideOpened, screenHeight }) =>
+const styledContainerWideOpenedCss: styleFn = ({
+  stickersPresentedWideOpened,
+  screenHeight,
+}: StyledContainerProps) =>
   stickersPresentedWideOpened &&
   css`
     height: ${(screenHeight || 774) - 74}px;
   `
 
-const styledContainerLittleOpenedCss: styleFn = ({ stickersPresentedWideOpened }) =>
+const styledContainerLittleOpenedCss: styleFn = ({
+  stickersPresentedWideOpened,
+}: StyledContainerProps) =>
   !stickersPresentedWideOpened &&
   css`
     height: 350px;
   `
 
 export const StyledContainer = styled.View<StyledContainerProps>`
-  ${margin}
-  ${padding}
   ${styledContainerWideOpenedCss}
   ${styledContainerLittleOpenedCss}
 `

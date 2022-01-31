@@ -11,11 +11,15 @@ type EditMessageProps = MarginProps
 export const ChevronUpIcon = styled(Icon).attrs({
   glyph: chevronUpIcon,
   tintColor: 'messageInput.chevronUpIcon.tintColor',
+  width: 14,
+  height: 8,
 })``
 
 export const ChevronDownIcon = styled(Icon).attrs({
   glyph: chevronDownIcon,
   tintColor: 'messageInput.chevronDownIcon.tintColor',
+  width: 14,
+  height: 8,
 })``
 
 export const EditMessage = styled(TouchableOpacity).attrs({

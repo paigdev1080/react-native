@@ -11,13 +11,7 @@ import { Platform } from 'react-native'
 
 import delay from 'lodash/delay'
 
-import {
-  arrowForwardIcon,
-  chevronDownIcon,
-  chevronUpIcon,
-  crossCircledIcon,
-  microphoneSmallIcon,
-} from 'assets/images'
+import { arrowForwardIcon, crossCircledIcon, microphoneSmallIcon } from 'assets/images'
 
 import { CHAT_INPUT_MAX_HEIGHT } from 'constants/values'
 
@@ -93,10 +87,10 @@ const MessageInput = forwardRef<Ref, Props>(
           return <Icon glyph={arrowForwardIcon} size={14} tintColor={tintColor} />
         }
         if (stickersPresented && stickersPresentedWideOpened === false) {
-          return <ChevronUpIcon height={18} width={14} third />
+          return <ChevronUpIcon third />
         }
         if (stickersPresented && stickersPresentedWideOpened === true) {
-          return <ChevronDownIcon height={18} width={14} third />
+          return <ChevronDownIcon third />
         }
 
         return (
@@ -191,32 +185,18 @@ const MessageInput = forwardRef<Ref, Props>(
             />
           )}
 
-          {!stickersPresented && (
-            <GradientButton
-              icon={renderButtonIcon}
-              ml={4}
-              secondary
-              small
-              square
-              onPress={handleAction}
-              onPressIn={handleButtonPressIn}
-              onPressOut={handleButtonPressOut}
-              onTouchMove={handleButtonTouchMove}
-            />
-          )}
-          {stickersPresented && (
-            <GradientButton
-              icon={renderButtonIcon}
-              ml={4}
-              small
-              square
-              third
-              onPress={handleAction}
-              onPressIn={handleButtonPressIn}
-              onPressOut={handleButtonPressOut}
-              onTouchMove={handleButtonTouchMove}
-            />
-          )}
+          <GradientButton
+            icon={renderButtonIcon}
+            ml={4}
+            secondary={!stickersPresented}
+            third={stickersPresented}
+            small
+            square
+            onPress={handleAction}
+            onPressIn={handleButtonPressIn}
+            onPressOut={handleButtonPressOut}
+            onTouchMove={handleButtonTouchMove}
+          />
         </Row>
       </>
     )

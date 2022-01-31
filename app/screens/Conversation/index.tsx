@@ -51,17 +51,15 @@ function ConversationScreen({
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
   const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
 
-  const [stickersPresented, setStickersPresented] = useState<boolean>(false)
+  const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
-
-  const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState<boolean>(false)
-
+  const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState(false)
   const [screenHeight, setScreenHeight] = useState<number | undefined>(undefined)
 
-  const handleStickersPresentedWideOpenedChanged = (value) => {
+  const handleStickersPresentedWideOpenedChanged = useCallback((value) => {
     setStickersPresentedWideOpened(value)
-  }
+  }, [])
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -269,12 +267,12 @@ function ConversationScreen({
       ios: () => <KeyboardSpacer topSpacing={-bottom} />,
     })
 
-  const onLayout = useCallback((event) => {
+  const handleContainerLayout = useCallback((event) => {
     setScreenHeight(event?.nativeEvent?.layout?.height)
   }, [])
 
   return (
-    <Column stretch onLayout={onLayout}>
+    <Column stretch onLayout={handleContainerLayout}>
       <MessageList
         loadingMore={loadingMore}
         messages={messages || []}
