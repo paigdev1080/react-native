@@ -13,6 +13,7 @@ import { Column, Hyperlink, Icon, Row } from 'components/ui'
 
 import Audio from './Audio'
 import ImageVideo from './ImageVideo'
+import ReplyToMessage from './ReplyToMessage'
 import { ATTACHMENT_SIZE, Bubble, Time } from './styles'
 
 type Props = {
@@ -20,7 +21,6 @@ type Props = {
   nextMessage: App.ChatMessage | null
   showAvatar: boolean
   viewer?: Api.Viewer
-  onAttachmentActions?: (attachment: App.ChatAttachment) => void
   onAttachmentPresent?: (attachment: App.ChatAttachment) => void
   onMessageActions?: (attachment?: App.ChatAttachment) => void
   onURLPresent?: (url: string) => void
@@ -31,7 +31,6 @@ function UserMessageItem({
   nextMessage,
   showAvatar,
   viewer,
-  onAttachmentActions,
   onAttachmentPresent,
   onMessageActions,
   onURLPresent,
@@ -88,7 +87,7 @@ function UserMessageItem({
         return (
           <ImageVideo
             attachments={message.attachments}
-            onLongPress={onAttachmentActions}
+            onLongPress={onMessageActions}
             onPress={onAttachmentPresent}
           />
         )
@@ -100,7 +99,7 @@ function UserMessageItem({
             key={attachment.id}
             rounded
             onLongPress={() => {
-              onAttachmentActions?.(attachment)
+              onMessageActions?.(attachment)
             }}
             onPress={() => {
               onAttachmentPresent?.(attachment)
@@ -114,14 +113,14 @@ function UserMessageItem({
             incoming={info.incoming}
             key={attachment.id}
             onLongPress={() => {
-              onAttachmentActions?.(attachment)
+              onMessageActions?.(attachment)
             }}
           />
         )
       default:
         return null
     }
-  }, [info, message, onAttachmentActions, onAttachmentPresent])
+  }, [info, message, onAttachmentPresent, onMessageActions])
 
   const readStatus = useMemo(() => {
     if (info.incoming) return null
@@ -190,6 +189,7 @@ function UserMessageItem({
         <Row alignEnd>
           {!!content && (
             <Bubble incoming={info.incoming} px={3} py={4} onLongPress={() => onMessageActions?.()}>
+              <ReplyToMessage mb={1} message={message.replyTo} />
               <Hyperlink onURLPress={onURLPresent}>{content}</Hyperlink>
               {linkAttachment}
             </Bubble>

@@ -133,9 +133,9 @@ function useChannelMessages(channelId?: string) {
   const [deleteMessage] = useMutation(deleteMessageMutation)
 
   const createMessageCallback = useCallback(
-    async (content?: string, contentType?: ChatMessageContentType) => {
+    async (content?: string, contentType?: ChatMessageContentType, replyToId?: string) => {
       await createMessage({
-        variables: { channelId, content, contentType },
+        variables: { channelId, content, contentType, replyToId },
       })
     },
     [channelId, createMessage],
@@ -143,7 +143,13 @@ function useChannelMessages(channelId?: string) {
 
   // TODO: rename it back and put back all the functionality !!!
   const createMessageIncludingAttachmentCallback = useCallback(
-    async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
+    async (
+      // TODO: need proper typing for arguments here
+      content?: string,
+      attachments?: any[],
+      contentType?: ChatMessageContentType,
+      replyToId?: string,
+    ) => {
       const allAttachments = attachments ? [...attachments] : []
       const firstLink = Utils.String.getFirstLink(content)
       if (firstLink) {
@@ -154,7 +160,7 @@ function useChannelMessages(channelId?: string) {
       }
 
       await createMessage({
-        variables: { channelId, content, attachments: allAttachments, contentType },
+        variables: { channelId, content, attachments: allAttachments, contentType, replyToId },
       })
       setUploadMessages(removeLast)
     },

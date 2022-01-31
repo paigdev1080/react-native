@@ -29,10 +29,16 @@ import {
   MessageApplications,
   MessageInput,
   MessageList,
+  MessageReplyPreview,
 } from 'components/blocks'
 import { Column } from 'components/ui'
 
 import Styles from './styles'
+
+interface MessageReplyData {
+  message: Api.ChatMessage
+  attachment?: App.ChatAttachment
+}
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onMessageAttachmentsPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
@@ -56,6 +62,7 @@ function ConversationScreen({
   const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
+  const [messageReplyData, setMessageReplyData] = useState<MessageReplyData | undefined>(undefined)
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -104,7 +111,8 @@ function ConversationScreen({
           setEMessage(null)
           await editMessage(eMessage, content)
         } else {
-          await createMessage(content, contentType)
+          await createMessage(content, contentType, messageReplyData?.message.id)
+          setMessageReplyData(undefined)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {
@@ -114,7 +122,7 @@ function ConversationScreen({
         })
       }
     },
-    [eMessage, editMessage, createMessage],
+    [eMessage, editMessage, createMessage, messageReplyData],
   )
 
   const handleDeleteMessage = useCallback(
@@ -138,6 +146,13 @@ function ConversationScreen({
   const handleCancelInput = useCallback(() => {
     setEMessage(null)
   }, [])
+
+  const handleMessageReply = useCallback(
+    (message: Api.ChatMessage, attachment?: App.ChatAttachment) => {
+      setMessageReplyData({ message, attachment })
+    },
+    [],
+  )
 
   const handleRecordingFinish = useCallback(
     async (filepath: string, duration?: number) => {
@@ -249,12 +264,23 @@ function ConversationScreen({
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
         onLoadMore={loadMore}
+        onMessageReply={handleMessageReply}
         onSystemMessageAction={onSystemMessageAction}
         onURLPresent={onURLPresent}
       />
 
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={Styles.safeArea} bottom>
+          {!!messageReplyData && (
+            <MessageReplyPreview
+              attachment={messageReplyData.attachment}
+              message={messageReplyData.message}
+              borderTop
+              onCancel={() => {
+                setMessageReplyData(undefined)
+              }}
+            />
+          )}
           <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
             <MessageInput
               editing={!!eMessage}
