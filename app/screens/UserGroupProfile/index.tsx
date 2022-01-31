@@ -86,7 +86,7 @@ function UserGroupProfileScreen({
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
     variables: {
       channelId,
-      first: 1,
+      limit: 1,
       kinds: [
         ChatAttachmentKind.Animation,
         ChatAttachmentKind.Image,

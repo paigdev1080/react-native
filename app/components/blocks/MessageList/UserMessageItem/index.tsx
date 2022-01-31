@@ -46,6 +46,19 @@ function UserMessageItem({
     [message, nextMessage, viewer],
   )
 
+  const content = useMemo(() => {
+    // TODO: hotfix for stupidity
+    if (
+      message.content === '📷 Image' ||
+      message.content === '📹 Video' ||
+      message.content === '🎤 Audio'
+    ) {
+      return null
+    }
+
+    return message.content
+  }, [message])
+
   const linkAttachment = useMemo(() => {
     const attachment = message.attachments?.[0]
     if (
@@ -68,6 +81,7 @@ function UserMessageItem({
 
   const mediaAttachments = useMemo(() => {
     const attachment = message.attachments?.[0]
+
     switch (attachment?.kind) {
       case ChatAttachmentKind.Image:
       case ChatAttachmentKind.Video:
@@ -174,9 +188,9 @@ function UserMessageItem({
       )}
       <Column alignEnd={!info.incoming} alignStart={info.incoming} stretch>
         <Row alignEnd>
-          {!!message.content && (
+          {!!content && (
             <Bubble incoming={info.incoming} px={3} py={4} onLongPress={() => onMessageActions?.()}>
-              <Hyperlink onURLPress={onURLPresent}>{message.content}</Hyperlink>
+              <Hyperlink onURLPress={onURLPresent}>{content}</Hyperlink>
               {linkAttachment}
             </Bubble>
           )}

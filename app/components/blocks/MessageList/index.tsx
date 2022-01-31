@@ -303,7 +303,6 @@ const MessageList = forwardRef<Ref, Props>(
           onEndReached={onLoadMore}
           onEndReachedThreshold={0.4}
         />
-
         <ActionSheet options={attachmentSheetOptions} ref={attachmentSheetRef} title="Attachment" />
         <ActionSheet
           options={messageSheetOptions}

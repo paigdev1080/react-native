@@ -232,6 +232,7 @@ function MainNavigator() {
     // }, 250)
   }, [navigation])
   // --
+
   const handleSetDescription = useCallback(
     (channelName) => {
       navigation.navigate(Routes.ChannelSettings, {

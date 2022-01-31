@@ -141,6 +141,7 @@ function useChannelMessages(channelId?: string) {
     [channelId, createMessage],
   )
 
+  // TODO: rename it back and put back all the functionality !!!
   const createMessageIncludingAttachmentCallback = useCallback(
     async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
       const allAttachments = attachments ? [...attachments] : []
@@ -159,6 +160,7 @@ function useChannelMessages(channelId?: string) {
     },
     [channelId, createMessage],
   )
+  // --
 
   const editMessageCallback = useCallback(
     async (message: Api.ChatMessage, content?: string) => {
@@ -227,7 +229,6 @@ function useChannelMessages(channelId?: string) {
   useSubscription(messageCreatedSubscription, {
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
-      console.log({ subscriptionData })
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
     },
   })
