@@ -7,7 +7,7 @@ import { useDebouncedCallback } from 'use-debounce/lib'
 
 import head from 'lodash/head'
 
-import { editIcon, infoIcon, moreVertIcon } from 'assets/images'
+import { editIcon, moreVertIcon } from 'assets/images'
 
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -109,7 +109,13 @@ function ChannelInfoHeader({
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
-            <BackButton position="absolute" left={0} top={3} disabled={!previous} onPress={debouncedGoBack.callback}>
+            <BackButton
+              disabled={!previous}
+              left={0}
+              position="absolute"
+              top={4}
+              onPress={debouncedGoBack.callback}
+            >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>
             <ButtonContainer position="absolute" right={4}>
@@ -122,7 +128,7 @@ function ChannelInfoHeader({
             </ButtonContainer>
           </Row>
         </Column>
-        <Column height={56} mb={5} mt={5}>
+        <Column height={56} mb={6}>
           <Row px={5}>
             <UserImage
               image={avatar.image}

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Picker } from 'react-native'
+import { Picker, Share, TouchableOpacity } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 
 import map from 'lodash/map'
@@ -12,16 +12,18 @@ import contactsQuery from 'graphql/queries/contacts.graphql'
 import { ChatChannelKind } from 'constants/values'
 
 import t from 'services/i18n'
-import { showError } from 'services/toast'
+import { SafeAreaView } from 'services/safeArea'
+import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
 import { FABContainer } from 'screens/Chat/styles'
 import { TextControl } from 'screens/CreateChannel/styles'
 import List from 'screens/CreateConversation/List'
+import { CloseButton, Content, Styles } from 'screens/DeFiStake/Modals/styles'
 
 import { UserImage } from 'components/blocks'
-import { Column, GradientButton, Icon, Row, Text } from 'components/ui'
+import { Column, GradientButton, Icon, Image, Row, Text } from 'components/ui'
 
 import {
   ButtonContainer,
@@ -37,40 +39,82 @@ import {
 type Props = {
   onOpenChannel: any
   route: any
+  navigator?: any
 }
 
-export const InviteLink = ({ channelOptions }) => (
-  <Column>
-    <Text fontSize={2} mb={5}>
-      Invite Link
-    </Text>
-    <InviteLinkChannel border="1px solid #e6e6e6" borderRadius={10} mb={4}>
-      <Picker>
-        {channelOptions &&
-          channelOptions.map((option) => (
-            <Picker.Item key={option.id} label={option.title} value={option.id} />
-          ))}
-      </Picker>
-    </InviteLinkChannel>
-    <Row mb={4}>
-      <ButtonContainer mr={4} px={4} py={3} width="49%" tertiary>
-        <Text color="textContrast" mr={4} numberOfLines={1}>
-          <Icon glyph={copyIcon} mr={2} size={17} />
-        </Text>
-        <Text color="#fff">Copy</Text>
-      </ButtonContainer>
+type InviteLinkProps = {
+  channelOptions: any
+  navigator?: any
+  onShare?: () => void
+}
 
-      <ButtonContainer px={4} py={3} width="49%" tertiary>
-        <Text color="textContrast" mr={4} numberOfLines={1}>
-          <Icon glyph={sharedIcon} mr={2} size={17} />
-        </Text>
-        <Text color="#fff">Share</Text>
-      </ButtonContainer>
-    </Row>
-  </Column>
-)
+export const InviteLink = ({ channelOptions, navigator, onShare }: InviteLinkProps) => {
+  const handleShare = async () => {
+    try {
+      const result = await Share.share({
+        message: `Join ${channelOptions[0].title}`,
+      })
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+        }
+        onShare?.()
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
-function ChannelSettingsScreen({ onOpenChannel, route }: Props) {
+  return (
+    <Column>
+      <Text fontSize={2} mb={5}>
+        Invite Link
+      </Text>
+      <InviteLinkChannel border="1px solid #e6e6e6" borderRadius={10} mb={4}>
+        <Picker>
+          {channelOptions &&
+            channelOptions.map((option) => (
+              <Picker.Item key={option.id} label={option.title} value={option.id} />
+            ))}
+        </Picker>
+      </InviteLinkChannel>
+      <Row mb={4}>
+        <ButtonContainer mr={4} px={4} py={3} width="49%" tertiary>
+          <TouchableOpacity
+            style={{ flexDirection: 'row' }}
+            onPress={() => {
+              navigator.clipboard.writeText(channelOptions[0].title)
+              showSuccess({
+                title: 'Copy',
+                message: 'Copied',
+              })
+            }}
+          >
+            <Text color="textContrast" mr={4} numberOfLines={1}>
+              <Icon glyph={copyIcon} mr={2} size={17} />
+            </Text>
+            <Text color="#fff">Copy</Text>
+          </TouchableOpacity>
+        </ButtonContainer>
+
+        <ButtonContainer px={4} py={3} width="49%" tertiary>
+          <TouchableOpacity style={{ flexDirection: 'row' }} onPress={handleShare}>
+            <Text color="textContrast" mr={4} numberOfLines={1}>
+              <Icon glyph={sharedIcon} mr={2} size={17} />
+            </Text>
+            <Text color="#fff">Share</Text>
+          </TouchableOpacity>
+        </ButtonContainer>
+      </Row>
+    </Column>
+  )
+}
+
+function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
   const kind = ChatChannelKind.Group
   const [selectedRadio, setSelectedRadio] = useState(1)
   const chooseRadio = (option) => setSelectedRadio(option.id)
@@ -172,6 +216,12 @@ function ChannelSettingsScreen({ onOpenChannel, route }: Props) {
     return false
   }
 
+  const onClose = () => {
+    setVisible(false)
+  }
+
+  const [visible, setVisible] = useState<boolean>(false)
+
   return (
     <Column pl={16} pr={16} pt={5} stretch>
       <Text fontSize={2} mb={5}>
@@ -214,7 +264,9 @@ function ChannelSettingsScreen({ onOpenChannel, route }: Props) {
           ))}
       </Column>
 
-      {selectedRadio === radioOptions[0].id && <InviteLink channelOptions={channelOptions} />}
+      {selectedRadio === radioOptions[0].id && (
+        <InviteLink channelOptions={channelOptions} navigator={navigator} onShare={() => {}} />
+      )}
 
       {selectedRadio === radioOptions[1].id && (
         <Row mb={4}>

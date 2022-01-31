@@ -21,7 +21,7 @@ import { Button, Column, HeaderButton, RefreshControl, Text } from 'components/u
 
 import GridSection from './GridSection'
 import ItemSeparator from './ItemSeparator'
-// import SectionHeader from './SectionHeader'
+
 import { SectionList } from './styles'
 import { isGroupedSection, prepareListData, Section, SectionAttachmentKinds } from './utils'
 
@@ -45,7 +45,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
 
   const [deleteAttachment] = useMutation(deleteAttachmentMutation)
   const { data, refetch } = useQuery(attachmentsQuery, {
-    variables: { channelId, first: DATA_BATCH_SIZE, kind: SectionAttachmentKinds[section] },
+    variables: { channelId, limit: DATA_BATCH_SIZE, kind: SectionAttachmentKinds[section] },
     skip: !channelId,
     fetchPolicy: 'network-only',
   })
@@ -139,7 +139,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true)
-    await refetch({ first: DATA_BATCH_SIZE })
+    await refetch({ limit: DATA_BATCH_SIZE })
     setRefreshing(false)
   }, [refetch])
 

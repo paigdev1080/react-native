@@ -28,6 +28,15 @@ function ChatNavigator() {
     },
     [navigation],
   )
+  const handleOpenChannel = useCallback(
+    (channel) => {
+      navigation.navigate(Routes.ChannelNavigator, {
+        screen: Routes.Channel,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
 
   return (
     <Stack.Navigator
@@ -46,6 +55,7 @@ function ChatNavigator() {
           <ChatScreen
             {...props}
             onCreateConversation={handleCreateConversation}
+            onOpenChannel={handleOpenChannel}
             onOpenConversation={handleOpenConversation}
           />
         )}

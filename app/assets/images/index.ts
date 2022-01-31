@@ -5,6 +5,8 @@ import appGuideSecureImage from './appGuide/secure.png'
 import appGuideSolutionsImage from './appGuide/solutions.png'
 import appGuideStayAlwaysImage from './appGuide/stayAlways.png'
 import appGuideWelcomeImage from './appGuide/welcome.png'
+import addPictureIcon from './icons/addPictureIcon.png'
+import addPictureIcon3x from './icons/addPictureIcon3x.png'
 import arrowIcon from './icons/arrow.png'
 import arrowBackIcon from './icons/arrowBack.png'
 import arrowExchangeIcon from './icons/arrowExchange.png'
@@ -114,6 +116,8 @@ export {
   appGuideSolutionsImage,
   appGuideStayAlwaysImage,
   appGuideWelcomeImage,
+  addPictureIcon,
+  addPictureIcon3x,
   arrowIcon,
   arrowForwardIcon,
   arrowBackIcon,

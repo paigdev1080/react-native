@@ -1,12 +1,22 @@
-import { Symbol } from 'react-native-svg'
 import styled, { css } from 'styled-components/native'
-import { color, ColorProps, layout, LayoutProps, space, SpaceProps, styleFn } from 'styled-system'
+import {
+  color,
+  ColorProps,
+  layout,
+  LayoutProps,
+  position,
+  PositionProps,
+  space,
+  SpaceProps,
+  styleFn,
+} from 'styled-system'
 
 import { getColor } from 'services/theme'
 
 export type Props = ColorProps &
   LayoutProps &
-  SpaceProps & {
+  SpaceProps &
+  PositionProps & {
     alignCenter?: boolean
     alignEnd?: boolean
     alignStart?: boolean
@@ -106,6 +116,8 @@ const Element = styled.View<Props>`
   ${color}
   ${layout}
   ${space}
+
+  ${position}
 
   ${alignCenterCss}
   ${alignEndCss}

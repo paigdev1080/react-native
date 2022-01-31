@@ -4,6 +4,8 @@ import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview
 
 import isEmpty from 'lodash/isEmpty'
 
+import { ChatChannelKind } from 'constants/values'
+
 import { Column } from 'components/ui'
 
 import ConversationItem from './ConversationItem'
@@ -13,10 +15,17 @@ type Props = {
   channels: Api.ChatChannel[]
   loadingMore: boolean
   onOpenConversation: (channel: Api.ChatChannel) => void
+  onOpenChannel: (channel: Api.ChatChannel) => void
   onLoadMore: () => void
 }
 
-function ConversationList({ channels, loadingMore, onOpenConversation, onLoadMore }: Props) {
+function ConversationList({
+  channels,
+  loadingMore,
+  onOpenConversation,
+  onOpenChannel,
+  onLoadMore,
+}: Props) {
   const [layout, setLayout] = useState({ width: 0, height: 0 })
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
 
@@ -56,9 +65,12 @@ function ConversationList({ channels, loadingMore, onOpenConversation, onLoadMor
     return null
   }
 
-  const rowRenderer = (type: any, item: Api.ChatChannel, index: number) => (
-    <ConversationItem channel={item} first={index === 0} onPress={onOpenConversation} />
-  )
+  const rowRenderer = (type: any, item: Api.ChatChannel, index: number) => {
+    if (item.kind === ChatChannelKind.Broadcast) {
+      return <ConversationItem channel={item} first={index === 0} onPress={onOpenChannel} />
+    }
+    return <ConversationItem channel={item} first={index === 0} onPress={onOpenConversation} />
+  }
 
   return (
     <Column stretch onLayout={handleLayout}>
