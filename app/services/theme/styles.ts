@@ -94,14 +94,14 @@ export const lineHeight: styleFn = ({ fontSize, lineHeight: lineHeightProp, them
 
 export const shadowColor = system({
   shadowColor: {
-    property: 'shadowColor',
+    property: 'shadowColor' as any,
     scale: 'colors',
   },
 })
 
 export const shadowRadius = system({
   shadowRadius: {
-    property: 'shadowRadius',
+    property: 'shadowRadius' as any,
     scale: 'radii',
   },
 })

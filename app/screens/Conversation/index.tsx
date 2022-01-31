@@ -69,10 +69,11 @@ function ConversationScreen({
   } = useChannelMessages(channelId)
 
   const { data: cData } = useQuery(channelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
   })
 
   const channel = cData?.channel
+
   const isGroup = channel?.kind === ChatChannelKind.Group
   const isDM = channel?.kind === ChatChannelKind.Direct
   const inputValue = eMessage?.content || ''
@@ -91,13 +92,17 @@ function ConversationScreen({
   }, [hasUnreadMessages, readMessages])
 
   const handleSendMessage = useCallback(
-    async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
+    async (
+      content?: string,
+      attachments: any[] = [],
+      contentType: ChatMessageContentType = ChatMessageContentType.Text,
+    ) => {
       try {
         if (eMessage) {
           setEMessage(null)
           await editMessage(eMessage, content)
         } else {
-          await createMessage(content, attachments, contentType)
+          await createMessage(content, contentType)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {

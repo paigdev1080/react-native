@@ -44,7 +44,7 @@ function MessageAttachmentsHeader({
   const { options } = scene.descriptor
 
   const { data } = useQuery(chatChannelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
     skip: !channelId,
   })
 

@@ -8,12 +8,12 @@ import ServicesConfig from 'config/services'
 import Shared from 'services/shared'
 import { selectAccessToken } from 'services/store/session'
 
-export default class WebSocketLink extends ApolloLink {
+export default class MainSubscriptionLink extends ApolloLink {
   client
 
   token
 
-  socket
+  socket: any
 
   constructor() {
     super()
@@ -38,18 +38,18 @@ export default class WebSocketLink extends ApolloLink {
     Shared.setWebSocketLink(this)
   }
 
-  request(operation) {
+  request(operation: any) {
     return new Observable<any>((sink) =>
       this.client.subscribe(
         { ...operation, query: print(operation.query) },
         {
           next: sink.next.bind(sink),
           complete: sink.complete.bind(sink),
-          error: (err) => {
-            if (err instanceof Error) {
-              sink.error(err)
+          error: (error: any) => {
+            if (error instanceof Error) {
+              sink.error(error)
             } else {
-              sink.error(new Error(err.map(({ message }) => message).join(', ')))
+              sink.error(new Error(error.map(({ message }) => message).join(', ')))
             }
           },
         },
@@ -57,7 +57,7 @@ export default class WebSocketLink extends ApolloLink {
     )
   }
 
-  onTokenChanged(token) {
+  onTokenChanged(token?: string) {
     if (this.socket && this.token !== token) {
       this.token = token
       this.socket.close(4205, 'Client Restart')

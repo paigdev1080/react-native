@@ -1,0 +1,5 @@
+subscription ChatParticipantDeleted($channelId: ID) {
+  participantDeleted(channelId: $channelId) {
+    id
+  }
+}

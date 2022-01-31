@@ -7,6 +7,7 @@ declare namespace Api {
     profile: UserProfile
     onboardingCompleted: boolean
     deactivationAt?: string
+    contact: { nickname: string }
     wallets?: Wallet[]
   }
 
@@ -24,6 +25,9 @@ declare namespace Api {
     userId: string
     nickname: string | null
     statusMessage: string
+
+    firstName?: string
+    lastName?: string
 
     avatar?: {
       url: string
@@ -70,8 +74,8 @@ declare namespace Api {
     __typename: 'ChatChannel'
     id: string
     name: string
-    kind: 'DIRECT' | 'GROUP'
-    insertedAt: string
+    kind: 'direct' | 'group'
+    createdAt: string
     hasUnreadMessages: boolean
     unreadCount: number
     participants: ChatParticipant[]
@@ -95,6 +99,7 @@ declare namespace Api {
     id: string
     login: string
     online: boolean
+    contact: { nickname: string }
     profile: ChatUserProfile
   }
 
@@ -139,7 +144,7 @@ declare namespace Api {
       title?: string
     }
 
-    kind: 'ANIMATION' | 'AUDIO' | 'IMAGE' | 'LINK' | 'VIDEO'
+    kind: 'animation' | 'audio' | 'image' | 'link' | 'video'
 
     meta?: any
 
@@ -158,9 +163,9 @@ declare namespace Api {
 
     content: string
 
-    contentType: 'TEXT' | 'ATTACHMENT'
+    contentType: 'text' | 'attachment'
 
-    insertedAt: string
+    createdAt: string
 
     transactionId: string | null
 

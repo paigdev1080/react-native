@@ -1,68 +1,73 @@
-import * as AbsintheSocket from '@absinthe/socket'
-import { ApolloLink } from '@apollo/client'
-import { Socket as PhoenixSocket } from 'phoenix'
+import { ApolloLink, FetchResult, Observable } from '@apollo/client'
+import { createClient } from 'graphql-ws'
+import ms from 'ms'
 
-import first from 'lodash/first'
+import map from 'lodash/map'
+
+import { print } from 'graphql'
 
 import ServicesConfig from 'config/services'
 
-import Shared from 'services/shared'
+import shared from 'services/shared'
 import { selectAccessToken } from 'services/store/session'
 
-import createAbsintheSocketLink from './absintheSocketLink'
-
-export default class ChatSubscriptionLink extends ApolloLink {
-  socket
+class ChatSubscriptionLink extends ApolloLink {
+  client
 
   token
 
-  link
+  socket
 
   constructor() {
     super()
 
     this.token = selectAccessToken()
 
-    if (this.token) {
-      this.createSubscriptionClient()
-    }
-
-    Shared.setChatSubscriptionLink(this)
-  }
-
-  request(operation, forward) {
-    return this.link?.request(operation, forward)
-  }
-
-  createSubscriptionClient() {
-    const phoenixSocket = new PhoenixSocket(`${ServicesConfig.api.chatSubscriptionUrl}/socket`, {
-      params: () => ({ token: this.token }),
-      reconnectAfterMs: () => 5000,
+    this.client = createClient({
+      url: `${ServicesConfig.api.chatSubscriptionUrl}/graphql`,
+      keepAlive: ms('30s'),
+      on: {
+        connected: (socket) => {
+          this.socket = socket
+        },
+        closed: () => {
+          this.socket = null
+        },
+      },
+      connectionParams: () => {
+        const token = selectAccessToken()
+        return token ? { Authorization: `Bearer ${token}` } : {}
+      },
     })
 
-    this.socket = AbsintheSocket.create(phoenixSocket)
-
-    this.link = createAbsintheSocketLink(this.socket)
+    shared.setChatSubscriptionLink(this)
   }
 
-  onTokenChanged(token) {
-    if (token !== this.token) {
+  request(operation): Observable<FetchResult<{ [key: string]: any }, Record<string, any>>> {
+    return new Observable((sink) =>
+      this.client.subscribe(
+        { ...operation, query: print(operation.query) },
+        {
+          next: sink.next.bind(sink),
+          complete: sink.complete.bind(sink),
+          error: (err) => {
+            if (err instanceof Error) {
+              sink.error(err)
+            } else {
+              sink.error(new Error(map(err, ({ message }) => message).join(', ')))
+            }
+          },
+        },
+      ),
+    )
+  }
+
+  async onTokenChanged(token) {
+    if (this.socket && this.token !== token) {
       this.token = token
-
-      if (this.socket) {
-        this.socket.phoenixSocket.disconnect()
-
-        const firstChannel: any = first(this.socket.phoenixSocket.channels)
-        if (firstChannel) firstChannel.leave()
-
-        if (this.token) {
-          this.socket.channel = this.socket.phoenixSocket.channel('__absinthe__:control')
-          this.socket.channelJoinCreated = false
-          this.socket.phoenixSocket.connect()
-        }
-      } else if (this.token) {
-        this.createSubscriptionClient()
-      }
+      this.socket.close(4205, 'Client Restart')
     }
   }
 }
+
+export default ChatSubscriptionLink

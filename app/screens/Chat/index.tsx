@@ -9,6 +9,10 @@ import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 
+import { CHANNELS_QUERY_LIMIT } from 'constants/values'
+
+import { useAppBecomeActive } from 'hooks'
+
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
@@ -19,50 +23,50 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
-const cQuery = { query: channelsQuery, variables: { first: 20 } }
-
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const { data, networkStatus, fetchMore } = useQuery(cQuery.query, {
-    variables: cQuery.variables,
+  const { data, networkStatus, fetchMore, refetch } = useQuery(channelsQuery, {
+    variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null },
     notifyOnNetworkStatusChange: true,
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: 'network-only',
   })
 
-  const cursor = data?.channels?.lastCursor
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const handleLoadMore = useCallback(() => {
-    if (!cursor || loadingMore) {
+    const cursor = data?.channels?.cursor
+    if (!cursor?.next || loadingMore) {
       return
     }
 
     fetchMore({
       variables: {
-        after: cursor,
+        cursor: cursor.next,
       },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { channels, lastCursor: nextCursor } = fetchMoreResult.channels
-
+        const { rows, cursor: nextCursor } = fetchMoreResult?.channels ?? {}
         return merge({}, prev, {
           channels: {
-            lastCursor: nextCursor,
-            channels: concat(prev.channels.channels, channels),
+            cursor: nextCursor,
+            rows: concat(prev.channels.rows, rows ?? []),
           },
         })
       },
     })
-  }, [cursor, loadingMore, fetchMore])
+  }, [data, loadingMore, fetchMore])
+
+  useAppBecomeActive(() => {
+    refetch({ limit: CHANNELS_QUERY_LIMIT, cursor: null }).then()
+  })
 
   return (
     <Column stretch>
       <ConversationList
-        channels={data?.channels.channels || []}
+        channels={data?.channels?.rows || []}
         loadingMore={loadingMore}
         onLoadMore={handleLoadMore}
         onOpenConversation={onOpenConversation}
       />
-
       <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}

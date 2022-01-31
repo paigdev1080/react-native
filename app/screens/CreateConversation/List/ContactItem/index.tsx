@@ -1,7 +1,10 @@
 import React, { useCallback } from 'react'
+import { View } from 'react-native'
+
+import { chevronRightIcon, doneIcon } from 'assets/images'
 
 import { UserImage } from 'components/blocks'
-import { Checkbox, Text } from 'components/ui'
+import { Checkbox, Icon, Text } from 'components/ui'
 
 import { Container, Details } from './styles'
 
@@ -32,13 +35,25 @@ function ContactItem({ contact, selected, selectable, onPress, onToggleSelection
   )
 
   return (
-    <Container px={5} onPress={handlePress}>
-      <UserImage
-        image={contact.user.profile?.avatar?.medium?.url}
-        label={contact.user.login}
-        labelColorString={contact.user.id}
-        size={50}
-      />
+    <Container onPress={handlePress}>
+      {(selected && (
+        <View style={{ position: 'relative' }}>
+          <UserImage
+            image={contact.user.profile?.avatar?.medium?.url}
+            label={contact.user.login}
+            labelColorString={contact.user.id}
+            size={50}
+          />
+          <Icon bottom={0} glyph={doneIcon} position="absolute" right={0} size={17} />
+        </View>
+      )) || (
+        <UserImage
+          image={contact.user.profile?.avatar?.medium?.url}
+          label={contact.user.login}
+          labelColorString={contact.user.id}
+          size={50}
+        />
+      )}
 
       <Details hasStatus={hasStatus} ml={4}>
         <Text fontSize={2} numberOfLines={1} bold>

@@ -7,11 +7,12 @@ import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
 import without from 'lodash/without'
 
-import { listSelectionIcon } from 'assets/images'
+import { channelIcon, groupIcon, listSelectionIcon } from 'assets/images'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 
+import { Routes } from 'constants/navigation'
 import { ChatChannelKind } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
@@ -20,15 +21,14 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Button, Column, HeaderButton, Icon } from 'components/ui'
+import { Button, Column, HeaderButton, Icon, Text } from 'components/ui'
 
 import List from './List'
-import { Footer } from './styles'
+import { Container, Footer, MenuButton } from './styles'
 
 type Props = {
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
-
 function CreateConversationScreen({ onOpenConversation }: Props) {
   const [kind, setKind] = useState(ChatChannelKind.Direct)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -107,15 +107,39 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
     openConversation(selectedIds)
   }, [selectedIds, openConversation])
 
+  const handleCreateChannel = useCallback(() => {
+    navigation.navigate(Routes.CreateChannel)
+  }, [navigation])
+
   return (
     <Column stretch>
-      <List
-        contacts={data?.contacts?.rows || []}
-        selectable={selectable}
-        selectedIds={selectedIds}
-        onItemPress={handleItemPress}
-        onItemToggleSelection={handleItemToggleSelection}
-      />
+      <Column>
+        <MenuButton pb={16} pl={16} pt={24}>
+          <Icon glyph={groupIcon} size={20} />
+          <Text fontSize={2} ml={5} mt={-1}>
+            New Group
+          </Text>
+        </MenuButton>
+        <MenuButton pb={24} pl={16} pt={12} onPress={handleCreateChannel}>
+          <Icon glyph={channelIcon} size={20} />
+          <Text fontSize={2} ml={5} mt={-1}>
+            New Channel
+          </Text>
+        </MenuButton>
+      </Column>
+
+      <Container pb={3} pl={5} pt={3}>
+        <Text>All Contact</Text>
+      </Container>
+      <Column ml={5} stretch>
+        <List
+          contacts={data?.contacts?.rows || []}
+          selectable={selectable}
+          selectedIds={selectedIds}
+          onItemPress={handleItemPress}
+          onItemToggleSelection={handleItemToggleSelection}
+        />
+      </Column>
 
       {selectable && !isEmpty(selectedIds) && (
         <Footer p={5}>

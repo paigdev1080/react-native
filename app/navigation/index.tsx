@@ -34,7 +34,7 @@ function Navigation() {
     <ThemeProvider theme={theme}>
       <AppProvider darkMode={darkMode} viewer={viewer}>
         <BottomSheetModalProvider>
-          <NavigationContainer linking={LINKING} theme={theme}>
+          <NavigationContainer linking={LINKING} theme={theme as any}>
             {loading ? <ProgressScreen /> : <RootNavigator />}
 
             <AudioRecorderCoordinator />

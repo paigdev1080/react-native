@@ -1,16 +1,14 @@
 #import "graphql/fragments/chat/message.graphql"
 
 mutation ChatCreateMessage(
-  $channelId: UUID4!
+  $channelId: ID!
   $content: String
-  $contentType: ChatMessageContentType
-  $attachments: [ChatAttachmentInput!]
+  $contentType: ChatMessageContentType!
 ) {
   createMessage(
     channelId: $channelId
     content: $content
     contentType: $contentType
-    attachments: $attachments
   ) {
     ...ChatMessageFields
   }

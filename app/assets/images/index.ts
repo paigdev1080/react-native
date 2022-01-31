@@ -20,6 +20,7 @@ import blockedUserIcon from './icons/blockedUser.png'
 import cameraIcon from './icons/camera.png'
 import camera2Icon from './icons/camera2.png'
 import cameraFilledIcon from './icons/cameraFilled.png'
+import channelIcon from './icons/channeIcon.png'
 import checkmarkIcon from './icons/checkmark.png'
 import checkmarkSmallIcon from './icons/checkmarkSmall.png'
 import chevronLeftIcon from './icons/chevronLeft.png'
@@ -31,12 +32,14 @@ import companyAppleIcon from './icons/company/apple.png'
 import companyFacebookIcon from './icons/company/facebook.png'
 import companyGoogleIcon from './icons/company/google.png'
 import companyLinkedInIcon from './icons/company/linkedIn.png'
+import copyIcon from './icons/copyIcon.png'
 import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
 import crossMediumIcon from './icons/crossMedium.png'
 import crossSmallIcon from './icons/crossSmall.png'
 import darkAppearanceIcon from './icons/darkAppearance.png'
+import doneIcon from './icons/doneIcon.png'
 import doubleTickIcon from './icons/doubleTick.png'
 import editIcon from './icons/edit.png'
 import eyeIcon from './icons/eye.png'
@@ -47,6 +50,8 @@ import feedbackIcon from './icons/feedback.png'
 import foreignLinkIcon from './icons/foreignLink.png'
 import galleryIcon from './icons/gallery.png'
 import galleryPermissionIcon from './icons/galleryPermission.png'
+import groupIcon from './icons/groupIcon.png'
+import groupPictureIcon from './icons/groupPictureIcon.png'
 import infoIcon from './icons/info.png'
 import lightAppearanceIcon from './icons/lightAppearance.png'
 import listSelectionIcon from './icons/listSelection.png'
@@ -54,6 +59,7 @@ import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
 import microphonePermissionIcon from './icons/microphonePermission.png'
 import microphoneSmallIcon from './icons/microphoneSmall.png'
+import moreVertIcon from './icons/moreVertIcon.png'
 import pauseCircledIcon from './icons/pauseCircled.png'
 import pencilIcon from './icons/pencil.png'
 import pencil2Icon from './icons/pencil2.png'
@@ -72,6 +78,7 @@ import settingsDeactivateIcon from './icons/settings/deactivate.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
+import sharedIcon from './icons/shareIcon.png'
 import smartphoneIcon from './icons/smartphone.png'
 import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
@@ -127,6 +134,8 @@ export {
   checkmarkSmallIcon,
   chevronLeftIcon,
   chevronRightIcon,
+  channelIcon,
+  copyIcon,
   communicationPanelChatIcon,
   communicationPanelVideoCallIcon,
   communicationPanelVoiceCallIcon,
@@ -141,6 +150,7 @@ export {
   crossSmallIcon,
   darkAppearanceIcon,
   doubleTickIcon,
+  doneIcon,
   editIcon,
   eyeIcon,
   eyeCrossedIcon,
@@ -149,6 +159,8 @@ export {
   feedbackIcon,
   galleryIcon,
   galleryPermissionIcon,
+  groupIcon,
+  groupPictureIcon,
   infoIcon,
   lightAppearanceIcon,
   profitIcon,
@@ -157,6 +169,7 @@ export {
   lockFilledIcon,
   microphonePermissionIcon,
   microphoneSmallIcon,
+  moreVertIcon,
   pauseCircledIcon,
   pencilIcon,
   pencil2Icon,
@@ -179,6 +192,7 @@ export {
   sortIcon,
   stickersIcon,
   supportIcon,
+  sharedIcon,
   tabsChatIcon,
   tabsContactIcon,
   tabsDeFiIcon,

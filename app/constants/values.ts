@@ -11,6 +11,8 @@ export const PASSWORD_MIN_UPPERCASE_LETTER_COUNT = 1
 
 export const PIN_LENGTH = 6
 
+export const CHANNELS_QUERY_LIMIT = 20
+
 export const CHAT_INPUT_MIN_HEIGHT = forPlatform({ ios: 17, android: 20.5 })
 export const CHAT_INPUT_MAX_HEIGHT = forPlatform({ ios: 85, android: 104 })
 
@@ -24,8 +26,8 @@ export enum OnboardingStep {
 }
 
 export enum ChatChannelKind {
-  Direct = 'DIRECT',
-  Group = 'GROUP',
+  Direct = 'direct',
+  Group = 'group',
 }
 
 export const COIN_SYMBOLS = {

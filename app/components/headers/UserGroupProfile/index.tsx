@@ -67,7 +67,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
   const s = useScopedI18n('header.userGroupProfile')
 
   const { data: cData } = useQuery(chatChannelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
     fetchPolicy: 'cache-and-network',
     skip: !channelId,
   })

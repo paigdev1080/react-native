@@ -1,23 +1,26 @@
 #import "graphql/fragments/chat/attachment.graphql"
+#import "graphql/fragments/chat/cursor.graphql"
 
 query ChatAttachments(
-  $channelId: UUID4!
-  $first: Int!
-  $after: UUID4
+  $channelId: ID!
+  $limit: Int!
+  $cursor: String
   $kind: ChatAttachmentKind
   $kinds: [ChatAttachmentKind!]
 ) {
   attachments(
     channelId: $channelId
-    first: $first
-    after: $after
+    limit: $limit
+    cursor: $cursor
     kind: $kind
     kinds: $kinds
   ) {
-    entities {
+    rows {
       ...ChatAttachmentFields
     }
-    lastCursor
-    count
+    cursor {
+      ...ChatCursorFields
+    }
+    totalCount
   }
 }

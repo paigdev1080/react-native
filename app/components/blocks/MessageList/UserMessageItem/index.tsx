@@ -70,7 +70,7 @@ function UserMessageItem({
     () => (
       <Row mt={2} alignCenter>
         <Time fontSize={0}>
-          {DateTime.fromISO(message?.insertedAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
+          {DateTime.fromISO(message?.createdAt)?.toLocaleString(DateTime.TIME_SIMPLE)}
         </Time>
 
         {message.edited && (

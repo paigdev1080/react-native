@@ -74,14 +74,14 @@ function UserSearchScreen({ route, onPick }: Props) {
 
   const handleContactPress = useCallback(
     (contact: Api.Contact) => {
-      onPick?.({ contact }, referrer)
+      onPick?.({ contact }, referrer as any)
     },
     [referrer, onPick],
   )
 
   const handleUserPress = useCallback(
     (user: Api.User) => {
-      onPick?.({ user }, referrer)
+      onPick?.({ user }, referrer as any)
     },
     [referrer, onPick],
   )

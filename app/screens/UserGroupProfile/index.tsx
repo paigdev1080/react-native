@@ -45,7 +45,7 @@ type FormValues = {
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
   const id = cache.identify({
     __typename: 'ChatChannel',
-    id: channelId,
+    channelId,
   })
 
   cache.modify({
@@ -80,7 +80,7 @@ function UserGroupProfileScreen({
   )
 
   const { data: cData } = useQuery(channelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
   })
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
@@ -244,7 +244,7 @@ function UserGroupProfileScreen({
 
   const muted = cData?.channel?.muted
   const isCreator = viewer?.id === cData?.channel?.creatorId
-  const name = Utils.Chat.getConversationName(cData.channel, viewer)
+  const name = Utils.Chat.getConversationName(cData.channel, viewer as any)
 
   const renderSubsection = () => {
     if (!channelId) return null

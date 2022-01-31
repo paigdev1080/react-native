@@ -74,6 +74,6 @@ export default withWalletConnect(App, {
   },
   redirectUrl: Config.linkingPrefixes[1], // TODO: temp
   storageOptions: {
-    asyncStorage: AsyncStorage,
+    asyncStorage: AsyncStorage as any,
   },
 })
