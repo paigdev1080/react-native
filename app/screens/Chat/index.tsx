@@ -9,6 +9,10 @@ import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 
+import { CHANNELS_QUERY_LIMIT } from 'constants/values'
+
+import { useAppBecomeActive } from 'hooks'
+
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
@@ -20,8 +24,8 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 }
 
 function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
-  const { data, networkStatus, fetchMore } = useQuery(channelsQuery, {
-    variables: { limit: 10, cursor: null },
+  const { data, networkStatus, fetchMore, refetch } = useQuery(channelsQuery, {
+    variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null },
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'network-only',
   })
@@ -51,6 +55,10 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
     })
   }, [data, loadingMore, fetchMore])
 
+  useAppBecomeActive(() => {
+    refetch({ limit: CHANNELS_QUERY_LIMIT, cursor: null }).then()
+  })
+
   return (
     <Column stretch>
       <ConversationList
@@ -59,7 +67,6 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
         onLoadMore={handleLoadMore}
         onOpenConversation={onOpenConversation}
       />
-
       <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
