@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/participant.graphql"
+
+subscription ChatParticipantCreated($channelId: ID) {
+  participantCreated(channelId: $channelId) {
+    ...ChatParticipantFields
+  }
+}

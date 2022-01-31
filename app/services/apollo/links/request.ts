@@ -4,7 +4,7 @@ import { getMainDefinition } from 'apollo-utilities'
 import chatRequestLink from './chatRequest'
 import ChatSubscriptionLink from './chatSubscription'
 import mainRequestLink from './mainRequest'
-import WebSocketLink from './mainSubscription'
+import MainSubscriptionLink from './mainSubscription'
 
 const isChatOperation = ({ getContext, operationName }) =>
   getContext().chat === true || (operationName && operationName.startsWith('Chat'))
@@ -18,6 +18,6 @@ export default function createRequestLink() {
   return ApolloLink.split(
     isChatOperation,
     ApolloLink.split(hasSubscriptionOperation, new ChatSubscriptionLink(), chatRequestLink),
-    ApolloLink.split(hasSubscriptionOperation, new WebSocketLink(), mainRequestLink),
+    ApolloLink.split(hasSubscriptionOperation, new MainSubscriptionLink(), mainRequestLink),
   )
 }

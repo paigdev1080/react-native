@@ -11,9 +11,9 @@ import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
 import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
 import userQuery from 'graphql/queries/chat/user.graphql'
-import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
-import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
-import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
+import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
+import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
+import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
 
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType, Event } from 'constants/enums'
 import { AppError } from 'constants/errors'
@@ -129,7 +129,6 @@ function useChannelMessages(channelId?: string) {
 
   // -- Mutations
   const [createMessage] = useMutation(createMessageMutation)
-  const [createMessageIncludingAttachment] = useMutation(createMessageMutation)
   const [editMessage] = useMutation(editMessageMutation)
   const [deleteMessage] = useMutation(deleteMessageMutation)
 
@@ -225,14 +224,15 @@ function useChannelMessages(channelId?: string) {
   )
 
   // -- Subscriptions
-  useSubscription(messageCreatedChannelSubscription, {
+  useSubscription(messageCreatedSubscription, {
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
+      console.log({ subscriptionData })
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
     },
   })
 
-  useSubscription(messageEditedChannelSubscription, {
+  useSubscription(messageUpdatedSubscription, {
     variables: { channelId },
     skip: !channelId,
     onSubscriptionData: ({ client, subscriptionData }) => {
@@ -240,7 +240,7 @@ function useChannelMessages(channelId?: string) {
     },
   })
 
-  useSubscription(messageDeletedChannelSubscription, {
+  useSubscription(messageDeletedSubscription, {
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
       removeMessage(client.cache, subscriptionData.data?.messageDeleted, mQuery)

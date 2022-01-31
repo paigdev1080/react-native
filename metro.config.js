@@ -10,6 +10,13 @@ module.exports = {
   },
   resolver: {
     extraNodeModules: require('node-libs-browser'),
-    sourceExts: ['js', 'json', 'ts', 'tsx', 'graphql'],
+    sourceExts: [
+      'js',
+      'json',
+      'ts',
+      'tsx',
+      'graphql',
+      'cjs', // NOTE: hotfix for Apollo Client 3.x.x
+    ],
   },
 }
