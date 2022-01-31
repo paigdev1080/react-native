@@ -1,28 +1,22 @@
-import React, { ReactChildren, useCallback, useState } from 'react'
-import { Dimensions } from 'react-native'
+import React, { ReactChildren } from 'react'
 
 import { StyledContainer } from './styles'
 
 type GifSearchContainerProps = {
   children: ReactChildren
   stickersPresentedWideOpened?: boolean
+  screenHeight?: number
 }
 
-function GifSearchContainer({ children, stickersPresentedWideOpened }: GifSearchContainerProps) {
-  const [windowHeight, setWindowHeight] = useState<number | undefined>(undefined)
-
-  const onLayout = useCallback((event) => {
-    event.target.measure(() => {
-      const wHeight = Dimensions.get('window').height
-      setWindowHeight(wHeight)
-    })
-  }, [])
-
+function GifSearchContainer({
+  children,
+  screenHeight,
+  stickersPresentedWideOpened,
+}: GifSearchContainerProps) {
   return (
     <StyledContainer
+      screenHeight={screenHeight}
       stickersPresentedWideOpened={stickersPresentedWideOpened}
-      windowHeight={windowHeight}
-      onLayout={onLayout}
     >
       {children}
     </StyledContainer>

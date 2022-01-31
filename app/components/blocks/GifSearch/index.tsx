@@ -16,6 +16,7 @@ import { FlatList, INTER_ITEM_OFFSET, ItemSeparator, SearchInput } from './style
 type Props = StyledContainerProps & {
   onSelect?: (item: GiphyItem) => void
   stickersPresentedWideOpened?: boolean
+  screenHeight?: number
 }
 
 const NUM_COLUMNS = 3
@@ -23,7 +24,7 @@ const ITEMS_LIMIT = NUM_COLUMNS * 7
 const SEARCH_DEBOUNCE = 550
 
 // TODO: localize
-function GifSearch({ onSelect, stickersPresentedWideOpened, ...rest }: Props) {
+function GifSearch({ onSelect, stickersPresentedWideOpened, screenHeight, ...rest }: Props) {
   const [itemSize, setItemSize] = useState(0)
   const [trendingItems, setTrendingItems] = useState<GiphyItem[] | undefined>(undefined)
   const [query, setQuery] = useState<string | undefined>(undefined)
@@ -66,7 +67,11 @@ function GifSearch({ onSelect, stickersPresentedWideOpened, ...rest }: Props) {
   }, [query, delayedQuery])
 
   return (
-    <GifSearchContainer {...pick(rest)} stickersPresentedWideOpened={stickersPresentedWideOpened}>
+    <GifSearchContainer
+      {...pick(rest)}
+      screenHeight={screenHeight}
+      stickersPresentedWideOpened={stickersPresentedWideOpened}
+    >
       {/* NOTE: only one section for now */}
       <SectionControl items={[{ label: 'GIFs', value: 'gifs' }]} />
       {/* -- */}

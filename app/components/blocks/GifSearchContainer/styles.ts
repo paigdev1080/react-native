@@ -4,13 +4,13 @@ import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-syst
 export type StyledContainerProps = MarginProps &
   PaddingProps & {
     stickersPresentedWideOpened?: boolean
-    windowHeight?: number
+    screenHeight?: number
   }
 
-const styledContainerWideOpenedCss: styleFn = ({ stickersPresentedWideOpened, windowHeight }) =>
+const styledContainerWideOpenedCss: styleFn = ({ stickersPresentedWideOpened, screenHeight }) =>
   stickersPresentedWideOpened &&
   css`
-    height: ${(windowHeight || 835) - 135}px;
+    height: ${(screenHeight || 774) - 74}px;
   `
 
 const styledContainerLittleOpenedCss: styleFn = ({ stickersPresentedWideOpened }) =>

@@ -57,6 +57,8 @@ function ConversationScreen({
 
   const [stickersPresentedWideOpened, setStickersPresentedWideOpened] = useState<boolean>(false)
 
+  const [screenHeight, setScreenHeight] = useState<number | undefined>(undefined)
+
   const handleStickersPresentedWideOpenedChanged = (value) => {
     setStickersPresentedWideOpened(value)
   }
@@ -267,8 +269,12 @@ function ConversationScreen({
       ios: () => <KeyboardSpacer topSpacing={-bottom} />,
     })
 
+  const onLayout = useCallback((event) => {
+    setScreenHeight(event?.nativeEvent?.layout?.height)
+  }, [])
+
   return (
-    <Column stretch>
+    <Column stretch onLayout={onLayout}>
       <MessageList
         loadingMore={loadingMore}
         messages={messages || []}
@@ -307,6 +313,7 @@ function ConversationScreen({
             {stickersPresented && (
               <GifSearch
                 mt={2}
+                screenHeight={screenHeight}
                 stickersPresentedWideOpened={stickersPresentedWideOpened}
                 onSelect={handleGifSelect}
               />
