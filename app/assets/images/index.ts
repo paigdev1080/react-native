@@ -5,8 +5,6 @@ import appGuideSecureImage from './appGuide/secure.png'
 import appGuideSolutionsImage from './appGuide/solutions.png'
 import appGuideStayAlwaysImage from './appGuide/stayAlways.png'
 import appGuideWelcomeImage from './appGuide/welcome.png'
-import addPictureIcon from './icons/addPictureIcon.png'
-import addPictureIcon3x from './icons/addPictureIcon3x.png'
 import arrowIcon from './icons/arrow.png'
 import arrowBackIcon from './icons/arrowBack.png'
 import arrowExchangeIcon from './icons/arrowExchange.png'
@@ -69,6 +67,7 @@ import peopleIcon from './icons/people.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
+import photoPlusIcon from './icons/photoPlus.png'
 import playCircledIcon from './icons/playCircled.png'
 import plusIcon from './icons/plus.png'
 import profitIcon from './icons/profit.png'
@@ -117,8 +116,6 @@ export {
   appGuideSolutionsImage,
   appGuideStayAlwaysImage,
   appGuideWelcomeImage,
-  addPictureIcon,
-  addPictureIcon3x,
   arrowIcon,
   arrowForwardIcon,
   arrowBackIcon,
@@ -183,6 +180,7 @@ export {
   personIcon,
   personSecondaryIcon,
   photoLibraryIcon,
+  photoPlusIcon,
   playCircledIcon,
   plusIcon,
   searchIcon,

@@ -1,19 +1,17 @@
-import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
-import { Image } from 'react-native'
+import React, { ElementRef, useMemo, useRef } from 'react'
 import { pick } from '@styled-system/props'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker'
 
 import { compact } from 'lodash'
 
-import { addPictureIcon3x, cameraIcon, photoLibraryIcon, trashIcon } from 'assets/images'
+import { cameraIcon, photoLibraryIcon, photoPlusIcon, trashIcon } from 'assets/images'
 
-import { useApp } from 'services/app'
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
-import { ActionSheet, Row, Text } from 'components/ui'
+import { ActionSheet, Icon, Row, Text } from 'components/ui'
 
 import { Container, ContainerProps } from './styles'
 
@@ -37,32 +35,26 @@ function CustomPhotoPicker({
   ...restProps
 }: Props) {
   const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
-  const { darkMode } = useApp()
   const s = useScopedI18n('block.photoPicker')
-  const small = size < 70
 
   const hasPhoto = !!photo || !!previewPhoto
 
-  const handleUploadPress = useCallback(() => {
-    actionSheetRef.current?.show()
-  }, [])
-
   const contentEl = useMemo(
     () => (
-      <TouchableWithoutFeedback onPress={handleUploadPress}>
+      <TouchableWithoutFeedback
+        onPress={() => {
+          actionSheetRef.current?.show()
+        }}
+      >
         <Row px={3}>
-          <Image
-            resizeMode="contain"
-            source={addPictureIcon3x}
-            style={{ marginRight: 16, marginTop: 1, width: 14.25, height: 14.25 }}
-          />
+          <Icon glyph={photoPlusIcon} size={15} />
           <Text color="#0073F7" fontSize={0} mb={5}>
             Set a new photo
           </Text>
         </Row>
       </TouchableWithoutFeedback>
     ),
-    [previewPhoto, photo, handleUploadPress, darkMode, size, small, s],
+    [],
   )
 
   return (
