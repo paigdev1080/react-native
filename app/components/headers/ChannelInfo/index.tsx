@@ -107,7 +107,7 @@ function ChannelInfoHeader({
     <Container>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
-        <Column height={56} pt={2} px={5} justifyCenter>
+        <Column backgroundColor="red" height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
             <BackButton
               disabled={!previous}

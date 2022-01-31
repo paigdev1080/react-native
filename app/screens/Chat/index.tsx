@@ -9,6 +9,10 @@ import { plusIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 
+import { CHANNELS_QUERY_LIMIT } from 'constants/values'
+
+import { useAppBecomeActive } from 'hooks'
+
 import { ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
@@ -22,7 +26,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 function ChatScreen({ onCreateConversation, onOpenConversation, onOpenChannel }: Props) {
   const { data: dataChannels, networkStatus, fetchMore } = useQuery(channelsQuery, {
-    variables: { limit: 20, cursor: null },
+    variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null },
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'network-only',
   })
@@ -31,27 +35,31 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onOpenChannel }:
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const handleLoadMore = useCallback(() => {
-    if (!cursor || loadingMore) {
+    const cursor = data?.channels?.cursor
+    if (!cursor?.next || loadingMore) {
       return
     }
 
     fetchMore({
       variables: {
-        cursor,
+        cursor: cursor.next,
       },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { channels, cursor: nextCursor } = fetchMoreResult.channels
-
+        const { rows, cursor: nextCursor } = fetchMoreResult?.channels ?? {}
         return merge({}, prev, {
           channels: {
             cursor: nextCursor?.next,
-            channels: concat(prev.channels.rows, channels),
+            channels: concat(prev.channels.rows, channels || []),
           },
         })
       },
     })
-  }, [cursor, loadingMore, fetchMore])
+  }, [data, loadingMore, fetchMore])
+
+  useAppBecomeActive(() => {
+    refetch({ limit: CHANNELS_QUERY_LIMIT, cursor: null }).then()
+  })
 
   return (
     <Column stretch>
@@ -62,7 +70,6 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onOpenChannel }:
         onOpenChannel={onOpenChannel}
         onOpenConversation={onOpenConversation}
       />
-
       <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}

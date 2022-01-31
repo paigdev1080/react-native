@@ -4,11 +4,15 @@ mutation ChatCreateMessage(
   $channelId: ID!
   $content: String
   $contentType: ChatMessageContentType!
+  $attachments: [ChatAttachmentInput!]
+  $replyToId: ID
 ) {
   createMessage(
     channelId: $channelId
     content: $content
     contentType: $contentType
+    attachments: $attachments
+    replyToId: $replyToId
   ) {
     ...ChatMessageFields
   }

@@ -7,14 +7,16 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Row, StatusBar, Text } from 'components/ui'
 
-import { ActionButton, ChevronIcon, Container, Edge } from './styles'
+import { ActionButton, ChevronIcon, Container } from './styles'
 
-type Props = StackHeaderProps
+type Props = StackHeaderProps & {
+  onStakeCancel?: () => void
+}
 
-function DeFiStakeHeader({ scene, previous, navigation }: Props) {
+function DeFiStakeHeader({ scene, previous, navigation, onStakeCancel }: Props) {
   const debouncedGoBack = useDebouncedCallback(() => {
-    if (navigation.isFocused() && navigation.canGoBack()) {
-      navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
+    if (navigation?.isFocused() && navigation?.canGoBack()) {
+      navigation?.dispatch({ ...StackActions.pop(), source: scene.route.key })
     }
   }, 50)
 
@@ -22,20 +24,18 @@ function DeFiStakeHeader({ scene, previous, navigation }: Props) {
     <Container pb={5} pt={4}>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
-        <Row mx={5} alignCenter justifyBetween>
+        <Row justifyCenter>
           {!!previous && (
-            <Edge>
-              <ActionButton onPress={debouncedGoBack.callback}>
-                <ChevronIcon />
-              </ActionButton>
-            </Edge>
+            <ActionButton left onPress={debouncedGoBack.callback}>
+              <ChevronIcon />
+            </ActionButton>
           )}
-          <Text color="textContrast" fontSize={2} alignCenter semiBold>
+          <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold>
             Stake Cake
           </Text>
-          {/* TODO: temp */}
-          <Row />
-          {/* -- */}
+          <ActionButton right onPress={onStakeCancel}>
+            <Text color="textContrast">Cancel</Text>
+          </ActionButton>
         </Row>
       </SafeAreaView>
     </Container>
