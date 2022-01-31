@@ -26,6 +26,7 @@ type ContentProps = LinearGradientProps & {
   secondary: boolean
   small: boolean
   square: boolean
+  disabled: boolean
 }
 
 const contentSmallCss: styleFn = ({ small }) =>

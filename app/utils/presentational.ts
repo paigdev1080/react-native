@@ -40,13 +40,13 @@ const getListWithSeparators = (
     list,
     (acc: JSX.Element[], item: JSX.Element, index: number) => {
       if (options.insertBefore) {
-        acc.push(makeSeparator({ index, item }, true))
+        acc.push(makeSeparator({ index, item }, true) as any)
       }
 
       acc.push(item)
 
       if (index < list.length - 1 || options.insertAfter) {
-        acc.push(makeSeparator({ index, item }))
+        acc.push(makeSeparator({ index, item }) as any)
       }
     },
     [],

@@ -17,16 +17,16 @@ export enum AttachmentType {
 }
 
 export enum ChatAttachmentKind {
-  Animation = 'ANIMATION',
-  Audio = 'AUDIO',
-  Image = 'IMAGE',
-  Link = 'LINK',
-  Video = 'VIDEO',
+  Animation = 'animation',
+  Audio = 'audio',
+  Image = 'image',
+  Link = 'link',
+  Video = 'video',
 }
 
 export enum ChatMessageContentType {
-  Attachment = 'ATTACHMENT',
-  Text = 'TEXT',
+  Attachment = 'attachment',
+  Text = 'text',
 }
 
 export enum Coin {

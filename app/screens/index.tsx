@@ -3,10 +3,12 @@ import AboutAppScreen from './AboutApp'
 import AppGuideScreen from './AppGuide'
 import AttachmentsScreen from './Attachments'
 import BlockedScreen from './Blocked'
+import ChannelSettingsScreen from './ChannelSettings'
 import ChatScreen from './Chat'
 import CheckMemoScreen from './CheckMemo'
 import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
+import CreateChannelScreen from './CreateChannel'
 import CreateConversationScreen from './CreateConversation'
 import DeFiScreen from './DeFi'
 import DeFiDetailScreen from './DeFiDetails'
@@ -38,10 +40,12 @@ export {
   AppGuideScreen,
   AttachmentsScreen,
   BlockedScreen,
+  ChannelSettingsScreen,
   ChatScreen,
   CheckMemoScreen,
   ContactsWalletsScreen,
   ConversationScreen,
+  CreateChannelScreen,
   CreateConversationScreen,
   DeFiScreen,
   DeFiSwapScreen,

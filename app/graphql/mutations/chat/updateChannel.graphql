@@ -1,6 +1,6 @@
 #import "graphql/fragments/chat/channel.graphql"
 
-mutation ChatUpdateChannel($avatarUrl: String, $channelId: UUID4!, $name: String, $backgroundUrl: String) {
+mutation ChatUpdateChannel($avatarUrl: String, $channelId: ID!, $name: String, $backgroundUrl: String) {
   updateChannel(avatarUrl: $avatarUrl, channelId: $channelId, name: $name, backgroundUrl: $backgroundUrl) {
     ...ChatChannelFields
   }

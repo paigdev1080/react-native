@@ -10,11 +10,11 @@ import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreate
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
-import messageEditedSubscription from 'graphql/subscriptions/chat/messageEdited.graphql'
-import unreadCountersUpdatedSubscription from 'graphql/subscriptions/chat/unreadCountersUpdated.graphql'
+import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
+import unreadCounterUpdatedSubscription from 'graphql/subscriptions/chat/unreadCounterUpdated.graphql'
 
 const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, erase = false) => {
-  const entity = { __typename: 'ChatChannel', id: message.channelId }
+  const entity = { __typename: 'ChatChannel', channelId: message.channelId }
   const lastMessageRef = erase
     ? null
     : cache.writeFragment({
@@ -42,7 +42,10 @@ function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.C
 }
 
 const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnreadCounter) => {
-  const entity = { __typename: 'ChatChannel', id: unreadCounter.channelId }
+  const entity = {
+    __typename: 'ChatChannel',
+    id: unreadCounter.channelId,
+  }
 
   cache.modify({
     id: cache.identify(entity),
@@ -55,10 +58,7 @@ const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnr
 
 const addChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: any) => {
   const data: any = cache.readQuery(query)
-
-  if (!data) {
-    return
-  }
+  if (!data) return
 
   const channels = concat(channel, data.channels.channels)
   cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
@@ -66,16 +66,13 @@ const addChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: an
 
 const removeChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: any) => {
   const data: any = cache.readQuery(query)
-
-  if (!data) {
-    return
-  }
+  if (!data) return
 
   const channels = reject(data.channels.channels, { id: channel.id })
   cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
 }
 
-const cQuery = { query: channelsQuery, variables: { first: 20 } }
+const cQuery = { query: channelsQuery, variables: { limit: 20 } }
 
 function ChatManager() {
   useSubscription(messageCreatedSubscription, {
@@ -84,7 +81,7 @@ function ChatManager() {
     },
   })
 
-  useSubscription(messageEditedSubscription, {
+  useSubscription(messageUpdatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateLastMessage(client.cache, subscriptionData.data?.messageEdited)
       updateSystemMessageReferences(client, subscriptionData.data?.messageEdited)
@@ -97,7 +94,7 @@ function ChatManager() {
     },
   })
 
-  useSubscription(unreadCountersUpdatedSubscription, {
+  useSubscription(unreadCounterUpdatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated)
     },

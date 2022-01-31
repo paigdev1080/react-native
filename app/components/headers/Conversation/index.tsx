@@ -6,7 +6,7 @@ import { useDebouncedCallback } from 'use-debounce/lib'
 
 import head from 'lodash/head'
 
-import { infoIcon } from 'assets/images'
+import { moreVertIcon } from 'assets/images'
 
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -40,7 +40,7 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
   const channelId = channelIdProp ?? scene.route?.params?.channelId
 
   const { data } = useQuery(chatChannelQuery, {
-    variables: { id: channelId },
+    variables: { channelId },
     skip: !channelId,
   })
 
@@ -118,7 +118,7 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
             </Details>
             <Row>
               <HeaderButton onPress={handleProfile}>
-                <Icon glyph={infoIcon} size={20} tintColor="header.actionIcon.tintColor" />
+                <Icon glyph={moreVertIcon} size={20} tintColor="header.actionIcon.tintColor" />
               </HeaderButton>
             </Row>
           </Row>

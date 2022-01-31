@@ -153,6 +153,7 @@
         "error": {
           "loginRequired": "Login is required",
           "pinRequired": "PIN is required",
+          "pinIncorrectLength": "PIN should contain {{pinLength}} digits",
           "confirmPINRequired": "PIN confirmation is required",
           "confirmPINNotEqual": "PINs are not equal"
         }
@@ -286,6 +287,9 @@
     },
     "walletAdd": {
       "title": "Add Wallet"
+    },
+    "channel": {
+      "title": "Channel"
     },
     "createConversation": {
       "phrase": {

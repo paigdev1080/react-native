@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -19,6 +19,8 @@ import { LogoutCoordinator } from 'coordinators'
 import {
   AttachmentsScreen,
   BlockedScreen,
+  ChannelSettingsScreen,
+  CreateChannelScreen,
   CreateConversationScreen,
   DeFiDetailScreen,
   DeFiStakeDepositScreen,
@@ -34,7 +36,10 @@ import {
   WalletAddScreen,
   WebScreen,
 } from 'screens'
+// TODO: move this modal to a proper location
+import CancelStakeModal from 'screens/DeFiStake/Modals/CancelStakeModal'
 
+// --
 import {
   DeFiDetailHeader,
   DeFiStakeHeader,
@@ -47,6 +52,7 @@ import {
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
+import ChannelNavigator from './channel'
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
 import RequestCoinsNavigator from './requestCoins'
@@ -66,6 +72,8 @@ type PushData = {
 
 // TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
+  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
+
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
@@ -110,6 +118,16 @@ function MainNavigator() {
     (channel?: Api.ChatChannel) => {
       navigation.replace(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
+
+  const handleOpenChannel = useCallback(
+    (channel?: Api.ChatChannel) => {
+      navigation.navigate(Routes.ChannelNavigator, {
+        screen: Routes.Channel,
         params: { channelId: channel?.id },
       })
     },
@@ -214,6 +232,23 @@ function MainNavigator() {
     // }, 250)
   }, [navigation])
   // --
+  const handleSetDescription = useCallback(
+    (channelName) => {
+      navigation.navigate(Routes.ChannelSettings, {
+        channelName,
+      })
+    },
+    [navigation],
+  )
+
+  const handleStakeCancel = useCallback(() => {
+    setCancelStakeModalVisible(true)
+  }, [])
+
+  const handleStakingCancel = useCallback(() => {
+    setCancelStakeModalVisible(false)
+    navigation?.goBack()
+  }, [navigation])
 
   return (
     <>
@@ -225,6 +260,7 @@ function MainNavigator() {
       >
         <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
+        <Stack.Screen component={ChannelNavigator} name={Routes.ChannelNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
         <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator} />
@@ -327,7 +363,9 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStake}
-          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
+          options={{
+            header: (props) => <DeFiStakeHeader {...props} onStakeCancel={handleStakeCancel} />,
+          }}
         >
           {(props) => (
             <SafeAreaView bottom>
@@ -397,6 +435,26 @@ function MainNavigator() {
         </Stack.Screen>
 
         <Stack.Screen
+          name={Routes.CreateChannel}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+            title: 'Create new channel',
+          }}
+        >
+          {(props) => <CreateChannelScreen {...props} onSetDescription={handleSetDescription} />}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name={Routes.ChannelSettings}
+          options={{
+            header: (props) => <RichTextHeader {...props} />,
+            title: 'Channel Settings',
+          }}
+        >
+          {(props) => <ChannelSettingsScreen {...props} onOpenChannel={handleOpenChannel} />}
+        </Stack.Screen>
+
+        <Stack.Screen
           name={Routes.Attachments}
           options={{
             header: (props) => <RichTextHeader {...props} />,
@@ -442,6 +500,13 @@ function MainNavigator() {
       <ChatManager />
       <MessageManager />
       <NotificationManager />
+      <CancelStakeModal
+        visible={cancelStakeModalVisible}
+        onAction={handleStakingCancel}
+        onClose={() => {
+          setCancelStakeModalVisible(false)
+        }}
+      />
     </>
   )
 }

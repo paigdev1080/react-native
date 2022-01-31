@@ -53,6 +53,7 @@ const addContact = (invite: Api.Invite, query: any) => {
     __typename: 'Contact',
     id: Utils.String.uuidv4(),
     blockedAt: null,
+    nickname: null,
 
     user: {
       __typename: 'User',

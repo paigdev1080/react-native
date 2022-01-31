@@ -1,10 +1,12 @@
 #import "graphql/fragments/chat/message.graphql"
+#import "graphql/fragments/chat/cursor.graphql"
 
-query ChatMessages($channelId: UUID4!, $first: Int!, $after: UUID4) {
-  messages(channelId: $channelId, first: $first, after: $after) {
-    lastCursor
-
-    messages {
+query ChatMessages($channelId: ID!, $cursor: String, $limit: Int) {
+  messages(channelId: $channelId, cursor: $cursor, limit: $limit) {
+    cursor {
+      ...ChatCursorFields
+    }
+    rows {
       ...ChatMessageFields
     }
   }

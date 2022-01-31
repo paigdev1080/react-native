@@ -34,7 +34,9 @@ function GradientButton({
 
   const handlePressIn = useCallback(() => {
     setOpacity(CONTAINER_ACTIVE_OPACITY)
-    onPressIn?.()
+    if (disabled === false) {
+      onPressIn?.()
+    }
   }, [onPressIn])
 
   const handleMove = useCallback(
@@ -46,8 +48,10 @@ function GradientButton({
 
   const handlePressOut = useCallback(() => {
     setOpacity(1.0)
-    onPressOut?.()
-    onPress?.()
+    if (disabled === false) {
+      onPressOut?.()
+      onPress?.()
+    }
   }, [onPress, onPressOut])
 
   return (
@@ -60,7 +64,7 @@ function GradientButton({
       onResponderStart={handlePressIn}
       onStartShouldSetResponder={() => true}
     >
-      <Content secondary={secondary} small={small} square={square}>
+      <Content disabled={disabled} secondary={secondary} small={small} square={square}>
         {icon({ tintColor: iconTintColor({ disabled, theme }) })}
       </Content>
     </Container>

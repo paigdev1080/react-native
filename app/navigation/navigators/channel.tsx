@@ -1,0 +1,169 @@
+import React, { useCallback } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { createStackNavigator } from '@react-navigation/stack'
+
+import { Routes } from 'constants/navigation'
+
+import t from 'services/i18n'
+import { SafeAreaView } from 'services/safeArea'
+
+import {
+  ConversationScreen,
+  CreateConversationScreen,
+  DeFiStakeWithdrawScreen,
+  MessageAttachmentsScreen,
+  WebScreen,
+} from 'screens'
+import ChannelScreen from 'screens/Channel'
+import ChannelInfoScreen from 'screens/ChannelInfo'
+
+import { ConversationHeader, MessageAttachmentsHeader, RichTextHeader } from 'components/headers'
+import ChannelHeader from 'components/headers/Channel'
+import ChannelInfoHeader from 'components/headers/ChannelInfo'
+
+const Stack = createStackNavigator()
+
+function ChannelNavigator({ route }) {
+  const navigation = useNavigation()
+
+  const handleConversationRequestCoins = useCallback(
+    (channelId) => {
+      navigation.navigate(Routes.RequestCoinsNavigator, {
+        screen: Routes.RequestCoinsRoot,
+        params: { channelId },
+      })
+    },
+    [navigation],
+  )
+
+  const handleConversationSendCoins = useCallback(
+    (channelId) => {
+      navigation.navigate(Routes.SendCoinsNavigator, {
+        screen: Routes.SendCoinsRoot,
+        params: { channelId },
+      })
+    },
+    [navigation],
+  )
+
+  const handleConversationSystemMessageAction = useCallback(
+    (message) => {
+      // NOTE: no chat message by id query at the moment. so passing the object instead of id
+      navigation.navigate(Routes.SystemMessageNavigator, {
+        screen: Routes.SystemMessageRoot,
+        params: { message },
+      })
+      // --
+    },
+    [navigation],
+  )
+
+  const handleConversationMessageAttachmentsPresent = useCallback(
+    (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => {
+      navigation.navigate(Routes.ConversationMessageAttachments, {
+        messageId: message.id,
+        attachmentId: attachment?.id,
+      })
+    },
+    [navigation],
+  )
+
+  const handleConversationURLPresent = useCallback(
+    (url) => {
+      navigation.navigate(Routes.ConversationWeb, { uri: url })
+    },
+    [navigation],
+  )
+
+  const handleMessageAttachmentsAllDeleted = useCallback(
+    (message: Api.ChatMessage) => {
+      navigation.navigate(Routes.Conversation, { channelId: message.channelId })
+    },
+    [navigation],
+  )
+
+  const handleChannelInfo = useCallback(
+    (channelId: string) => {
+      navigation.navigate(Routes.ChannelInfo, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
+
+  return (
+    <Stack.Navigator
+      headerMode="float"
+      screenOptions={{
+        header: (props) => (
+          <ChannelHeader
+            onChannelInfo={handleChannelInfo}
+            {...props}
+            channelId={route.params?.params?.channelId}
+          />
+        ),
+      }}
+    >
+      <Stack.Screen
+        name={Routes.Channel}
+        options={{
+          title: t('screen.channel.title'),
+        }}
+      >
+        {(props) => (
+          <ChannelScreen
+            {...props}
+            onMessageAttachmentsPresent={handleConversationMessageAttachmentsPresent}
+            onRequestCoins={handleConversationRequestCoins}
+            onSendCoins={handleConversationSendCoins}
+            onSystemMessageAction={handleConversationSystemMessageAction}
+            onURLPresent={handleConversationURLPresent}
+          />
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ChannelInfo}
+        options={{
+          header: (props) => (
+            <ChannelInfoHeader
+              channelId={route.params?.params?.channelId}
+              onChannelInfo={() => {}}
+              {...props}
+            />
+          ),
+        }}
+      >
+        {(props) => <ChannelInfoScreen channelId={route.params?.params?.channelId} {...props} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ConversationMessageAttachments}
+        options={{
+          header: (props) => (
+            <MessageAttachmentsHeader {...props} channelId={route.params?.params?.channelId} />
+          ),
+        }}
+      >
+        {(props) => (
+          <SafeAreaView backgroundColor="backgroundOverlay" bottom>
+            <MessageAttachmentsScreen
+              {...props}
+              onAllAttachmentsDeleted={handleMessageAttachmentsAllDeleted}
+            />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+
+      <Stack.Screen name={Routes.ConversationWeb}>
+        {(props) => (
+          <SafeAreaView bottom>
+            <WebScreen {...props} />
+          </SafeAreaView>
+        )}
+      </Stack.Screen>
+    </Stack.Navigator>
+  )
+}
+
+export default ChannelNavigator

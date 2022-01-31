@@ -11,9 +11,9 @@ import deleteMessageMutation from 'graphql/mutations/chat/deleteMessage.graphql'
 import editMessageMutation from 'graphql/mutations/chat/editMessage.graphql'
 import messagesQuery from 'graphql/queries/chat/messages.graphql'
 import userQuery from 'graphql/queries/chat/user.graphql'
-import messageCreatedChannelSubscription from 'graphql/subscriptions/chat/messageCreatedChannel.graphql'
-import messageDeletedChannelSubscription from 'graphql/subscriptions/chat/messageDeletedChannel.graphql'
-import messageEditedChannelSubscription from 'graphql/subscriptions/chat/messageEditedChannel.graphql'
+import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
+import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
+import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
 
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType, Event } from 'constants/enums'
 import { AppError } from 'constants/errors'
@@ -44,7 +44,7 @@ function useChannelMessages(channelId?: string) {
   const mQuery = useMemo(
     () => ({
       query: messagesQuery,
-      variables: { channelId, first: 20 },
+      variables: { channelId, limit: 20 },
     }),
     [channelId],
   )
@@ -97,8 +97,9 @@ function useChannelMessages(channelId?: string) {
 
   const chatUser: Api.ChatUser | undefined = chatUserData?.user
   const messagesData = data?.messages
+
   const loadingMore = networkStatus === NetworkStatus.fetchMore
-  const cursor = messagesData?.lastCursor
+  const cursor = messagesData?.cursor.next
 
   const loadMore = useCallback(() => {
     if (!cursor || loadingMore) {
@@ -106,22 +107,22 @@ function useChannelMessages(channelId?: string) {
     }
 
     fetchMore({
-      variables: { after: cursor },
+      variables: { cursor },
       // TODO: replace with "typePolicies"
       updateQuery: (prev: any, { fetchMoreResult }: any) => {
-        const { messages: nextMessage, lastCursor: nextCursor } = fetchMoreResult.messages
+        const { messages: nextMessage, cursor: nextCursor } = fetchMoreResult.messages
 
         return merge({}, prev, {
           messages: {
-            lastCursor: nextCursor,
-            messages: concat(prev.messages.messages, nextMessage),
+            cursor: nextCursor.next,
+            messages: concat(prev.messages.rows, nextMessage),
           },
         })
       },
     })
   }, [cursor, loadingMore, fetchMore])
 
-  const messages = useMemo(() => [...uploadMessages, ...(data?.messages?.messages ?? [])], [
+  const messages = useMemo(() => [...uploadMessages, ...(data?.messages?.rows ?? [])], [
     data,
     uploadMessages,
   ])
@@ -132,6 +133,15 @@ function useChannelMessages(channelId?: string) {
   const [deleteMessage] = useMutation(deleteMessageMutation)
 
   const createMessageCallback = useCallback(
+    async (content?: string, contentType?: ChatMessageContentType) => {
+      await createMessage({
+        variables: { channelId, content, contentType },
+      })
+    },
+    [channelId, createMessage],
+  )
+
+  const createMessageIncludingAttachmentCallback = useCallback(
     async (content?: string, attachments?: any[], contentType?: ChatMessageContentType) => {
       const allAttachments = attachments ? [...attachments] : []
       const firstLink = Utils.String.getFirstLink(content)
@@ -191,7 +201,11 @@ function useChannelMessages(channelId?: string) {
             )
             if (!signedFiles.length) return
 
-            await createMessageCallback(undefined, signedFiles, ChatMessageContentType.Attachment)
+            await createMessageIncludingAttachmentCallback(
+              undefined,
+              signedFiles,
+              ChatMessageContentType.Attachment,
+            )
           } catch (error) {
             if (error.message === AppError.AttachmentSizeTooLarge) {
               showError({
@@ -206,18 +220,19 @@ function useChannelMessages(channelId?: string) {
         selectionLimit: 0,
       })
     },
-    [channelId, chatUser, createMessageCallback],
+    [channelId, chatUser, createMessageIncludingAttachmentCallback],
   )
 
   // -- Subscriptions
-  useSubscription(messageCreatedChannelSubscription, {
+  useSubscription(messageCreatedSubscription, {
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
+      console.log({ subscriptionData })
       addMessage(client.cache, subscriptionData.data?.messageCreated, mQuery)
     },
   })
 
-  useSubscription(messageEditedChannelSubscription, {
+  useSubscription(messageUpdatedSubscription, {
     variables: { channelId },
     skip: !channelId,
     onSubscriptionData: ({ client, subscriptionData }) => {
@@ -225,7 +240,7 @@ function useChannelMessages(channelId?: string) {
     },
   })
 
-  useSubscription(messageDeletedChannelSubscription, {
+  useSubscription(messageDeletedSubscription, {
     variables: { channelId },
     onSubscriptionData: ({ client, subscriptionData }) => {
       removeMessage(client.cache, subscriptionData.data?.messageDeleted, mQuery)
@@ -238,6 +253,7 @@ function useChannelMessages(channelId?: string) {
     loadMore,
     loadingMore,
     createMessage: createMessageCallback,
+    createMessageIncludingAttachment: createMessageIncludingAttachmentCallback,
     editMessage: editMessageCallback,
     deleteMessage: deleteMessageCallback,
     sendAttachment,

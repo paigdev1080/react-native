@@ -54,8 +54,8 @@ function MainTabBar({ state, descriptors, navigation }: Props) {
     return (
       <TabItem
         focused={state.index === index}
-        iconGlyph={options.tabBarIconGlyph}
-        iconProps={options.tabBarIconProps}
+        iconGlyph={(options as any).tabBarIconGlyph}
+        iconProps={(options as any).tabBarIconProps}
         key={routeItem.key}
         label={options.tabBarLabel}
         mx={3}

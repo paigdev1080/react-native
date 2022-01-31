@@ -1,13 +1,21 @@
 import React from 'react'
 import { Source } from 'react-native-fast-image'
-import { HeightProps, MarginProps, SizeProps, WidthProps } from 'styled-system'
+import {
+  HeightProps,
+  MarginProps,
+  position,
+  PositionProps,
+  SizeProps,
+  WidthProps,
+} from 'styled-system'
 
 import { Container } from './styles'
 
 type Props = MarginProps &
   HeightProps &
   WidthProps &
-  SizeProps & {
+  SizeProps &
+  PositionProps & {
     glyph: number | Source
     tintColor?: string
   }

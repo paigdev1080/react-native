@@ -37,7 +37,6 @@ export default function createClient(): ClientPayload {
       const persistor = new CachePersistor({
         cache,
         storage: new AsyncStorageWrapper(AsyncStorage),
-        // trigger: __DEV__ ? 'write' : 'background',
         trigger: 'background',
       })
 

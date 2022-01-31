@@ -1,14 +1,17 @@
 #import "./attachment.graphql"
 #import "./contact.graphql"
 #import "./image.graphql"
+#import "./user.graphql"
 
 fragment ChatMessageFields on ChatMessage {
   id
   userId
   channelId
+
   content
   contentType
-  insertedAt
+  createdAt
+  kind
   systemKind
   transactionId
   requestCryptoId
@@ -20,21 +23,9 @@ fragment ChatMessageFields on ChatMessage {
   }
 
   user {
-    id
-    login
-    online
-
-    contact {
-      ...ChatContactFields
-    }
-
-    profile {
-      nickname
-      statusMessage
-
-      avatar {
-        ...ChatImageFields
-      }
-    }
+    ...ChatUserFields
   }
+
+  createdAt
+  updatedAt
 }
