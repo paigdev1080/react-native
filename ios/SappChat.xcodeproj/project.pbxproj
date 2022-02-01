@@ -532,7 +532,7 @@
 				CODE_SIGN_ENTITLEMENTS = SappChat/SappChat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 74;
+				CURRENT_PROJECT_VERSION = 75;
 				DEVELOPMENT_TEAM = PD8H45XX28;
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
@@ -569,7 +569,7 @@
 				CODE_SIGN_ENTITLEMENTS = SappChat/SappChat.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 74;
+				CURRENT_PROJECT_VERSION = 75;
 				DEVELOPMENT_TEAM = PD8H45XX28;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = "";
@@ -727,7 +727,7 @@
 				CODE_SIGN_ENTITLEMENTS = SappChat/SappChat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 74;
+				CURRENT_PROJECT_VERSION = 75;
 				DEVELOPMENT_TEAM = PD8H45XX28;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = SappChat/Info.plist;
@@ -762,7 +762,7 @@
 				CODE_SIGN_ENTITLEMENTS = SappChat/SappChat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 74;
+				CURRENT_PROJECT_VERSION = 75;
 				DEVELOPMENT_TEAM = PD8H45XX28;
 				INFOPLIST_FILE = SappChat/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
