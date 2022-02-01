@@ -42,6 +42,8 @@ function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.C
 }
 
 const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnreadCounter) => {
+  if (unreadCounter?.channelId) return // TODO: migration hotfix
+
   const entity = {
     __typename: 'ChatChannel',
     id: unreadCounter.channelId,
