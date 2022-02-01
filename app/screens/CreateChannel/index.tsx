@@ -64,7 +64,7 @@ function CreateChannelScreen({ onSetDescription }: Props) {
           left={16}
           pb={4}
           pl={4}
-          placeholder="Descriptional (optional)"
+          placeholder="Description (optional)"
           position="absolute"
           pt={4}
           right={5}

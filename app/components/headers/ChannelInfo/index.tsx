@@ -1,18 +1,14 @@
-import React, { useCallback, useMemo } from 'react'
-import { TouchableOpacity } from 'react-native'
+import React, { useMemo } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
-import head from 'lodash/head'
-
-import { editIcon, moreVertIcon } from 'assets/images'
+import { editIcon } from 'assets/images'
 
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
 import { Routes } from 'constants/navigation'
-import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { SafeAreaView } from 'services/safeArea'
@@ -33,16 +29,9 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  onChannelInfo: (event) => void
 }
 
-function ChannelInfoHeader({
-  channelId: channelIdProp,
-  scene,
-  previous,
-  navigation,
-  onChannelInfo,
-}: Props) {
+function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigation }: Props) {
   const { viewer } = useApp()
 
   const channelId = channelIdProp ?? scene.route?.params?.channelId
@@ -52,16 +41,18 @@ function ChannelInfoHeader({
     skip: !channelId,
   })
 
-  const { isGroup, name, online, user, participants } = useMemo(() => {
+  const { name, online, participants, visibilityDescription, isCreator } = useMemo(() => {
     if (!data || !viewer) return {}
 
-    const participantsInner = Utils.Chat.getOtherParticipants(data?.channel, viewer)
+    const participantsInner = Utils.Chat.getOtherParticipants(data.channel, viewer)
     return {
-      isGroup: data?.channel?.kind === ChatChannelKind.Group,
       participants: participantsInner,
-      name: Utils.Chat.getConversationName(data?.channel, viewer),
+      name: Utils.Chat.getConversationName(data.channel, viewer),
       online: Utils.Chat.getParticipantsOnline(participants),
-      user: head(participantsInner)?.user,
+      // TODO: temp! localize!
+      visibilityDescription:
+        data?.channel?.visibility === 'public' ? 'Public channel' : 'Private channel',
+      isCreator: viewer.id === data.channel.creatorId,
     }
   }, [data, viewer])
 
@@ -73,24 +64,15 @@ function ChannelInfoHeader({
 
   const avatar = useMemo(
     () => ({
-      image: isGroup ? data?.channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
-      labelColorString: isGroup ? channelId : user?.id,
+      image: data?.channel?.avatar?.medium?.url,
+      labelColorString: channelId,
     }),
-    [channelId, data, isGroup, user],
+    [channelId, data],
   )
 
   const handleEditChannelInfo = () => {
     navigation.navigate(Routes.EditChannelInfo, { channelId })
   }
-
-  // TODO: refactor this. remove navigation, use callbacks instead
-  const handleProfile = useCallback(() => {
-    if (isGroup) {
-      navigation.navigate(Routes.UserGroupProfile, { channelId })
-    } else {
-      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
-    }
-  }, [channelId, isGroup, navigation, user])
 
   if (!data || !viewer) {
     return (
@@ -107,7 +89,7 @@ function ChannelInfoHeader({
     <Container>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
-        <Column backgroundColor="red" height={56} pt={2} px={5} justifyCenter>
+        <Column height={42} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
             <BackButton
               disabled={!previous}
@@ -118,39 +100,29 @@ function ChannelInfoHeader({
             >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>
-            <ButtonContainer position="absolute" right={4}>
-              <HeaderButton onPress={handleEditChannelInfo}>
-                <Icon glyph={editIcon} size={20} tintColor="header.actionIcon.tintColor" />
-              </HeaderButton>
-              <HeaderButton onPress={handleProfile}>
-                <Icon glyph={moreVertIcon} size={20} tintColor="header.actionIcon.tintColor" />
-              </HeaderButton>
-            </ButtonContainer>
+            {isCreator && (
+              <ButtonContainer position="absolute" right={0}>
+                <HeaderButton onPress={handleEditChannelInfo}>
+                  <Icon glyph={editIcon} size={18} tintColor="header.actionIcon.tintColor" />
+                </HeaderButton>
+              </ButtonContainer>
+            )}
           </Row>
         </Column>
-        <Column height={56} mb={6}>
-          <Row px={5}>
-            <UserImage
-              image={avatar.image}
-              label={name}
-              labelColorString={avatar.labelColorString}
-              size={35}
-            />
-            <Details ml={4} online={online}>
-              <TouchableOpacity onPress={() => onChannelInfo(channelId)}>
-                <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
-                  {name}
-                </Text>
-                <Text color="textContrast">Public channel</Text>
-              </TouchableOpacity>
-              {!isGroup && online && (
-                <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
-                  online
-                </Text>
-              )}
-            </Details>
-          </Row>
-        </Column>
+        <Row mb={6} px={5} alignCenter>
+          <UserImage
+            image={avatar.image}
+            label={name}
+            labelColorString={avatar.labelColorString}
+            size={50}
+          />
+          <Details ml={4} online={online}>
+            <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
+              {name}
+            </Text>
+            <Text color="textContrast">{visibilityDescription}</Text>
+          </Details>
+        </Row>
       </SafeAreaView>
     </Container>
   )

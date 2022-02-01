@@ -35,7 +35,8 @@ function ConversationItem({ channel, first, onPress }: Props) {
   const unread = channel.hasUnreadMessages
   const user = head(participants)?.user
   const incoming = channel.lastMessage?.userId !== viewer?.id
-  const isGroup = channel.kind === ChatChannelKind.Group
+  const isGroupOrChannel =
+    channel.kind === ChatChannelKind.Group || channel.kind === ChatChannelKind.Broadcast
 
   const renderTime = () => {
     if (hasMessage) {
@@ -81,7 +82,7 @@ function ConversationItem({ channel, first, onPress }: Props) {
 
   return (
     <Container first={first} px={6} py={4} onPress={() => onPress(channel)}>
-      {isGroup ? (
+      {isGroupOrChannel ? (
         <UserImage
           image={channel.avatar?.medium?.url}
           label={name}

@@ -1,7 +1,6 @@
 import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
 import { pick } from '@styled-system/props'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker'
 
 import { compact } from 'lodash'
 
@@ -11,6 +10,8 @@ import { useApp } from 'services/app'
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
+
+import { ImagePickerCoordinator } from 'coordinators'
 
 import { ActionSheet, Column } from 'components/ui'
 
@@ -27,6 +28,7 @@ type Props = ContainerProps & {
   onChange: (file: File | null, fileUri?: FileUri) => void
 }
 
+// TODO: rewrite this completely
 function CustomPhotoPicker({
   disabled,
   photo,
@@ -38,7 +40,6 @@ function CustomPhotoPicker({
   const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
   const { darkMode } = useApp()
   const s = useScopedI18n('block.photoPicker')
-  const small = size < 70
 
   const hasPhoto = !!photo || !!previewPhoto
 
@@ -74,7 +75,7 @@ function CustomPhotoPicker({
         </Column>
       </TouchableWithoutFeedback>
     )
-  }, [previewPhoto, photo, handleUploadPress, darkMode, size, small, s])
+  }, [previewPhoto, photo, handleUploadPress, darkMode, size])
 
   return (
     <Container {...pick(restProps)} disabled={disabled}>
@@ -87,10 +88,13 @@ function CustomPhotoPicker({
             iconGlyph: photoLibraryIcon,
             iconProps: { size: 14 },
             onPress: () => {
-              launchImageLibrary({ mediaType: 'photo' }, ({ didCancel, assets }) => {
-                if (!didCancel) {
+              ImagePickerCoordinator.start({
+                source: ImagePickerCoordinator.Source.ImageLibrary,
+                selectionLimit: 1,
+                onFinish: ({ didCancel, assets }) => {
+                  if (didCancel || !assets) return
                   onChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
-                }
+                },
               })
             },
           },
@@ -99,11 +103,14 @@ function CustomPhotoPicker({
             iconGlyph: cameraIcon,
             iconProps: { width: 19, height: 16 },
             onPress: () => {
-              launchCamera({ mediaType: 'photo' }, ({ didCancel, assets }) => {
-                // TODO: test camera on real device
-                if (!didCancel && assets) {
+              ImagePickerCoordinator.start({
+                source: ImagePickerCoordinator.Source.Camera,
+                mediaType: 'photo',
+                selectionLimit: 1,
+                onFinish: ({ didCancel, assets }) => {
+                  if (didCancel || !assets) return
                   onChange(Utils.Files.pickerResponseToFile(assets[0]), assets[0].uri)
-                }
+                },
               })
             },
           },

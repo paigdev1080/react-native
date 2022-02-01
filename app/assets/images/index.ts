@@ -61,7 +61,7 @@ import lockIcon from './icons/lock.png'
 import lockFilledIcon from './icons/lockFilled.png'
 import microphonePermissionIcon from './icons/microphonePermission.png'
 import microphoneSmallIcon from './icons/microphoneSmall.png'
-import moreVertIcon from './icons/moreVertIcon.png'
+import moreVerticalIcon from './icons/moreVertical.png'
 import pauseCircledIcon from './icons/pauseCircled.png'
 import pencilIcon from './icons/pencil.png'
 import pencil2Icon from './icons/pencil2.png'
@@ -176,7 +176,7 @@ export {
   lockFilledIcon,
   microphonePermissionIcon,
   microphoneSmallIcon,
-  moreVertIcon,
+  moreVerticalIcon,
   pauseCircledIcon,
   pencilIcon,
   pencil2Icon,

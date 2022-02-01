@@ -30,8 +30,8 @@ type Props = {
   messages: App.ChatMessage[]
   showAvatar: boolean
   onAttachmentPresent?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
-  onDeleteMessage: (message: Api.ChatMessage) => void
-  onEditMessage: (message: Api.ChatMessage) => void
+  onDeleteMessage?: (message: Api.ChatMessage) => void
+  onEditMessage?: (message: Api.ChatMessage) => void
   onLoadMore: () => void
   onMessageReply?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void

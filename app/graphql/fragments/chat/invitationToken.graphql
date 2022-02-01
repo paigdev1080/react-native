@@ -1,0 +1,6 @@
+fragment ChatInvitationTokenFields on ChatInvitationToken {
+  id
+  token
+  createdAt
+  updatedAt
+}

@@ -11,6 +11,7 @@ import channelQuery from 'graphql/queries/chat/channel.graphql'
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
 import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind } from 'constants/values'
 
+import { useApp } from 'services/app'
 import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
@@ -58,6 +59,7 @@ function ChannelScreen({
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
 
+  const { viewer } = useApp()
   const {
     messages,
     loadMore,
@@ -74,9 +76,8 @@ function ChannelScreen({
   })
 
   const channel = cData?.channel
-  const isGroup = channel?.kind === ChatChannelKind.Group
-  const isDM = channel?.kind === ChatChannelKind.Direct
   const inputValue = eMessage?.content || ''
+  const isOwner = channel?.creatorId === viewer?.id
 
   const hasUnreadMessages = useMemo(() => {
     if (!channel || !messages) return false
@@ -262,7 +263,7 @@ function ChannelScreen({
         loadingMore={loadingMore}
         messages={messages || []}
         ref={listRef}
-        showAvatar={isGroup}
+        showAvatar
         onAttachmentPresent={handleAttachmentPresent}
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
@@ -270,40 +271,36 @@ function ChannelScreen({
         onSystemMessageAction={onSystemMessageAction}
         onURLPresent={onURLPresent}
       />
-
-      <Column backgroundColor="backgroundAccent">
-        <SafeAreaView style={{ width: '100%' }} bottom>
-          <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
-            <MessageInput
-              editing={!!eMessage}
-              ref={inputRef}
-              value={inputValue}
-              onCancelInput={handleCancelInput}
-              onRecordingFinish={handleRecordingFinish}
-              onSendMessage={handleSendMessage}
-              onStickersPress={handleStickersPress}
-              onTextInputFocus={handleMessageInputFocus}
-            />
-            {!stickersPresented && (
-              <MessageApplications
-                transactionsDisabled={!isDM}
-                onAction={handleApplicationsAction}
+      {isOwner && (
+        <Column backgroundColor="backgroundAccent">
+          <SafeAreaView style={{ width: '100%' }} bottom>
+            <Column pt={4} px={6} borderTop>
+              <MessageInput
+                editing={!!eMessage}
+                ref={inputRef}
+                value={inputValue}
+                onCancelInput={handleCancelInput}
+                onRecordingFinish={handleRecordingFinish}
+                onSendMessage={handleSendMessage}
+                onStickersPress={handleStickersPress}
+                onTextInputFocus={handleMessageInputFocus}
               />
-            )}
-            {stickersPresented && <GifSearch onSelect={handleGifSelect} />}
-          </Column>
-
-          <AttachmentModal
-            attachment={modalAttachment}
-            visible={!!modalAttachment}
-            onHide={() => {
-              setModalAttachment(undefined)
-            }}
-          />
-        </SafeAreaView>
-
-        {renderSpacer()}
-      </Column>
+              {!stickersPresented && (
+                <MessageApplications transactionsDisabled onAction={handleApplicationsAction} />
+              )}
+              {stickersPresented && <GifSearch onSelect={handleGifSelect} />}
+            </Column>
+            <AttachmentModal
+              attachment={modalAttachment}
+              visible={!!modalAttachment}
+              onHide={() => {
+                setModalAttachment(undefined)
+              }}
+            />
+          </SafeAreaView>
+          {renderSpacer()}
+        </Column>
+      )}
     </Column>
   )
 }
