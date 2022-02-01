@@ -320,7 +320,7 @@ function ConversationScreen({
               }}
             />
           )}
-          <Column pb={isGroup ? 5 : 0} pt={4} px={6} borderTop>
+          <Column pt={4} px={6} borderTop>
             <MessageInput
               editing={!!eMessage}
               ref={inputRef}

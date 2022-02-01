@@ -51,7 +51,13 @@ function OptionItem({ option, onPress }: Props) {
       <Container color={color} pressed={pressed}>
         <Row>
           {icon}
-          <Text fontSize={2} numberOfLines={1} medium>
+          {/* TODO: temp fix for text color */}
+          <Text
+            color={option.style === 'destructive' ? 'statusNegative' : undefined}
+            fontSize={2}
+            numberOfLines={1}
+            medium
+          >
             {option.label}
           </Text>
         </Row>

@@ -2,8 +2,8 @@ import { ApolloCache } from '@apollo/client'
 import { DateTime } from 'luxon'
 
 import concat from 'lodash/concat'
+import filter from 'lodash/filter'
 import map from 'lodash/map'
-import reject from 'lodash/reject'
 import slice from 'lodash/slice'
 
 import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
@@ -24,29 +24,39 @@ function removeLast<T>(array: T[]): T[] {
 
 function addMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
   const data: any = cache.readQuery(query)
-
   if (!data) {
     return
   }
 
-  const messages = concat(message, data.messages.rows)
-  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+  try {
+    const messages = concat(message, data.messages.rows)
+    cache.writeQuery({
+      ...query,
+      data: {
+        messages: {
+          ...data.messages,
+          rows: messages,
+        },
+      },
+    })
+  } catch {
+    //
+  }
 }
 
+// TODO: not really a chat message here
 function removeMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
   const data: any = cache.readQuery(query)
-
   if (!data) {
     return
   }
 
-  const messages = reject(data.messages.rows, { id: message.id })
-  cache.writeQuery({ ...query, data: { messages: { ...data.messages, messages } } })
+  const messages = filter(data.messages.rows, ({ id }) => id !== message.id)
+  cache.writeQuery({ ...query, data: { messages: { ...data.messages, rows: messages } } })
 }
 
 function updateMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
   const data: any = cache.readQuery(query)
-
   if (!data) {
     return
   }

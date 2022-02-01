@@ -135,6 +135,7 @@ function useChannelMessages(channelId?: string) {
 
   const createMessageCallback = useCallback(
     async (content?: string, contentType?: ChatMessageContentType, replyToId?: string) => {
+      console.log({ content })
       await createMessage({
         variables: { channelId, content, contentType, replyToId },
       })

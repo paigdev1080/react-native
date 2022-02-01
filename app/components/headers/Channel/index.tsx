@@ -102,7 +102,7 @@ function ChannelHeader({
                 image={avatar.image}
                 label={name}
                 labelColorString={avatar.labelColorString}
-                size={35}
+                size={34}
               />
             </BackButton>
             <Details ml={4} online={online}>
