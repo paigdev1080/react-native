@@ -167,11 +167,7 @@ function ChannelNavigator({ route }) {
         name={Routes.ChannelInfo}
         options={{
           header: (props) => (
-            <ChannelInfoHeader
-              channelId={route.params?.params?.channelId}
-              onChannelInfo={() => {}}
-              {...props}
-            />
+            <ChannelInfoHeader {...props} channelId={route.params?.params?.channelId} />
           ),
         }}
       >
@@ -181,26 +177,10 @@ function ChannelNavigator({ route }) {
       <Stack.Screen
         name={Routes.EditChannelInfo}
         options={{
-          header: (props) => (
-            <EditChannelInfoHeader
-              channelId={route.params?.params?.channelId}
-              onSubmitForm={handleChangeName}
-              {...props}
-            />
-          ),
+          header: (props) => <EditChannelInfoHeader {...props} />,
         }}
       >
-        {(props) => (
-          <EditChannelInfoScreen
-            {...props}
-            channelId={route.params?.params?.channelId}
-            channelName={channelName}
-            onChangeChannelName={(value) => {
-              setChannelName(value)
-            }}
-            onDeleteChannel={handleDeleteChannel}
-          />
-        )}
+        {(props) => <EditChannelInfoScreen {...props} onDeleteChannel={handleDeleteChannel} />}
       </Stack.Screen>
 
       <Stack.Screen

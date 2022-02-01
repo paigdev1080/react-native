@@ -1,17 +1,13 @@
 import React, { useCallback, useMemo } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
-import head from 'lodash/head'
-
-import { infoIcon, moreVertIcon } from 'assets/images'
+import { moreVerticalIcon } from 'assets/images'
 
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
-import { Routes } from 'constants/navigation'
 import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
@@ -33,7 +29,7 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  onChannelInfo: any
+  onChannelInfo?: (channelId: string) => void
 }
 
 function ChannelHeader({
@@ -52,7 +48,7 @@ function ChannelHeader({
     skip: !channelId,
   })
 
-  const { isGroup, name, online, user, participants } = useMemo(() => {
+  const { isGroup, name, online, participants } = useMemo(() => {
     if (!data || !viewer) return {}
 
     const participantsInner = Utils.Chat.getOtherParticipants(data?.channel, viewer)
@@ -61,7 +57,6 @@ function ChannelHeader({
       participants: participantsInner,
       name: Utils.Chat.getConversationName(data?.channel, viewer),
       online: Utils.Chat.getParticipantsOnline(participants),
-      user: head(participantsInner)?.user,
     }
   }, [data, viewer])
 
@@ -73,20 +68,16 @@ function ChannelHeader({
 
   const avatar = useMemo(
     () => ({
-      image: isGroup ? data?.channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
-      labelColorString: isGroup ? channelId : user?.id,
+      image: data?.channel?.avatar?.medium?.url,
+      labelColorString: channelId,
     }),
-    [channelId, data, isGroup, user],
+    [channelId, data],
   )
 
-  // TODO: refactor this. remove navigation, use callbacks instead
-  const handleProfile = useCallback(() => {
-    if (isGroup) {
-      navigation.navigate(Routes.UserGroupProfile, { channelId })
-    } else {
-      navigation.navigate(Routes.UserProfile, { channelId, userId: user?.id })
-    }
-  }, [channelId, isGroup, navigation, user])
+  const handleChannelInfo = useCallback(() => {
+    if (!channelId) return
+    onChannelInfo?.(channelId)
+  }, [channelId, onChannelInfo])
 
   if (!data || !viewer) {
     return (
@@ -115,25 +106,21 @@ function ChannelHeader({
               />
             </BackButton>
             <Details ml={4} online={online}>
-              <TouchableOpacity onPress={() => onChannelInfo(channelId)}>
-                <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
-                  {name}
-                </Text>
-                <Text color="textContrast" fontSize={0}>
-                  {participants.length} subscriber
-                </Text>
-              </TouchableOpacity>
+              <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
+                {name}
+              </Text>
+              <Text color="textContrast" fontSize={0}>
+                {participants.length} subscriber
+              </Text>
               {!isGroup && online && (
                 <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
                   online
                 </Text>
               )}
             </Details>
-            <Row>
-              <HeaderButton onPress={handleProfile}>
-                <Icon glyph={moreVertIcon} size={20} tintColor="header.actionIcon.tintColor" />
-              </HeaderButton>
-            </Row>
+            <HeaderButton onPress={handleChannelInfo}>
+              <Icon glyph={moreVerticalIcon} size={24} tintColor="header.actionIcon.tintColor" />
+            </HeaderButton>
           </Row>
         </Column>
       </SafeAreaView>

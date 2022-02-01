@@ -1,5 +1,5 @@
-mutation ChatUnmuteChannel($channelId: ID!) {
-  unmuteChannel(id: $channelId) {
+mutation ChatUnmuteChannel($id: ID!) {
+  unmuteChannel(id: $id) {
     ok
   }
 }

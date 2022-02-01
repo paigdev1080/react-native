@@ -68,9 +68,8 @@ function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
 
   const handleMute = useCallback(async () => {
     try {
-      console.log('mute')
       await muteChannel({
-        variables: { channelId },
+        variables: { id: channelId },
         optimisticResponse: () => ({
           muteChannel: {
             __typename: 'Result',
@@ -88,9 +87,8 @@ function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
 
   const handleUnmute = useCallback(async () => {
     try {
-      console.log('unmute')
       await unmuteChannel({
-        variables: { channelId },
+        variables: { id: channelId },
         optimisticResponse: () => ({
           unmuteChannel: {
             __typename: 'Result',
@@ -108,7 +106,11 @@ function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
 
   const handleNotificationsChange = useCallback(
     (nextValue) => {
-      nextValue ? handleUnmute() : handleMute()
+      if (nextValue) {
+        handleUnmute()
+      } else {
+        handleMute()
+      }
       setNotificationEnabled(!notificationEnabled)
     },
     [handleMute, handleUnmute, notificationEnabled],
@@ -116,22 +118,31 @@ function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
 
   return (
     <Column pt={15} px={15}>
-      <Text color="#0073F7" fontSize={2} mb={5}>
+      <Text color="#0073F7" mb={5} bold>
         Info
       </Text>
       <Row mb={5} justifyBetween>
-        <Text fontSize={2}>Notification</Text>
+        <Text fontSize={2} bold>
+          Notification
+        </Text>
         <Switch value={notificationEnabled} onChange={handleNotificationsChange} />
       </Row>
 
       <Row mb={5} justifyBetween>
-        <Text fontSize={2}>Channel member</Text>
-        <Text>{channelData?.channel?.participants.length - 1}</Text>
+        <Text fontSize={2} bold>
+          Channel member
+        </Text>
+        <Text color="textSecondary">{channelData?.channel?.participants.length - 1}</Text>
       </Row>
 
       <Row mb={16} justifyBetween>
-        <Text fontSize={2}>Channel type</Text>
-        <Text>Private</Text>
+        <Text fontSize={2} bold>
+          Channel type
+        </Text>
+        {/* TODO: temp */}
+        <Text color="textSecondary">
+          {channelData?.channel?.visibility === 'private' ? 'Private' : 'Public'}
+        </Text>
       </Row>
 
       <Divider border="0.5px solid #e8e8e8" mb={5} />

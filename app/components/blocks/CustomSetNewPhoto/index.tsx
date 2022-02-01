@@ -26,14 +26,7 @@ type Props = ContainerProps & {
   onChange: (file: File | null, fileUri?: FileUri) => void
 }
 
-function CustomPhotoPicker({
-  disabled,
-  photo,
-  previewPhoto,
-  size = 120,
-  onChange,
-  ...restProps
-}: Props) {
+function CustomPhotoPicker({ disabled, photo, previewPhoto, onChange, ...restProps }: Props) {
   const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
   const s = useScopedI18n('block.photoPicker')
 
@@ -42,14 +35,15 @@ function CustomPhotoPicker({
   const contentEl = useMemo(
     () => (
       <TouchableWithoutFeedback
+        hitSlop={Utils.Presentational.getHitSlop(12)}
         onPress={() => {
           actionSheetRef.current?.show()
         }}
       >
-        <Row px={3}>
+        <Row alignCenter>
           <Icon glyph={photoPlusIcon} size={15} />
-          <Text color="#0073F7" fontSize={0} mb={5}>
-            Set a new photo
+          <Text color="#0073F7" fontSize={0} ml={3} bold>
+            Set new photo
           </Text>
         </Row>
       </TouchableWithoutFeedback>

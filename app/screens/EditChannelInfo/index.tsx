@@ -1,6 +1,8 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { TouchableOpacity } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
+import { useNavigation } from '@react-navigation/native'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import isEmpty from 'lodash/isEmpty'
 
@@ -21,11 +23,8 @@ import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import CustomSetNewPhoto from 'components/blocks/CustomSetNewPhoto'
 import { Column, Row, Text } from 'components/ui'
 
-type Props = {
-  channelId: string
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onDeleteChannel: () => void
-  channelName: string
-  onChangeChannelName: (value) => void
 }
 
 type Photo = {
@@ -37,16 +36,14 @@ enum UrlType {
   BackgroundUrl = 'backgroundUrl',
 }
 
-function EditChannelInfoScreen({
-  channelId,
-  channelName,
-  onChangeChannelName,
-  onDeleteChannel,
-}: Props) {
-  const [description, setDescription] = useState(undefined) as any
+function EditChannelInfoScreen({ route, onDeleteChannel }: Props) {
+  const channelId = route.params?.channelId
 
+  const [name, setName] = useState<string | undefined>(undefined)
+  const [description, setDescription] = useState<string | undefined>(undefined)
   const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
 
+  const navigation = useNavigation()
   const s = useScopedI18n('header.userGroupProfile')
 
   const { data: channelData } = useQuery(chatChannelQuery, {
@@ -54,12 +51,7 @@ function EditChannelInfoScreen({
     skip: !channelId,
   })
 
-  const [updateChannel] = useMutation(updateChannelMutation, {
-    // onCompleted: (data) => {
-    //   openConversation(data.updateChannel.id)
-    // },
-  })
-
+  const [updateChannel] = useMutation(updateChannelMutation)
   const [deleteChannel] = useMutation(deleteChannelMutation, {
     update: (cache, { data }) => {
       if (data.deleteChannel.ok) {
@@ -149,7 +141,7 @@ function EditChannelInfoScreen({
 
   const handleDeleteChannel = useCallback(async () => {
     try {
-      await deleteChannel({ variables: { channelId } })
+      await deleteChannel({ variables: { id: channelId } })
     } catch (error) {
       showError({
         title: t('common.toastMessage.error.title'),
@@ -158,13 +150,45 @@ function EditChannelInfoScreen({
     }
   }, [channelId, deleteChannel])
 
+  useEffect(() => {
+    if (!channelData) return
+
+    setName(channelData.channel?.name)
+    setDescription(channelData.channel?.description)
+  }, [channelData])
+
+  useEffect(() => {
+    navigation.setOptions({
+      onDone: async () => {
+        if (!channelId) return
+
+        try {
+          await updateChannel({
+            variables: { channelId, name, description },
+          })
+
+          // TODO: use proper translation keys
+          showSuccess({
+            title: t('header.userGroupProfile.toastMessage.channelChanged.title'),
+            message: t('header.userGroupProfile.toastMessage.channelChanged.message'),
+          })
+        } catch (error) {
+          showError({
+            title: t('common.toastMessage.error.title'),
+            message: Utils.Error.formatMessage(error.message),
+          })
+        }
+      },
+    })
+  }, [channelId, description, name, navigation, updateChannel])
+
   return (
     <Column stretch>
-      <Row mb={5} mt={5} px={5}>
+      <Row mb={5} mt={5} px={5} alignCenter>
         <CustomPhotoPicker
           photo={channelData?.channel?.avatar?.medium?.url}
           previewPhoto={photo.fileUri}
-          size={50}
+          size={56}
           onChange={handlePhotoChange}
         />
         <TextControl
@@ -174,21 +198,21 @@ function EditChannelInfoScreen({
           borderRadius={10}
           height={46}
           left={56 + 32}
-          pb={5}
+          pb={4}
           pl={4}
           placeholder="Enter channel name"
           position="absolute"
           pt={4}
           right={5}
           top={3}
-          value={channelName}
-          onChangeText={onChangeChannelName}
+          value={name}
+          onChangeText={setName}
         />
       </Row>
       <Row px={5}>
         <CustomSetNewPhoto onChange={handlePhotoChange} />
       </Row>
-      <Divider border=".5px solid #e8e8e8" mb={5} ml={16} mr={16} />
+      <Divider border=".5px solid #e8e8e8" m={5} />
       <Row>
         <TextControl
           autoCapitalize="none"
@@ -197,13 +221,12 @@ function EditChannelInfoScreen({
           borderRadius={10}
           height={46}
           left={16}
-          pb={5}
+          pb={4}
           pl={4}
-          placeholder="Descriptional (optional)"
+          placeholder="Description (optional)"
           position="absolute"
           pt={4}
           right={5}
-          top={16}
           value={description}
           onChangeText={setDescription}
         />

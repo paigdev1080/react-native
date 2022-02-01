@@ -1,4 +1,5 @@
 #import "./image.graphql"
+#import "./invitationToken.graphql"
 #import "./message.graphql"
 #import "./participant.graphql"
 
@@ -6,11 +7,13 @@ fragment ChatChannelFields on ChatChannel {
   id
   kind
   name
+  description
   creatorId
   unreadCount
   hasUnreadMessages
   lastReadAt
   muted
+  visibility
 
   lastMessage {
     ...ChatMessageFields
@@ -27,4 +30,11 @@ fragment ChatChannelFields on ChatChannel {
   background {
     ...ChatImageFields
   }
+
+  invitationToken {
+    ...ChatInvitationTokenFields
+  }
+
+  createdAt
+  updatedAt
 }
