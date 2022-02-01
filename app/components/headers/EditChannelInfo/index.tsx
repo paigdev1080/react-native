@@ -13,7 +13,7 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 
-import { BackButton, ButtonContainer, ChevronIcon, Container, Details } from './styles'
+import { BackButton, ButtonContainer, ChevronIcon, Container } from './styles'
 
 type Props = StackHeaderProps & {
   channelId?: string
@@ -24,7 +24,7 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  onSubmitForm: () => void
+  onSubmitForm?: () => void
 }
 
 function EditChannelInfoHeader({
@@ -80,7 +80,11 @@ function EditChannelInfoHeader({
             </Text>
 
             <ButtonContainer position="absolute" right={4} top={0}>
-              <HeaderButton onPress={onSubmitForm}>
+              <HeaderButton
+                onPress={() => {
+                  onSubmitForm?.()
+                }}
+              >
                 <Icon glyph={tickIcon} size={20} tintColor="header.actionIcon.tintColor" />
               </HeaderButton>
             </ButtonContainer>

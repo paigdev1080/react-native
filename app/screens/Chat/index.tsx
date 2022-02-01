@@ -21,17 +21,15 @@ import { FABContainer } from './styles'
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onCreateConversation: () => void
   onOpenConversation: (channel: Api.ChatChannel) => void
-  onOpenChannel: (channel: Api.ChatChannel) => void
 }
 
-function ChatScreen({ onCreateConversation, onOpenConversation, onOpenChannel }: Props) {
-  const { data: dataChannels, networkStatus, fetchMore } = useQuery(channelsQuery, {
+function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
+  const { data, networkStatus, fetchMore, refetch } = useQuery(channelsQuery, {
     variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null },
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'network-only',
   })
 
-  const cursor = dataChannels?.channels?.cursor?.next
   const loadingMore = networkStatus === NetworkStatus.fetchMore
 
   const handleLoadMore = useCallback(() => {
@@ -49,8 +47,8 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onOpenChannel }:
         const { rows, cursor: nextCursor } = fetchMoreResult?.channels ?? {}
         return merge({}, prev, {
           channels: {
-            cursor: nextCursor?.next,
-            channels: concat(prev.channels.rows, channels || []),
+            cursor: nextCursor,
+            rows: concat(prev.channels.rows, rows ?? []),
           },
         })
       },
@@ -64,10 +62,9 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onOpenChannel }:
   return (
     <Column stretch>
       <ConversationList
-        channels={dataChannels?.channels?.rows || []}
+        channels={data?.channels?.rows || []}
         loadingMore={loadingMore}
         onLoadMore={handleLoadMore}
-        onOpenChannel={onOpenChannel}
         onOpenConversation={onOpenConversation}
       />
       <FABContainer bottom={6} right={5}>

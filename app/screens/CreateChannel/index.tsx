@@ -42,7 +42,7 @@ function CreateChannelScreen({ onSetDescription }: Props) {
           borderRadius={10}
           height={46}
           left={56 + 32}
-          pb={5}
+          pb={4}
           pl={4}
           placeholder="Enter channel name"
           position="absolute"
@@ -62,7 +62,7 @@ function CreateChannelScreen({ onSetDescription }: Props) {
           borderRadius={10}
           height={46}
           left={16}
-          pb={5}
+          pb={4}
           pl={4}
           placeholder="Descriptional (optional)"
           position="absolute"

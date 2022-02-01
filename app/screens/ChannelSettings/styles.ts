@@ -33,6 +33,8 @@ export const ButtonContainer = styled(Container)<ButtonContainer>`
 type SelectLabelProps = BorderRadiusProps & FlexboxProps
 
 export const SelectLabel = styled(Row)<SelectLabelProps>`
+  align-items: center;
+
   ${borderRadius}
   ${flexbox}
 `
@@ -40,14 +42,19 @@ export const SelectLabel = styled(Row)<SelectLabelProps>`
 type SelectRowProps = BorderProps
 
 export const SelectRow = styled(Row)<SelectRowProps>`
+  align-items: center;
   width: 100%;
+  min-height: 48px;
   flex-wrap: wrap;
+
   ${border}
 `
 
 type RadioButtonContainerProps = MarginProps & FlexboxProps
 export const RadioButtonContainer = styled(TouchableOpacity)<RadioButtonContainerProps>`
   flex-direction: row;
+  align-items: center;
+
   ${margin}
 `
 

@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
+import { ChatChannelKind } from 'constants/values'
 
 import t from 'services/i18n'
 
@@ -20,18 +21,17 @@ function ChatNavigator() {
   }, [navigation])
 
   const handleOpenConversation = useCallback(
-    (channel) => {
+    (channel: Api.ChatChannel) => {
+      if (channel.kind === ChatChannelKind.Broadcast) {
+        navigation.navigate(Routes.ChannelNavigator, {
+          screen: Routes.Channel,
+          params: { channelId: channel.id },
+        })
+        return
+      }
+
       navigation.navigate(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
-        params: { channelId: channel?.id },
-      })
-    },
-    [navigation],
-  )
-  const handleOpenChannel = useCallback(
-    (channel) => {
-      navigation.navigate(Routes.ChannelNavigator, {
-        screen: Routes.Channel,
         params: { channelId: channel?.id },
       })
     },
@@ -55,7 +55,6 @@ function ChatNavigator() {
           <ChatScreen
             {...props}
             onCreateConversation={handleCreateConversation}
-            onOpenChannel={handleOpenChannel}
             onOpenConversation={handleOpenConversation}
           />
         )}
