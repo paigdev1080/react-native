@@ -1,13 +1,12 @@
-import React, { useMemo, useState } from 'react'
-import { useQuery } from '@apollo/client'
+import React, { useCallback, useState } from 'react'
+import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 
-import head from 'lodash/head'
-
+import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
+import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
-import { ChatChannelKind } from 'constants/values'
-
-import { useApp } from 'services/app'
+import t from 'services/i18n'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
@@ -16,33 +15,33 @@ import { Divider } from 'screens/CreateChannel/styles'
 
 import { Column, Row, Switch, Text } from 'components/ui'
 
-function ChannelInfoScreen({ channelId: channelIdProp }) {
-  const [notificationEnabled, setNotificationEnabled] = useState(true)
-  const toggleSwitch = () => setNotificationEnabled((previousState) => !previousState)
+const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
+  const id = cache.identify({
+    __typename: 'ChatChannel',
+    channelId,
+  })
 
-  const { viewer } = useApp()
+  cache.modify({
+    id,
+    fields: { muted: () => muted },
+  })
+}
 
+type Props = {
+  channelId: string
+  navigator?: any
+}
+
+function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
   const channelId = channelIdProp
 
-  const { data } = useQuery(chatChannelQuery, {
+  const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
     skip: !channelId,
   })
+  const [notificationEnabled, setNotificationEnabled] = useState(!channelData?.channel?.muted)
 
-  const { isGroup, name, online, user, participants } = useMemo(() => {
-    if (!data || !viewer) return {}
-
-    const participantsInner = Utils.Chat.getOtherParticipants(data?.channel, viewer)
-    return {
-      isGroup: data?.channel?.kind === ChatChannelKind.Group,
-      participants: participantsInner,
-      name: Utils.Chat.getConversationName(data?.channel, viewer),
-      online: Utils.Chat.getParticipantsOnline(participants),
-      user: head(participantsInner)?.user,
-    }
-  }, [data, viewer])
-
-  const channelName = name
+  const channelName = channelData?.channel?.name
 
   const channelOptions = [
     {
@@ -51,6 +50,70 @@ function ChannelInfoScreen({ channelId: channelIdProp }) {
     },
   ]
 
+  const [muteChannel] = useMutation(muteChannelMutation, {
+    update: (cache, { data }) => {
+      if (data.muteChannel.ok) {
+        toggleMuted(cache, channelId, true)
+      }
+    },
+  })
+
+  const [unmuteChannel] = useMutation(unmuteChannelMutation, {
+    update: (cache, { data }) => {
+      if (data.unmuteChannel.ok) {
+        toggleMuted(cache, channelId, false)
+      }
+    },
+  })
+
+  const handleMute = useCallback(async () => {
+    try {
+      console.log('mute')
+      await muteChannel({
+        variables: { channelId },
+        optimisticResponse: () => ({
+          muteChannel: {
+            __typename: 'Result',
+            ok: true,
+          },
+        }),
+      })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, muteChannel])
+
+  const handleUnmute = useCallback(async () => {
+    try {
+      console.log('unmute')
+      await unmuteChannel({
+        variables: { channelId },
+        optimisticResponse: () => ({
+          unmuteChannel: {
+            __typename: 'Result',
+            ok: true,
+          },
+        }),
+      })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, unmuteChannel])
+
+  const handleNotificationsChange = useCallback(
+    (nextValue) => {
+      nextValue ? handleUnmute() : handleMute()
+      setNotificationEnabled(!notificationEnabled)
+    },
+    [handleMute, handleUnmute, notificationEnabled],
+  )
+
   return (
     <Column pt={15} px={15}>
       <Text color="#0073F7" fontSize={2} mb={5}>
@@ -58,12 +121,12 @@ function ChannelInfoScreen({ channelId: channelIdProp }) {
       </Text>
       <Row mb={5} justifyBetween>
         <Text fontSize={2}>Notification</Text>
-        <Switch value={notificationEnabled} onChange={toggleSwitch} />
+        <Switch value={notificationEnabled} onChange={handleNotificationsChange} />
       </Row>
 
       <Row mb={5} justifyBetween>
         <Text fontSize={2}>Channel member</Text>
-        <Text>{participants.length}</Text>
+        <Text>{channelData?.channel?.participants.length - 1}</Text>
       </Row>
 
       <Row mb={16} justifyBetween>
@@ -74,7 +137,7 @@ function ChannelInfoScreen({ channelId: channelIdProp }) {
       <Divider border="0.5px solid #e8e8e8" mb={5} />
 
       <Row>
-        <InviteLink channelOptions={channelOptions} />
+        <InviteLink channelOptions={channelOptions} navigator={navigator} />
       </Row>
     </Column>
   )

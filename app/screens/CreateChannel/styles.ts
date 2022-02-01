@@ -29,6 +29,7 @@ type TextControlProps = PaddingProps &
   PositionProps &
   TextInputProps &
   BorderRadiusProps
+
 export const TextControl = styled(TextInput)<TextControlProps>`
   ${padding}
   ${border}

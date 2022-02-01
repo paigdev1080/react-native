@@ -126,6 +126,7 @@ function MainNavigator() {
 
   const handleOpenChannel = useCallback(
     (channel?: Api.ChatChannel) => {
+      navigation.popToTop() // TODO: hotfix for completely incorrect navigation structure
       navigation.navigate(Routes.ChannelNavigator, {
         screen: Routes.Channel,
         params: { channelId: channel?.id },
@@ -452,7 +453,11 @@ function MainNavigator() {
             title: 'Channel Settings',
           }}
         >
-          {(props) => <ChannelSettingsScreen {...props} onOpenChannel={handleOpenChannel} />}
+          {(props) => (
+            <SafeAreaView bottom>
+              <ChannelSettingsScreen {...props} onOpenChannel={handleOpenChannel} />
+            </SafeAreaView>
+          )}
         </Stack.Screen>
 
         <Stack.Screen

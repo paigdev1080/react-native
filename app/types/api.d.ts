@@ -74,7 +74,7 @@ declare namespace Api {
     __typename: 'ChatChannel'
     id: string
     name: string
-    kind: 'direct' | 'group'
+    kind: 'direct' | 'group' | 'broadcast'
     createdAt: string
     hasUnreadMessages: boolean
     unreadCount: number

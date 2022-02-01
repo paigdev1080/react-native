@@ -29,6 +29,7 @@ export enum Routes {
   ChannelNavigator = 'ChannelNavigator',
   Channel = 'Channel',
   ChannelInfo = 'ChannelInfo',
+  EditChannelInfo = 'EditChannelInfo',
 
   ConversationNavigator = 'ConversationNavigator',
   Conversation = 'Conversation',

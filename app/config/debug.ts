@@ -5,5 +5,6 @@ export default {
     'Overriding previous layout animation', // KeyboardSpacer
     'The updateQuery callback for fetchMore is deprecated', // updateQuery for fetchMore
     'Expected style', // styled-system unitless warning
+    'Picker has been extracted from react-native core and', // We're not gonna use it anyway
   ],
 }

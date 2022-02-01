@@ -1,25 +1,28 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
+import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
+import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
+import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+
 import { Routes } from 'constants/navigation'
 
-import t from 'services/i18n'
+import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+import { showError, showSuccess } from 'services/toast'
 
-import {
-  ConversationScreen,
-  CreateConversationScreen,
-  DeFiStakeWithdrawScreen,
-  MessageAttachmentsScreen,
-  WebScreen,
-} from 'screens'
+import Utils from 'utils'
+
+import { MessageAttachmentsScreen, WebScreen } from 'screens'
 import ChannelScreen from 'screens/Channel'
 import ChannelInfoScreen from 'screens/ChannelInfo'
+import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
-import { ConversationHeader, MessageAttachmentsHeader, RichTextHeader } from 'components/headers'
+import { MessageAttachmentsHeader } from 'components/headers'
 import ChannelHeader from 'components/headers/Channel'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
+import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
 
 const Stack = createStackNavigator()
 
@@ -91,23 +94,61 @@ function ChannelNavigator({ route }) {
     [navigation],
   )
 
+  const s = useScopedI18n('header.userGroupProfile')
+
+  const channelId = route.params?.params?.channelId
+
+  const { data: channelData } = useQuery(chatChannelQuery, {
+    variables: { channelId },
+    skip: !channelId,
+  })
+  const [channelName, setChannelName] = useState(channelData?.channel?.name) as any
+
+  const [updateChannel] = useMutation(updateChannelMutation, {
+    onCompleted: () => {
+      navigation.navigate(Routes.ChannelInfo, {
+        channelId,
+      })
+    },
+  })
+
+  const handleChangeName = useCallback(async () => {
+    try {
+      await updateChannel({
+        variables: { channelId, name: channelName },
+      })
+
+      showSuccess({
+        title: s('toastMessage.channelChanged.title'),
+        message: s('toastMessage.channelChanged.message'),
+      })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelName, channelId, s, updateChannel])
+
+  const handleDeleteChannel = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator, {
+      screen: Routes.Chat,
+    })
+  }, [navigation])
+
   return (
-    <Stack.Navigator
-      headerMode="float"
-      screenOptions={{
-        header: (props) => (
-          <ChannelHeader
-            onChannelInfo={handleChannelInfo}
-            {...props}
-            channelId={route.params?.params?.channelId}
-          />
-        ),
-      }}
-    >
+    <Stack.Navigator headerMode="screen" screenOptions={{}}>
       <Stack.Screen
         name={Routes.Channel}
         options={{
           title: t('screen.channel.title'),
+          header: (props) => (
+            <ChannelHeader
+              onChannelInfo={handleChannelInfo}
+              {...props}
+              channelId={route.params?.params?.channelId}
+            />
+          ),
         }}
       >
         {(props) => (
@@ -135,6 +176,31 @@ function ChannelNavigator({ route }) {
         }}
       >
         {(props) => <ChannelInfoScreen channelId={route.params?.params?.channelId} {...props} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.EditChannelInfo}
+        options={{
+          header: (props) => (
+            <EditChannelInfoHeader
+              channelId={route.params?.params?.channelId}
+              onSubmitForm={handleChangeName}
+              {...props}
+            />
+          ),
+        }}
+      >
+        {(props) => (
+          <EditChannelInfoScreen
+            {...props}
+            channelId={route.params?.params?.channelId}
+            channelName={channelName}
+            onChangeChannelName={(value) => {
+              setChannelName(value)
+            }}
+            onDeleteChannel={handleDeleteChannel}
+          />
+        )}
       </Stack.Screen>
 
       <Stack.Screen

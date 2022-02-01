@@ -10,7 +10,7 @@ import Utils from 'utils'
 
 import { Icon, Row } from 'components/ui'
 
-type BackButtonProps = MarginProps & TouchableOpacityProps
+type BackButtonProps = MarginProps & TouchableOpacityProps & PositionProps
 
 export const Container = styled.View`
   background-color: ${getColor('header.container.bg')};
@@ -23,6 +23,7 @@ export const BackButton = styled.TouchableOpacity.attrs({
   align-items: center;
 
   ${margin}
+  ${position}
 `
 
 type ButtonContainerProps = PositionProps

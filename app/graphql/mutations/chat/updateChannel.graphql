@@ -1,7 +1,7 @@
 #import "graphql/fragments/chat/channel.graphql"
 
 mutation ChatUpdateChannel($avatarUrl: String, $channelId: ID!, $name: String, $backgroundUrl: String) {
-  updateChannel(avatarUrl: $avatarUrl, channelId: $channelId, name: $name, backgroundUrl: $backgroundUrl) {
+  updateChannel(avatarUrl: $avatarUrl, id: $channelId, name: $name, backgroundUrl: $backgroundUrl) {
     ...ChatChannelFields
   }
 }

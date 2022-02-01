@@ -7,7 +7,7 @@ import { useDebouncedCallback } from 'use-debounce/lib'
 
 import head from 'lodash/head'
 
-import { editIcon, infoIcon, moreVertIcon } from 'assets/images'
+import { editIcon, moreVertIcon } from 'assets/images'
 
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -79,6 +79,10 @@ function ChannelInfoHeader({
     [channelId, data, isGroup, user],
   )
 
+  const handleEditChannelInfo = () => {
+    navigation.navigate(Routes.EditChannelInfo, { channelId })
+  }
+
   // TODO: refactor this. remove navigation, use callbacks instead
   const handleProfile = useCallback(() => {
     if (isGroup) {
@@ -105,11 +109,17 @@ function ChannelInfoHeader({
       <SafeAreaView top>
         <Column backgroundColor="red" height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
-            <BackButton disabled={!previous} onPress={debouncedGoBack.callback}>
+            <BackButton
+              disabled={!previous}
+              left={0}
+              position="absolute"
+              top={4}
+              onPress={debouncedGoBack.callback}
+            >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>
             <ButtonContainer position="absolute" right={4}>
-              <HeaderButton onPress={handleProfile}>
+              <HeaderButton onPress={handleEditChannelInfo}>
                 <Icon glyph={editIcon} size={20} tintColor="header.actionIcon.tintColor" />
               </HeaderButton>
               <HeaderButton onPress={handleProfile}>
@@ -118,7 +128,7 @@ function ChannelInfoHeader({
             </ButtonContainer>
           </Row>
         </Column>
-        <Column backgroundColor="blue" height={56} mb={5} mt={5}>
+        <Column height={56} mb={6}>
           <Row px={5}>
             <UserImage
               image={avatar.image}

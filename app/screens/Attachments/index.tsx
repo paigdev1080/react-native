@@ -21,7 +21,7 @@ import { Button, Column, HeaderButton, RefreshControl, Text } from 'components/u
 
 import GridSection from './GridSection'
 import ItemSeparator from './ItemSeparator'
-// import SectionHeader from './SectionHeader'
+
 import { SectionList } from './styles'
 import { isGroupedSection, prepareListData, Section, SectionAttachmentKinds } from './utils'
 

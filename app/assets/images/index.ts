@@ -34,7 +34,7 @@ import companyAppleIcon from './icons/company/apple.png'
 import companyFacebookIcon from './icons/company/facebook.png'
 import companyGoogleIcon from './icons/company/google.png'
 import companyLinkedInIcon from './icons/company/linkedIn.png'
-import copyIcon from './icons/copyIcon.png'
+import copyIcon from './icons/copy.png'
 import crossIcon from './icons/cross.png'
 import crossCircledIcon from './icons/crossCircled.png'
 import crossCircled2Icon from './icons/crossCircled2.png'
@@ -69,6 +69,7 @@ import peopleIcon from './icons/people.png'
 import personIcon from './icons/person.png'
 import personSecondaryIcon from './icons/personSecondary.png'
 import photoLibraryIcon from './icons/photoLibrary.png'
+import photoPlusIcon from './icons/photoPlus.png'
 import playCircledIcon from './icons/playCircled.png'
 import plusIcon from './icons/plus.png'
 import profitIcon from './icons/profit.png'
@@ -81,7 +82,7 @@ import settingsDeactivateIcon from './icons/settings/deactivate.png'
 import settingsLanguageIcon from './icons/settings/language.png'
 import settingsLogOutIcon from './icons/settings/logOut.png'
 import settingsPrivacyIcon from './icons/settings/privacy.png'
-import sharedIcon from './icons/shareIcon.png'
+import shareIcon from './icons/share.png'
 import smartphoneIcon from './icons/smartphone.png'
 import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
@@ -183,6 +184,7 @@ export {
   personIcon,
   personSecondaryIcon,
   photoLibraryIcon,
+  photoPlusIcon,
   playCircledIcon,
   plusIcon,
   searchIcon,
@@ -198,7 +200,7 @@ export {
   sortIcon,
   stickersIcon,
   supportIcon,
-  sharedIcon,
+  shareIcon,
   tabsChatIcon,
   tabsContactIcon,
   tabsDeFiIcon,
