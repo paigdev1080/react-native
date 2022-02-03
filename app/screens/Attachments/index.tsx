@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import deleteAttachmentMutation from 'graphql/mutations/chat/deleteAttachment.graphql'
+import deleteAttachmentsMutation from 'graphql/mutations/chat/deleteAttachments.graphql'
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
 
@@ -42,7 +42,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
 
   const channelId = route?.params?.channelId
 
-  const [deleteAttachment] = useMutation(deleteAttachmentMutation)
+  const [deleteAttachments] = useMutation(deleteAttachmentsMutation)
   const { data, refetch } = useQuery(attachmentsQuery, {
     variables: { channelId, limit: DATA_BATCH_SIZE, kind: SectionAttachmentKinds[section] },
     skip: !channelId,
@@ -147,8 +147,12 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
 
     try {
       setLoading(true)
+      // TODO: pass all ids into 'deleteAttachments' mutation at once
       await Utils.Promise.forEachPromise(Array.from(selectedIds), async (id) => {
-        await deleteAttachment({ variables: { id }, update: ChatAttachmentUpdater.evict(id) })
+        await deleteAttachments({
+          variables: { ids: [id] },
+          update: ChatAttachmentUpdater.evict(id),
+        })
       })
       setSelectedIds(new Set<string>())
       setSelecting(false)
@@ -160,7 +164,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
     } finally {
       setLoading(false)
     }
-  }, [deleteAttachment, selectedIds])
+  }, [deleteAttachments, selectedIds])
 
   useEffect(() => {
     navigation.setOptions({

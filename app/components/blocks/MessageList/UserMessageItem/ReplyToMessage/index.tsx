@@ -33,26 +33,13 @@ function ReplyToMessage({ message, ...rest }: Props) {
     return <Image image={content} size={72} />
   }, [content, message])
 
-  const messageContent = useMemo(() => {
-    // TODO: hotfix for stupidity
-    if (
-      message?.content === '📷 Image' ||
-      message?.content === '📹 Video' ||
-      message?.content === '🎤 Audio'
-    ) {
-      return null
-    }
-
-    return message?.content
-  }, [message])
-
-  if (!messageContent && !contentPreview) return null
+  if (!message?.content && !contentPreview) return null
 
   return (
     <Row {...pick(rest)} pl={3}>
       <VerticalLine />
       {contentPreview}
-      {!!messageContent && <Text>{messageContent}</Text>}
+      {!!message?.content && <Text>{message.content}</Text>}
     </Row>
   )
 }

@@ -1,5 +1,0 @@
-mutation ChatDeleteAttachment($id: ID!) {
-  deleteAttachment(id: $id) {
-    ok
-  }
-}
