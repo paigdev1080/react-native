@@ -1,3 +1,4 @@
+import LoaderModal from './Loader'
 import SystemFeeModal from './SystemFee'
 
-export { SystemFeeModal }
+export { LoaderModal, SystemFeeModal }

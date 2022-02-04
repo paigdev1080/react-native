@@ -1,4 +1,3 @@
-import { TouchableOpacity } from 'react-native'
 import styled from 'styled-components/native'
 import { padding, PaddingProps } from 'styled-system'
 
@@ -13,8 +12,11 @@ export const Container = styled.View<ContainerProps>`
 
 type MenuButtonProps = PaddingProps
 
-export const MenuButton = styled(TouchableOpacity)<MenuButtonProps>`
+export const MenuButton = styled.TouchableOpacity<MenuButtonProps>`
   flex-direction: row;
+  align-items: center;
+  height: 54px;
+
   ${padding}
 `
 

@@ -125,11 +125,11 @@ function MainNavigator() {
   )
 
   const handleOpenChannel = useCallback(
-    (channel?: Api.ChatChannel) => {
+    (channel: Api.ChatChannel) => {
       navigation.popToTop() // TODO: hotfix for completely incorrect navigation structure
       navigation.navigate(Routes.ChannelNavigator, {
         screen: Routes.Channel,
-        params: { channelId: channel?.id },
+        params: { channelId: channel.id },
       })
     },
     [navigation],
@@ -239,6 +239,13 @@ function MainNavigator() {
       navigation.navigate(Routes.ChannelSettings, {
         channelName,
       })
+    },
+    [navigation],
+  )
+
+  const handleCreateChannelFinish = useCallback(
+    (data) => {
+      navigation.navigate(Routes.ChannelSettings, { data })
     },
     [navigation],
   )
@@ -443,7 +450,7 @@ function MainNavigator() {
             title: 'Create new channel',
           }}
         >
-          {(props) => <CreateChannelScreen {...props} onSetDescription={handleSetDescription} />}
+          {(props) => <CreateChannelScreen {...props} onFinish={handleCreateChannelFinish} />}
         </Stack.Screen>
 
         <Stack.Screen
@@ -455,7 +462,7 @@ function MainNavigator() {
         >
           {(props) => (
             <SafeAreaView bottom>
-              <ChannelSettingsScreen {...props} onOpenChannel={handleOpenChannel} />
+              <ChannelSettingsScreen {...props} onFinish={handleOpenChannel} />
             </SafeAreaView>
           )}
         </Stack.Screen>

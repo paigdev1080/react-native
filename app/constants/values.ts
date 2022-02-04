@@ -31,6 +31,11 @@ export enum ChatChannelKind {
   Broadcast = 'broadcast',
 }
 
+export enum ChatChannelVisibility {
+  Private = 'private',
+  Public = 'public',
+}
+
 export const COIN_SYMBOLS = {
   [COIN.bitcoin]: 'BTC',
   [COIN.ethereum]: 'ETH',

@@ -3,9 +3,15 @@
 mutation ChatCreateChannel(
   $kind: ChatChannelKind!
   $name: String
+  $description: String
   $participants: [ChatParticipantInput!]!
 ) {
-  createChannel(kind: $kind, name: $name, participants: $participants) {
+  createChannel(
+    kind: $kind
+    name: $name
+    description: $description
+    participants: $participants
+  ) {
     ...ChatChannelFields
   }
 }
