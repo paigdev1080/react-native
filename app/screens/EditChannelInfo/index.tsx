@@ -20,6 +20,7 @@ import { Divider, TextControl } from 'screens/CreateChannel/styles'
 
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import CustomSetNewPhoto from 'components/blocks/CustomSetNewPhoto'
+import { LoaderModal } from 'components/blocks/modals'
 import { Column, Row, Text } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
@@ -28,14 +29,15 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: localize
 function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
-  const channelId = route.params?.channelId
-
+  const [loading, setLoading] = useState(false)
   const [name, setName] = useState<string | undefined>(undefined)
   const [description, setDescription] = useState<string | undefined>(undefined)
   const [fileURI, setFileURI] = useState<string | null | undefined>(undefined)
 
   const navigation = useNavigation()
   const s = useScopedI18n('header.userGroupProfile')
+
+  const channelId = route.params?.channelId
 
   const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
@@ -56,6 +58,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
 
       if (file && channelId) {
         try {
+          setLoading(true)
           const response = await Shared.getApi().uploader.uploadPhoto({
             image: file,
             type: UploadPhotoType.ProfilePhoto,
@@ -74,8 +77,11 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
             title: t('common.toastMessage.error.title'),
             message: Utils.Error.formatMessage(error.message),
           })
+        } finally {
+          setLoading(false)
         }
       } else if (file === null) {
+        setFileURI(null)
         variables.avatarUrl = null
       }
 
@@ -228,6 +234,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
           </Text>
         </TouchableOpacity>
       </Row>
+      <LoaderModal title="Uploading" visible={loading} />
     </Column>
   )
 }

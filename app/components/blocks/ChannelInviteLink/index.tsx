@@ -14,12 +14,10 @@ import { ButtonContainer, Content } from './styles'
 
 type Props = MarginProps & {
   channelInfo?: Partial<Api.ChatChannel>
-  onShare?: () => void
 }
 
-function ChannelInviteLink({ channelInfo, onShare, ...rest }: Props) {
+function ChannelInviteLink({ channelInfo, ...rest }: Props) {
   const handleCopy = useCallback(() => {
-    console.log({ channelInfo })
     if (!channelInfo?.name) return
 
     Clipboard.setString(channelInfo.name)
@@ -27,24 +25,10 @@ function ChannelInviteLink({ channelInfo, onShare, ...rest }: Props) {
   }, [channelInfo])
 
   const handleShare = useCallback(async () => {
-    try {
-      const result = await Share.share({
-        message: `Join ${channelInfo?.name}`, // TODO: ...
-      })
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
-        }
-        onShare?.()
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
-      }
-    } catch {
-      //
-    }
-  }, [channelInfo, onShare])
+    await Share.share({
+      message: `Join ${channelInfo?.name}`, // TODO: ...
+    })
+  }, [channelInfo])
 
   return (
     <Column {...pick(rest)}>
