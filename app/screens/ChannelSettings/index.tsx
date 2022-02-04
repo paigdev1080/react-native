@@ -138,8 +138,6 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         }
       }
 
-      console.log({ channel })
-
       setLoading(false)
       onFinish?.(channel)
     } catch (error) {

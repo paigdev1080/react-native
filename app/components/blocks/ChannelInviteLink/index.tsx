@@ -28,11 +28,11 @@ function ChannelInviteLink({ channelInfo, invitationToken, ...rest }: Props) {
   }, [channelInfo, invitationToken])
 
   const handleCopy = useCallback(() => {
-    if (!channelInfo?.name) return
+    if (!link) return
 
-    Clipboard.setString(channelInfo.name)
+    Clipboard.setString(link)
     showSuccess({ title: 'Success', message: 'Channel link copied' })
-  }, [channelInfo])
+  }, [link])
 
   const handleShare = useCallback(async () => {
     await Share.share({
