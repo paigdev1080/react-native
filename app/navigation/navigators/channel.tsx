@@ -1,18 +1,11 @@
-import React, { useCallback, useState } from 'react'
-import { useMutation, useQuery } from '@apollo/client'
+import React, { useCallback } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
-import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
-import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
-
 import { Routes } from 'constants/navigation'
 
-import t, { useScopedI18n } from 'services/i18n'
+import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
-import { showError, showSuccess } from 'services/toast'
-
-import Utils from 'utils'
 
 import { MessageAttachmentsScreen, WebScreen } from 'screens'
 import ChannelScreen from 'screens/Channel'
@@ -94,43 +87,7 @@ function ChannelNavigator({ route }) {
     [navigation],
   )
 
-  const s = useScopedI18n('header.userGroupProfile')
-
-  const channelId = route.params?.params?.channelId
-
-  const { data: channelData } = useQuery(chatChannelQuery, {
-    variables: { channelId },
-    skip: !channelId,
-  })
-  const [channelName, setChannelName] = useState(channelData?.channel?.name) as any
-
-  const [updateChannel] = useMutation(updateChannelMutation, {
-    onCompleted: () => {
-      navigation.navigate(Routes.ChannelInfo, {
-        channelId,
-      })
-    },
-  })
-
-  const handleChangeName = useCallback(async () => {
-    try {
-      await updateChannel({
-        variables: { channelId, name: channelName },
-      })
-
-      showSuccess({
-        title: s('toastMessage.channelChanged.title'),
-        message: s('toastMessage.channelChanged.message'),
-      })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [channelName, channelId, s, updateChannel])
-
-  const handleDeleteChannel = useCallback(() => {
+  const handleChannelDelete = useCallback(() => {
     navigation.navigate(Routes.ChatNavigator, {
       screen: Routes.Chat,
     })
@@ -180,7 +137,7 @@ function ChannelNavigator({ route }) {
           header: (props) => <EditChannelInfoHeader {...props} />,
         }}
       >
-        {(props) => <EditChannelInfoScreen {...props} onDeleteChannel={handleDeleteChannel} />}
+        {(props) => <EditChannelInfoScreen {...props} onChannelDelete={handleChannelDelete} />}
       </Stack.Screen>
 
       <Stack.Screen

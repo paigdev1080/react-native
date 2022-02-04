@@ -1,4 +1,4 @@
-mutation ChatDeleteAttachment($ids: [ID!]!) {
+mutation ChatDeleteAttachments($ids: [ID!]!) {
   deleteAttachments(ids: $ids) {
     ok
   }

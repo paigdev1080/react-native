@@ -1,5 +1,6 @@
 /* eslint no-param-reassign: 0 */
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { LayoutChangeEvent, LayoutRectangle } from 'react-native'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
 import isEmpty from 'lodash/isEmpty'
@@ -17,7 +18,10 @@ type Props = {
 }
 
 function ConversationList({ channels, loadingMore, onOpenConversation, onLoadMore }: Props) {
-  const [layout, setLayout] = useState({ width: 0, height: 0 })
+  const [layout, setLayout] = useState<Pick<LayoutRectangle, 'width' | 'height'>>({
+    width: 0,
+    height: 0,
+  })
   const [dataProvider, setDataProvider] = useState(new DataProvider((r1, r2) => r1 !== r2))
 
   const layoutProvider = useMemo(
@@ -32,19 +36,22 @@ function ConversationList({ channels, loadingMore, onOpenConversation, onLoadMor
     [layout],
   )
 
-  const handleLayout = (event: any) => {
+  const handleLayout = useCallback((event: LayoutChangeEvent) => {
     setLayout(event.nativeEvent.layout)
-  }
+  }, [])
 
   useEffect(() => {
     setDataProvider((prevState) => prevState.cloneWithRows(channels))
   }, [channels])
 
-  if (isEmpty(dataProvider.getAllData())) {
-    return <Column stretch onLayout={handleLayout} />
-  }
+  const rowRenderer = useCallback(
+    (type: any, item: Api.ChatChannel, index: number) => (
+      <ConversationItem channel={item} first={index === 0} onPress={onOpenConversation} />
+    ),
+    [onOpenConversation],
+  )
 
-  const renderFooter = () => {
+  const renderFooter = useCallback(() => {
     if (loadingMore) {
       return (
         <Column mt={4} alignCenter>
@@ -54,11 +61,11 @@ function ConversationList({ channels, loadingMore, onOpenConversation, onLoadMor
     }
 
     return null
-  }
+  }, [loadingMore])
 
-  const rowRenderer = (type: any, item: Api.ChatChannel, index: number) => (
-    <ConversationItem channel={item} first={index === 0} onPress={onOpenConversation} />
-  )
+  if (isEmpty(dataProvider.getAllData())) {
+    return <Column stretch onLayout={handleLayout} />
+  }
 
   return (
     <Column stretch onLayout={handleLayout}>
