@@ -9,6 +9,7 @@ import { useUserInfo } from 'services/store/userInfo'
 
 import AppGuideNavigator from './appGuide'
 import AuthNavigator from './auth'
+import ChannelJoinNavigator from './channelJoin'
 import MainNavigator from './main'
 import MemoSetupNavigator from './memoSetup'
 
@@ -38,7 +39,12 @@ function RootNavigator() {
       return <Stack.Screen component={AppGuideNavigator} name={Routes.AppGuideNavigator} />
     }
 
-    return <Stack.Screen component={MainNavigator} name={Routes.MainNavigator} />
+    return (
+      <>
+        <Stack.Screen component={MainNavigator} name={Routes.MainNavigator} />
+        <Stack.Screen component={ChannelJoinNavigator} name={Routes.ChannelJoinNavigator} />
+      </>
+    )
   }, [authenticated, pinSaved, viewer])
 
   return (

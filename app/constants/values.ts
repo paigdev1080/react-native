@@ -36,6 +36,13 @@ export enum ChatChannelVisibility {
   Public = 'public',
 }
 
+export enum ChatMessageSystemKind {
+  ParticipantJoined = 'participantJoined',
+  ParticipantLeft = 'participantLeft',
+  SendCrypto = 'sendCrypto',
+  RequestCrypto = 'requestCrypto',
+}
+
 export const COIN_SYMBOLS = {
   [COIN.bitcoin]: 'BTC',
   [COIN.ethereum]: 'ETH',

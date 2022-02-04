@@ -171,7 +171,7 @@ declare namespace Api {
 
     requestCryptoId: string | null
 
-    systemKind: 'PARTICIPANT_JOINED' | 'PARTICIPANT_LEFT' | 'REQUEST_CRYPTO' | 'SEND_CRYPTO' | null
+    systemKind: 'participantJoined' | 'participantLeft' | 'requestCrypto' | 'sendCrypto' | null
 
     read: boolean
 

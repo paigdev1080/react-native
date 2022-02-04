@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/channel.graphql"
+
+query ChatChannelByInvitationToken($token: String!) {
+  channelByInvitationToken(token: $token) {
+    ...ChatChannelFields
+  }
+}

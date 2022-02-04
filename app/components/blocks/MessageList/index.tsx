@@ -10,6 +10,8 @@ import { DateTime } from 'luxon'
 
 import transform from 'lodash/transform'
 
+import { ChatMessageSystemKind } from 'constants/values'
+
 import { useApp } from 'services/app'
 import { deleteAttachment } from 'services/data'
 import t, { useScopedI18n } from 'services/i18n'
@@ -100,7 +102,10 @@ const MessageList = forwardRef<Ref, Props>(
             const nextMessage = messages[index + 1] || null
             const sameDate = Utils.Chat.isSameDate(message, nextMessage)
 
-            if (message.systemKind === 'SEND_CRYPTO' || message.systemKind === 'REQUEST_CRYPTO') {
+            if (
+              message.systemKind === ChatMessageSystemKind.SendCrypto ||
+              message.systemKind === ChatMessageSystemKind.RequestCrypto
+            ) {
               acc.push({
                 showAvatar,
                 id: `${ItemType.Transaction}-${message.transactionId || message.requestCryptoId}`,
@@ -108,8 +113,8 @@ const MessageList = forwardRef<Ref, Props>(
                 data: message,
               })
             } else if (
-              message.systemKind === 'PARTICIPANT_JOINED' ||
-              message.systemKind === 'PARTICIPANT_LEFT'
+              message.systemKind === ChatMessageSystemKind.ParticipantJoined ||
+              message.systemKind === ChatMessageSystemKind.ParticipantLeft
             ) {
               acc.push({
                 showAvatar,

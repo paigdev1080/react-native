@@ -6,6 +6,7 @@ mutation ChatUpdateChannel(
   $name: String
   $description: String
   $backgroundUrl: String
+  $visibility: ChatChannelVisibility
 ) {
   updateChannel(
     id: $channelId
@@ -13,6 +14,7 @@ mutation ChatUpdateChannel(
     description: $description
     avatarUrl: $avatarUrl
     backgroundUrl: $backgroundUrl
+    visibility: $visibility
   ) {
     ...ChatChannelFields
   }

@@ -3,7 +3,7 @@ import numeral from 'numeral'
 
 import { chevronRightIcon } from 'assets/images'
 
-import { COIN } from 'constants/wallet'
+import { COIN_NAME, COIN_SYMBOL } from 'constants/wallet'
 
 import useWalletBalance from 'services/wallet/balance'
 
@@ -17,27 +17,14 @@ type Props = {
   onPress?: () => void
 }
 
-// TODO: localize
-const COIN_NAME_HASH = {
-  [COIN.bitcoin]: 'Bitcoin',
-  [COIN.ethereum]: 'Ethereum',
-  [COIN.tron]: 'Tron',
-}
-
-const COIN_SYMBOL_HASH = {
-  [COIN.bitcoin]: 'BTC',
-  [COIN.ethereum]: 'ETH',
-  [COIN.tron]: 'TRX',
-}
-
 // NOTE: partial copy/paste of WalletListItem
 function TransactionSetupScreenWallet({ disabled, wallet, onPress }: Props) {
   const { balance } = useWalletBalance(wallet)
 
   if (!wallet) return null
 
-  const name = COIN_NAME_HASH[wallet.coin] || 'Unknown' // TODO: localize
-  const symbol = COIN_SYMBOL_HASH[wallet.coin] || '???' // TODO: localize
+  const name = COIN_NAME[wallet.coin] || 'Unknown' // TODO: localize
+  const symbol = COIN_SYMBOL[wallet.coin] || '???' // TODO: localize
 
   return (
     <Container coin={wallet.coin} disabled={disabled} p={4} onPress={onPress}>

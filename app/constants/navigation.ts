@@ -113,6 +113,9 @@ export enum Routes {
 
   AppGuideNavigator = 'AppGuideNavigator',
   AppGuide = 'AppGuide',
+
+  ChannelJoinNavigator = 'ChannelJoinNavigator',
+  ChannelJoinRoot = 'ChannelJoinRoot',
 }
 
 export const LINKING = {
@@ -124,6 +127,13 @@ export const LINKING = {
         screens: {
           [Routes.SetupPassword]: 'auth/confirm-email',
           [Routes.SetupNewPassword]: 'auth/change-email-password',
+        },
+      },
+      [Routes.ChannelJoinNavigator]: {
+        screens: {
+          [Routes.ChannelJoinRoot]: {
+            path: 'channel/token/:customToken',
+          },
         },
       },
     },
