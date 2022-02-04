@@ -118,6 +118,10 @@ export enum Routes {
   ChannelJoinRoot = 'ChannelJoinRoot',
 }
 
+export enum DeepRoutes {
+  ChannelToken = 'channel-token',
+}
+
 export const LINKING = {
   prefixes: ServicesConfig.linkingPrefixes,
   config: {
@@ -132,7 +136,7 @@ export const LINKING = {
       [Routes.ChannelJoinNavigator]: {
         screens: {
           [Routes.ChannelJoinRoot]: {
-            path: 'channel/token/:customToken',
+            path: `${DeepRoutes.ChannelToken}/:token`,
           },
         },
       },
