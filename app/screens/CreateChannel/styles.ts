@@ -1,4 +1,4 @@
-import { TextInput, TextInputProps, TouchableOpacity } from 'react-native'
+import { TextInput, TextInputProps } from 'react-native'
 import styled from 'styled-components/native'
 import {
   border,
@@ -17,13 +17,8 @@ import {
 
 import { Row } from 'components/ui'
 
-type UploadPictureButtonProps = PaddingProps
-
-export const UploadPictureBtn = styled(TouchableOpacity)<UploadPictureButtonProps>`
-  ${padding}
-`
-
-type TextControlProps = PaddingProps &
+type TextControlProps = MarginProps &
+  PaddingProps &
   BorderProps &
   HeightProps &
   PositionProps &
@@ -31,6 +26,9 @@ type TextControlProps = PaddingProps &
   BorderRadiusProps
 
 export const TextControl = styled(TextInput)<TextControlProps>`
+  flex: 1;
+
+  ${margin}
   ${padding}
   ${border}
   ${height}

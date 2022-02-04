@@ -113,6 +113,13 @@ export enum Routes {
 
   AppGuideNavigator = 'AppGuideNavigator',
   AppGuide = 'AppGuide',
+
+  ChannelJoinNavigator = 'ChannelJoinNavigator',
+  ChannelJoinRoot = 'ChannelJoinRoot',
+}
+
+export enum DeepRoutes {
+  ChannelToken = 'channel-token',
 }
 
 export const LINKING = {
@@ -124,6 +131,13 @@ export const LINKING = {
         screens: {
           [Routes.SetupPassword]: 'auth/confirm-email',
           [Routes.SetupNewPassword]: 'auth/change-email-password',
+        },
+      },
+      [Routes.ChannelJoinNavigator]: {
+        screens: {
+          [Routes.ChannelJoinRoot]: {
+            path: `${DeepRoutes.ChannelToken}/:token`,
+          },
         },
       },
     },

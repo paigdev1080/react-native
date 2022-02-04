@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
@@ -10,15 +11,15 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { InviteLink } from 'screens/ChannelSettings'
 import { Divider } from 'screens/CreateChannel/styles'
 
+import { ChannelInviteLink } from 'components/blocks'
 import { Column, Row, Switch, Text } from 'components/ui'
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
   const id = cache.identify({
     __typename: 'ChatChannel',
-    channelId,
+    id: channelId,
   })
 
   cache.modify({
@@ -27,12 +28,12 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
   })
 }
 
-type Props = {
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   channelId: string
-  navigator?: any
 }
 
-function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
+// TODO: remove property and use route params
+function ChannelInfoScreen({ channelId: channelIdProp }: Props) {
   const channelId = channelIdProp
 
   const { data: channelData } = useQuery(chatChannelQuery, {
@@ -40,15 +41,6 @@ function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
     skip: !channelId,
   })
   const [notificationEnabled, setNotificationEnabled] = useState(!channelData?.channel?.muted)
-
-  const channelName = channelData?.channel?.name
-
-  const channelOptions = [
-    {
-      id: 1,
-      title: `sappchat/${channelName}`,
-    },
-  ]
 
   const [muteChannel] = useMutation(muteChannelMutation, {
     update: (cache, { data }) => {
@@ -148,7 +140,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, navigator }: Props) {
       <Divider border="0.5px solid #e8e8e8" mb={5} />
 
       <Row>
-        <InviteLink channelOptions={channelOptions} navigator={navigator} />
+        <ChannelInviteLink channelInfo={channelData?.channel} />
       </Row>
     </Column>
   )

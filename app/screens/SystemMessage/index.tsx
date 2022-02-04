@@ -4,6 +4,8 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import requestQuery from 'graphql/queries/request.graphql'
 
+import { ChatMessageSystemKind } from 'constants/values'
+
 import { useApp } from 'services/app'
 
 import { Column } from 'components/ui'
@@ -29,11 +31,11 @@ function SystemMessageScreen({
     const message = route?.params?.message as Api.ChatMessage
     if (!message) return
 
-    if (message.systemKind === 'SEND_CRYPTO' && message.transactionId) {
+    if (message.systemKind === ChatMessageSystemKind.SendCrypto && message.transactionId) {
       onTransactionDetail?.(message.transactionId)
     }
 
-    if (message.systemKind === 'REQUEST_CRYPTO' && message.requestCryptoId) {
+    if (message.systemKind === ChatMessageSystemKind.RequestCrypto && message.requestCryptoId) {
       const result = await client.query({
         query: requestQuery,
         variables: { id: message.requestCryptoId },

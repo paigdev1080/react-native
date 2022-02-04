@@ -95,7 +95,8 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
         const color = selectable ? activeTintColor : tintColor
 
         return (
-          <HeaderButton onPress={toggleMode}>
+          // TODO: margin hotfix for RichText header layout
+          <HeaderButton mt={2} onPress={toggleMode}>
             <Icon glyph={listSelectionIcon} height={12} tintColor={color} width={18} />
           </HeaderButton>
         )
@@ -114,15 +115,16 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
   return (
     <Column stretch>
       <Column>
-        <MenuButton pb={16} pl={16} pt={24}>
-          <Icon glyph={groupIcon} size={20} />
-          <Text fontSize={2} ml={5} mt={-1}>
-            New Group
-          </Text>
-        </MenuButton>
-        <MenuButton pb={24} pl={16} pt={12} onPress={handleCreateChannel}>
-          <Icon glyph={channelIcon} size={20} />
-          <Text fontSize={2} ml={5} mt={-1}>
+        {/* TODO: disabled for now. need to put it back during redesign */}
+        {/* <MenuButton px={5}> */}
+        {/*  <Icon glyph={groupIcon} size={18} /> */}
+        {/*  <Text fontSize={2} ml={4} semiBold> */}
+        {/*    New Group */}
+        {/*  </Text> */}
+        {/* </MenuButton> */}
+        <MenuButton px={5} onPress={handleCreateChannel}>
+          <Icon glyph={channelIcon} size={18} />
+          <Text fontSize={2} ml={4} semiBold>
             New Channel
           </Text>
         </MenuButton>
@@ -131,7 +133,7 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
       <Container pb={3} pl={5} pt={3}>
         <Text>All Contact</Text>
       </Container>
-      <Column ml={5} stretch>
+      <Column px={5} stretch>
         <List
           contacts={data?.contacts?.rows || []}
           selectable={selectable}

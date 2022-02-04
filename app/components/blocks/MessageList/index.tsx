@@ -10,6 +10,8 @@ import { DateTime } from 'luxon'
 
 import transform from 'lodash/transform'
 
+import { ChatMessageSystemKind } from 'constants/values'
+
 import { useApp } from 'services/app'
 import { deleteAttachment } from 'services/data'
 import t, { useScopedI18n } from 'services/i18n'
@@ -17,7 +19,8 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { ActionSheet, Column, FlatList } from 'components/ui'
+import { ActionSheet } from 'components/new/ui'
+import { Column, FlatList } from 'components/ui'
 
 import DateSeparatorItem from './DateSeparatorItem'
 import ParticipantItem from './ParticipantItem'
@@ -57,6 +60,13 @@ enum ItemType {
   UserMessage = 'UserMessage',
 }
 
+enum ActionSheetOption {
+  DeleteAttachment = 1,
+  DeleteMessage,
+  EditMessage,
+  Reply,
+}
+
 // TODO: localize
 const MessageList = forwardRef<Ref, Props>(
   (
@@ -75,11 +85,11 @@ const MessageList = forwardRef<Ref, Props>(
     ref,
   ) => {
     const listRef = useRef<any>()
-    const messageSheetRef = useRef<any>(null)
     const [currentAttachment, setCurrentAttachment] = useState<Api.ChatAttachment | undefined>(
       undefined,
     )
     const [currentMessage, setCurrentMessage] = useState<Api.ChatMessage | undefined>(undefined)
+    const [actionSheetVisible, setActionSheetVisible] = useState(false)
 
     const { viewer } = useApp()
     const s = useScopedI18n('block.messageList')
@@ -92,7 +102,10 @@ const MessageList = forwardRef<Ref, Props>(
             const nextMessage = messages[index + 1] || null
             const sameDate = Utils.Chat.isSameDate(message, nextMessage)
 
-            if (message.systemKind === 'SEND_CRYPTO' || message.systemKind === 'REQUEST_CRYPTO') {
+            if (
+              message.systemKind === ChatMessageSystemKind.SendCrypto ||
+              message.systemKind === ChatMessageSystemKind.RequestCrypto
+            ) {
               acc.push({
                 showAvatar,
                 id: `${ItemType.Transaction}-${message.transactionId || message.requestCryptoId}`,
@@ -100,8 +113,8 @@ const MessageList = forwardRef<Ref, Props>(
                 data: message,
               })
             } else if (
-              message.systemKind === 'PARTICIPANT_JOINED' ||
-              message.systemKind === 'PARTICIPANT_LEFT'
+              message.systemKind === ChatMessageSystemKind.ParticipantJoined ||
+              message.systemKind === ChatMessageSystemKind.ParticipantLeft
             ) {
               acc.push({
                 showAvatar,
@@ -150,7 +163,7 @@ const MessageList = forwardRef<Ref, Props>(
       (message: Api.ChatMessage) => (attachment?: Api.ChatAttachment) => {
         setCurrentMessage(message)
         setCurrentAttachment(attachment)
-        messageSheetRef.current?.show()
+        setActionSheetVisible(true)
       },
       [],
     )
@@ -245,43 +258,31 @@ const MessageList = forwardRef<Ref, Props>(
       if (currentMessage.userId === viewer?.id) {
         if (currentAttachment) {
           result.push({
-            label: s('action.message.option.deleteAttachment'),
-            onPress: handleDeleteAttachment,
+            id: ActionSheetOption.DeleteAttachment,
+            title: s('action.message.option.deleteAttachment'),
           })
         }
 
         result.push({
-          label: s('action.message.option.deleteMessage'),
-          onPress: () => {
-            onDeleteMessage?.(currentMessage)
-          },
+          id: ActionSheetOption.DeleteMessage,
+          title: s('action.message.option.deleteMessage'),
         })
-        result.push({
-          label: s('action.message.option.editMessage'),
-          onPress: () => {
-            onEditMessage?.(currentMessage)
-          },
-        })
+
+        if (currentMessage.content) {
+          result.push({
+            id: ActionSheetOption.EditMessage,
+            title: s('action.message.option.editMessage'),
+          })
+        }
       } else {
         result.push({
-          label: s('action.message.option.reply'),
-          onPress: () => {
-            onMessageReply?.(currentMessage, currentAttachment)
-          },
+          id: ActionSheetOption.Reply,
+          title: s('action.message.option.reply'),
         })
       }
 
       return result
-    }, [
-      currentAttachment,
-      currentMessage,
-      handleDeleteAttachment,
-      viewer,
-      s,
-      onDeleteMessage,
-      onEditMessage,
-      onMessageReply,
-    ])
+    }, [currentAttachment, currentMessage, viewer, s])
 
     const renderFooter = useCallback(() => {
       if (!loadingMore) return null
@@ -292,6 +293,38 @@ const MessageList = forwardRef<Ref, Props>(
         </Column>
       )
     }, [loadingMore])
+
+    const handleActionSheetClose = useCallback(
+      (option) => {
+        setActionSheetVisible(false)
+        if (!currentMessage) return
+
+        switch (option) {
+          case ActionSheetOption.DeleteAttachment:
+            handleDeleteAttachment().then()
+            break
+          case ActionSheetOption.DeleteMessage:
+            onDeleteMessage?.(currentMessage)
+            break
+          case ActionSheetOption.EditMessage:
+            onEditMessage?.(currentMessage)
+            break
+          case ActionSheetOption.Reply:
+            onMessageReply?.(currentMessage, currentAttachment)
+            break
+          default:
+            break
+        }
+      },
+      [
+        currentAttachment,
+        currentMessage,
+        handleDeleteAttachment,
+        onDeleteMessage,
+        onEditMessage,
+        onMessageReply,
+      ],
+    )
 
     useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
 
@@ -311,8 +344,9 @@ const MessageList = forwardRef<Ref, Props>(
         />
         <ActionSheet
           options={messageSheetOptions}
-          ref={messageSheetRef}
           title={s('action.message.title')}
+          visible={actionSheetVisible}
+          onClose={handleActionSheetClose}
         />
       </>
     )

@@ -1,0 +1,7 @@
+#import "graphql/fragments/chat/participant.graphql"
+
+mutation ChatJoinToChannelByInvitationToken($token: String!) {
+  joinToChannelByInvitationToken(token: $token) {
+    ...ChatParticipantFields
+  }
+}

@@ -1,0 +1,5 @@
+mutation ChatDeleteAttachments($ids: [ID!]!) {
+  deleteAttachments(ids: $ids) {
+    ok
+  }
+}

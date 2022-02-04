@@ -1,7 +1,7 @@
 import { TouchableOpacityProps } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import styled from 'styled-components/native'
-import { margin, MarginProps } from 'styled-system'
+import styled, { css } from 'styled-components/native'
+import { margin, MarginProps, styleFn } from 'styled-system'
 
 import { backArrowIcon } from 'assets/images'
 
@@ -15,11 +15,23 @@ export const Container = styled.View`
   background-color: ${getColor('header.container.bg')};
 `
 
+type EdgeProps = {
+  right?: boolean
+}
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
-export const Edge = styled.View`
+const edgeRightCss: styleFn = ({ right }: EdgeProps) =>
+  right &&
+  css`
+    align-items: flex-end;
+  `
+
+export const Edge = styled.View<EdgeProps>`
+  justify-content: center;
   width: 15%;
   height: 100%;
+
+  ${edgeRightCss}
 `
 
 export const ActionButton = styled(TouchableOpacity).attrs({

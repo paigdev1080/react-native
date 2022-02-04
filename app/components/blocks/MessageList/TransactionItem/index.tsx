@@ -9,6 +9,7 @@ import requestQuery from 'graphql/queries/request.graphql'
 import transactionQuery from 'graphql/queries/transaction.graphql'
 
 import { RequestState } from 'constants/enums'
+import { ChatMessageSystemKind } from 'constants/values'
 
 import { useTransactionValue } from 'services/wallet/value'
 
@@ -42,7 +43,7 @@ const REQUEST_STATE_TEXT_HASH = {
 }
 
 function TransactionItem({ message, nextMessage, showAvatar, viewer, onAction }: Props) {
-  const request = message.systemKind === 'REQUEST_CRYPTO'
+  const request = message.systemKind === ChatMessageSystemKind.RequestCrypto
 
   const { data: tData } = useQuery(transactionQuery, {
     variables: { id: message.transactionId },

@@ -23,6 +23,14 @@ declare global {
       uri?: string
     }
 
+    interface ChannelCreateData {
+      name: string
+      description?: string
+      fileURI?: string | null
+      file?: App.File | null
+      invitationToken?: string
+    }
+
     class ChatAttachment extends Api.ChatAttachment {
       public isUpload?: boolean
 

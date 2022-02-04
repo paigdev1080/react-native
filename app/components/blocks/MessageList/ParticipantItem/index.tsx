@@ -3,6 +3,8 @@ import { DateTime } from 'luxon'
 
 import { doubleTickIcon, tickIcon } from 'assets/images'
 
+import { ChatMessageSystemKind } from 'constants/values'
+
 import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
@@ -21,7 +23,7 @@ type Props = {
 
 function ParticipantItem({ message, nextMessage, showAvatar, viewer }: Props) {
   const s = useScopedI18n('block.messageList')
-  const joined = message.systemKind === 'PARTICIPANT_JOINED'
+  const joined = message.systemKind === ChatMessageSystemKind.ParticipantJoined
 
   const sameDate = Utils.Chat.isSameDate(message, nextMessage)
   const sameUser = Utils.Chat.isSameUser(message, nextMessage)

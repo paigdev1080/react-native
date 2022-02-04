@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 
 import head from 'lodash/head'
 
 import { doubleTickIcon, tickIcon } from 'assets/images'
 
-import { ChatChannelKind } from 'constants/values'
+import { ChatAttachmentKind } from 'constants/enums'
+import { ChatChannelKind, ChatMessageSystemKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 
@@ -24,6 +25,31 @@ type Props = {
 
 function ConversationItem({ channel, first, onPress }: Props) {
   const { viewer } = useApp()
+
+  const lastMessageContent = useMemo(() => {
+    const firstAttachment = head(channel.lastMessage?.attachments)
+    switch (firstAttachment?.kind) {
+      case ChatAttachmentKind.Audio:
+        return '🎤 Audio'
+      case ChatAttachmentKind.Image:
+        return '📷 Image'
+      case ChatAttachmentKind.Video:
+        return '📹 Video'
+      default:
+        break
+    }
+
+    switch (channel.lastMessage?.systemKind) {
+      case ChatMessageSystemKind.RequestCrypto:
+        return '💰 Request'
+      case ChatMessageSystemKind.SendCrypto:
+        return '💰 Transaction'
+      default:
+        break
+    }
+
+    return channel.lastMessage?.content
+  }, [channel])
 
   if (!viewer) {
     return null
@@ -110,9 +136,8 @@ function ConversationItem({ channel, first, onPress }: Props) {
         {hasMessage && (
           <Row height={20} alignCenter justifyBetween>
             <Message numberOfLines={1} unread={unread} medium stretch>
-              {channel.lastMessage?.content}
+              {lastMessageContent}
             </Message>
-
             {renderMeta()}
           </Row>
         )}

@@ -85,7 +85,7 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
         activeTintColor: getColor('header.accessoryIcon.active.tintColor')({ theme }),
       }) || null
 
-    return <Edge>{accEl}</Edge>
+    return <Edge right>{accEl}</Edge>
   }
 
   return (

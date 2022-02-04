@@ -13,6 +13,8 @@ import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDelete
 import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
 import unreadCounterUpdatedSubscription from 'graphql/subscriptions/chat/unreadCounterUpdated.graphql'
 
+import { ChatMessageSystemKind } from 'constants/values'
+
 const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, erase = false) => {
   const entity = { __typename: 'ChatChannel', channelId: message.channelId }
   const lastMessageRef = erase
@@ -32,7 +34,7 @@ const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, er
 }
 
 function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.ChatMessage) {
-  if (message.systemKind === 'REQUEST_CRYPTO' && message.requestCryptoId) {
+  if (message.systemKind === ChatMessageSystemKind.RequestCrypto && message.requestCryptoId) {
     client.query({
       query: requestQuery,
       variables: { id: message.requestCryptoId },

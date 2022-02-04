@@ -1,142 +1,80 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Picker, Share, TouchableOpacity } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import map from 'lodash/map'
+import noop from 'lodash/noop'
 
-import { chevronRightIcon, copyIcon, shareIcon } from 'assets/images'
+import { chevronRightIcon } from 'assets/images'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 
-import { CHANNELS_QUERY_LIMIT, ChatChannelKind } from 'constants/values'
+import { CHANNELS_QUERY_LIMIT, ChatChannelKind, ChatChannelVisibility } from 'constants/values'
 
+import { UploadPhotoType } from 'services/api/handlers/uploader'
 import t from 'services/i18n'
-import { showError, showSuccess } from 'services/toast'
+import Shared from 'services/shared'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
 import { FABContainer } from 'screens/Chat/styles'
 import { TextControl } from 'screens/CreateChannel/styles'
-import List from 'screens/CreateConversation/List'
+import List from 'screens/CreateConversation/List' // TODO: the hell ??!?!?!?!?!?!
 
-import { UserImage } from 'components/blocks'
+import { ChannelInviteLink, UserImage } from 'components/blocks'
+import { LoaderModal } from 'components/blocks/modals'
 import { Column, GradientButton, Icon, Row, Text } from 'components/ui'
 
 import {
-  ButtonContainer,
   ChosenRadio,
   ChosenRadioCircle,
-  InviteLinkChannel,
   NotChosenRadio,
   RadioButtonContainer,
   SelectLabel,
   SelectRow,
 } from './styles'
 
-type Props = {
-  onOpenChannel: any
-  route: any
-  navigator?: any
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onFinish?: (channel: Api.ChatChannel) => void
 }
 
-type InviteLinkProps = {
-  channelOptions: any
-  navigator?: any
-  onShare?: () => void
-}
-
-export const InviteLink = ({ channelOptions, navigator, onShare }: InviteLinkProps) => {
-  const handleShare = async () => {
-    try {
-      const result = await Share.share({
-        message: `Join ${channelOptions[0].title}`,
-      })
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
-        }
-        onShare?.()
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
-      }
-    } catch (error) {
-      console.error(error)
-    }
-  }
-
-  return (
-    <Column>
-      <Text fontSize={2} mb={5} bold>
-        Invite Link
-      </Text>
-      <InviteLinkChannel border="1px solid #e6e6e6" borderRadius={10} mb={4}>
-        <Picker>
-          {channelOptions &&
-            channelOptions.map((option) => (
-              <Picker.Item key={option.id} label={option.title} value={option.id} />
-            ))}
-        </Picker>
-      </InviteLinkChannel>
-      <Row mb={4}>
-        <ButtonContainer mr={4} px={4} py={3} width="49%" tertiary>
-          <TouchableOpacity
-            style={{ flexDirection: 'row' }}
-            onPress={() => {
-              navigator.clipboard.writeText(channelOptions[0].title)
-              showSuccess({
-                title: 'Copy',
-                message: 'Copied',
-              })
-            }}
-          >
-            <Icon glyph={copyIcon} mr={3} size={18} />
-            <Text color="#fff">Copy</Text>
-          </TouchableOpacity>
-        </ButtonContainer>
-
-        <ButtonContainer px={4} py={3} width="49%" tertiary>
-          <TouchableOpacity style={{ flexDirection: 'row' }} onPress={handleShare}>
-            <Icon glyph={shareIcon} mr={3} size={18} />
-            <Text color="#fff">Share</Text>
-          </TouchableOpacity>
-        </ButtonContainer>
-      </Row>
-    </Column>
-  )
-}
-
-function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
-  const [selectedRadio, setSelectedRadio] = useState(1)
-  const chooseRadio = (option) => setSelectedRadio(option.id)
-
+function ChannelSettingsScreen({ onFinish, route }: Props) {
+  const [loading, setLoading] = useState(false)
+  const [channelVisibility, setChannelVisibility] = useState(ChatChannelVisibility.Private)
   const [selectedIds, setSelectedIds] = useState([]) as any
   const [chosenContacts, setChosenContacts] = useState([])
-  const channelName = route.params?.channelName
 
-  const channelOptions = [
-    {
-      id: 1,
-      title: `sappchat/${channelName}`,
-    },
-  ]
+  const [createChannel] = useMutation(createChannelMutation, {
+    // TODO: hotfix for lack of proper channel updater
+    refetchQueries: [{ query: channelsQuery, variables: { limit: CHANNELS_QUERY_LIMIT } }],
+  })
+  const [updateChannel] = useMutation(updateChannelMutation)
 
-  const radioOptions = [
-    {
-      id: 1,
-      title: 'Private Channel',
-    },
-    {
-      id: 2,
-      title: 'Public Channel',
-    },
-  ]
+  const channelData = route.params?.data as App.ChannelCreateData | undefined
+
+  const radioOptions = useMemo(
+    () => [
+      {
+        id: ChatChannelVisibility.Private,
+        title: 'Private Channel',
+      },
+      {
+        id: ChatChannelVisibility.Public,
+        title: 'Public Channel',
+      },
+    ],
+    [],
+  )
 
   const { data } = useQuery(contactsQuery, {
-    variables: { limit: 10, sort: { column: 'login', order: 'asc' } },
+    variables: {
+      limit: 999, // TODO: add proper paging
+      sort: { column: 'login', order: 'asc' },
+    },
     fetchPolicy: 'cache-and-network',
   })
 
@@ -163,45 +101,57 @@ function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
     setSelectedIds(newSelectedIds)
   }
 
-  const [createChannel] = useMutation(createChannelMutation, {
-    onCompleted: (payload) => {
-      onOpenChannel(payload.createChannel)
-    },
-    // TODO: hotfix for lack of proper channel updater
-    refetchQueries: [{ query: channelsQuery, variables: { limit: CHANNELS_QUERY_LIMIT } }],
-  })
+  const handleFinish = useCallback(async () => {
+    if (!channelData?.name) return
 
-  const openChannel = useCallback(
-    async (usersIds) => {
-      try {
-        await createChannel({
-          variables: {
-            kind: ChatChannelKind.Broadcast,
-            name: channelName,
-            participants: map(usersIds, (userId) => ({ userId })),
-          },
+    try {
+      setLoading(true)
+      let channel: Api.ChatChannel
+      const createChannelResult = await createChannel({
+        variables: {
+          kind: ChatChannelKind.Broadcast,
+          name: channelData.name,
+          description: channelData.description,
+          participants: map(selectedIds, (userId) => ({ userId })),
+          visibility: channelVisibility,
+          invitationToken: channelData.invitationToken,
+        },
+      })
+
+      channel = createChannelResult?.data?.createChannel
+      if (!channel) return
+
+      if (channelData?.file) {
+        const response = await Shared.getApi().uploader.uploadPhoto({
+          image: channelData.file,
+          type: UploadPhotoType.ProfilePhoto,
         })
-      } catch (error) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
+
+        if (response.url) {
+          const updateChannelResult = await updateChannel({
+            variables: {
+              channelId: channel.id,
+              avatarUrl: response.url,
+            },
+          })
+          channel = updateChannelResult?.data?.updateChannel
+        }
       }
-    },
-    [channelName, createChannel],
-  )
 
-  const handleContinue = () => {
-    if (selectedRadio === radioOptions[0].id) {
-      openChannel(selectedIds)
+      setLoading(false)
+      onFinish?.(channel)
+    } catch (error) {
+      setLoading(false)
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
     }
-    if (selectedRadio === radioOptions[1].id && selectedIds.length) {
-      openChannel(selectedIds)
-    }
-  }
+  }, [channelData, channelVisibility, createChannel, selectedIds, updateChannel, onFinish])
+
   const canContinue =
-    selectedRadio === radioOptions[0].id ||
-    (selectedRadio === radioOptions[1].id && selectedIds.length)
+    channelVisibility === ChatChannelVisibility.Private ||
+    (channelVisibility === ChatChannelVisibility.Public && selectedIds.length)
 
   return (
     <Column pl={16} pr={16} pt={5} stretch>
@@ -211,8 +161,12 @@ function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
       <Column mb={7}>
         {radioOptions &&
           radioOptions.map((option) => (
-            <RadioButtonContainer key={option.id} mb={5} onPress={() => chooseRadio(option)}>
-              {(option.id === selectedRadio && (
+            <RadioButtonContainer
+              key={option.id}
+              mb={5}
+              onPress={() => setChannelVisibility(option.id)}
+            >
+              {(option.id === channelVisibility && (
                 <ChosenRadioCircle
                   border="2px solid #0073F7"
                   borderRadius={10}
@@ -243,11 +197,14 @@ function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
           ))}
       </Column>
 
-      {selectedRadio === radioOptions[0].id && (
-        <InviteLink channelOptions={channelOptions} navigator={navigator} onShare={() => {}} />
+      {channelVisibility === ChatChannelVisibility.Private && (
+        <ChannelInviteLink
+          channelInfo={{ name: channelData?.name }}
+          invitationToken={channelData?.invitationToken}
+        />
       )}
 
-      {selectedRadio === radioOptions[1].id && (
+      {channelVisibility === ChatChannelVisibility.Public && (
         <Row mb={4}>
           <SelectRow
             border="1px solid #E6E6E6"
@@ -277,6 +234,7 @@ function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
               <TextControl
                 autoCapitalize="none"
                 autoCorrect={false}
+                editable={false}
                 height={46}
                 pb={4}
                 pl={4}
@@ -288,26 +246,27 @@ function ChannelSettingsScreen({ onOpenChannel, route, navigator }: Props) {
         </Row>
       )}
 
-      {selectedRadio === radioOptions[1].id && (
+      {channelVisibility === ChatChannelVisibility.Public && (
         <List
           contacts={data?.contacts?.rows || []}
           selectedIds={selectedIds}
           selectable
-          onItemPress={() => {} /* TODO: make callback optional */}
+          onItemPress={noop /* TODO: make callback optional */}
           onItemToggleSelection={handleItemToggleSelection}
         />
       )}
 
-      <FABContainer bottom={6} right={5}>
+      <FABContainer bottom={9} right={5}>
         <GradientButton
           disabled={!canContinue}
           icon={({ tintColor }) => (
             <Icon glyph={chevronRightIcon} size={17} tintColor={tintColor} />
           )}
           secondary={false}
-          onPress={handleContinue}
+          onPress={handleFinish}
         />
       </FABContainer>
+      <LoaderModal visible={loading} />
     </Column>
   )
 }

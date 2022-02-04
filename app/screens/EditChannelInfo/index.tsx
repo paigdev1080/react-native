@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { TouchableOpacity } from 'react-native'
+import { Alert, TouchableOpacity } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import isEmpty from 'lodash/isEmpty'
-
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
 import { UploadPhotoType } from 'services/api/handlers/uploader'
 import t, { useScopedI18n } from 'services/i18n'
@@ -21,30 +20,24 @@ import { Divider, TextControl } from 'screens/CreateChannel/styles'
 
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import CustomSetNewPhoto from 'components/blocks/CustomSetNewPhoto'
+import { LoaderModal } from 'components/blocks/modals'
 import { Column, Row, Text } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onDeleteChannel: () => void
+  onChannelDelete?: () => void
 }
 
-type Photo = {
-  file: App.File | null
-  fileUri: App.File['uri'] | null
-}
-enum UrlType {
-  AvatarUrl = 'avatarUrl',
-  BackgroundUrl = 'backgroundUrl',
-}
-
-function EditChannelInfoScreen({ route, onDeleteChannel }: Props) {
-  const channelId = route.params?.channelId
-
+// TODO: localize
+function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
+  const [loading, setLoading] = useState(false)
   const [name, setName] = useState<string | undefined>(undefined)
   const [description, setDescription] = useState<string | undefined>(undefined)
-  const [photo, setPhoto] = useState<Photo>({ file: null, fileUri: null })
+  const [fileURI, setFileURI] = useState<string | null | undefined>(undefined)
 
   const navigation = useNavigation()
   const s = useScopedI18n('header.userGroupProfile')
+
+  const channelId = route.params?.channelId
 
   const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
@@ -52,71 +45,48 @@ function EditChannelInfoScreen({ route, onDeleteChannel }: Props) {
   })
 
   const [updateChannel] = useMutation(updateChannelMutation)
-  const [deleteChannel] = useMutation(deleteChannelMutation, {
-    update: (cache, { data }) => {
-      if (data.deleteChannel.ok) {
-        onDeleteChannel()
-      }
-    },
-  })
+  const [deleteChannel] = useMutation(deleteChannelMutation)
 
   const handleUpdate = useCallback(
-    async ({ file, urlType }: { file: Photo['file'] | null; urlType?: UrlType }) => {
+    async (file: App.File | null) => {
+      if (!channelId) return
+
       const variables: {
-        channelId: string | undefined
+        channelId: string
         avatarUrl?: string | null
-        backgroundUrl?: string | null
       } = { channelId }
 
       if (file && channelId) {
         try {
-          if (urlType === UrlType.AvatarUrl) {
-            const response = await Shared.getApi().uploader.uploadPhoto({
-              image: file,
-              type: UploadPhotoType.ProfilePhoto,
-            })
+          setLoading(true)
+          const response = await Shared.getApi().uploader.uploadPhoto({
+            image: file,
+            type: UploadPhotoType.ProfilePhoto,
+          })
 
-            if (response.ok) {
-              variables[urlType] = response.url
-            } else {
-              showError({
-                title: t('common.toastMessage.error.title'),
-                message: response.message,
-              })
-            }
-          } else if (urlType === UrlType.BackgroundUrl) {
-            const response = await Shared.getApi().uploader.uploadPhoto({
-              image: file,
-              entityId: channelId,
-              type: UploadPhotoType.ChannelBackground,
+          if (response.ok) {
+            variables.avatarUrl = response.url
+          } else {
+            showError({
+              title: t('common.toastMessage.error.title'),
+              message: response.message,
             })
-
-            if (response.ok) {
-              variables[urlType] = response.url
-            } else {
-              showError({
-                title: t('common.toastMessage.error.title'),
-                message: response.message,
-              })
-            }
           }
         } catch (error) {
           showError({
             title: t('common.toastMessage.error.title'),
             message: Utils.Error.formatMessage(error.message),
           })
+        } finally {
+          setLoading(false)
         }
-      } else if (urlType) {
-        variables[urlType] = null
-      }
-
-      if (isEmpty(variables)) {
-        return
+      } else if (file === null) {
+        setFileURI(null)
+        variables.avatarUrl = null
       }
 
       try {
         await updateChannel({ variables })
-
         showSuccess({
           title: s('toastMessage.channelChanged.title'),
           message: s('toastMessage.channelChanged.message'),
@@ -132,23 +102,41 @@ function EditChannelInfoScreen({ route, onDeleteChannel }: Props) {
   )
 
   const handlePhotoChange = useCallback(
-    async (file: Photo['file'], fileUri?: Photo['fileUri']) => {
-      setPhoto({ file, fileUri: fileUri || null })
-      await handleUpdate({ file, urlType: UrlType.AvatarUrl })
+    async (file: App.File | null, uri?: string | null) => {
+      setFileURI(uri)
+      await handleUpdate(file)
     },
     [handleUpdate],
   )
 
   const handleDeleteChannel = useCallback(async () => {
+    if (!channelId) return
+
     try {
-      await deleteChannel({ variables: { id: channelId } })
+      Alert.alert('Delete channel?', 'This action is irreversible', [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            await deleteChannel({
+              variables: { id: channelId },
+              update: ChatChannelUpdater.evict(channelId),
+            })
+            onChannelDelete?.()
+          },
+        },
+      ])
     } catch (error) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelId, deleteChannel])
+  }, [channelId, deleteChannel, onChannelDelete])
 
   useEffect(() => {
     if (!channelData) return
@@ -187,7 +175,7 @@ function EditChannelInfoScreen({ route, onDeleteChannel }: Props) {
       <Row mb={5} mt={5} px={5} alignCenter>
         <CustomPhotoPicker
           photo={channelData?.channel?.avatar?.medium?.url}
-          previewPhoto={photo.fileUri}
+          previewPhoto={fileURI}
           size={56}
           onChange={handlePhotoChange}
         />
@@ -246,6 +234,7 @@ function EditChannelInfoScreen({ route, onDeleteChannel }: Props) {
           </Text>
         </TouchableOpacity>
       </Row>
+      <LoaderModal title="Uploading" visible={loading} />
     </Column>
   )
 }

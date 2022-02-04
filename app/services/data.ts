@@ -4,7 +4,7 @@ import axios from 'axios'
 import FS from 'react-native-fs'
 import useSWR from 'swr'
 
-import deleteAttachmentMutation from 'graphql/mutations/chat/deleteAttachment.graphql'
+import deleteAttachmentsMutation from 'graphql/mutations/chat/deleteAttachments.graphql'
 import messageQuery from 'graphql/queries/chat/message.graphql'
 import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
 
@@ -75,20 +75,14 @@ function useAttachmentContent(attachment?: App.ChatAttachment) {
   ])
 }
 
+// TODO: don't need this function anymore
 async function deleteAttachment(attachment: App.ChatAttachment) {
   const client = Shared.getClient()
-  const messageId = attachment.message.id
 
   await client.mutate({
-    mutation: deleteAttachmentMutation,
-    variables: { id: attachment.id },
+    mutation: deleteAttachmentsMutation,
+    variables: { ids: [attachment.id] },
     update: ChatAttachmentUpdater.evict(attachment.id),
-  })
-
-  await client.query({
-    query: messageQuery,
-    variables: { id: messageId },
-    fetchPolicy: 'network-only',
   })
 }
 

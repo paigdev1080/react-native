@@ -50,6 +50,13 @@ declare namespace Api {
     }
   }
 
+  type ChatInvitationToken = {
+    id: string
+    token: string
+    createAt: string
+    updatedAt: string
+  }
+
   type ImageSize = {
     url?: string
   }
@@ -74,6 +81,7 @@ declare namespace Api {
     __typename: 'ChatChannel'
     id: string
     name: string
+    description?: string
     kind: 'direct' | 'group' | 'broadcast'
     createdAt: string
     hasUnreadMessages: boolean
@@ -82,6 +90,7 @@ declare namespace Api {
     lastMessage: ChatMessage | null
     lastReadAt: string
     muted: boolean
+    invitationToken?: ChatInvitationToken
 
     avatar?: {
       url: string
@@ -171,7 +180,7 @@ declare namespace Api {
 
     requestCryptoId: string | null
 
-    systemKind: 'PARTICIPANT_JOINED' | 'PARTICIPANT_LEFT' | 'REQUEST_CRYPTO' | 'SEND_CRYPTO' | null
+    systemKind: 'participantJoined' | 'participantLeft' | 'requestCrypto' | 'sendCrypto' | null
 
     read: boolean
 

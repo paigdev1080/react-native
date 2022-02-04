@@ -1,59 +1,69 @@
-import React, { useState } from 'react'
-import { Image } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
 
-import { chevronRightIcon, groupPictureIcon } from 'assets/images'
+import { chevronRightIcon } from 'assets/images'
+
+import Utils from 'utils'
 
 import { FABContainer } from 'screens/Chat/styles'
 
+import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import { Column, GradientButton, Icon, Row } from 'components/ui'
 
-import { Divider, TextControl, UploadPictureBtn } from './styles'
+import { Divider, TextControl } from './styles'
 
 type Props = {
-  onSetDescription: any
+  onFinish?: (data: App.ChannelCreateData) => void
 }
 
-function CreateChannelScreen({ onSetDescription }: Props) {
-  const onUploadPicture = () => {}
+function CreateChannelScreen({ onFinish }: Props) {
+  const [name, setName] = useState<string | undefined>(undefined)
+  const [description, setDescription] = useState<string | undefined>(undefined)
+  const [fileURI, setFileURI] = useState<string | undefined | null>(undefined)
+  const [pictureFile, setPictureFile] = useState<App.File | undefined | null>(undefined)
+  const [invitationToken, setInvitationToken] = useState<string | undefined>(undefined)
 
-  const [channelName, setChannelName] = useState(undefined) as any
-  const [description, setDescription] = useState(undefined) as any
+  useEffect(() => {
+    Utils.Channel.generateInvitationToken().then(setInvitationToken)
+  }, [])
 
-  const handlePress = () => {
-    if (channelName?.length >= 4) {
-      onSetDescription?.(channelName)
-    }
-  }
+  const handlePhotoChange = useCallback(async (file: App.File | null, uri?: string | null) => {
+    setPictureFile(file)
+    setFileURI(uri)
+  }, [])
 
+  const handleFinish = useCallback(() => {
+    if (!name) return
+
+    onFinish?.({
+      name,
+      description,
+      fileURI,
+      file: pictureFile,
+      invitationToken,
+    })
+  }, [name, description, fileURI, invitationToken, pictureFile, onFinish])
+
+  // TODO: unbelievably bad layout. should be rewritten
   return (
-    <Column stretch>
-      <Row mb={24}>
-        <UploadPictureBtn pl={16} pt={16} onPress={onUploadPicture}>
-          <Image
-            resizeMode="contain"
-            source={groupPictureIcon}
-            style={{ marginRight: 16, width: 56, height: 56 }}
-          />
-        </UploadPictureBtn>
+    <Column pt={4} stretch>
+      <Row mb={4} px={5} alignCenter>
+        <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
         <TextControl
           autoCapitalize="none"
           autoCorrect={false}
           border="1px solid #e6e6e6"
           borderRadius={10}
           height={46}
-          left={56 + 32}
+          ml={5}
           pb={4}
           pl={4}
           placeholder="Enter channel name"
-          position="absolute"
           pt={4}
-          right={5}
-          top={16 + 4}
-          value={channelName}
-          onChangeText={setChannelName}
+          value={name}
+          onChangeText={setName}
         />
       </Row>
-      <Divider border=".5px solid #e8e8e8" mb={5} ml={16} mr={16} />
+      <Divider border=".5px solid #e8e8e8" mx={5} my={2} />
       <Row>
         <TextControl
           autoCapitalize="none"
@@ -73,17 +83,18 @@ function CreateChannelScreen({ onSetDescription }: Props) {
           onChangeText={setDescription}
         />
       </Row>
-      <FABContainer bottom={6} right={5}>
+      <FABContainer bottom={9} right={5}>
         <GradientButton
-          disabled={!(channelName && channelName.length >= 4)}
+          disabled={!name || name.length < 4}
           icon={({ tintColor }) => (
             <Icon glyph={chevronRightIcon} size={17} tintColor={tintColor} />
           )}
           secondary={false}
-          onPress={handlePress}
+          onPress={handleFinish}
         />
       </FABContainer>
     </Column>
   )
 }
+
 export default CreateChannelScreen

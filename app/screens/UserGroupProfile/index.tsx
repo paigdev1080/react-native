@@ -13,6 +13,7 @@ import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
+import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
@@ -99,11 +100,9 @@ function UserGroupProfileScreen({
   })
   const hasAttachments = !!attachmentsData?.attachments?.entities?.length
 
-  const [updateChannel] = useMutation(updateChannelMutation, {
-    // onCompleted: (data) => {
-    //   openConversation(data.updateChannel.id)
-    // },
-  })
+  const [updateChannel] = useMutation(updateChannelMutation)
+  const [deleteChannel] = useMutation(deleteChannelMutation)
+  const [leaveChannel] = useMutation(leaveChannelMutation)
 
   const [muteChannel] = useMutation(muteChannelMutation, {
     update: (cache, { data }) => {
@@ -117,22 +116,6 @@ function UserGroupProfileScreen({
     update: (cache, { data }) => {
       if (data.unmuteChannel.ok) {
         toggleMuted(cache, channelId, false)
-      }
-    },
-  })
-
-  const [deleteChannel] = useMutation(deleteChannelMutation, {
-    update: (cache, { data }) => {
-      if (data.deleteChannel.ok) {
-        onDeleteChannel()
-      }
-    },
-  })
-
-  const [leaveChannel] = useMutation(leaveChannelMutation, {
-    update: (cache, { data }) => {
-      if (data.leaveChannel.ok) {
-        onLeaveChannel()
       }
     },
   })
@@ -182,25 +165,33 @@ function UserGroupProfileScreen({
 
   const handleDeleteChannel = useCallback(async () => {
     try {
-      await deleteChannel({ variables: { channelId } })
+      await deleteChannel({
+        variables: { id: channelId },
+        update: ChatChannelUpdater.evict(channelId),
+      })
+      onDeleteChannel()
     } catch (error) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelId, deleteChannel])
+  }, [channelId, deleteChannel, onDeleteChannel])
 
   const handleLeaveChannel = useCallback(async () => {
     try {
-      await leaveChannel({ variables: { channelId } })
+      await leaveChannel({
+        variables: { id: channelId },
+        update: ChatChannelUpdater.evict(channelId),
+      })
+      onLeaveChannel()
     } catch (error) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelId, leaveChannel])
+  }, [channelId, leaveChannel, onLeaveChannel])
 
   const handleShowMembers = useCallback(() => {
     onShowMembers(channelId)

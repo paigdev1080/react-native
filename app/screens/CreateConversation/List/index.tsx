@@ -1,6 +1,7 @@
 /* eslint no-param-reassign: 0 */
 
 import React, { useEffect, useMemo, useState } from 'react'
+import { ScrollViewProps } from 'react-native'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
 import includes from 'lodash/includes'
@@ -16,6 +17,10 @@ type Props = {
   selectedIds: string[]
   onItemToggleSelection: (contactId: string, selected: boolean) => void
   onItemPress: (contactId: string) => void
+}
+
+const SCROLL_VIEW_PROPS: Partial<ScrollViewProps> = {
+  showsVerticalScrollIndicator: false,
 }
 
 function ContactList({
@@ -64,11 +69,13 @@ function ContactList({
 
   return (
     <Column stretch onLayout={handleLayout}>
+      {/* TODO: get rid of all Recycler Lists in the project. buggy inflexible mess */}
       <RecyclerListView
         dataProvider={dataProvider}
         extendedState={{ selectedIds, selectable }}
         layoutProvider={layoutProvider}
         rowRenderer={rowRenderer}
+        scrollViewProps={SCROLL_VIEW_PROPS}
       />
     </Column>
   )

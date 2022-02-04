@@ -15,13 +15,7 @@ import {
 
 import { Container } from 'screens/DeFi/Header/Button/styles'
 
-import { Column, Row } from 'components/ui'
-
-type InviteLinkChannel = BorderProps & BorderRadiusProps
-export const InviteLinkChannel = styled(Column)<InviteLinkChannel>`
-  ${border}
-  ${borderRadius}
-`
+import { Row } from 'components/ui'
 
 type ButtonContainer = LayoutProps & MarginProps
 export const ButtonContainer = styled(Container)<ButtonContainer>`
