@@ -1,6 +1,8 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 
 import { chevronRightIcon } from 'assets/images'
+
+import Utils from 'utils'
 
 import { FABContainer } from 'screens/Chat/styles'
 
@@ -9,15 +11,8 @@ import { Column, GradientButton, Icon, Row } from 'components/ui'
 
 import { Divider, TextControl } from './styles'
 
-interface FinishData {
-  name: string
-  description?: string
-  fileURI?: string | null
-  file?: App.File | null
-}
-
 type Props = {
-  onFinish?: (data: FinishData) => void
+  onFinish?: (data: App.ChannelCreateData) => void
 }
 
 function CreateChannelScreen({ onFinish }: Props) {
@@ -25,6 +20,11 @@ function CreateChannelScreen({ onFinish }: Props) {
   const [description, setDescription] = useState<string | undefined>(undefined)
   const [fileURI, setFileURI] = useState<string | undefined | null>(undefined)
   const [pictureFile, setPictureFile] = useState<App.File | undefined | null>(undefined)
+  const [invitationToken, setInvitationToken] = useState<string | undefined>(undefined)
+
+  useEffect(() => {
+    Utils.Channel.generateInvitationToken().then(setInvitationToken)
+  }, [])
 
   const handlePhotoChange = useCallback(async (file: App.File | null, uri?: string | null) => {
     setPictureFile(file)
@@ -39,8 +39,9 @@ function CreateChannelScreen({ onFinish }: Props) {
       description,
       fileURI,
       file: pictureFile,
+      invitationToken,
     })
-  }, [name, description, fileURI, pictureFile, onFinish])
+  }, [name, description, fileURI, invitationToken, pictureFile, onFinish])
 
   // TODO: unbelievably bad layout. should be rewritten
   return (
@@ -95,4 +96,5 @@ function CreateChannelScreen({ onFinish }: Props) {
     </Column>
   )
 }
+
 export default CreateChannelScreen

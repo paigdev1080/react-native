@@ -3,6 +3,7 @@ import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import map from 'lodash/map'
+import noop from 'lodash/noop'
 
 import { chevronRightIcon } from 'assets/images'
 
@@ -53,7 +54,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
   })
   const [updateChannel] = useMutation(updateChannelMutation)
 
-  const channelData = route.params?.data
+  const channelData = route.params?.data as App.ChannelCreateData | undefined
 
   const radioOptions = useMemo(
     () => [
@@ -112,6 +113,8 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
           name: channelData.name,
           description: channelData.description,
           participants: map(selectedIds, (userId) => ({ userId })),
+          visibility: channelVisibility,
+          invitationToken: channelData.invitationToken,
         },
       })
 
@@ -135,6 +138,8 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         }
       }
 
+      console.log({ channel })
+
       setLoading(false)
       onFinish?.(channel)
     } catch (error) {
@@ -144,7 +149,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelData, createChannel, selectedIds, updateChannel, onFinish])
+  }, [channelData, channelVisibility, createChannel, selectedIds, updateChannel, onFinish])
 
   const canContinue =
     channelVisibility === ChatChannelVisibility.Private ||
@@ -195,7 +200,10 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
       </Column>
 
       {channelVisibility === ChatChannelVisibility.Private && (
-        <ChannelInviteLink channelInfo={{ name: channelData?.name }} />
+        <ChannelInviteLink
+          channelInfo={{ name: channelData?.name }}
+          invitationToken={channelData?.invitationToken}
+        />
       )}
 
       {channelVisibility === ChatChannelVisibility.Public && (
@@ -228,6 +236,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
               <TextControl
                 autoCapitalize="none"
                 autoCorrect={false}
+                editable={false}
                 height={46}
                 pb={4}
                 pl={4}
@@ -244,12 +253,12 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
           contacts={data?.contacts?.rows || []}
           selectedIds={selectedIds}
           selectable
-          onItemPress={() => {} /* TODO: make callback optional */}
+          onItemPress={noop /* TODO: make callback optional */}
           onItemToggleSelection={handleItemToggleSelection}
         />
       )}
 
-      <FABContainer bottom={6} right={5}>
+      <FABContainer bottom={9} right={5}>
         <GradientButton
           disabled={!canContinue}
           icon={({ tintColor }) => (

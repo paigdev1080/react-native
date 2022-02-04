@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { Share, TouchableOpacity } from 'react-native'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { pick } from '@styled-system/props'
@@ -8,15 +8,25 @@ import { copyIcon, shareIcon } from 'assets/images'
 
 import { showSuccess } from 'services/toast'
 
+import Utils from 'utils'
+
 import { Column, Icon, Row, Text } from 'components/ui'
 
 import { ButtonContainer, Content } from './styles'
 
 type Props = MarginProps & {
   channelInfo?: Partial<Api.ChatChannel>
+  invitationToken?: string
 }
 
-function ChannelInviteLink({ channelInfo, ...rest }: Props) {
+function ChannelInviteLink({ channelInfo, invitationToken, ...rest }: Props) {
+  const link = useMemo(() => {
+    const token = invitationToken ?? channelInfo?.invitationToken?.token
+    if (!token) return undefined
+
+    return Utils.Channel.invitationLink(token)
+  }, [channelInfo, invitationToken])
+
   const handleCopy = useCallback(() => {
     if (!channelInfo?.name) return
 
@@ -26,18 +36,16 @@ function ChannelInviteLink({ channelInfo, ...rest }: Props) {
 
   const handleShare = useCallback(async () => {
     await Share.share({
-      message: `Join ${channelInfo?.name}`, // TODO: ...
+      message: `Join ${link}`,
     })
-  }, [channelInfo])
+  }, [link])
 
   return (
     <Column {...pick(rest)}>
       <Text fontSize={2} mb={5} bold>
         Invite Link
       </Text>
-      <Content>
-        <Text fontSize={0}>{channelInfo?.name}</Text>
-      </Content>
+      <Content>{!!link && <Text fontSize={0}>{link}</Text>}</Content>
       <Row mt={3}>
         <ButtonContainer mr={4} px={4} py={3} width="49%" tertiary>
           <TouchableOpacity style={{ flexDirection: 'row' }} onPress={handleCopy}>

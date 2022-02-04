@@ -50,6 +50,13 @@ declare namespace Api {
     }
   }
 
+  type ChatInvitationToken = {
+    id: string
+    token: string
+    createAt: string
+    updatedAt: string
+  }
+
   type ImageSize = {
     url?: string
   }
@@ -82,6 +89,7 @@ declare namespace Api {
     lastMessage: ChatMessage | null
     lastReadAt: string
     muted: boolean
+    invitationToken?: ChatInvitationToken
 
     avatar?: {
       url: string

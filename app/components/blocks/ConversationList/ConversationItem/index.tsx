@@ -5,7 +5,7 @@ import head from 'lodash/head'
 import { doubleTickIcon, tickIcon } from 'assets/images'
 
 import { ChatAttachmentKind } from 'constants/enums'
-import { ChatChannelKind } from 'constants/values'
+import { ChatChannelKind, ChatMessageSystemKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 
@@ -35,6 +35,15 @@ function ConversationItem({ channel, first, onPress }: Props) {
         return '📷 Image'
       case ChatAttachmentKind.Video:
         return '📹 Video'
+      default:
+        break
+    }
+
+    switch (channel.lastMessage?.systemKind) {
+      case ChatMessageSystemKind.RequestCrypto:
+        return '💰 Request'
+      case ChatMessageSystemKind.SendCrypto:
+        return '💰 Transaction'
       default:
         break
     }
