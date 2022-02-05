@@ -16,12 +16,12 @@ export const Container = styled.View`
 `
 
 type EdgeProps = {
-  right?: boolean
+  isRight?: boolean
 }
 type ActionButtonProps = MarginProps & TouchableOpacityProps
 
-const edgeRightCss: styleFn = ({ right }: EdgeProps) =>
-  right &&
+const edgeIsRightCss: styleFn = ({ isRight }: EdgeProps) =>
+  isRight &&
   css`
     align-items: flex-end;
   `
@@ -31,7 +31,7 @@ export const Edge = styled.View<EdgeProps>`
   width: 15%;
   height: 100%;
 
-  ${edgeRightCss}
+  ${edgeIsRightCss}
 `
 
 export const ActionButton = styled(TouchableOpacity).attrs({
