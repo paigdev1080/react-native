@@ -110,11 +110,12 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
               <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
                 {name}
               </Text>
-              {!isGroup && online && (
-                <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
-                  online
-                </Text>
-              )}
+              {/* TODO: temporary disabled */}
+              {/* {!isGroup && online && ( */}
+              {/*  <Text color="textContrast" fontSize={0} numberOfLines={1} medium> */}
+              {/*    online */}
+              {/*  </Text> */}
+              {/* )} */}
             </Details>
             <Row>
               <HeaderButton onPress={handleProfile}>

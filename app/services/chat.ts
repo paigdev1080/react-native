@@ -8,6 +8,7 @@ import channelsQuery from 'graphql/queries/chat/channels.graphql'
 import requestQuery from 'graphql/queries/request.graphql'
 import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
+import channelUpdatedSubscription from 'graphql/subscriptions/chat/channelUpdated.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
 import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
@@ -43,6 +44,7 @@ function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.C
   }
 }
 
+// TODO: don't really need it. test more
 const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter?: Api.ChatUnreadCounter) => {
   if (!unreadCounter?.channelId) return
 
@@ -107,6 +109,12 @@ function ChatManager() {
   useSubscription(channelCreatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
       addChannel(client.cache, subscriptionData.data?.channelCreated, cQuery)
+    },
+  })
+
+  useSubscription(channelUpdatedSubscription, {
+    onSubscriptionData: () => {
+      // NO: nothing here at the moment
     },
   })
 

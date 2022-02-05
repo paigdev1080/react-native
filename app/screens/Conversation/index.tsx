@@ -4,8 +4,6 @@ import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
 
-import some from 'lodash/some'
-
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -94,18 +92,13 @@ function ConversationScreen({
   const isDM = channel?.kind === ChatChannelKind.Direct
   const inputValue = eMessage?.content || ''
 
-  const hasUnreadMessages = useMemo(() => {
-    if (!channel || !messages) return false
-    return some(messages, (message) => Utils.Chat.isUnread(channel, message))
-  }, [channel, messages])
-
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
   })
 
   useEffect(() => {
-    readMessages()
-  }, [hasUnreadMessages, readMessages])
+    if (channel?.hasUnreadMessages) readMessages()
+  }, [channel, readMessages])
 
   const handleSendMessage = useCallback(
     async (
