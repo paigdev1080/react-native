@@ -43,8 +43,8 @@ function updateSystemMessageReferences(client: ApolloClient<any>, message: Api.C
   }
 }
 
-const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter: Api.ChatUnreadCounter) => {
-  if (!unreadCounter?.channelId) return // TODO: migration hotfix
+const updateUnreadCounter = (cache: ApolloCache<any>, unreadCounter?: Api.ChatUnreadCounter) => {
+  if (!unreadCounter?.channelId) return
 
   const entity = {
     __typename: 'ChatChannel',
@@ -87,8 +87,8 @@ function ChatManager() {
 
   useSubscription(messageUpdatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
-      updateLastMessage(client.cache, subscriptionData.data?.messageEdited)
-      updateSystemMessageReferences(client, subscriptionData.data?.messageEdited)
+      updateLastMessage(client.cache, subscriptionData.data?.messageUpdated)
+      updateSystemMessageReferences(client, subscriptionData.data?.messageUpdated)
     },
   })
 
@@ -100,7 +100,7 @@ function ChatManager() {
 
   useSubscription(unreadCounterUpdatedSubscription, {
     onSubscriptionData: ({ client, subscriptionData }) => {
-      updateUnreadCounter(client.cache, subscriptionData.data?.unreadCountersUpdated)
+      updateUnreadCounter(client.cache, subscriptionData.data?.unreadCounterUpdated)
     },
   })
 
