@@ -113,8 +113,8 @@ function ChatManager() {
   })
 
   useSubscription(channelUpdatedSubscription, {
-    onSubscriptionData: ({ subscriptionData }) => {
-      console.log({ subscriptionData })
+    onSubscriptionData: () => {
+      // NO: nothing here at the moment
     },
   })
 
