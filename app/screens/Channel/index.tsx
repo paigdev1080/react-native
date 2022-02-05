@@ -1,15 +1,13 @@
-import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import KeyboardSpacer from 'react-native-keyboard-spacer'
-
-import some from 'lodash/some'
 
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
 import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
-import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind } from 'constants/values'
+import { ATTACHMENT_MAX_SIZE_MB } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { uploadAttachments } from 'services/file'
@@ -79,18 +77,13 @@ function ChannelScreen({
   const inputValue = eMessage?.content || ''
   const isOwner = channel?.creatorId === viewer?.id
 
-  const hasUnreadMessages = useMemo(() => {
-    if (!channel || !messages) return false
-    return some(messages, (message) => Utils.Chat.isUnread(channel, message))
-  }, [channel, messages])
-
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
   })
 
   useEffect(() => {
-    readMessages()
-  }, [hasUnreadMessages, readMessages])
+    if (channel?.hasUnreadMessages) readMessages()
+  }, [channel, readMessages])
 
   const handleSendMessage = useCallback(
     async (content?: string, contentType: ChatMessageContentType = ChatMessageContentType.Text) => {
