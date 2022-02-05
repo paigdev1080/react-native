@@ -114,7 +114,7 @@ function ChatManager() {
 
   useSubscription(channelUpdatedSubscription, {
     onSubscriptionData: () => {
-      // NO: nothing here at the moment
+      // NOTE: nothing here at the moment
     },
   })
 
