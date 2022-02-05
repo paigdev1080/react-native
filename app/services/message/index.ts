@@ -99,7 +99,7 @@ function useChannelMessages(channelId?: string) {
   const messagesData = data?.messages
 
   const loadingMore = networkStatus === NetworkStatus.fetchMore
-  const cursor = messagesData?.cursor.next
+  const cursor = messagesData?.cursor?.next
 
   const loadMore = useCallback(() => {
     if (!cursor || loadingMore) {
