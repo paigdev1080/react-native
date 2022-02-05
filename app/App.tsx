@@ -31,10 +31,7 @@ function App() {
   const [rehydrated, setRehydrated] = useState(false)
 
   useEffect(() => {
-    Sentry.init({
-      dsn: Config.sentry.dsn,
-      debug: __DEV__,
-    })
+    Sentry.init({ dsn: Config.sentry.dsn, debug: __DEV__ })
   }, [])
 
   useEffect(() => {
