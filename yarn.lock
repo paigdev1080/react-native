@@ -2542,6 +2542,14 @@
   resolved "https://registry.yarnpkg.com/@types/react-native-bcrypt/-/react-native-bcrypt-2.4.1.tgz#37e4898fd1aa13efc512b8b28c800c3738d0d7d4"
   integrity sha512-4mvCqHDU8e8WCM4Zi/zNEtzh7vrvUbiouGv69F0+txAbsp2uvZfrF3wnq0IpL1KDFJD2mpNndS1kideXPXfB4Q==
 
+"@types/react-native-keyboard-spacer@0.4.2":
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/@types/react-native-keyboard-spacer/-/react-native-keyboard-spacer-0.4.2.tgz#1989655f8bf1c46bd355494984233779a6267676"
+  integrity sha512-5L2lvRbewC07Rj6KJj9EK9tcZbjVXZUtSkQ48ml9kMVSW5O0F9wIY/giF5ahXYL5/pbYyMsre+SsmDEFCQJUSA==
+  dependencies:
+    "@types/react" "*"
+    "@types/react-native" "*"
+
 "@types/react-native@*", "@types/react-native@>=0.62.0":
   version "0.66.15"
   resolved "https://registry.yarnpkg.com/@types/react-native/-/react-native-0.66.15.tgz#d332d82b04635adabbd8e1976f9547ce8662300b"

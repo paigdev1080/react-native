@@ -1,7 +1,6 @@
 import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
@@ -14,7 +13,6 @@ import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
 import { useChannelMessages } from 'services/message'
-import { invokeForPlatform } from 'services/picking'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 import { showError } from 'services/toast'
 
@@ -29,6 +27,7 @@ import {
   MessageInput,
   MessageList,
 } from 'components/blocks'
+import { KeyboardSpacer } from 'components/new/ui'
 import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
@@ -245,11 +244,6 @@ function ChannelScreen({
     [onMessageAttachmentsPresent],
   )
 
-  const renderSpacer = () =>
-    invokeForPlatform({
-      ios: () => <KeyboardSpacer topSpacing={-bottom} />,
-    })
-
   return (
     <Column stretch>
       <MessageList
@@ -291,7 +285,8 @@ function ChannelScreen({
               }}
             />
           </SafeAreaView>
-          {renderSpacer()}
+
+          <KeyboardSpacer topSpacing={-bottom} />
         </Column>
       )}
     </Column>

@@ -2,7 +2,6 @@ import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } 
 import { Platform } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
-import KeyboardSpacer from 'react-native-keyboard-spacer'
 
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
@@ -29,6 +28,7 @@ import {
   MessageList,
   MessageReplyPreview,
 } from 'components/blocks'
+import { KeyboardSpacer } from 'components/new/ui'
 import { Column } from 'components/ui'
 
 import Styles from './styles'
@@ -272,15 +272,6 @@ function ConversationScreen({
     [onMessageAttachmentsPresent],
   )
 
-  const spacer = useMemo(
-    () =>
-      Platform.select({
-        ios: <KeyboardSpacer topSpacing={-bottom} />,
-        default: null,
-      }),
-    [bottom],
-  )
-
   const handleContainerLayout = useCallback((event) => {
     setScreenHeight(event?.nativeEvent?.layout?.height)
   }, [])
@@ -350,7 +341,8 @@ function ConversationScreen({
             }}
           />
         </SafeAreaView>
-        {spacer}
+
+        <KeyboardSpacer topSpacing={-bottom} />
       </Column>
     </Column>
   )

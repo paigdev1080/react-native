@@ -1,16 +1,8 @@
-import React, {
-  ElementRef,
-  forwardRef,
-  useCallback,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-} from 'react'
-import { Platform } from 'react-native'
-import KeyboardSpacer from 'react-native-keyboard-spacer'
+import React, { ElementRef, forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
 
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 
+import { KeyboardSpacer } from 'components/new/ui'
 import { BottomSheet, Column } from 'components/ui'
 
 type Ref = {
@@ -27,14 +19,6 @@ type Props = {
 const GenericSheet = forwardRef<Ref, Props>(({ title, renderContent, onClose }, ref) => {
   const sheetRef = useRef<ElementRef<typeof BottomSheet>>(null)
   const { bottom } = useSafeAreaInsets()
-
-  const spacer = useMemo(() => {
-    if (Platform.OS === 'ios') {
-      return <KeyboardSpacer topSpacing={-bottom} />
-    }
-
-    return <></>
-  }, [bottom])
 
   const show = useCallback(() => {
     sheetRef?.current?.show()
@@ -54,7 +38,7 @@ const GenericSheet = forwardRef<Ref, Props>(({ title, renderContent, onClose }, 
         </Column>
       </SafeAreaView>
 
-      {spacer}
+      <KeyboardSpacer topSpacing={-bottom} />
     </BottomSheet>
   )
 })
