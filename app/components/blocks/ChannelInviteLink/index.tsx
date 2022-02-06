@@ -24,7 +24,7 @@ function ChannelInviteLink({ channelInfo, invitationToken, ...rest }: Props) {
     const token = invitationToken ?? channelInfo?.invitationToken?.token
     if (!token) return undefined
 
-    return Utils.Channel.invitationLink(token)
+    return Utils.Channel.invitationUniversalLink(token)
   }, [channelInfo, invitationToken])
 
   const handleCopy = useCallback(() => {
