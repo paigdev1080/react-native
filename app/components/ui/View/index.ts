@@ -6,14 +6,31 @@ import {
   LayoutProps,
   position,
   PositionProps,
+  RequiredTheme,
+  ResponsiveValue,
   space,
   SpaceProps,
   styleFn,
+  system,
+  Theme,
+  ThemeValue,
 } from 'styled-system'
 
 import { getColor } from 'services/theme'
 
-export type Props = ColorProps &
+interface BorderRadiusProps<
+  ThemeType extends Theme = RequiredTheme,
+  TVal = ThemeValue<'space', ThemeType>
+> {
+  borderBottom?: boolean
+  borderTop?: boolean
+  borderRadius?: ResponsiveValue<TVal, ThemeType> | undefined
+  borderTopRadius?: ResponsiveValue<TVal, ThemeType> | undefined
+  borderBottomRadius?: ResponsiveValue<TVal, ThemeType> | undefined
+}
+
+export type Props = BorderRadiusProps &
+  ColorProps &
   LayoutProps &
   SpaceProps &
   PositionProps & {
@@ -49,6 +66,15 @@ const alignEndCss: styleFn = ({ alignEnd }: Props) =>
   css`
     align-items: flex-end;
   `
+
+const borderRadius = system({
+  borderRadius: { property: 'borderRadius', scale: 'space' },
+  borderTopRadius: { properties: ['borderTopLeftRadius', 'borderTopRightRadius'], scale: 'space' },
+  borderBottomRadius: {
+    properties: ['borderBottomLeftRadius', 'borderBottomRightRadius'],
+    scale: 'space',
+  },
+})
 
 const borderBottomCss: styleFn = ({ borderBottom }: Props) =>
   borderBottom &&
@@ -122,6 +148,7 @@ const Element = styled.View<Props>`
   ${alignCenterCss}
   ${alignEndCss}
   ${alignStartCss}
+  ${borderRadius}
   ${borderBottomCss}
   ${borderTopCss}
   ${fullHeightCss}

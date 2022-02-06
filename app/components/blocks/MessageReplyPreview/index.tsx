@@ -28,7 +28,7 @@ function MessageReplyPreview({ attachment, borderTop, message, onCancel }: Props
       return null
     }
 
-    return <Image borderRadius="17px" image={content} mr={3} size={34} />
+    return <Image borderRadius={5} image={content} mr={3} size={34} />
   }, [attachment, content])
 
   const contentDescription = useMemo(() => {

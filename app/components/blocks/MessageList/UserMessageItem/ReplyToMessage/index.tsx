@@ -27,7 +27,7 @@ function ReplyToMessage({ message, ...rest }: Props) {
       return null
     }
 
-    return <Image borderRadius={2} image={content} mr={3} size={34} />
+    return <Image borderRadius={1} image={content} mr={3} size={34} />
   }, [content, attachment])
 
   const contentDescription = useMemo(() => {
