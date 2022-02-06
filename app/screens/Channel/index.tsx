@@ -28,6 +28,7 @@ import {
   MessageApplications,
   MessageInput,
   MessageList,
+  MessageReplyPreview,
 } from 'components/blocks'
 import { Column } from 'components/ui'
 
@@ -37,6 +38,11 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onSendCoins?: (channelId: string) => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
   onURLPresent?: (url: string) => void
+}
+
+interface MessageReplyData {
+  message: Api.ChatMessage
+  attachment?: App.ChatAttachment
 }
 
 function ChannelScreen({
@@ -53,6 +59,7 @@ function ChannelScreen({
   const [stickersPresented, setStickersPresented] = useState(false)
   const [eMessage, setEMessage] = useState<Api.ChatMessage | null>(null)
   const [modalAttachment, setModalAttachment] = useState<Api.ChatAttachment | undefined>(undefined)
+  const [messageReplyData, setMessageReplyData] = useState<MessageReplyData | undefined>(undefined)
 
   const { bottom } = useSafeAreaInsets()
   const channelId = route.params?.channelId
@@ -92,7 +99,8 @@ function ChannelScreen({
           setEMessage(null)
           await editMessage(eMessage, content)
         } else {
-          await createMessage(content, contentType)
+          setMessageReplyData(undefined)
+          await createMessage(content, contentType, messageReplyData?.message.id)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {
@@ -102,7 +110,7 @@ function ChannelScreen({
         })
       }
     },
-    [eMessage, editMessage, createMessage],
+    [eMessage, editMessage, createMessage, messageReplyData],
   )
 
   const handleSendMessageIncludingAttachment = useCallback(
@@ -245,6 +253,13 @@ function ChannelScreen({
     [onMessageAttachmentsPresent],
   )
 
+  const handleMessageReply = useCallback(
+    (message: Api.ChatMessage, attachment?: App.ChatAttachment) => {
+      setMessageReplyData({ message, attachment })
+    },
+    [],
+  )
+
   const renderSpacer = () =>
     invokeForPlatform({
       ios: () => <KeyboardSpacer topSpacing={-bottom} />,
@@ -253,6 +268,7 @@ function ChannelScreen({
   return (
     <Column stretch>
       <MessageList
+        actionsDisabled={!isOwner}
         loadingMore={loadingMore}
         messages={messages || []}
         ref={listRef}
@@ -261,12 +277,23 @@ function ChannelScreen({
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
         onLoadMore={loadMore}
+        onMessageReply={handleMessageReply}
         onSystemMessageAction={onSystemMessageAction}
         onURLPresent={onURLPresent}
       />
       {isOwner && (
         <Column backgroundColor="backgroundAccent">
           <SafeAreaView style={{ width: '100%' }} bottom>
+            {messageReplyData ? (
+              <MessageReplyPreview
+                attachment={messageReplyData.attachment}
+                message={messageReplyData.message}
+                borderTop
+                onCancel={() => {
+                  setMessageReplyData(undefined)
+                }}
+              />
+            ) : null}
             <Column pt={4} px={6} borderTop>
               <MessageInput
                 editing={!!eMessage}

@@ -111,8 +111,8 @@ function ConversationScreen({
           setEMessage(null)
           await editMessage(eMessage, content)
         } else {
-          await createMessage(content, contentType, messageReplyData?.message.id)
           setMessageReplyData(undefined)
+          await createMessage(content, contentType, messageReplyData?.message.id)
           listRef.current?.scrollToBottom()
         }
       } catch (error) {

@@ -85,16 +85,14 @@ function useWalletConnect() {
   // --
 
   const estimateGas = useCallback(async (params): Promise<ITxData> => {
-    const transactionCount = await web3.eth.getTransactionCount(params.from)
     const transactionParams = {
       ...params,
-      nonce: transactionCount,
     }
 
     const gasLimit = (await web3.eth.estimateGas(transactionParams)) * 2
     return {
       ...params,
-      nonce: transactionCount,
+
       gasLimit,
     }
   }, [])

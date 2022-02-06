@@ -69,7 +69,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
   const cQuery = useMemo(
     () => ({
       query: channelQuery,
-      variables: { id: channelId },
+      variables: { channelId },
     }),
     [channelId],
   )

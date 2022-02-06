@@ -30,6 +30,7 @@ import TransactionItem from './TransactionItem'
 import UserMessageItem from './UserMessageItem'
 
 type Props = {
+  actionsDisabled?: boolean
   loadingMore: boolean
   messages: App.ChatMessage[]
   showAvatar: boolean
@@ -74,6 +75,7 @@ type ActionSheetProps = ComponentProps<typeof ActionSheet>
 const MessageList = forwardRef<Ref, Props>(
   (
     {
+      actionsDisabled,
       loadingMore,
       messages,
       showAvatar,
@@ -164,11 +166,13 @@ const MessageList = forwardRef<Ref, Props>(
 
     const handleMessageActions = useCallback(
       (message: Api.ChatMessage) => (attachment?: Api.ChatAttachment) => {
+        if (actionsDisabled) return
+
         setCurrentMessage(message)
         setCurrentAttachment(attachment)
         setActionSheetVisible(true)
       },
-      [],
+      [actionsDisabled],
     )
 
     const handleAttachmentPresent = useCallback(
