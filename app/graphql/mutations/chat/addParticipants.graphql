@@ -1,7 +1,0 @@
-#import "graphql/fragments/chat/participant.graphql"
-
-mutation ChatAddParticipants($channelId: ID!, $participants: [ChatParticipantInput]) {
-  addParticipants(channelId: $channelId, participants: $participants) {
-    ...ChatParticipantFields
-  }
-}

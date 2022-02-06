@@ -7,8 +7,8 @@ import map from 'lodash/map'
 
 import { plusIcon } from 'assets/images'
 
-import addParticipantsMutation from 'graphql/mutations/chat/addParticipants.graphql'
-import removeParticipantMutation from 'graphql/mutations/chat/removeParticipant.graphql'
+import createParticipantsMutation from 'graphql/mutations/chat/createParticipants.graphql'
+import deleteParticipantsMutation from 'graphql/mutations/chat/deleteParticipants.graphql'
 import setAdminAccessMutation from 'graphql/mutations/chat/setAdminAccess.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -69,19 +69,19 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
   const cQuery = useMemo(
     () => ({
       query: channelQuery,
-      variables: { channelId },
+      variables: { channelId }, // TODO: match query and operation variable names
     }),
     [channelId],
   )
 
-  const { data } = useQuery(cQuery.query, {
+  const { data, refetch } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'cache-and-network',
   })
 
   const [setAdminAccess] = useMutation(setAdminAccessMutation)
-  const [addParticipants] = useMutation(addParticipantsMutation)
-  const [removeParticipant] = useMutation(removeParticipantMutation)
+  const [createParticipants] = useMutation(createParticipantsMutation)
+  const [deleteParticipants] = useMutation(deleteParticipantsMutation)
 
   useEffect(() => {
     if (user) handleAdd(user.id)
@@ -104,9 +104,10 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
   const handleAdd = useCallback(
     async (userId: string) => {
       try {
-        await addParticipants({
+        await createParticipants({
           variables: { channelId, participants: [{ userId }] },
         })
+        await refetch() // TODO: temp solution
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -114,15 +115,16 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         })
       }
     },
-    [channelId, addParticipants],
+    [channelId, createParticipants, refetch],
   )
 
   const handleRemove = useCallback(
     async (userId: string) => {
       try {
-        await removeParticipant({
-          variables: { channelId, participant: { userId } },
+        await deleteParticipants({
+          variables: { channelId, userIds: [userId] },
         })
+        await refetch() // TODO: temp solution
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -130,7 +132,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         })
       }
     },
-    [channelId, removeParticipant],
+    [channelId, deleteParticipants, refetch],
   )
 
   const handleChangeAccess = useCallback(

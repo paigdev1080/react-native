@@ -1,0 +1,5 @@
+mutation ChatDeleteParticipants($channelId: ID!, $userIds: [ID!]!) {
+  deleteParticipants(channelId: $channelId, userIds: $userIds) {
+    ok
+  }
+}
