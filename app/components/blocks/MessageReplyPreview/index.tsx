@@ -5,6 +5,7 @@ import { crossSmallIcon, replyArrowIcon } from 'assets/images'
 import { ChatAttachmentKind } from 'constants/enums'
 
 import { useAttachmentContent } from 'services/data'
+import t from 'services/i18n'
 
 import { Column, Icon, Image, Row, Text } from 'components/ui'
 
@@ -21,6 +22,10 @@ function MessageReplyPreview({ attachment, borderTop, message, onCancel }: Props
   const content = useAttachmentContent(attachment)
 
   const contentPreview = useMemo(() => {
+    if (attachment?.kind === ChatAttachmentKind.Audio) {
+      return null
+    }
+
     if (
       attachment?.kind !== ChatAttachmentKind.Image &&
       attachment?.kind !== ChatAttachmentKind.Video &&
@@ -35,11 +40,11 @@ function MessageReplyPreview({ attachment, borderTop, message, onCancel }: Props
   const contentDescription = useMemo(() => {
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return 'Voice message'
+        return t('data.messageKindPreview.audio')
       case ChatAttachmentKind.Image:
-        return 'Photo'
+        return t('data.messageKindPreview.photo')
       case ChatAttachmentKind.Video:
-        return 'Video'
+        return t('data.messageKindPreview.video')
       default:
         return message?.content
     }

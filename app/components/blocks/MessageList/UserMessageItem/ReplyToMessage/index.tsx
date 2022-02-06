@@ -5,41 +5,59 @@ import { MarginProps } from 'styled-system'
 import { ChatAttachmentKind } from 'constants/enums'
 
 import { useAttachmentContent } from 'services/data'
+import t from 'services/i18n'
 
-import { Image, Row, Text } from 'components/ui'
+import Utils from 'utils'
+
+import { Column, Image, Row, Text } from 'components/ui'
 
 import { VerticalLine } from './styles'
 
-type Props = MarginProps & {
-  message?: Api.ChatMessage
+type Props = React.ComponentProps<typeof Row> & {
+  message: Api.ChatMessage
 }
 
 // TODO: rename and remove hacks and copypaste when proper design is ready
 function ReplyToMessage({ message, ...rest }: Props) {
-  const content = useAttachmentContent(message?.attachments[0])
+  const attachment = message?.attachments[0]
+  const content = useAttachmentContent(attachment)
 
   const contentPreview = useMemo(() => {
-    const attachment = message?.attachments[0]
-    if (!attachment) return null
-
-    if (
-      attachment.kind !== ChatAttachmentKind.Image &&
-      attachment.kind !== ChatAttachmentKind.Video &&
-      !content
-    ) {
+    if (attachment?.kind !== ChatAttachmentKind.Image) {
       return null
     }
 
-    return <Image image={content} size={72} />
-  }, [content, message])
+    return <Image borderRadius={2} image={content} mr={3} size={34} />
+  }, [content, attachment])
 
-  if (!message?.content && !contentPreview) return null
+  const contentDescription = useMemo(() => {
+    switch (attachment?.kind) {
+      case ChatAttachmentKind.Audio:
+        return t('data.messageKindPreview.audio')
+      case ChatAttachmentKind.Image:
+        return t('data.messageKindPreview.photo')
+      case ChatAttachmentKind.Video:
+        return t('data.messageKindPreview.video')
+      default:
+        return message?.content
+    }
+  }, [attachment, message?.content])
 
   return (
-    <Row {...pick(rest)} pl={3}>
+    <Row {...pick(rest)} minHeight="34px" pl={3}>
       <VerticalLine />
+
       {contentPreview}
-      {!!message?.content && <Text>{message.content}</Text>}
+
+      <Column justifyBetween>
+        <Text color="genericControlSecondary" fontSize={0} numberOfLines={1}>
+          {Utils.User.getNickname(message.user)}
+        </Text>
+
+        <Text fontSize={0} numberOfLines={1}>
+          {contentDescription}
+        </Text>
+      </Column>
     </Row>
   )
 }
