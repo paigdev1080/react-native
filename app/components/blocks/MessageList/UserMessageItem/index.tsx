@@ -176,7 +176,7 @@ function UserMessageItem({
         <Row alignEnd>
           {!!message.content && (
             <Bubble incoming={info.incoming} px={3} py={4} onLongPress={() => onMessageActions?.()}>
-              <ReplyToMessage mb={1} message={message.replyTo} />
+              {message.replyTo ? <ReplyToMessage mb={3} message={message.replyTo} /> : null}
               <Hyperlink onURLPress={onURLPresent}>{message.content}</Hyperlink>
               {linkAttachment}
             </Bubble>

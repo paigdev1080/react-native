@@ -1,6 +1,5 @@
+import { themeGet } from '@styled-system/theme-get'
 import styled from 'styled-components/native'
-
-import { getColor } from 'services/theme'
 
 export const VerticalLine = styled.View`
   position: absolute;
@@ -8,5 +7,6 @@ export const VerticalLine = styled.View`
   left: 0;
   top: 0;
   bottom: 0;
-  background-color: ${getColor('genericControlSecondary')};
+  background-color: ${themeGet('colors.genericControlSecondary')};
+  border-radius: ${themeGet('space.1')}px;
 `

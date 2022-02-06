@@ -169,14 +169,14 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
               {(option.id === channelVisibility && (
                 <ChosenRadioCircle
                   border="2px solid #0073F7"
-                  borderRadius={10}
+                  borderRadius={4}
                   height={18}
                   mr={3}
                   width={18}
                 >
                   <ChosenRadio
                     backgroundColor="#0073F7"
-                    borderRadius={10}
+                    borderRadius={4}
                     height={10}
                     ml={1}
                     mt={1}
@@ -186,7 +186,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
               )) || (
                 <NotChosenRadio
                   border="2px solid #B2B2B2"
-                  borderRadius={10}
+                  borderRadius={4}
                   height={18}
                   mr={3}
                   width={18}
@@ -208,14 +208,14 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         <Row mb={4}>
           <SelectRow
             border="1px solid #E6E6E6"
-            borderRadius={10}
+            borderRadius={4}
             py={chosenContacts.length ? '6px' : 0}
           >
             {(chosenContacts.length &&
               chosenContacts.map((contact: any) => (
                 <SelectLabel
                   backgroundColor="#F1F1F1"
-                  borderRadius={20}
+                  borderRadius={6}
                   key={contact.user.login}
                   mx={3}
                   my={1}

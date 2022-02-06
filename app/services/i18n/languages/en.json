@@ -36,6 +36,11 @@
       "misc": {
         "singleUserGroupName": "New group with %{nickname}"
       }
+    },
+    "messageKindPreview": {
+      "audio": "Voice message",
+      "photo": "Photo",
+      "video": "Video"
     }
   },
   "navigator": {

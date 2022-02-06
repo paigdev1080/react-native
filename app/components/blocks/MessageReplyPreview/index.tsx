@@ -5,6 +5,9 @@ import { crossSmallIcon, replyArrowIcon } from 'assets/images'
 import { ChatAttachmentKind } from 'constants/enums'
 
 import { useAttachmentContent } from 'services/data'
+import t from 'services/i18n'
+
+import Utils from 'utils'
 
 import { Column, Icon, Image, Row, Text } from 'components/ui'
 
@@ -13,7 +16,7 @@ import { CancelButton } from './styles'
 type Props = {
   attachment?: App.ChatAttachment
   borderTop?: boolean
-  message?: Api.ChatMessage
+  message: Api.ChatMessage
   onCancel?: () => void
 }
 
@@ -21,45 +24,44 @@ function MessageReplyPreview({ attachment, borderTop, message, onCancel }: Props
   const content = useAttachmentContent(attachment)
 
   const contentPreview = useMemo(() => {
-    if (
-      attachment?.kind !== ChatAttachmentKind.Image &&
-      attachment?.kind !== ChatAttachmentKind.Video &&
-      !content
-    ) {
+    if (attachment?.kind !== ChatAttachmentKind.Image) {
       return null
     }
 
-    return <Image image={content} ml={5} size={34} />
+    return <Image borderRadius={5} image={content} mr={3} size={34} />
   }, [attachment, content])
 
   const contentDescription = useMemo(() => {
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return 'Voice message'
+        return t('data.messageKindPreview.audio')
       case ChatAttachmentKind.Image:
-        return 'Photo'
+        return t('data.messageKindPreview.photo')
       case ChatAttachmentKind.Video:
-        return 'Video'
+        return t('data.messageKindPreview.video')
       default:
         return message?.content
     }
   }, [attachment, message])
 
   return (
-    <Row borderTop={borderTop} height={50} pl={5} alignCenter>
+    <Row borderTop={borderTop} height={50} px={5} alignCenter>
       <Row alignCenter stretch>
-        <Icon glyph={replyArrowIcon} size={20} />
+        <Icon glyph={replyArrowIcon} mr={5} size={20} />
+
         {contentPreview}
-        <Column ml={contentPreview ? 3 : 5} stretch>
+
+        <Column stretch>
           <Text color="genericControlSecondary" numberOfLines={1}>
-            {message?.user.login}
+            {Utils.User.getNickname(message.user)}
           </Text>
           <Text color="textSecondary" fontSize={0} numberOfLines={1}>
             {contentDescription}
           </Text>
         </Column>
       </Row>
-      <CancelButton pr={5} onPress={onCancel}>
+
+      <CancelButton onPress={onCancel}>
         <Icon glyph={crossSmallIcon} size={10} tintColor="textSecondary" />
       </CancelButton>
     </Row>
