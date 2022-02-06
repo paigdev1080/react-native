@@ -87,10 +87,10 @@ const MessageInput = forwardRef<Ref, Props>(
           return <Icon glyph={arrowForwardIcon} size={14} tintColor={tintColor} />
         }
         if (stickersPresented && stickersPresentedWideOpened === false) {
-          return <ChevronUpIcon third />
+          return <ChevronUpIcon />
         }
         if (stickersPresented && stickersPresentedWideOpened === true) {
-          return <ChevronDownIcon third />
+          return <ChevronDownIcon />
         }
 
         return (
