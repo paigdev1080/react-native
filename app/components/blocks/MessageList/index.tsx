@@ -1,4 +1,5 @@
 import React, {
+  ComponentProps,
   forwardRef,
   useCallback,
   useImperativeHandle,
@@ -66,6 +67,8 @@ enum ActionSheetOption {
   EditMessage,
   Reply,
 }
+
+type ActionSheetProps = ComponentProps<typeof ActionSheet>
 
 // TODO: localize
 const MessageList = forwardRef<Ref, Props>(
@@ -252,8 +255,7 @@ const MessageList = forwardRef<Ref, Props>(
     const messageSheetOptions = useMemo(() => {
       if (!currentMessage) return []
 
-      // TODO: add proper typing
-      const result: any[] = []
+      const result: ActionSheetProps['options'] = []
 
       if (currentMessage.userId === viewer?.id) {
         if (currentAttachment) {
@@ -274,12 +276,12 @@ const MessageList = forwardRef<Ref, Props>(
             title: s('action.message.option.editMessage'),
           })
         }
-      } else {
-        result.push({
-          id: ActionSheetOption.Reply,
-          title: s('action.message.option.reply'),
-        })
       }
+
+      result.push({
+        id: ActionSheetOption.Reply,
+        title: s('action.message.option.reply'),
+      })
 
       return result
     }, [currentAttachment, currentMessage, viewer, s])
