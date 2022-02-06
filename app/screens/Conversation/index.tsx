@@ -303,7 +303,7 @@ function ConversationScreen({
 
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={Styles.safeArea} bottom>
-          {!!messageReplyData && (
+          {messageReplyData ? (
             <MessageReplyPreview
               attachment={messageReplyData.attachment}
               message={messageReplyData.message}
@@ -312,7 +312,8 @@ function ConversationScreen({
                 setMessageReplyData(undefined)
               }}
             />
-          )}
+          ) : null}
+
           <Column pt={4} px={6} borderTop>
             <MessageInput
               editing={!!eMessage}
