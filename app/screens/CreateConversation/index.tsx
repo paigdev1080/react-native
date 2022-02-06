@@ -136,6 +136,7 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
       <Column px={5} stretch>
         <List
           contacts={data?.contacts?.rows || []}
+          footerHeight={selectable && !isEmpty(selectedIds) ? 120 : 0}
           selectable={selectable}
           selectedIds={selectedIds}
           onItemPress={handleItemPress}

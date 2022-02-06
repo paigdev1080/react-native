@@ -169,7 +169,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
               {(option.id === channelVisibility && (
                 <ChosenRadioCircle
                   border="2px solid #0073F7"
-                  borderRadius={4}
+                  borderRadius="9px"
                   height={18}
                   mr={3}
                   width={18}
@@ -186,7 +186,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
               )) || (
                 <NotChosenRadio
                   border="2px solid #B2B2B2"
-                  borderRadius={4}
+                  borderRadius="9px"
                   height={18}
                   mr={3}
                   width={18}

@@ -1,6 +1,6 @@
 /* eslint no-param-reassign: 0 */
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { ScrollViewProps } from 'react-native'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
@@ -13,6 +13,7 @@ import ContactItem from './ContactItem'
 
 type Props = {
   contacts: Api.Contact[]
+  footerHeight?: number
   selectable: boolean
   selectedIds: string[]
   onItemToggleSelection: (contactId: string, selected: boolean) => void
@@ -25,6 +26,7 @@ const SCROLL_VIEW_PROPS: Partial<ScrollViewProps> = {
 
 function ContactList({
   contacts,
+  footerHeight,
   selectable,
   selectedIds,
   onItemPress,
@@ -48,6 +50,12 @@ function ContactList({
   const handleLayout = (event: any) => {
     setWidth(event.nativeEvent.layout.width)
   }
+
+  const renderFooter = useCallback(() => {
+    if (!footerHeight) return null
+
+    return <Column height={`${footerHeight}px`} />
+  }, [footerHeight])
 
   useEffect(() => {
     setDataProvider((prevState) => prevState.cloneWithRows(contacts))
@@ -74,6 +82,7 @@ function ContactList({
         dataProvider={dataProvider}
         extendedState={{ selectedIds, selectable }}
         layoutProvider={layoutProvider}
+        renderFooter={renderFooter}
         rowRenderer={rowRenderer}
         scrollViewProps={SCROLL_VIEW_PROPS}
       />
