@@ -26,11 +26,16 @@ function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
   const [progress, setProgress] = useState(0)
   const [currentTimeText, setCurrentTimeText] = useState(DEFAULT_TIME_TEXT)
 
-  const durationText = useMemo(() => {
-    if (!attachment?.meta?.duration) return DEFAULT_TIME_TEXT
+  const meta = useMemo(
+    () =>
+      typeof attachment?.meta === 'string' ? JSON.parse(attachment.meta) : attachment?.meta || {},
+    [attachment],
+  )
 
-    return Utils.Audio.mSS(attachment.meta.duration)
-  }, [attachment])
+  const durationText = useMemo(
+    () => (meta?.duration ? Utils.Audio.mSS(meta.duration) : DEFAULT_TIME_TEXT),
+    [meta],
+  )
 
   const handleAction = useCallback(() => {
     switch (state) {
@@ -55,13 +60,13 @@ function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
 
   const handleProgress = useCallback(
     (event) => {
-      if (!attachment?.meta?.duration) return
+      if (!meta?.duration) return
 
       const currentMillis = event.currentTime * 1000
-      setProgress(currentMillis / attachment.meta.duration)
+      setProgress(currentMillis / meta?.duration)
       setCurrentTimeText(Utils.Audio.mSS(currentMillis))
     },
-    [attachment],
+    [meta],
   )
 
   useEffect(() => {
