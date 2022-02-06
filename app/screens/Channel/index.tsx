@@ -275,7 +275,7 @@ function ChannelScreen({
         onURLPresent={onURLPresent}
       />
 
-      {isOwner ? (
+      {isOwner && (
         <Column backgroundColor="backgroundAccent">
           <SafeAreaView style={{ width: '100%' }} bottom>
             {messageReplyData ? (
@@ -315,8 +315,6 @@ function ChannelScreen({
 
           <KeyboardSpacer topSpacing={-bottom} />
         </Column>
-      ) : (
-        <SafeAreaView bottom />
       )}
     </Column>
   )
