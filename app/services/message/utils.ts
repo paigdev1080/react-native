@@ -55,7 +55,10 @@ function removeMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query:
   cache.writeQuery({ ...query, data: { messages: { ...data.messages, rows: messages } } })
 }
 
+// TODO: incorrect typings
 function updateMessage(cache: ApolloCache<any>, message: Api.ChatMessage, query: any) {
+  if (!message?.id) return
+
   const data: any = cache.readQuery(query)
   if (!data) {
     return

@@ -1,7 +1,6 @@
 import { ApolloCache, ApolloClient, useSubscription } from '@apollo/client'
 
 import concat from 'lodash/concat'
-import reject from 'lodash/reject'
 
 import messageFragment from 'graphql/fragments/chat/message.graphql'
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
@@ -13,8 +12,9 @@ import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreate
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
 import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
 import unreadCounterUpdatedSubscription from 'graphql/subscriptions/chat/unreadCounterUpdated.graphql'
+import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
-import { ChatMessageSystemKind } from 'constants/values'
+import { CHANNELS_QUERY_LIMIT, ChatMessageSystemKind } from 'constants/values'
 
 const updateLastMessage = (cache: ApolloCache<any>, message: Api.ChatMessage, erase = false) => {
   const entity = { __typename: 'ChatChannel', channelId: message.channelId }
@@ -70,15 +70,16 @@ const addChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: an
   cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
 }
 
-const removeChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: any) => {
-  const data: any = cache.readQuery(query)
-  if (!data) return
-
-  const channels = reject(data.channels.channels, { id: channel.id })
-  cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
+// TODO: deprecated
+const removeChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel) => {
+  // const data: any = cache.readQuery(query)
+  // if (!data) return
+  //
+  // const channels = reject(data.channels.channels, { id: channel.id })
+  // cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
 }
 
-const cQuery = { query: channelsQuery, variables: { limit: 20 } }
+const cQuery = { query: channelsQuery, variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null } }
 
 function ChatManager() {
   useSubscription(messageCreatedSubscription, {
@@ -119,8 +120,11 @@ function ChatManager() {
   })
 
   useSubscription(channelDeletedSubscription, {
-    onSubscriptionData: ({ client, subscriptionData }) => {
-      removeChannel(client.cache, subscriptionData.data?.channelDeleted, cQuery)
+    onSubscriptionData: async ({ subscriptionData }) => {
+      const channelId = subscriptionData.data?.channelDeleted?.id
+      if (channelId) {
+        ChatChannelUpdater.evict(channelId)
+      }
     },
   })
 
