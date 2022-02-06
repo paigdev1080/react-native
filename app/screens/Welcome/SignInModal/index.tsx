@@ -7,9 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { Platform } from 'react-native'
 import { Field, Form } from 'react-final-form'
-import KeyboardSpacer from 'react-native-keyboard-spacer'
 import validate from 'validate.js'
 
 import { eyeFilledIcon, lockFilledIcon, smartphoneIcon } from 'assets/images'
@@ -18,6 +16,7 @@ import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
+import { KeyboardSpacer } from 'components/new/ui'
 import { BottomSheet, Column, Icon, Link, Row, Text } from 'components/ui'
 
 import { AccessoryContainer, EyeButton, FieldContainer, PinInput, TextInput } from './styles'
@@ -47,15 +46,6 @@ const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
     const [pinHidden, setPinHidden] = useState(true)
 
     const s = useScopedI18n('screen.welcome')
-
-    const spacer = useMemo(() => {
-      // TODO: extract to component
-      if (Platform.OS === 'ios') {
-        return <KeyboardSpacer />
-      }
-
-      return <></>
-    }, [])
 
     const constraints = useMemo(
       () => ({
@@ -180,7 +170,8 @@ const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
             <Link style={{ height: 40 }} title="Forgot PIN" onPress={onForgotPIN} />
           </Row>
         </Column>
-        {spacer}
+
+        <KeyboardSpacer />
       </BottomSheet>
     )
   },
