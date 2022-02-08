@@ -61,20 +61,20 @@ export const SwapCurrencyIconContainer = styled.View`
   position: relative;
 `
 
+// Will be removed, it's just to show the icon is implemented properly
 export const SwapCurrencyIconTop = styled.View`
   position: absolute;
   top: 0;
   left: 0;
-  // Will be removed, it's just to show the icon is implemented properly
   border: 1px solid blue;
-  border-radius: 20;
+  border-radius: 20px;
 `
 
+// Will be removed, it's just to show the icon is implemented properly
 export const SwapCurrencyIconBottom = styled.View`
   position: absolute;
   bottom: 0;
   right: 0;
-  // Will be removed, it's just to show the icon is implemented properly
   border: 1px solid red;
-  border-radius: 20;
+  border-radius: 20px;
 `

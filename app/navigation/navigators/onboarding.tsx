@@ -15,7 +15,7 @@ import Utils from 'utils'
 
 import { SetupProfileScreen } from 'screens'
 
-const Stack = createStackNavigator<OnboardingStackParamList>()
+const Stack = createStackNavigator()
 
 function OnboardingNavigator() {
   const [completeOnboardingStep] = useMutation(completeOnboardingStepMutation, {

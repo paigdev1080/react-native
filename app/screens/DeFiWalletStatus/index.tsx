@@ -18,7 +18,7 @@ function DeFiWalletStatusScreen({ onBuyCoin }: Props) {
   useEffect(() => {
     if (progress.seconds === 0) {
       setRefreshDisabled(false)
-      return
+      return undefined
     }
 
     const interval = setInterval(() => {

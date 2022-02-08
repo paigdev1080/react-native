@@ -13,7 +13,8 @@
     "ios:run:production": "npx react-native run-ios --scheme \"Production\"",
     "ios:run:production:max": "npx react-native run-ios --scheme \"Production\" --simulator=\"iPhone 12 Pro Max\"",
     "codegen:graphql": "NODE_ENV=staging node scripts/codegenGraphQL.js",
-    "lint": "eslint 'app/**/*.{js,ts,tsx}' --fix",
+    "lint": "eslint 'app/**/*.{js,ts,jsx,tsx}' --fix",
+    "lint:styles": "stylelint 'app/**/*.{js,ts,jsx,tsx}'",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
     "clean:android": "cd ./android && ./gradlew clean && ./gradlew cleanBuildCache",
     "clean:android:gradleCache": "rm -rf ~/.gradle/cache",
@@ -27,8 +28,9 @@
     "ios:devices": "xcrun simctl list devices",
     "pods:reinstall": "cd ios && rm -rf Pods && rm -rf Podfile.lock && pod install",
     "patch": "patch-package",
-    "postversion": "react-native-version --legacy",
-    "postinstall": "patch & npx jetify"
+    "postversion": "react-native-version",
+    "postinstall": "patch-package",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@apollo/client": "3.3.16",
@@ -177,7 +179,7 @@
     "eslint-plugin-react": "7.23.2",
     "eslint-plugin-react-hooks": "4.2.0",
     "eslint-plugin-simple-import-sort": "7.0.0",
-    "husky": "5.1.1",
+    "husky": "7.0.4",
     "lint-staged": "10.5.4",
     "metro-react-native-babel-preset": "0.66.0",
     "patch-package": "6.4.7",
@@ -190,15 +192,10 @@
     "stylelint-processor-styled-components": "1.10.0",
     "typescript": "4.2.4"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
   "lint-staged": {
-    "app/**/*.{js,jsx,json}": [
+    "app/**/*.{js,ts,tsx,jsx}": [
       "yarn lint",
-      "yarn stylelint",
+      "yarn lint:styles",
       "prettier --config .prettierrc --write"
     ]
   }

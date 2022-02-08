@@ -3,14 +3,11 @@ import { StatusBar } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
-
-
 import { MarginProps } from 'styled-system'
 
 import t from 'services/i18n'
 import { showError } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
-
 
 import { SectionControl } from 'components/blocks'
 import Wallet from 'components/blocks/WalletList/Items/Wallet'
@@ -52,7 +49,6 @@ function WalletScreen({
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
-
 
   // TODO: localize
   const sections = useMemo(
@@ -107,7 +103,6 @@ function WalletScreen({
       })
     }
   }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
-
 
   return (
     <Column stretch>

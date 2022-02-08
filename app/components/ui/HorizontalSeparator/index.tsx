@@ -1,5 +1,5 @@
-import { pick } from '@styled-system/props'
 import React from 'react'
+import { pick } from '@styled-system/props'
 
 import { Props as ViewProps, Row } from 'components/ui/View'
 

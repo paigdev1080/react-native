@@ -6,9 +6,8 @@ import map from 'lodash/map'
 
 import { Row } from 'components/ui'
 
-import Item from './Item'
-
 import { Interval } from '../utils'
+import Item from './Item'
 
 type Props = MarginProps &
   PaddingProps & {

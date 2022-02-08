@@ -15,8 +15,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onTermsOfService?: () => void
 }
 
-// @ts-ignore
-const isHermes = () => !!global.HermesInternal
+const isHermes = () => typeof HermesInternal === 'object' && HermesInternal !== null
 
 // TODO: localize
 function AboutAppScreen({ onPrivacy, onTermsOfService }: Props) {

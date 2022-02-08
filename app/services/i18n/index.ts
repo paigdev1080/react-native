@@ -1,5 +1,5 @@
-import i18n from 'i18n-js'
 import { useCallback } from 'react'
+import i18n from 'i18n-js'
 import { getLocales } from 'react-native-localize'
 
 import find from 'lodash/find'

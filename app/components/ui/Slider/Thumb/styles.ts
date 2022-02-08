@@ -10,5 +10,5 @@ export const Container = styled.View`
   border-radius: ${THUMB_RADIUS};
   border-width: 5;
   border-color: ${getColor('genericControlSecondary')};
-  background-color: ${getColor('genericControlSecondary')}; ;
+  background-color: ${getColor('genericControlSecondary')};
 `
