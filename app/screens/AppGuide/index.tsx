@@ -148,8 +148,7 @@ function AppGuideScreen(props: Props) {
             )}
           </OpacityButton>
         </Row>
-  <ProgressBar right={barOffset} />
-      
+        <ProgressBar right={barOffset} />
       </Column>
 
       <FlatList

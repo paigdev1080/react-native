@@ -1,6 +1,6 @@
-import { pick } from '@styled-system/props'
 import React from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
+import { pick } from '@styled-system/props'
 
 import Text from 'components/ui/Text'
 

@@ -1,3 +1,5 @@
+/* eslint max-classes-per-file: 0 */
+
 declare namespace Api {
   type Viewer = {
     id: string

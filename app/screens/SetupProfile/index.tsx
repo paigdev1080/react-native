@@ -22,7 +22,7 @@ import { useExtraScrollHeight } from 'hooks'
 import { PhotoPicker } from 'components/blocks'
 import { Button, Column, KeyboardAwareScrollView, Text, TextInput } from 'components/ui'
 
-type Props = StackScreenProps<OnboardingStackParamList, Routes.SetupProfile> & {
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish: () => void
 }
 

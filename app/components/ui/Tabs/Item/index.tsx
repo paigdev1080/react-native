@@ -3,9 +3,8 @@ import React, { useCallback } from 'react'
 import Text from 'components/ui/Text'
 import { Column } from 'components/ui/View'
 
-import { Container, Icon } from './styles'
-
 import { Tab } from '../index.types'
+import { Container, Icon } from './styles'
 
 type Props = {
   active: boolean
