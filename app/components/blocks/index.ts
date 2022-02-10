@@ -6,7 +6,6 @@ import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
 import ChannelInviteLink from './ChannelInviteLink'
 import CommunicationPanel from './CommunicationPanel'
-import ConversationList from './ConversationList'
 import CurrencyAmountInput from './CurrencyAmountInput'
 import CurrencyInput from './CurrencyInput'
 import EyeButton from './EyeButton'
@@ -37,7 +36,6 @@ export {
   ChannelItem,
   ChannelInviteLink,
   CommunicationPanel,
-  ConversationList,
   CurrencyAmountInput,
   CurrencyInput,
   EyeButton,

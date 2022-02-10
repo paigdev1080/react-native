@@ -3,6 +3,9 @@ import { pick } from '@styled-system/props'
 
 import head from 'lodash/head'
 
+import DoubleTickIcon from 'assets/images/doubleTick.svg'
+import TickIcon from 'assets/images/tick.svg'
+
 import { ChatAttachmentKind } from 'constants/enums'
 import { ChatChannelKind, ChatMessageSystemKind } from 'constants/values'
 
@@ -15,6 +18,7 @@ import { UserImage } from 'components/blocks'
 import { Column, Row, Text } from 'components/ui'
 
 import { Container, ContainerProps, Message, Time } from './styles'
+import UnreadCounter from './UnreadCounter'
 
 type Props = ContainerProps & {
   item: Api.ChatChannel
@@ -26,6 +30,14 @@ type Props = ContainerProps & {
 
 function ChannelItem({ item, onPress, ...rest }: Props) {
   const { viewer } = useApp()
+
+  const participants = viewer ? Utils.Chat.getOtherParticipants(item, viewer) : []
+  const name = viewer ? Utils.Chat.getConversationName(item, viewer) : ''
+  const unread = item.hasUnreadMessages
+  const user = head(participants)?.user
+  const incoming = item.lastMessage?.userId !== viewer?.id
+  const isGroupOrChannel =
+    item.kind === ChatChannelKind.Group || item.kind === ChatChannelKind.Broadcast
 
   const messageContent = useMemo(() => {
     const attachment = head(item.lastMessage?.attachments)
@@ -53,17 +65,25 @@ function ChannelItem({ item, onPress, ...rest }: Props) {
     return item.lastMessage?.content
   }, [item])
 
+  const metaEl = useMemo(() => {
+    if (item.unreadCount > 0) {
+      return <UnreadCounter count={item.unreadCount} ml={3} />
+    }
+
+    if (incoming) {
+      return null
+    }
+
+    if (item.lastMessage?.read) {
+      return <DoubleTickIcon fill="chat.channelItem.readIndicator.tintColor" ml={3} />
+    }
+
+    return <TickIcon fill="chat.channelItem.readIndicator.tintColor" ml={3} />
+  }, [item, incoming])
+
   if (!viewer) {
     return null
   }
-
-  const participants = Utils.Chat.getOtherParticipants(item, viewer)
-  const name = Utils.Chat.getConversationName(item, viewer)
-  const unread = item.hasUnreadMessages
-  const user = head(participants)?.user
-  const incoming = item.lastMessage?.userId !== viewer?.id
-  const isGroupOrChannel =
-    item.kind === ChatChannelKind.Group || item.kind === ChatChannelKind.Broadcast
 
   return (
     <Container {...pick(rest)} onPress={onPress}>
@@ -84,33 +104,33 @@ function ChannelItem({ item, onPress, ...rest }: Props) {
       )}
 
       <Column ml={5} py={4} justifyCenter stretch>
-        <Column height="50px" justifyAround>
+        <Column height="50px" justifyBetween>
           <Row alignCenter justifyBetween>
-            <Text fontSize={2} numberOfLines={1} bold stretch>
+            <Text fontSize={2} lineHeight={3} numberOfLines={1} bold stretch>
               {name}
             </Text>
 
-            {!!item.lastMessage && (
+            {item.lastMessage ? (
               <Time fontSize={0} ml={3} unread={unread}>
                 {Utils.Chat.getRelativeTime(item.lastMessage)}
               </Time>
-            )}
+            ) : null}
           </Row>
 
-          {!!item.lastMessage && (
-            <Row height="20px" alignCenter justifyBetween>
+          {item.lastMessage ? (
+            <Row height="22px" alignCenter justifyBetween>
               <Message numberOfLines={1} unread={unread} medium stretch>
                 {messageContent}
               </Message>
+
+              {metaEl}
             </Row>
-          )}
+          ) : null}
         </Column>
       </Column>
     </Container>
   )
 }
-
-// {renderMeta()}
 
 export default memo(
   ChannelItem,

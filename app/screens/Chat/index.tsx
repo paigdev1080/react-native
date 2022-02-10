@@ -31,10 +31,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   })
 
   const loadingMore = networkStatus === NetworkStatus.fetchMore
+  const hasMore = !!data?.channels?.cursor?.next
 
   const handleLoadMore = useCallback(() => {
     const cursor = data?.channels?.cursor
-    if (!cursor?.next || loadingMore) {
+
+    if (!hasMore || loadingMore) {
       return
     }
 
@@ -53,7 +55,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
         })
       },
     })
-  }, [data, loadingMore, fetchMore])
+  }, [data, loadingMore, hasMore, fetchMore])
 
   useAppBecomeActive(() => {
     refetch({ limit: CHANNELS_QUERY_LIMIT, cursor: null }).then()
@@ -63,6 +65,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
     <Column stretch>
       <ChannelList
         channels={data?.channels?.rows || []}
+        hasMore={hasMore}
         loadingMore={loadingMore}
         onChannelPress={onOpenConversation}
         onLoadMore={handleLoadMore}
