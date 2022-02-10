@@ -23,9 +23,8 @@ import Utils from 'utils'
 
 import { FABContainer } from 'screens/Chat/styles'
 import { TextControl } from 'screens/CreateChannel/styles'
-import List from 'screens/CreateConversation/List' // TODO: the hell ??!?!?!?!?!?!
 
-import { ChannelInviteLink, UserImage } from 'components/blocks'
+import { ChannelInviteLink, SelectableContactList, UserImage } from 'components/blocks'
 import { LoaderModal } from 'components/blocks/modals'
 import { Column, GradientButton, Icon, Row, Text } from 'components/ui'
 
@@ -88,7 +87,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
     setChosenContacts(newChosenContacts)
   }, [data, selectedIds])
 
-  const handleItemToggleSelection = (contactUserId, nextSelected) => {
+  const handleContactToggleSelection = (contactUserId, nextSelected) => {
     const newSelectedIds = selectedIds.filter((selectedId) => {
       if (nextSelected === false) {
         return selectedId !== contactUserId
@@ -154,68 +153,65 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
     (channelVisibility === ChatChannelVisibility.Public && selectedIds.length)
 
   return (
-    <Column pl={16} pr={16} pt={5} stretch>
-      <Text fontSize={2} mb={5} bold>
-        Channel Type
-      </Text>
-      <Column mb={7}>
-        {radioOptions &&
-          radioOptions.map((option) => (
-            <RadioButtonContainer
-              key={option.id}
-              mb={5}
-              onPress={() => setChannelVisibility(option.id)}
-            >
-              {(option.id === channelVisibility && (
-                <ChosenRadioCircle
-                  border="2px solid #0073F7"
-                  borderRadius="9px"
-                  height={18}
-                  mr={3}
-                  width={18}
-                >
-                  <ChosenRadio
-                    backgroundColor="#0073F7"
-                    borderRadius={4}
-                    height={10}
-                    ml={1}
-                    mt={1}
-                    width={10}
+    <Column pt={5} stretch>
+      <Column px={5}>
+        <Text fontSize={2} mb={5} bold>
+          Channel Type
+        </Text>
+
+        <Column mb={7}>
+          {radioOptions &&
+            radioOptions.map((option) => (
+              <RadioButtonContainer
+                key={option.id}
+                mb={5}
+                onPress={() => setChannelVisibility(option.id)}
+              >
+                {(option.id === channelVisibility && (
+                  <ChosenRadioCircle
+                    border="2px solid #0073F7"
+                    borderRadius="9px"
+                    height={18}
+                    mr={3}
+                    width={18}
+                  >
+                    <ChosenRadio
+                      backgroundColor="#0073F7"
+                      borderRadius={4}
+                      height={10}
+                      ml={1}
+                      mt={1}
+                      width={10}
+                    />
+                  </ChosenRadioCircle>
+                )) || (
+                  <NotChosenRadio
+                    border="2px solid #B2B2B2"
+                    borderRadius="9px"
+                    height={18}
+                    mr={3}
+                    width={18}
                   />
-                </ChosenRadioCircle>
-              )) || (
-                <NotChosenRadio
-                  border="2px solid #B2B2B2"
-                  borderRadius="9px"
-                  height={18}
-                  mr={3}
-                  width={18}
-                />
-              )}
-              <Text>{option.title}</Text>
-            </RadioButtonContainer>
-          ))}
-      </Column>
+                )}
+                <Text>{option.title}</Text>
+              </RadioButtonContainer>
+            ))}
+        </Column>
 
-      {channelVisibility === ChatChannelVisibility.Private && (
-        <ChannelInviteLink
-          channelInfo={{ name: channelData?.name }}
-          invitationToken={channelData?.invitationToken}
-        />
-      )}
+        {channelVisibility === ChatChannelVisibility.Private && (
+          <ChannelInviteLink
+            channelInfo={{ name: channelData?.name }}
+            invitationToken={channelData?.invitationToken}
+          />
+        )}
 
-      {channelVisibility === ChatChannelVisibility.Public && (
-        <Row mb={4}>
-          <SelectRow
-            border="1px solid #E6E6E6"
-            borderRadius={4}
-            py={chosenContacts.length ? '6px' : 0}
-          >
+        {channelVisibility === ChatChannelVisibility.Public && (
+          <SelectRow borderRadius={3} py={chosenContacts.length ? '6px' : 0}>
             {(chosenContacts.length &&
               chosenContacts.map((contact: any) => (
                 <SelectLabel
                   backgroundColor="#F1F1F1"
-                  borderRadius={6}
+                  borderRadius="15px"
                   key={contact.user.login}
                   mx={3}
                   my={1}
@@ -243,16 +239,15 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
               />
             )}
           </SelectRow>
-        </Row>
-      )}
+        )}
+      </Column>
 
       {channelVisibility === ChatChannelVisibility.Public && (
-        <List
+        <SelectableContactList
           contacts={data?.contacts?.rows || []}
           selectedIds={selectedIds}
           selectable
-          onItemPress={noop /* TODO: make callback optional */}
-          onItemToggleSelection={handleItemToggleSelection}
+          onContactToggleSelection={handleContactToggleSelection}
         />
       )}
 

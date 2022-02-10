@@ -1,5 +1,6 @@
 import merge from 'lodash/merge'
 
+import palette from '../palette'
 import backgroundColors from './background'
 import blockColors from './block'
 import borderColors from './border'
@@ -45,4 +46,6 @@ export default merge(
   uiColors,
   progressBarColors,
   input,
+
+  { success: palette.jade, textContrast: palette.white },
 )

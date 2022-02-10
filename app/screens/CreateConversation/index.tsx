@@ -7,7 +7,7 @@ import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
 import without from 'lodash/without'
 
-import { channelIcon, groupIcon, listSelectionIcon } from 'assets/images'
+import { channelIcon, listSelectionIcon } from 'assets/images'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
@@ -21,9 +21,9 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
+import { SelectableContactList } from 'components/blocks'
 import { Button, Column, HeaderButton, Icon, Text } from 'components/ui'
 
-import List from './List'
 import { Container, Footer, MenuButton } from './styles'
 
 type Props = {
@@ -67,14 +67,14 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
     [kind, createChannel],
   )
 
-  const handleItemPress = useCallback(
+  const handleContactPress = useCallback(
     (userId) => {
       openConversation([userId])
     },
     [openConversation],
   )
 
-  const handleItemToggleSelection = useCallback((userId, selected) => {
+  const handleContactToggleSelection = useCallback((userId, selected) => {
     setSelectedIds((prevState) =>
       selected ? concat(prevState, userId) : without(prevState, userId),
     )
@@ -133,16 +133,15 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
       <Container pb={3} pl={5} pt={3}>
         <Text>All Contact</Text>
       </Container>
-      <Column px={5} stretch>
-        <List
-          contacts={data?.contacts?.rows || []}
-          footerHeight={selectable && !isEmpty(selectedIds) ? 120 : 0}
-          selectable={selectable}
-          selectedIds={selectedIds}
-          onItemPress={handleItemPress}
-          onItemToggleSelection={handleItemToggleSelection}
-        />
-      </Column>
+
+      <SelectableContactList
+        contacts={data?.contacts?.rows || []}
+        // footerHeight={selectable && !isEmpty(selectedIds) ? 120 : 0}
+        selectable={selectable}
+        selectedIds={selectedIds}
+        onContactPress={handleContactPress}
+        onContactToggleSelection={handleContactToggleSelection}
+      />
 
       {selectable && !isEmpty(selectedIds) && (
         <Footer p={5}>
