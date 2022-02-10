@@ -1,4 +1,6 @@
+import ChannelItem from './ListItems/Channel'
 import SelectableContactItem from './ListItems/SelectableContact'
+import ChannelList from './Lists/Channel'
 import SelectableContactList from './Lists/SelectableContact'
 import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
@@ -31,6 +33,8 @@ export * from './storybook'
 export {
   AttachmentModal,
   AttachmentsPreview,
+  ChannelList,
+  ChannelItem,
   ChannelInviteLink,
   CommunicationPanel,
   ConversationList,

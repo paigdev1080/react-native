@@ -94,7 +94,7 @@ export default {
       },
     },
 
-    conversationItem: {
+    channelItem: {
       message: {
         color: palette.gray100,
 
@@ -165,7 +165,7 @@ export default {
           },
         },
 
-        conversationItem: {
+        channelItem: {
           message: {
             color: chroma(palette.white).alpha(0.6).css(),
 

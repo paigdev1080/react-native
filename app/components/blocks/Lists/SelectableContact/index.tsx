@@ -12,8 +12,8 @@ type Props = {
   contacts: Api.Contact[]
   selectable: boolean
   selectedIds: string[]
-  onContactToggleSelection?: (contactId: string, selected: boolean) => void
-  onContactPress?: (contactId: string) => void
+  onContactToggleSelection?: (contact: Api.Contact, selected: boolean) => void
+  onContactPress?: (contact: Api.Contact) => void
 }
 
 function SelectableContactList({

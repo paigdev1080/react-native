@@ -13,7 +13,7 @@ import { CHANNELS_QUERY_LIMIT } from 'constants/values'
 
 import { useAppBecomeActive } from 'hooks'
 
-import { ConversationList } from 'components/blocks'
+import { ChannelList, ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
 import { FABContainer } from './styles'
@@ -61,12 +61,13 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
 
   return (
     <Column stretch>
-      <ConversationList
+      <ChannelList
         channels={data?.channels?.rows || []}
         loadingMore={loadingMore}
+        onChannelPress={onOpenConversation}
         onLoadMore={handleLoadMore}
-        onOpenConversation={onOpenConversation}
       />
+
       <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
