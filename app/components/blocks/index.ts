@@ -1,3 +1,5 @@
+import SelectableContactItem from './ListItems/SelectableContact'
+import SelectableContactList from './Lists/SelectableContact'
 import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
 import ChannelInviteLink from './ChannelInviteLink'
@@ -47,6 +49,8 @@ export {
   PlayButton,
   SearchInput,
   SectionControl,
+  SelectableContactItem,
+  SelectableContactList,
   UserImage,
   VideoModal,
   WalletList,

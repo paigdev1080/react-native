@@ -61,5 +61,5 @@
   },
   "typeRoots": ["node_modules/@types", "app/types"],
   "exclude": ["node_modules"],
-  "include": ["index.js", "app", "stylelint.config.js", "metro.config.js", "babel.config.js"]
+  "include": ["index.js", "app", "*.config.js", "scripts"]
 }

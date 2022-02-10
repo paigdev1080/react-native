@@ -146,6 +146,9 @@
   },
   "devDependencies": {
     "@bam.tech/react-native-graphql-transformer": "0.1.5",
+    "@svgr/core": "6.2.1",
+    "@svgr/plugin-jsx": "6.2.1",
+    "@svgr/plugin-svgo": "6.2.0",
     "@graphql-codegen/cli": "2.4.0",
     "@graphql-codegen/schema-ast": "2.4.1",
     "@graphql-codegen/typescript": "2.4.2",

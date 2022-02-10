@@ -1,4 +1,5 @@
 import { TouchableOpacity } from 'react-native'
+import { themeGet } from '@styled-system/theme-get'
 import styled from 'styled-components/native'
 import {
   border,
@@ -33,15 +34,13 @@ export const SelectLabel = styled(Row)<SelectLabelProps>`
   ${flexbox}
 `
 
-type SelectRowProps = BorderProps
-
-export const SelectRow = styled(Row)<SelectRowProps>`
+export const SelectRow = styled(Row)`
   align-items: center;
   width: 100%;
   min-height: 48px;
   flex-wrap: wrap;
-
-  ${border}
+  border-width: 1px;
+  border-color: ${themeGet('colors.list.border.color')};
 `
 
 type RadioButtonContainerProps = MarginProps & FlexboxProps
