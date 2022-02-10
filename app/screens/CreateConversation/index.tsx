@@ -68,15 +68,15 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
   )
 
   const handleContactPress = useCallback(
-    (userId) => {
-      openConversation([userId])
+    (contact: Api.Contact) => {
+      openConversation([contact.user.id])
     },
     [openConversation],
   )
 
-  const handleContactToggleSelection = useCallback((userId, selected) => {
+  const handleContactToggleSelection = useCallback((contact: Api.Contact, selected: boolean) => {
     setSelectedIds((prevState) =>
-      selected ? concat(prevState, userId) : without(prevState, userId),
+      selected ? concat(prevState, contact.user.id) : without(prevState, contact.user.id),
     )
   }, [])
 
@@ -136,7 +136,7 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
 
       <SelectableContactList
         contacts={data?.contacts?.rows || []}
-        // footerHeight={selectable && !isEmpty(selectedIds) ? 120 : 0}
+        pb={selectable && !isEmpty(selectedIds) ? 120 : 0}
         selectable={selectable}
         selectedIds={selectedIds}
         onContactPress={handleContactPress}

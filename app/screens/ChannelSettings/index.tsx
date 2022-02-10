@@ -2,8 +2,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import concat from 'lodash/concat'
 import map from 'lodash/map'
-import noop from 'lodash/noop'
+import without from 'lodash/without'
 
 import { chevronRightIcon } from 'assets/images'
 
@@ -44,7 +45,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 function ChannelSettingsScreen({ onFinish, route }: Props) {
   const [loading, setLoading] = useState(false)
   const [channelVisibility, setChannelVisibility] = useState(ChatChannelVisibility.Private)
-  const [selectedIds, setSelectedIds] = useState([]) as any
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [chosenContacts, setChosenContacts] = useState([])
 
   const [createChannel] = useMutation(createChannelMutation, {
@@ -87,17 +88,10 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
     setChosenContacts(newChosenContacts)
   }, [data, selectedIds])
 
-  const handleContactToggleSelection = (contactUserId, nextSelected) => {
-    const newSelectedIds = selectedIds.filter((selectedId) => {
-      if (nextSelected === false) {
-        return selectedId !== contactUserId
-      }
-      return true
-    })
-    if (nextSelected === true) {
-      newSelectedIds.push(contactUserId)
-    }
-    setSelectedIds(newSelectedIds)
+  const handleContactToggleSelection = (contact: Api.Contact, selected: boolean) => {
+    setSelectedIds((prevState) =>
+      selected ? concat(prevState, contact.user.id) : without(prevState, contact.user.id),
+    )
   }
 
   const handleFinish = useCallback(async () => {

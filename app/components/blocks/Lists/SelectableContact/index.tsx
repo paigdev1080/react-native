@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react'
+import { pick } from '@styled-system/props'
 
 import includes from 'lodash/includes'
 
@@ -9,7 +10,6 @@ import { ItemSeparator } from './styles'
 
 type Props = {
   contacts: Api.Contact[]
-  // footerHeight?: number
   selectable: boolean
   selectedIds: string[]
   onContactToggleSelection?: (contactId: string, selected: boolean) => void
@@ -22,11 +22,11 @@ function SelectableContactList({
   selectedIds,
   onContactPress,
   onContactToggleSelection,
+  ...rest
 }: Props) {
   const renderContact = useCallback(
     ({ item }) => {
-      const id = item.user?.id
-      const selected = includes(selectedIds, id)
+      const selected = includes(selectedIds, item.user?.id)
 
       return (
         <SelectableContactItem
@@ -34,8 +34,8 @@ function SelectableContactList({
           px={5}
           selectable={selectable}
           selected={selected}
-          onPress={() => onContactPress?.(id)}
-          onToggleSelection={() => onContactToggleSelection?.(id, !selected)}
+          onPress={() => onContactPress?.(item)}
+          onToggleSelection={() => onContactToggleSelection?.(item, !selected)}
         />
       )
     },
@@ -43,7 +43,12 @@ function SelectableContactList({
   )
 
   return (
-    <FlatList ItemSeparatorComponent={ItemSeparator} data={contacts} renderItem={renderContact} />
+    <FlatList
+      {...pick(rest)}
+      ItemSeparatorComponent={ItemSeparator}
+      data={contacts}
+      renderItem={renderContact}
+    />
   )
 }
 

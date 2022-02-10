@@ -5,12 +5,27 @@ import FS from 'react-native-fs'
 import useSWR from 'swr'
 
 import deleteAttachmentsMutation from 'graphql/mutations/chat/deleteAttachments.graphql'
-import messageQuery from 'graphql/queries/chat/message.graphql'
 import ChatAttachmentUpdater from 'graphql/updaters/chatAttachment'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
 import Shared from 'services/shared'
+
+function arePropsEqual<T extends Record<string, any>>(ignoredProps: (keyof T)[]) {
+  return (prevProps: T, nextProps: T) => {
+    const keys = Object.keys(prevProps)
+
+    for (let i = 0; i <= keys.length; i++) {
+      const prop = keys[i]
+
+      if (prevProps[prop] !== nextProps[prop] && !ignoredProps.includes(prop)) {
+        return false
+      }
+    }
+
+    return true
+  }
+}
 
 function shouldCache(attachment?: App.ChatAttachment) {
   return (
@@ -86,4 +101,4 @@ async function deleteAttachment(attachment: App.ChatAttachment) {
   })
 }
 
-export { deleteAttachment, useAttachmentContent }
+export { deleteAttachment, useAttachmentContent, arePropsEqual }
