@@ -13,7 +13,7 @@ import { CHANNELS_QUERY_LIMIT } from 'constants/values'
 
 import { useAppBecomeActive } from 'hooks'
 
-import { ConversationList } from 'components/blocks'
+import { ChannelList, ConversationList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
 import { FABContainer } from './styles'
@@ -31,10 +31,12 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   })
 
   const loadingMore = networkStatus === NetworkStatus.fetchMore
+  const hasMore = !!data?.channels?.cursor?.next
 
   const handleLoadMore = useCallback(() => {
     const cursor = data?.channels?.cursor
-    if (!cursor?.next || loadingMore) {
+
+    if (!hasMore || loadingMore) {
       return
     }
 
@@ -53,7 +55,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
         })
       },
     })
-  }, [data, loadingMore, fetchMore])
+  }, [data, loadingMore, hasMore, fetchMore])
 
   useAppBecomeActive(() => {
     refetch({ limit: CHANNELS_QUERY_LIMIT, cursor: null }).then()
@@ -61,12 +63,14 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
 
   return (
     <Column stretch>
-      <ConversationList
+      <ChannelList
         channels={data?.channels?.rows || []}
+        hasMore={hasMore}
         loadingMore={loadingMore}
+        onChannelPress={onOpenConversation}
         onLoadMore={handleLoadMore}
-        onOpenConversation={onOpenConversation}
       />
+
       <FABContainer bottom={6} right={5}>
         <GradientButton
           icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}

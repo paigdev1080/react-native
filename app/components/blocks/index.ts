@@ -1,10 +1,11 @@
+import ChannelItem from './ListItems/Channel'
 import SelectableContactItem from './ListItems/SelectableContact'
+import ChannelList from './Lists/Channel'
 import SelectableContactList from './Lists/SelectableContact'
 import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
 import ChannelInviteLink from './ChannelInviteLink'
 import CommunicationPanel from './CommunicationPanel'
-import ConversationList from './ConversationList'
 import CurrencyAmountInput from './CurrencyAmountInput'
 import CurrencyInput from './CurrencyInput'
 import EyeButton from './EyeButton'
@@ -31,9 +32,10 @@ export * from './storybook'
 export {
   AttachmentModal,
   AttachmentsPreview,
+  ChannelList,
+  ChannelItem,
   ChannelInviteLink,
   CommunicationPanel,
-  ConversationList,
   CurrencyAmountInput,
   CurrencyInput,
   EyeButton,

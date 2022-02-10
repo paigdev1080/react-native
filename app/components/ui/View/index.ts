@@ -42,6 +42,7 @@ export type Props = BorderRadiusProps &
     fullHeight?: boolean
     fullWidth?: boolean
     invisible?: boolean
+    justifyAround?: boolean
     justifyCenter?: boolean
     justifyBetween?: boolean
     justifyEnd?: boolean
@@ -108,6 +109,12 @@ const invisibleCss: styleFn = ({ invisible }: Props) =>
     opacity: 0;
   `
 
+const justifyAroundCss: styleFn = ({ justifyAround }: Props) =>
+  justifyAround &&
+  css`
+    justify-content: space-around;
+  `
+
 const justifyCenterCss: styleFn = ({ justifyCenter }: Props) =>
   justifyCenter &&
   css`
@@ -156,6 +163,7 @@ const Element = styled.View<Props>`
   ${invisibleCss}
   ${justifyCenterCss}
   ${justifyEndCss}
+  ${justifyAroundCss}
   ${justifyBetweenCss}
   ${noShrinkCss}
   ${stretchCss}
