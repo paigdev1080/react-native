@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { pick } from '@styled-system/props'
 
 import CheckmarkIcon from 'assets/images/checkmark.svg'
+
+import { arePropsEqual } from 'services/data'
 
 import Utils from 'utils'
 
@@ -64,4 +66,7 @@ function SelectableContactItem({
   )
 }
 
-export default SelectableContactItem
+export default memo(
+  SelectableContactItem,
+  arePropsEqual<Props>(['onPress', 'onToggleSelection']),
+)
