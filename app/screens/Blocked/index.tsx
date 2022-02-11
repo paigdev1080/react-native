@@ -15,10 +15,8 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { PromptSheet } from 'components/blocks'
+import { PromptSheet, SelectableContactList } from 'components/blocks'
 import { BottomSheet, Column, Icon, Text } from 'components/ui'
-
-import List from './List'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string>
 
@@ -99,7 +97,7 @@ function BlockedScreen(props: Props) {
 
   return (
     <>
-      <List contacts={data?.contacts?.rows} onContactPress={handleContactPress} />
+      <SelectableContactList contacts={data?.contacts?.rows} onContactPress={handleContactPress} />
 
       <PromptSheet
         message={s('prompt.unblock.message', { nickname })}

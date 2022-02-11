@@ -22,7 +22,7 @@ type Props = ContainerProps & {
 
 function SelectableContactItem({
   item,
-  selectable = true,
+  selectable = false,
   selected = false,
   onPress,
   onToggleSelection,

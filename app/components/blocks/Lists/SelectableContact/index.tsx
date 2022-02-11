@@ -10,16 +10,16 @@ import { ItemSeparator } from './styles'
 
 type Props = {
   contacts: Api.Contact[]
-  selectable: boolean
-  selectedIds: string[]
+  selectable?: boolean
+  selectedIds?: string[]
   onContactToggleSelection?: (contact: Api.Contact, selected: boolean) => void
   onContactPress?: (contact: Api.Contact) => void
 }
 
 function SelectableContactList({
   contacts,
-  selectable,
-  selectedIds,
+  selectable = false,
+  selectedIds = [],
   onContactPress,
   onContactToggleSelection,
   ...rest
