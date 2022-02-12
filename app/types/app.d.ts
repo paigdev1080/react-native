@@ -1,4 +1,5 @@
 // eslint-disable-next-line max-classes-per-file
+import { NotificationEvent } from 'constants/enums'
 import { COIN, TW_COIN } from 'constants/wallet'
 
 import { Attachment, UploadProgress } from 'services/file'
@@ -21,6 +22,11 @@ declare global {
       name?: string
       type?: string
       uri?: string
+    }
+
+    interface NotificationAdditionalData {
+      event: NotificationEvent
+      channelId?: string
     }
 
     interface ChannelCreateData {
