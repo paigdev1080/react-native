@@ -9,6 +9,7 @@ import { v4 } from 'uuid'
 import compact from 'lodash/compact'
 import join from 'lodash/join'
 import map from 'lodash/map'
+import slice from 'lodash/slice'
 import split from 'lodash/split'
 import startsWith from 'lodash/startsWith'
 import toLower from 'lodash/toLower'
@@ -34,11 +35,16 @@ function getFirstLink(text?: string): string | undefined {
   return text ? linkify().match(text)?.[0]?.url : undefined
 }
 
-const makeAcronym = (value: string) =>
-  join(
-    map(compact(split(value, ' ')), (item) => item[0].toUpperCase()),
-    '',
+function makeAcronym(value = '', limit = 3) {
+  return slice(
+    join(
+      map(compact(split(value, ' ')), (item) => item[0].toUpperCase()),
+      '',
+    ),
+    0,
+    limit,
   )
+}
 
 const stringToColor = (value: string) => {
   let hash = 0

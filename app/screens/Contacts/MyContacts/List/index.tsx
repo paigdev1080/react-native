@@ -12,7 +12,7 @@ import toUpper from 'lodash/toUpper'
 
 import Utils from 'utils'
 
-import { ContactItem } from 'components/blocks'
+import { ContactItem, SectionalContactList } from 'components/blocks'
 import { Column } from 'components/ui'
 
 import InviteItem from './InviteItem'

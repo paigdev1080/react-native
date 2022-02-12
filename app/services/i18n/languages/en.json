@@ -285,7 +285,11 @@
       "title": "Chat"
     },
     "contacts": {
-      "title": "Contact"
+      "title": "Contact",
+      "phrase": {
+        "invitations": "Invitations",
+        "contacts": "Contacts"
+      }
     },
     "wallet": {
       "title": "My Balance"

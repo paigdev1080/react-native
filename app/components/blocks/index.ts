@@ -1,6 +1,9 @@
 import ChannelItem from './ListItems/Channel'
+import ContactInviteItem from './ListItems/ContactInvite'
+import SectionItem from './ListItems/Section'
 import SelectableContactItem from './ListItems/SelectableContact'
 import ChannelList from './Lists/Channel'
+import SectionalContactList from './Lists/SectionalContact'
 import SelectableContactList from './Lists/SelectableContact'
 import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
@@ -36,6 +39,7 @@ export {
   ChannelItem,
   ChannelInviteLink,
   CommunicationPanel,
+  ContactInviteItem,
   CurrencyAmountInput,
   CurrencyInput,
   EyeButton,
@@ -51,6 +55,8 @@ export {
   PlayButton,
   SearchInput,
   SectionControl,
+  SectionItem,
+  SectionalContactList,
   SelectableContactItem,
   SelectableContactList,
   UserImage,
