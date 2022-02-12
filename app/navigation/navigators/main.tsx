@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
+import { NotificationEvent } from 'constants/enums'
 import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
@@ -64,12 +65,6 @@ import TransactionDetailNavigator from './transactionDetail'
 
 const Stack = createStackNavigator()
 
-type PushData = {
-  id: string
-  kind: string
-  type: 'chat'
-}
-
 // TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
   const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
@@ -80,17 +75,15 @@ function MainNavigator() {
 
   useOneSignal({
     userId: viewer?.id,
-
-    onNotification: (notification) => {
-      const data = notification.additionalData as PushData | undefined
-
+    onNotificationOpen: (notification) => {
+      const data = notification.additionalData as App.NotificationAdditionalData | undefined
       if (!data || !viewer) return
 
-      switch (data.type) {
-        case 'chat':
+      switch (data.event) {
+        case NotificationEvent.MessageCreated:
           navigation.navigate(Routes.ConversationNavigator, {
             screen: Routes.Conversation,
-            params: { channelId: data.id },
+            params: { channelId: data.channelId },
           })
           break
         default:
