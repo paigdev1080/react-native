@@ -7,7 +7,7 @@ import { arePropsEqual } from 'services/data'
 
 import Utils from 'utils'
 
-import { UserImage } from 'components/blocks'
+import UserImage from 'components/blocks/UserImage'
 import { Column, Text } from 'components/ui'
 
 import { Container, ContainerProps, Indicator } from './styles'

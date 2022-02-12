@@ -3,7 +3,6 @@ import { useMutation, useQuery } from '@apollo/client'
 
 import concat from 'lodash/concat'
 import isEmpty from 'lodash/isEmpty'
-import map from 'lodash/map'
 import orderBy from 'lodash/orderBy'
 import reject from 'lodash/reject'
 
@@ -21,8 +20,7 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { ContactInviteItem, SectionalContactList, SectionItem } from 'components/blocks'
-import { Column } from 'components/ui'
+import { ContactInviteList, SectionalContactList, SectionItem } from 'components/blocks'
 
 const iQuery = {
   query: invitesQuery,
@@ -183,37 +181,22 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
     [declineInvite, handleInviteDeclined],
   )
 
-  const renderInvite = useCallback(
-    (invite: Api.Invite) => (
-      <ContactInviteItem
-        item={invite}
-        key={invite.id}
-        px={5}
-        onAccept={() => handleInviteAccept(invite)}
-        onDecline={() => handleInviteDecline(invite)}
-      />
-    ),
-    [handleInviteAccept, handleInviteDecline],
-  )
-
-  const invitesEl = useMemo(() => map(iData?.invites?.rows, renderInvite), [
-    iData?.invites,
-    renderInvite,
-  ])
-
   const listHeader = useMemo(() => {
-    if (isEmpty(invitesEl)) {
+    if (isEmpty(iData?.invites?.rows)) {
       return null
     }
 
     return (
-      <Column>
-        <SectionItem px={5} title={s('phrase.invitations')} />
-        {invitesEl}
-        <SectionItem px={5} title={s('phrase.contacts')} />
-      </Column>
+      <ContactInviteList
+        ListFooterComponent={<SectionItem px={5} title={s('phrase.contacts')} />}
+        ListHeaderComponent={<SectionItem px={5} title={s('phrase.invitations')} />}
+        invites={iData?.invites?.rows}
+        scrollEnabled={false}
+        onInviteAccept={handleInviteAccept}
+        onInviteDecline={handleInviteDecline}
+      />
     )
-  }, [invitesEl, s])
+  }, [iData?.invites?.rows, s, handleInviteAccept, handleInviteDecline])
 
   return (
     <SectionalContactList

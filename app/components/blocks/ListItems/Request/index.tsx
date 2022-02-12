@@ -10,7 +10,7 @@ import { useApp } from 'services/app'
 
 import Utils from 'utils'
 
-import { UserImage } from 'components/blocks'
+import UserImage from 'components/blocks/UserImage'
 import { Column, Row, Text } from 'components/ui'
 
 import { Container } from './styles'

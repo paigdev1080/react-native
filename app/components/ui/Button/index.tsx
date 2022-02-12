@@ -34,7 +34,7 @@ const Button = ({
   tertiary,
   title,
   onPress,
-  ...restProps
+  ...rest
 }: Props) => {
   const [pressed, setPressed] = useState(false)
   const theme = useTheme()
@@ -79,7 +79,7 @@ const Button = ({
 
   return (
     <Container
-      {...pick(restProps)}
+      {...pick(rest)}
       circle={circle}
       disabled={disabled || loading}
       hasIcon={!!icon}

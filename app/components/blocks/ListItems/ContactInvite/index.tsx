@@ -1,11 +1,11 @@
-import React, { memo, useCallback } from 'react'
+import React, { memo } from 'react'
 import { pick } from '@styled-system/props'
 
 import { arePropsEqual } from 'services/data'
 
 import Utils from 'utils'
 
-import { UserImage } from 'components/blocks'
+import UserImage from 'components/blocks/UserImage'
 import { Button, Column, Row, Text } from 'components/ui'
 
 import { Container, ContainerProps } from './styles'

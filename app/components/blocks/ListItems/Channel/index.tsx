@@ -14,7 +14,7 @@ import { arePropsEqual } from 'services/data'
 
 import Utils from 'utils'
 
-import { UserImage } from 'components/blocks'
+import UserImage from 'components/blocks/UserImage'
 import { Column, Row, Text } from 'components/ui'
 
 import { Container, ContainerProps, Message, Time } from './styles'

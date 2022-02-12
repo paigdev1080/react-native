@@ -15,11 +15,13 @@ const Stack = createStackNavigator()
 function ContactsNavigator() {
   const navigation = useNavigation()
 
-  const handleSearchUser = useCallback(() => {
+  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} colorless />, [])
+
+  const handleContactsSearchUser = useCallback(() => {
     navigation.navigate(Routes.UserSearch)
   }, [navigation])
 
-  const handleContactPress = useCallback(
+  const handleContactsContactPress = useCallback(
     (contact: Api.Contact) => {
       navigation.navigate(Routes.UserProfile, {
         userId: contact?.user?.id,
@@ -28,7 +30,7 @@ function ContactsNavigator() {
     [navigation],
   )
 
-  const handleOpenConversation = useCallback(
+  const handleContactsOpenConversation = useCallback(
     (channel: Api.ChatChannel) => {
       navigation.navigate(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
@@ -42,7 +44,7 @@ function ContactsNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} colorless />,
+        header: renderTitledHeader,
       }}
     >
       <Stack.Screen
@@ -54,9 +56,9 @@ function ContactsNavigator() {
         {(props) => (
           <ContactsScreen
             {...props}
-            onContactPress={handleContactPress}
-            onOpenConversation={handleOpenConversation}
-            onSearchUser={handleSearchUser}
+            onContactPress={handleContactsContactPress}
+            onOpenConversation={handleContactsOpenConversation}
+            onSearchUser={handleContactsSearchUser}
           />
         )}
       </Stack.Screen>

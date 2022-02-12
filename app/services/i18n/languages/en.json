@@ -313,6 +313,12 @@
         "create": "Create"
       }
     },
+    "userSearch": {
+      "phrase": {
+        "globalSearch": "Global Search",
+        "contacts": "Contacts"
+      }
+    },
     "userProfile": {
       "phrase": {
         "activities": "Activities"

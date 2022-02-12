@@ -1,34 +1,38 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { useApolloClient, useQuery } from '@apollo/client'
+import { useApolloClient, useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
+import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
 
+import inviteUserByIdMutation from 'graphql/mutations/inviteUserById.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 import usersQuery from 'graphql/queries/users.graphql'
 
+import t, { useScopedI18n } from 'services/i18n'
+import { showError } from 'services/toast'
+
 import Utils from 'utils'
 
-import { SearchInput } from 'components/blocks'
-
-import List from './List'
+import { SearchInput, SectionalContactList, SectionItem, UserContactList } from 'components/blocks'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  route?: {
+  route: {
     params?: {
       referrer?: string
     }
   }
-  onPick?: ({ contact, user }: { contact?: Api.Contact; user?: Api.User }, referrer: string) => void
+  onPick?: (data: { user: Api.User } | { contact: Api.Contact }, referrer?: string) => void
 }
 
 function UserSearchScreen({ route, onPick }: Props) {
   const [value, setValue] = useState('')
   const client = useApolloClient()
   const navigation = useNavigation()
-  const referrer = route?.params?.referrer
+  const referrer = route.params?.referrer
+  const s = useScopedI18n('screen.userSearch')
 
   const uQuery = useMemo(
     () => ({
@@ -72,22 +76,24 @@ function UserSearchScreen({ route, onPick }: Props) {
     skip: value === '',
   })
 
+  const [inviteUserById] = useMutation(inviteUserByIdMutation)
+
   const handleContactPress = useCallback(
     (contact: Api.Contact) => {
-      onPick?.({ contact }, referrer as any)
+      onPick?.({ contact }, referrer)
     },
     [referrer, onPick],
   )
 
   const handleUserPress = useCallback(
     (user: Api.User) => {
-      onPick?.({ user }, referrer as any)
+      onPick?.({ user }, referrer)
     },
     [referrer, onPick],
   )
 
-  const handleUserInvite = useCallback(
-    (userId) => {
+  const handleUserInvited = useCallback(
+    (user: Api.User) => {
       const usersData = client.readQuery(uQuery)
 
       if (!usersData) {
@@ -95,14 +101,14 @@ function UserSearchScreen({ route, onPick }: Props) {
       }
 
       const rows = map(usersData.users?.rows, (row) => {
-        if (row.id !== userId) return row
+        if (row.id !== user.id) return row
 
         return {
           ...row,
           invite: {
             id: Utils.String.uuidv4(),
             createdAt: DateTime.utc().toISO(),
-            invitedUserId: userId,
+            invitedUserId: user.id,
           },
         }
       })
@@ -110,6 +116,24 @@ function UserSearchScreen({ route, onPick }: Props) {
       client.writeQuery({ ...uQuery, data: { users: { ...usersData.users, rows } } })
     },
     [uQuery, client],
+  )
+
+  const handleUserInvite = useCallback(
+    async (user: Api.User) => {
+      try {
+        const { data } = await inviteUserById({ variables: { userId: user.id } })
+
+        if (data.inviteUserById.ok) {
+          handleUserInvited(user)
+        }
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [inviteUserById, handleUserInvited],
   )
 
   useEffect(() => {
@@ -127,13 +151,28 @@ function UserSearchScreen({ route, onPick }: Props) {
     })
   }, [navigation])
 
+  const listHeader = useMemo(() => {
+    if (isEmpty(uData?.users?.rows)) {
+      return null
+    }
+
+    return (
+      <UserContactList
+        ListFooterComponent={<SectionItem px={5} title={s('phrase.contacts')} />}
+        ListHeaderComponent={<SectionItem px={5} title={s('phrase.globalSearch')} />}
+        scrollEnabled={false}
+        users={uData?.users?.rows}
+        onUserAddToContacts={handleUserInvite}
+        onUserPress={handleUserPress}
+      />
+    )
+  }, [uData?.users?.rows, s, handleUserPress, handleUserInvite])
+
   return (
-    <List
-      contacts={cData?.contacts?.rows || []}
-      users={uData?.users?.rows || []}
+    <SectionalContactList
+      ListHeaderComponent={listHeader}
+      contacts={cData?.contacts?.rows}
       onContactPress={handleContactPress}
-      onUserInvite={handleUserInvite}
-      onUserPress={handleUserPress}
     />
   )
 }
