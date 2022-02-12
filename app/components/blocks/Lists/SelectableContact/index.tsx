@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { ComponentProps, useCallback } from 'react'
 import { pick } from '@styled-system/props'
 
 import includes from 'lodash/includes'
@@ -8,7 +8,7 @@ import { FlatList } from 'components/ui'
 
 import { ItemSeparator } from './styles'
 
-type Props = {
+type Props = ComponentProps<typeof FlatList> & {
   contacts: Api.Contact[]
   selectable?: boolean
   selectedIds?: string[]

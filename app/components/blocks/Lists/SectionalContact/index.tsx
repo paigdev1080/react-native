@@ -1,5 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
-import { FlatListProps } from 'react-native'
+import React, { ComponentProps, useCallback, useMemo } from 'react'
 
 import { forEach, transform } from 'lodash'
 import groupBy from 'lodash/groupBy'
@@ -13,7 +12,7 @@ import { FlatList } from 'components/ui'
 import SectionItem from './SectionItem'
 import { ItemSeparator } from './styles'
 
-type Props = Omit<FlatListProps<any>, 'renderItem' | 'data'> & {
+type Props = ComponentProps<typeof FlatList> & {
   contacts?: Api.Contact[]
   onContactPress?: (contact: Api.Contact) => void
 }
