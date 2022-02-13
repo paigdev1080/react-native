@@ -41,20 +41,22 @@ function ChannelInviteLink({ channelInfo, invitationToken, ...rest }: Props) {
   }, [link])
 
   return (
-    <Column {...pick(rest)}>
+    <Column {...pick(rest)} width="100%">
       <Text fontSize={2} mb={5} bold>
         Invite Link
       </Text>
+
       <Content>{!!link && <Text fontSize={0}>{link}</Text>}</Content>
+
       <Row mt={3}>
-        <ButtonContainer mr={4} px={4} py={3} width="49%" tertiary>
+        <ButtonContainer mr={4} px={4} py={3} tertiary>
           <TouchableOpacity style={{ flexDirection: 'row' }} onPress={handleCopy}>
             <Icon glyph={copyIcon} mr={3} size={18} />
             <Text color="textContrast">Copy</Text>
           </TouchableOpacity>
         </ButtonContainer>
 
-        <ButtonContainer px={4} py={3} width="49%" tertiary>
+        <ButtonContainer px={4} py={3} tertiary>
           <TouchableOpacity style={{ flexDirection: 'row' }} onPress={handleShare}>
             <Icon glyph={shareIcon} mr={3} size={18} />
             <Text color="textContrast">Share</Text>
