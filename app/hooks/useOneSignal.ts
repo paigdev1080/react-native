@@ -9,10 +9,10 @@ import { invokeForPlatform } from 'services/picking'
 
 type Options = {
   userId?: string
-  onNotification?: (notification: OSNotification) => void
+  onNotificationOpen?: (notification: OSNotification) => void
 }
 
-function useOneSignal({ userId, onNotification }: Options = {}) {
+function useOneSignal({ userId, onNotificationOpen }: Options = {}) {
   useEffect(() => {
     OneSignal.setAppId(ServicesConfig.oneSignal.appId)
     OneSignal.setLogLevel(6, 0)
@@ -27,9 +27,9 @@ function useOneSignal({ userId, onNotification }: Options = {}) {
 
   useEffect(() => {
     OneSignal.setNotificationOpenedHandler(({ notification }) => {
-      onNotification?.(notification)
+      onNotificationOpen?.(notification)
     })
-  }, [onNotification])
+  }, [onNotificationOpen])
 
   useEffect(() => {
     const unsubscribe = () => {

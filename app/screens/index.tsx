@@ -14,11 +14,11 @@ import CreateConversationScreen from './CreateConversation'
 import DeFiScreen from './DeFi'
 import DeFiDetailScreen from './DeFiDetails'
 import DeFiStakeScreen from './DeFiStake'
-import DeFiStakeDepositScreen from './DeFiStakeDeposit'
 import DeFiStakeWithdrawScreen from './DeFiStakeWithdraw'
 import DeFiStakeWithdrawConfirmationScreen from './DeFiStakeWithdrawConfirmation'
 import DeFiSwapScreen from './DeFiSwap'
 import DeFiWalletStatusScreen from './DeFiWalletStatus'
+import MaintenanceScreen from './Maintenance'
 import MemoRestoreScreen from './MemoRestore'
 import MessageAttachmentsScreen from './MessageAttachments'
 import PINScreen from './PIN'
@@ -52,11 +52,11 @@ export {
   DeFiScreen,
   DeFiSwapScreen,
   DeFiStakeScreen,
-  DeFiStakeDepositScreen,
   DeFiStakeWithdrawScreen,
   DeFiStakeWithdrawConfirmationScreen,
   DeFiDetailScreen,
   DeFiWalletStatusScreen,
+  MaintenanceScreen,
   MemoRestoreScreen,
   MessageAttachmentsScreen,
   PINScreen,

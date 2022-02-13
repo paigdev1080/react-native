@@ -1,11 +1,18 @@
 import React, { useEffect, useMemo } from 'react'
+import { Platform } from 'react-native'
+import { useQuery } from '@apollo/client'
 import { createStackNavigator } from '@react-navigation/stack'
+import VersionNumber from 'react-native-version-number'
+
+import systemSettingsQuery from 'graphql/queries/systemSettings.graphql'
 
 import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
 import { clear, useSession } from 'services/store/session'
 import { useUserInfo } from 'services/store/userInfo'
+
+import { MaintenanceScreen, ProgressScreen } from 'screens'
 
 import AppGuideNavigator from './appGuide'
 import AuthNavigator from './auth'
@@ -20,6 +27,11 @@ function RootNavigator() {
   const { authenticated } = useSession()
   const { pinSaved } = useUserInfo()
 
+  const { data: systemSettingsData, loading: systemSettingsLoading } = useQuery(
+    systemSettingsQuery,
+    { fetchPolicy: 'network-only' },
+  )
+
   useEffect(() => {
     if (authenticated && !pinSaved) {
       clear()
@@ -27,6 +39,20 @@ function RootNavigator() {
   }, [authenticated, pinSaved])
 
   const routes = useMemo(() => {
+    if (systemSettingsLoading) {
+      return <Stack.Screen component={ProgressScreen} name={Routes.RootLoading} />
+    }
+
+    if (systemSettingsData?.systemSettings) {
+      const maintenanceVersions = Platform.select({
+        android: systemSettingsData.systemSettings.androidMaintenanceModeVersions,
+        ios: systemSettingsData.systemSettings.iosMaintenanceModeVersions,
+      }) as string[] | undefined
+      if (maintenanceVersions?.includes(VersionNumber.appVersion)) {
+        return <Stack.Screen component={MaintenanceScreen} name={Routes.RootMaintenance} />
+      }
+    }
+
     if (!authenticated || !pinSaved) {
       return <Stack.Screen component={AuthNavigator} name={Routes.AuthNavigator} />
     }
@@ -45,7 +71,7 @@ function RootNavigator() {
         <Stack.Screen component={ChannelJoinNavigator} name={Routes.ChannelJoinNavigator} />
       </>
     )
-  }, [authenticated, pinSaved, viewer])
+  }, [authenticated, pinSaved, viewer, systemSettingsData, systemSettingsLoading])
 
   return (
     <Stack.Navigator

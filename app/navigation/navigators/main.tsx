@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
+import { NotificationEvent } from 'constants/enums'
 import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
@@ -14,7 +15,7 @@ import { useWalletConnect } from 'services/walletconnect'
 
 import { useOneSignal } from 'hooks'
 
-import { LogoutCoordinator } from 'coordinators'
+import { LogoutCoordinator, StakeCancelCoordinator } from 'coordinators'
 
 import {
   AttachmentsScreen,
@@ -23,7 +24,6 @@ import {
   CreateChannelScreen,
   CreateConversationScreen,
   DeFiDetailScreen,
-  DeFiStakeDepositScreen,
   DeFiStakeScreen,
   DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
@@ -36,13 +36,9 @@ import {
   WalletAddScreen,
   WebScreen,
 } from 'screens'
-// TODO: move this modal to a proper location
-import CancelStakeModal from 'screens/DeFiStake/Modals/CancelStakeModal'
 
-// --
 import {
   DeFiDetailHeader,
-  DeFiStakeHeader,
   GenericHeader,
   RichTextHeader,
   UserGroupProfileHeader,
@@ -64,33 +60,23 @@ import TransactionDetailNavigator from './transactionDetail'
 
 const Stack = createStackNavigator()
 
-type PushData = {
-  id: string
-  kind: string
-  type: 'chat'
-}
-
 // TODO: extract all DeFi internal screen to a separate navigator
 function MainNavigator() {
-  const [cancelStakeModalVisible, setCancelStakeModalVisible] = useState(false)
-
   const { viewer } = useApp()
   const navigation = useNavigation<any>()
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
 
   useOneSignal({
     userId: viewer?.id,
-
-    onNotification: (notification) => {
-      const data = notification.additionalData as PushData | undefined
-
+    onNotificationOpen: (notification) => {
+      const data = notification.additionalData as App.NotificationAdditionalData | undefined
       if (!data || !viewer) return
 
-      switch (data.type) {
-        case 'chat':
+      switch (data.event) {
+        case NotificationEvent.MessageCreated:
           navigation.navigate(Routes.ConversationNavigator, {
             screen: Routes.Conversation,
-            params: { channelId: data.id },
+            params: { channelId: data.channelId },
           })
           break
         default:
@@ -223,6 +209,13 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleCreateChannelFinish = useCallback(
+    (data) => {
+      navigation.navigate(Routes.ChannelSettings, { data })
+    },
+    [navigation],
+  )
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
@@ -233,31 +226,6 @@ function MainNavigator() {
     // }, 250)
   }, [navigation])
   // --
-
-  const handleSetDescription = useCallback(
-    (channelName) => {
-      navigation.navigate(Routes.ChannelSettings, {
-        channelName,
-      })
-    },
-    [navigation],
-  )
-
-  const handleCreateChannelFinish = useCallback(
-    (data) => {
-      navigation.navigate(Routes.ChannelSettings, { data })
-    },
-    [navigation],
-  )
-
-  const handleStakeCancel = useCallback(() => {
-    setCancelStakeModalVisible(true)
-  }, [])
-
-  const handleStakingCancel = useCallback(() => {
-    setCancelStakeModalVisible(false)
-    navigation?.goBack()
-  }, [navigation])
 
   return (
     <>
@@ -373,23 +341,17 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.DeFiStake}
           options={{
-            header: (props) => <DeFiStakeHeader {...props} onStakeCancel={handleStakeCancel} />,
+            header: (props) => <RichTextHeader {...props} />,
+            title: 'Stake Cake',
           }}
         >
           {(props) => (
             <SafeAreaView bottom>
-              <DeFiStakeScreen {...props} onFinish={navigation.goBack} />
-            </SafeAreaView>
-          )}
-        </Stack.Screen>
-
-        <Stack.Screen
-          name={Routes.DeFiStakeDeposit}
-          options={{ header: (props) => <DeFiStakeHeader {...props} /> }}
-        >
-          {(props) => (
-            <SafeAreaView bottom>
-              <DeFiStakeDepositScreen {...props} />
+              <DeFiStakeScreen
+                {...props}
+                onFinish={navigation.goBack}
+                onStakeCancel={navigation.goBack}
+              />
             </SafeAreaView>
           )}
         </Stack.Screen>
@@ -513,13 +475,7 @@ function MainNavigator() {
       <ChatManager />
       <MessageManager />
       <NotificationManager />
-      <CancelStakeModal
-        visible={cancelStakeModalVisible}
-        onAction={handleStakingCancel}
-        onClose={() => {
-          setCancelStakeModalVisible(false)
-        }}
-      />
+      <StakeCancelCoordinator />
     </>
   )
 }

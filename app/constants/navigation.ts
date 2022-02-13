@@ -13,6 +13,8 @@ export enum Routes {
   ResetPassword = 'ResetPassword',
   ResetPasswordDone = 'ResetPasswordDone',
   MemoRestore = 'MemoRestore',
+  RootLoading = 'RootLoading',
+  RootMaintenance = 'RootMaintenance',
 
   OnboardingNavigator = 'OnboardingNavigator',
   SetupProfile = 'SetupProfile',
@@ -57,7 +59,6 @@ export enum Routes {
   DeFiWalletStatus = 'DeFiWalletStatus',
   DeFiDetail = 'DeFiDetail',
   DeFiStake = 'DeFiStake',
-  DeFiStakeDeposit = 'DeFiStakeDeposit',
   DeFiStakeWithdraw = 'DeFiStakeWithdraw',
   DeFiStakeWithdrawConfirmation = 'DeFiStakeWithdrawConfirmation',
 

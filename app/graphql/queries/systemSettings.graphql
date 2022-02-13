@@ -1,0 +1,7 @@
+#import "graphql/fragments/systemSettings.graphql"
+
+query SystemSettings {
+  systemSettings {
+    ...SystemSettingsFields
+  }
+}

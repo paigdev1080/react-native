@@ -28,8 +28,6 @@ export const Content = styled.View<MarginProps>`
   padding: ${getSpace(5)}px;
   border-radius: 6px;
   background-color: ${getColor('background')};
-
-  ${margin}
 `
 
 export const CloseButton = styled.TouchableOpacity<PaddingProps & RightProps & TopProps>`
@@ -47,10 +45,10 @@ export const CloseButton = styled.TouchableOpacity<PaddingProps & RightProps & T
 export const ActionButton = styled.TouchableOpacity<MarginProps>`
   align-items: center;
   justify-content: center;
-  width: 220px;
+  width: 240px;
   height: 35px;
   border-radius: ${getSpace(2)}px;
-  background-color: ${getColor('genericControlSecondary')};
+  background-color: ${getColor('statusNegative')};
 
   ${margin}
 `

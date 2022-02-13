@@ -50,6 +50,10 @@ export enum Timeframe {
   Day = 'day',
 }
 
+export enum NotificationEvent {
+  MessageCreated = 'messageCreated',
+}
+
 export enum NotificationKind {
   ContactCreated = 'contactCreated',
   DeFiTransactionFailed = 'deFiTransactionFailed',
