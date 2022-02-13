@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -28,7 +28,7 @@
     "ios:devices": "xcrun simctl list devices",
     "pods:reinstall": "cd ios && rm -rf Pods && rm -rf Podfile.lock && pod install",
     "patch": "patch-package",
-    "postversion": "react-native-version",
+    "postversion": "react-native-version --legacy",
     "postinstall": "patch-package",
     "prepare": "husky install"
   },
