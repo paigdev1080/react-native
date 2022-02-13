@@ -16,7 +16,9 @@ export const Content = styled.View`
 
 type ButtonContainer = LayoutProps & MarginProps
 export const ButtonContainer = styled(Container)<ButtonContainer>`
+  flex: 1;
   flex-direction: row;
+
   ${layout}
   ${margin}
 `
