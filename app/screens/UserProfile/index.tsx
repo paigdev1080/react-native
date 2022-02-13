@@ -4,11 +4,10 @@ import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form } from 'react-final-form'
 import validate from 'validate.js'
 
-import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
+import { bellIcon, blockIcon, pencilIcon, peopleIcon } from 'assets/images'
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
-import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import setContactNicknameMutation from 'graphql/mutations/setContactNickname.graphql'
@@ -32,7 +31,6 @@ import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onAttachmentsOpen?: (channelId: string) => void
-  onDeleteChannel: () => void
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
@@ -73,12 +71,8 @@ const updateNickname = (cache: ApolloCache<any>, contact: Api.Contact) => {
   })
 }
 
-function UserProfileScreen({
-  route,
-  onAttachmentsOpen,
-  onDeleteChannel,
-  onOpenConversation,
-}: Props) {
+// TODO: add ability to delete conversation with user. there's no fitting mutation on backend atm
+function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Props) {
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
   const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
@@ -151,14 +145,6 @@ function UserProfileScreen({
     update: (cache, { data }) => {
       if (data.unmuteChannel.ok) {
         toggleMuted(cache, channelId, false)
-      }
-    },
-  })
-
-  const [deleteChannel] = useMutation(deleteChannelMutation, {
-    onCompleted: (data) => {
-      if (data.deleteChannel.ok) {
-        onDeleteChannel()
       }
     },
   })
@@ -239,17 +225,6 @@ function UserProfileScreen({
     (nextValue) => (nextValue ? handleUnmute() : handleMute()),
     [handleMute, handleUnmute],
   )
-
-  const handleDeleteChannel = useCallback(async () => {
-    try {
-      await deleteChannel({ variables: { channelId } })
-    } catch (error) {
-      showError({
-        title: t('common.toastMessage.error.title'),
-        message: Utils.Error.formatMessage(error.message),
-      })
-    }
-  }, [channelId, deleteChannel])
 
   const handleChangeNicknamePress = useCallback(() => {
     statusRef.current?.show()
@@ -341,14 +316,6 @@ function UserProfileScreen({
             />
             <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
           </>
-        )}
-
-        {!!channelId && (
-          <Option
-            renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-            title={s('button.deleteConversation')}
-            onPress={handleDeleteChannel}
-          />
         )}
 
         <Option
