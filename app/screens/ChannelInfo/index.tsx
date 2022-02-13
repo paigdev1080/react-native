@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react'
+import { TouchableOpacity } from 'react-native'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -6,6 +7,7 @@ import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
+import { useApp } from 'services/app'
 import t from 'services/i18n'
 import { showError } from 'services/toast'
 
@@ -30,11 +32,15 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   channelId: string
+  onMembersOpen?: (channelId: string) => void
 }
 
+// TODO: rework this screen
 // TODO: remove property and use route params
-function ChannelInfoScreen({ channelId: channelIdProp }: Props) {
+function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
   const channelId = channelIdProp
+
+  const { viewer } = useApp()
 
   const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
@@ -108,6 +114,11 @@ function ChannelInfoScreen({ channelId: channelIdProp }: Props) {
     [handleMute, handleUnmute, notificationEnabled],
   )
 
+  const handleMembersOpen = useCallback(() => {
+    if (!channelId) return
+    onMembersOpen?.(channelId)
+  }, [channelId, onMembersOpen])
+
   return (
     <Column pt={15} px={15}>
       <Text color="#0073F7" mb={5} bold>
@@ -120,12 +131,18 @@ function ChannelInfoScreen({ channelId: channelIdProp }: Props) {
         <Switch value={notificationEnabled} onChange={handleNotificationsChange} />
       </Row>
 
-      <Row mb={5} justifyBetween>
-        <Text fontSize={2} bold>
-          Channel member
-        </Text>
-        <Text color="textSecondary">{channelData?.channel?.participants.length - 1}</Text>
-      </Row>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        disabled={channelData?.channel?.creatorId !== viewer?.id}
+        onPress={handleMembersOpen}
+      >
+        <Row mb={5} justifyBetween>
+          <Text fontSize={2} bold>
+            Channel member
+          </Text>
+          <Text color="textSecondary">{channelData?.channel?.participants.length - 1}</Text>
+        </Row>
+      </TouchableOpacity>
 
       <Row mb={16} justifyBetween>
         <Text fontSize={2} bold>

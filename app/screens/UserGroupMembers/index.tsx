@@ -36,7 +36,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
       channelId?: string
     }
   }
-  onSearch: () => void
+  onSearch?: () => void
 }
 
 const updateAdmin = (client: ApolloClient<any>, userId: string, admin: boolean, query: any) => {
@@ -193,12 +193,3 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
 }
 
 export default UserGroupMembersScreen
-
-/* <ParticipantList
-        creatorId={data?.channel?.creatorId}
-        isViewerAdmin={isViewerAdmin}
-
-        viewerId={viewer?.id}
-
-        onRemove={handleRemove}
-      /> */
