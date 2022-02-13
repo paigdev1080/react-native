@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 
 import concat from 'lodash/concat'
@@ -21,6 +21,7 @@ import { showError } from 'services/toast'
 import Utils from 'utils'
 
 import { ContactInviteList, SectionalContactList, SectionItem } from 'components/blocks'
+import { RefreshControl } from 'components/ui'
 
 const iQuery = {
   query: invitesQuery,
@@ -94,13 +95,14 @@ type Props = {
 
 function MyContacts({ onContactPress, onOpenConversation }: Props) {
   const s = useScopedI18n('screen.contacts')
+  const [refreshing, setRefreshing] = useState(false)
 
-  const { data: cData } = useQuery(cQuery.query, {
+  const { data: cData, refetch: refetchContacts } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'network-only',
   })
 
-  const { data: iData } = useQuery(iQuery.query, {
+  const { data: iData, refetch: refetchInvites } = useQuery(iQuery.query, {
     variables: iQuery.variables,
     fetchPolicy: 'network-only',
   })
@@ -113,6 +115,12 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
 
   const [acceptInvite] = useMutation(acceptInviteMutation)
   const [declineInvite] = useMutation(declineInviteMutation)
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true)
+    await Promise.all([refetchContacts(), refetchInvites()])
+    setRefreshing(false)
+  }, [refetchContacts, refetchInvites])
 
   const handleInviteAccepted = useCallback(
     async (invite: Api.Invite) => {
@@ -202,6 +210,7 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
     <SectionalContactList
       ListHeaderComponent={listHeader}
       contacts={cData?.contacts?.rows}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       onContactPress={onContactPress}
     />
   )
