@@ -1,0 +1,5 @@
+mutation CancelStaking($walletId: ID!, $pool: StakingPool!) {
+  cancelStaking(walletId: $walletId , pool: $pool) {
+    ok
+  }
+}

@@ -14,10 +14,10 @@ type Props = {
 // TODO: extract to headers folder
 function DeFiScreenHeader({ onPress }: Props) {
   return (
-    <Container pb={5} pt={4}>
+    <Container>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
-        <Row px={5} alignCenter justifyEnd>
+        <Row height={56} px={5} alignCenter justifyEnd>
           <Button title="+ Stake Coin" onPress={onPress} />
         </Row>
       </SafeAreaView>

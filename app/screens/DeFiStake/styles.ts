@@ -6,3 +6,10 @@ export const Container = styled.View<OpacityProps>`
 
   ${opacity}
 `
+export const HeaderCancelButton = styled.TouchableOpacity`
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 50px;
+  height: 44px;
+`
