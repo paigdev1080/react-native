@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -7,19 +7,27 @@ import { Routes } from 'constants/navigation'
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 
-import { MessageAttachmentsScreen, WebScreen } from 'screens'
+import {
+  MessageAttachmentsScreen,
+  UserGroupMembersScreen,
+  UserSearchScreen,
+  WebScreen,
+} from 'screens'
 import ChannelScreen from 'screens/Channel'
 import ChannelInfoScreen from 'screens/ChannelInfo'
 import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
-import { MessageAttachmentsHeader } from 'components/headers'
+import { MessageAttachmentsHeader, RichTextHeader, UtilityHeader } from 'components/headers'
 import ChannelHeader from 'components/headers/Channel'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
 import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
 
 const Stack = createStackNavigator()
 
+// TODO: way too many useless screens here
 function ChannelNavigator({ route }) {
+  const currentChannelIdRef = useRef<string | undefined>(undefined) // TODO: temp solution
+
   const navigation = useNavigation()
 
   const handleConversationRequestCoins = useCallback(
@@ -87,6 +95,28 @@ function ChannelNavigator({ route }) {
     [navigation],
   )
 
+  const handleChannelMembersOpen = useCallback(
+    (channelId) => {
+      currentChannelIdRef.current = channelId
+      navigation.navigate(Routes.ChannelMembers, { channelId })
+    },
+    [navigation],
+  )
+
+  const handleChannelMembersSearch = useCallback(() => {
+    navigation.navigate(Routes.ChannelUserSearch)
+  }, [navigation])
+
+  const handleUserSearchPick = useCallback(
+    ({ user }) => {
+      navigation.navigate(Routes.ChannelMembers, {
+        user,
+        channelId: currentChannelIdRef.current,
+      })
+    },
+    [navigation],
+  )
+
   const handleChannelDelete = useCallback(() => {
     navigation.navigate(Routes.ChatNavigator, {
       screen: Routes.Chat,
@@ -128,7 +158,13 @@ function ChannelNavigator({ route }) {
           ),
         }}
       >
-        {(props) => <ChannelInfoScreen channelId={route.params?.params?.channelId} {...props} />}
+        {(props) => (
+          <ChannelInfoScreen
+            {...props}
+            channelId={route.params?.params?.channelId}
+            onMembersOpen={handleChannelMembersOpen}
+          />
+        )}
       </Stack.Screen>
 
       <Stack.Screen
@@ -138,6 +174,25 @@ function ChannelNavigator({ route }) {
         }}
       >
         {(props) => <EditChannelInfoScreen {...props} onChannelDelete={handleChannelDelete} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ChannelMembers}
+        options={{
+          header: (props) => <RichTextHeader {...props} />,
+          title: 'Members',
+        }}
+      >
+        {(props) => <UserGroupMembersScreen {...props} onSearch={handleChannelMembersSearch} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ChannelUserSearch}
+        options={{
+          header: (props) => <UtilityHeader {...props} />,
+        }}
+      >
+        {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick} />}
       </Stack.Screen>
 
       <Stack.Screen
