@@ -15,18 +15,11 @@ import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
   item: Api.ChatParticipant
-  isCreator?: boolean
-  isViewerAdmin?: boolean
-  onActions?: (participant: Api.ChatParticipant) => void
+  showActions?: boolean
+  onActions?: () => void
 }
 
-function ParticipantItem({
-  item,
-  isCreator = false,
-  isViewerAdmin = false,
-  onActions,
-  ...rest
-}: Props) {
+function ParticipantItem({ item, showActions = false, onActions, ...rest }: Props) {
   const { user } = item
   const nickname = Utils.User.getNickname(user)
   const statusMessage = user?.profile?.statusMessage
@@ -55,7 +48,7 @@ function ParticipantItem({
         </Column>
       </Column>
 
-      {!isCreator && isViewerAdmin && (
+      {showActions && (
         <TouchableOpacity hitSlop={Utils.Presentational.getHitSlop(20)} onPress={onActions}>
           <ThreeDots fill="textDescription" />
         </TouchableOpacity>

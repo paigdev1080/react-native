@@ -1,5 +1,8 @@
-import React, { ComponentProps, useCallback, useState } from 'react'
+import React, { ComponentProps, useCallback, useMemo, useState } from 'react'
 import { ListRenderItem } from 'react-native'
+
+import { useApp } from 'services/app'
+import { useScopedI18n } from 'services/i18n'
 
 import ParticipantItem from 'components/blocks/ListItems/Participant'
 import { ActionSheet } from 'components/new/ui'
@@ -11,33 +14,95 @@ type Props = ComponentProps<typeof FlatList> & {
   creatorId?: string
   isViewerAdmin?: boolean
   participants?: Api.ChatParticipant[]
-  onParticipantPress?: (user: Api.ChatParticipant) => void
+  onParticipantAccessChange?: (participant: Api.ChatParticipant, admin: boolean) => void
+  onParticipantRemove?: (participant: Api.ChatParticipant) => void
 }
 
-function ParticipantList({ participants = [], creatorId, isViewerAdmin = false, ...rest }: Props) {
-  const [sheetVisible, setSheetVisible] = useState(false)
+enum ActionSheetOptionId {
+  PromoteToAdmin = 'PromoteToAdmin',
+  DemoteToMember = 'DemoteToMember',
+  Remove = 'Remove',
+}
+interface Option {
+  id: ActionSheetOptionId
+  title: string
+}
+
+function ParticipantList({
+  participants = [],
+  creatorId,
+  isViewerAdmin = false,
+  onParticipantAccessChange,
+  onParticipantRemove,
+  ...rest
+}: Props) {
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
   const [currentParticipant, setCurrentParticipant] = useState<Api.ChatParticipant>()
+  const { viewer } = useApp()
+  const s = useScopedI18n('block.lists.participant')
 
-  const handleSheetClose = useCallback((option) => {
-    setSheetVisible(false)
-    console.log(option)
+  const actionSheetOptions = useMemo(() => {
+    if (!currentParticipant) return []
 
-    // if (!currentParticipant) return
-  }, [])
+    const result: Option[] = []
+
+    if (currentParticipant.admin) {
+      result.push({
+        id: ActionSheetOptionId.DemoteToMember,
+        title: s('action.demoteToMember'),
+      })
+    } else {
+      result.push({
+        id: ActionSheetOptionId.PromoteToAdmin,
+        title: s('action.promoteToAdmin'),
+      })
+    }
+
+    if (currentParticipant.user?.id !== viewer?.id) {
+      result.push({
+        id: ActionSheetOptionId.Remove,
+        title: s('action.remove'),
+      })
+    }
+
+    return result
+  }, [currentParticipant, viewer?.id, s])
+
+  const handleSheetClose = useCallback(
+    (optionId: ActionSheetOptionId) => {
+      setActionSheetVisible(false)
+
+      if (!currentParticipant || !optionId) return
+
+      switch (optionId) {
+        case ActionSheetOptionId.PromoteToAdmin:
+          onParticipantAccessChange?.(currentParticipant, true)
+          break
+        case ActionSheetOptionId.DemoteToMember:
+          onParticipantAccessChange?.(currentParticipant, false)
+          break
+        case ActionSheetOptionId.Remove:
+          onParticipantRemove?.(currentParticipant)
+          break
+        default:
+          break
+      }
+    },
+    [currentParticipant, onParticipantAccessChange, onParticipantRemove],
+  )
 
   const handleItemActions = useCallback((item: Api.ChatParticipant) => {
     setCurrentParticipant(item)
-    setSheetVisible(true)
+    setActionSheetVisible(true)
   }, [])
 
   const renderUser = useCallback<ListRenderItem<Api.ChatParticipant>>(
     ({ item }) => (
       <ParticipantItem
-        isCreator={item.user?.id === creatorId}
-        isViewerAdmin={isViewerAdmin}
         item={item}
         px={5}
-        onActions={handleItemActions}
+        showActions={item.user?.id !== creatorId && isViewerAdmin}
+        onActions={() => handleItemActions(item)}
       />
     ),
     [creatorId, isViewerAdmin, handleItemActions],
@@ -52,7 +117,12 @@ function ParticipantList({ participants = [], creatorId, isViewerAdmin = false, 
         renderItem={renderUser}
       />
 
-      <ActionSheet options={[]} title="Member" visible={sheetVisible} onClose={handleSheetClose} />
+      <ActionSheet
+        options={actionSheetOptions}
+        title="Member"
+        visible={actionSheetVisible}
+        onClose={handleSheetClose}
+      />
     </>
   )
 }

@@ -394,10 +394,7 @@
       "title": "Group members",
       "button": {
         "members": "Members",
-        "admins": "Admins",
-        "promoteToAdmin": "Promote",
-        "demoteToMember": "Demote",
-        "remove": "Remove"
+        "admins": "Admins"
       }
     },
     "attachments": {
@@ -600,6 +597,15 @@
     "storybook": {
       "phrase": {
         "useCase": "Use Case"
+      }
+    },
+    "lists": {
+      "participant": {
+        "action": {
+          "promoteToAdmin": "Promote to admin",
+          "demoteToMember": "Demote to member",
+          "remove": "Remove"
+        }
       }
     },
     "photoPicker": {

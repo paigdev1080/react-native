@@ -121,11 +121,11 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     [channelId, createParticipants, refetch],
   )
 
-  const handleRemove = useCallback(
-    async (userId: string) => {
+  const handleParticipantRemove = useCallback(
+    async (participant: Api.ChatParticipant) => {
       try {
         await deleteParticipants({
-          variables: { channelId, userIds: [userId] },
+          variables: { channelId, userIds: [participant.user.id] },
         })
         await refetch() // TODO: temp solution
       } catch (error) {
@@ -138,13 +138,15 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     [channelId, deleteParticipants, refetch],
   )
 
-  const handleChangeAccess = useCallback(
-    async (userId: string, admin: boolean) => {
+  const handleParticipantAccessChange = useCallback(
+    async (participant: Api.ChatParticipant, admin: boolean) => {
       try {
-        const response = await setAdminAccess({ variables: { admin, channelId, userId } })
+        const response = await setAdminAccess({
+          variables: { admin, channelId, userId: participant.user.id },
+        })
 
         if (response.data.setAdminAccess.ok) {
-          updateAdmin(client, userId, admin, cQuery)
+          updateAdmin(client, participant.user.id, admin, cQuery)
         }
       } catch (error) {
         showError({
@@ -172,6 +174,8 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
             admin: currentSection === Section.admins,
           }) || []
         }
+        onParticipantAccessChange={handleParticipantAccessChange}
+        onParticipantRemove={handleParticipantRemove}
       />
 
       {isViewerAdmin && (
@@ -195,6 +199,6 @@ export default UserGroupMembersScreen
         isViewerAdmin={isViewerAdmin}
 
         viewerId={viewer?.id}
-        onChangeAccess={handleChangeAccess}
+
         onRemove={handleRemove}
       /> */
