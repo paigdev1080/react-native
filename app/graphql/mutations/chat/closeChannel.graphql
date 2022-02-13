@@ -1,0 +1,5 @@
+mutation ChatCloseChannel($id: ID!) {
+  closeChannel(id: $id) {
+    ok
+  }
+}

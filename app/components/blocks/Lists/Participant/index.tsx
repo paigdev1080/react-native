@@ -74,7 +74,7 @@ function ParticipantList({
 
       if (!currentParticipant || !optionId) return
 
-      switch (optionId) {
+      switch (optionId as ActionSheetOptionId) {
         case ActionSheetOptionId.PromoteToAdmin:
           onParticipantAccessChange?.(currentParticipant, true)
           break
