@@ -39,7 +39,6 @@ import {
 
 import {
   DeFiDetailHeader,
-  DeFiStakeHeader,
   GenericHeader,
   RichTextHeader,
   UserGroupProfileHeader,
