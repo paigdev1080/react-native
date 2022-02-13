@@ -1,5 +1,4 @@
 import React, { memo } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { pick } from '@styled-system/props'
 
 import ThreeDots from 'assets/images/threeDots.svg'
@@ -11,7 +10,7 @@ import Utils from 'utils'
 import UserImage from 'components/blocks/UserImage'
 import { Column, Text } from 'components/ui'
 
-import { Container, ContainerProps } from './styles'
+import { Actions, Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
   item: Api.ChatParticipant
@@ -49,9 +48,9 @@ function ParticipantItem({ item, showActions = false, onActions, ...rest }: Prop
       </Column>
 
       {showActions && (
-        <TouchableOpacity hitSlop={Utils.Presentational.getHitSlop(20)} onPress={onActions}>
+        <Actions onPress={onActions}>
           <ThreeDots fill="textDescription" />
-        </TouchableOpacity>
+        </Actions>
       )}
     </Container>
   )
