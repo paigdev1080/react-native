@@ -128,12 +128,6 @@ function MainNavigator() {
     [navigation],
   )
 
-  const handleUserProfileDeleteChannel = useCallback(() => {
-    navigation.navigate(Routes.ChatNavigator, {
-      screen: Routes.Chat,
-    })
-  }, [navigation])
-
   const handleUserGroupProfileLeaveChannel = useCallback(() => {
     navigation.navigate(Routes.ChatNavigator, {
       screen: Routes.Chat,
@@ -295,7 +289,6 @@ function MainNavigator() {
             <UserProfileScreen
               {...props}
               onAttachmentsOpen={handleAttachmentsOpen}
-              onDeleteChannel={handleUserProfileDeleteChannel}
               onOpenConversation={handleOpenConversation}
             />
           )}
