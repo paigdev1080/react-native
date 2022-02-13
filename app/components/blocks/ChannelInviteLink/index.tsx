@@ -41,7 +41,7 @@ function ChannelInviteLink({ channelInfo, invitationToken, ...rest }: Props) {
   }, [link])
 
   return (
-    <Column {...pick(rest)} width="100%">
+    <Column {...pick(rest)} fullWidth>
       <Text fontSize={2} mb={5} bold>
         Invite Link
       </Text>
