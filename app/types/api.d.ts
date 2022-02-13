@@ -82,6 +82,7 @@ declare namespace Api {
   type ChatChannel = {
     __typename: 'ChatChannel'
     id: string
+    creatorId: string
     name: string
     description?: string
     kind: 'direct' | 'group' | 'broadcast'

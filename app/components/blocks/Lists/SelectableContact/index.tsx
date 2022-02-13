@@ -9,7 +9,7 @@ import { FlatList } from 'components/ui'
 import { ItemSeparator } from './styles'
 
 type Props = ComponentProps<typeof FlatList> & {
-  contacts: Api.Contact[]
+  contacts?: Api.Contact[]
   selectable?: boolean
   selectedIds?: string[]
   onContactToggleSelection?: (contact: Api.Contact, selected: boolean) => void
@@ -17,7 +17,7 @@ type Props = ComponentProps<typeof FlatList> & {
 }
 
 function SelectableContactList({
-  contacts,
+  contacts = [],
   selectable = false,
   selectedIds = [],
   onContactPress,

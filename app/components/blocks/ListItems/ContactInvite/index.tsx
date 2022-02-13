@@ -18,8 +18,8 @@ type Props = ContainerProps & {
 
 function ContactInviteItem({ item, onAccept, onDecline, ...rest }: Props) {
   const user = item.invitedBy
-  const statusMessage = user?.profile?.statusMessage
   const nickname = Utils.User.getNickname(user)
+  const statusMessage = user?.profile?.statusMessage
   const hasStatus = !!statusMessage
 
   return (

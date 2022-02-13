@@ -17,8 +17,8 @@ type Props = ContainerProps & {
 }
 
 function UserContactItem({ item, onPress, onAddToContacts, ...rest }: Props) {
-  const statusMessage = item.profile?.statusMessage
   const nickname = Utils.User.getNickname(item)
+  const statusMessage = item.profile?.statusMessage
   const hasStatus = !!statusMessage
 
   const actions = useMemo(() => {

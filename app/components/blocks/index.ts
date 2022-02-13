@@ -1,10 +1,12 @@
 import ChannelItem from './ListItems/Channel'
 import ContactInviteItem from './ListItems/ContactInvite'
+import ParticipantItem from './ListItems/Participant'
 import SectionItem from './ListItems/Section'
 import SelectableContactItem from './ListItems/SelectableContact'
 import UserContactItem from './ListItems/UserContact'
 import ChannelList from './Lists/Channel'
 import ContactInviteList from './Lists/ContactInvite'
+import ParticipantList from './Lists/Participant'
 import SectionalContactList from './Lists/SectionalContact'
 import SelectableContactList from './Lists/SelectableContact'
 import UserContactList from './Lists/UserContact'
@@ -54,6 +56,8 @@ export {
   MessageInput,
   MessageList,
   MessageReplyPreview,
+  ParticipantItem,
+  ParticipantList,
   PermissionPopup,
   PhotoPicker,
   PlayButton,

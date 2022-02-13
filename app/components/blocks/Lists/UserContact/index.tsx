@@ -11,7 +11,7 @@ type Props = ComponentProps<typeof FlatList> & {
   onUserPress?: (user: Api.User) => void
 }
 
-function UserContactList({ users, onUserPress, onUserAddToContacts, ...rest }: Props) {
+function UserContactList({ users = [], onUserPress, onUserAddToContacts, ...rest }: Props) {
   const renderUser = useCallback(
     ({ item }: { item: Api.User }) => (
       <UserContactItem

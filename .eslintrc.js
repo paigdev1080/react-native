@@ -47,9 +47,9 @@ module.exports = {
     },
   },
   rules: {
-    //-- Prettier
+    // -- Prettier
     'prettier/prettier': ['error'],
-    //-- TypeScript
+    // -- TypeScript
     '@typescript-eslint/camelcase': 'off',
     '@typescript-eslint/explicit-function-return-type': 'off',
     '@typescript-eslint/explicit-member-accessibility': 'off',
@@ -59,7 +59,7 @@ module.exports = {
     '@typescript-eslint/no-extra-semi': 'off',
     '@typescript-eslint/no-shadow': 'error',
     '@typescript-eslint/no-unused-vars': 'warn',
-    //-- React
+    // -- React
     'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }],
     'react/jsx-props-no-spreading': 'off',
     'react/require-default-props': 'off',
@@ -72,9 +72,9 @@ module.exports = {
     ],
     'react/prop-types': ['off', {}],
     'react-hooks/exhaustive-deps': 'warn',
-    //-- JSX A11y
+    // -- JSX A11y
     'jsx-a11y/anchor-is-valid': 'off',
-    //-- Import
+    // -- Import
     'import/extensions': [
       'error',
       'ignorePackages',
@@ -86,12 +86,12 @@ module.exports = {
       },
     ],
     'import/prefer-default-export': 'off',
-    //-- ESlint
+    // -- ESlint
     'no-bitwise': 'off',
     'no-plusplus': 'off',
     'no-shadow': 'off',
     'no-use-before-define': 'off',
-    //-- Simple import sort
+    // -- Simple import sort
     'simple-import-sort/imports': [
       'warn',
       {
@@ -121,6 +121,7 @@ module.exports = {
             '^components/footers(/.*|$)',
             '^components/tabBars(/.*|$)',
             '^components/ui(/.*|$)',
+            '^components/new/ui(/.*|$)',
           ],
 
           // Other relative imports

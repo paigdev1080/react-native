@@ -19,10 +19,9 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { SectionControl } from 'components/blocks'
+import { ParticipantList, SectionControl } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
-import ParticipantList from './ParticipantList'
 import { FABContainer } from './styles'
 
 enum Section {
@@ -31,7 +30,7 @@ enum Section {
 }
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  route?: {
+  route: {
     params?: {
       user?: Api.User
       channelId?: string
@@ -57,6 +56,10 @@ const updateAdmin = (client: ApolloClient<any>, userId: string, admin: boolean, 
   })
 }
 
+interface ChannelData {
+  channel?: Api.ChatChannel
+}
+
 function UserGroupMembersScreen({ route, onSearch }: Props) {
   const [currentSection, setCurrentSection] = useState<Section>(Section.members)
   const s = useScopedI18n('screen.userGroupMembers')
@@ -74,7 +77,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     [channelId],
   )
 
-  const { data, refetch } = useQuery(cQuery.query, {
+  const { data, refetch } = useQuery<ChannelData>(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'cache-and-network',
   })
@@ -169,9 +172,6 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
             admin: currentSection === Section.admins,
           }) || []
         }
-        viewerId={viewer?.id}
-        onChangeAccess={handleChangeAccess}
-        onRemove={handleRemove}
       />
 
       {isViewerAdmin && (
@@ -189,3 +189,12 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
 }
 
 export default UserGroupMembersScreen
+
+/* <ParticipantList
+        creatorId={data?.channel?.creatorId}
+        isViewerAdmin={isViewerAdmin}
+
+        viewerId={viewer?.id}
+        onChangeAccess={handleChangeAccess}
+        onRemove={handleRemove}
+      /> */
