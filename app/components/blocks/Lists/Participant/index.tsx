@@ -69,7 +69,7 @@ function ParticipantList({
   }, [currentParticipant, viewer?.id, s])
 
   const handleSheetClose = useCallback(
-    (optionId: ActionSheetOptionId) => {
+    (optionId?: string | number) => {
       setActionSheetVisible(false)
 
       if (!currentParticipant || !optionId) return

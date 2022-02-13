@@ -1,21 +1,28 @@
-import React, { useMemo } from 'react'
-import { useQuery } from '@apollo/client'
+import React, { useCallback, useMemo, useState } from 'react'
+import { Alert } from 'react-native'
+import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce/lib'
 
 import { editIcon } from 'assets/images'
+import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
+import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
 import { Routes } from 'constants/navigation'
 
 import { useApp } from 'services/app'
+import t, { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
+import { ActionSheet } from 'components/new/ui'
 import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 
 import { BackButton, ButtonContainer, ChevronIcon, Container, Details } from './styles'
@@ -31,8 +38,19 @@ type Props = StackHeaderProps & {
   }
 }
 
+enum ActionSheetOptionId {
+  DeleteChannel = 'DeleteChannel',
+  LeaveChannel = 'LeaveChannel',
+}
+interface Option {
+  id: ActionSheetOptionId
+  title: string
+}
+
 function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigation }: Props) {
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
   const { viewer } = useApp()
+  const s = useScopedI18n('header.channelInfo')
 
   const channelId = channelIdProp ?? scene.route?.params?.channelId
 
@@ -40,6 +58,8 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
     variables: { channelId },
     skip: !channelId,
   })
+
+  const [deleteChannel] = useMutation(deleteChannelMutation)
 
   const { name, online, participants, visibilityDescription, isCreator } = useMemo(() => {
     if (!data || !viewer) return {}
@@ -74,6 +94,73 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
     navigation.navigate(Routes.EditChannelInfo, { channelId })
   }
 
+  const handleChannelDelete = useCallback(async () => {
+    if (!channelId) return
+
+    // TODO: I18n
+    try {
+      Alert.alert('Delete channel?', 'This action is irreversible', [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            const response = await deleteChannel({
+              variables: { id: channelId },
+              update: ChatChannelUpdater.evict(channelId),
+            })
+
+            if (response.data.deleteChannel.ok) {
+              navigation.navigate(Routes.ChatNavigator, {
+                screen: Routes.Chat,
+              })
+            }
+          },
+        },
+      ])
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, deleteChannel, navigation])
+
+  const actionSheetOptions = useMemo(() => {
+    const result: Option[] = []
+
+    if (isCreator) {
+      result.push({
+        id: ActionSheetOptionId.DeleteChannel,
+        title: s('action.deleteChannel'),
+      })
+    } else {
+      result.push({
+        id: ActionSheetOptionId.LeaveChannel,
+        title: s('action.leaveChannel'),
+      })
+    }
+
+    return result
+  }, [isCreator, s])
+
+  const handleSheetClose = (optionId?: string | number) => {
+    setActionSheetVisible(false)
+
+    switch (optionId) {
+      case ActionSheetOptionId.DeleteChannel:
+        handleChannelDelete()
+        break
+      case ActionSheetOptionId.LeaveChannel:
+        break
+      default:
+        break
+    }
+  }
+
   if (!data || !viewer) {
     return (
       <Container>
@@ -100,15 +187,25 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
             >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>
-            {isCreator && (
-              <ButtonContainer position="absolute" right={0}>
-                <HeaderButton onPress={handleEditChannelInfo}>
-                  <Icon glyph={editIcon} size={18} tintColor="header.actionIcon.tintColor" />
+
+            <Row position="absolute" right={0}>
+              {isCreator && (
+                <ButtonContainer>
+                  <HeaderButton onPress={handleEditChannelInfo}>
+                    <Icon glyph={editIcon} size={18} tintColor="header.actionIcon.tintColor" />
+                  </HeaderButton>
+                </ButtonContainer>
+              )}
+
+              <ButtonContainer>
+                <HeaderButton onPress={() => setActionSheetVisible(true)}>
+                  <ThreeDotsIcon fill="header.actionIcon.tintColor" />
                 </HeaderButton>
               </ButtonContainer>
-            )}
+            </Row>
           </Row>
         </Column>
+
         <Row mb={6} px={5} alignCenter>
           <UserImage
             image={avatar.image}
@@ -124,6 +221,13 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
           </Details>
         </Row>
       </SafeAreaView>
+
+      <ActionSheet
+        options={actionSheetOptions}
+        title="Channel"
+        visible={actionSheetVisible}
+        onClose={handleSheetClose}
+      />
     </Container>
   )
 }
