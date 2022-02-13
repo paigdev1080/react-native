@@ -69,12 +69,12 @@ function ParticipantList({
   }, [currentParticipant, viewer?.id, s])
 
   const handleSheetClose = useCallback(
-    (optionId: ActionSheetOptionId) => {
+    (optionId) => {
       setActionSheetVisible(false)
 
       if (!currentParticipant || !optionId) return
 
-      switch (optionId) {
+      switch (optionId as ActionSheetOptionId) {
         case ActionSheetOptionId.PromoteToAdmin:
           onParticipantAccessChange?.(currentParticipant, true)
           break
