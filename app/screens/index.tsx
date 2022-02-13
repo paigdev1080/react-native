@@ -18,6 +18,7 @@ import DeFiStakeWithdrawScreen from './DeFiStakeWithdraw'
 import DeFiStakeWithdrawConfirmationScreen from './DeFiStakeWithdrawConfirmation'
 import DeFiSwapScreen from './DeFiSwap'
 import DeFiWalletStatusScreen from './DeFiWalletStatus'
+import MaintenanceScreen from './Maintenance'
 import MemoRestoreScreen from './MemoRestore'
 import MessageAttachmentsScreen from './MessageAttachments'
 import PINScreen from './PIN'
@@ -55,6 +56,7 @@ export {
   DeFiStakeWithdrawConfirmationScreen,
   DeFiDetailScreen,
   DeFiWalletStatusScreen,
+  MaintenanceScreen,
   MemoRestoreScreen,
   MessageAttachmentsScreen,
   PINScreen,

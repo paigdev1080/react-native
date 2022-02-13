@@ -58,10 +58,8 @@ export const PRIVACY_URL = 'https://app.sappchat.com/privacy'
 
 export const SUPPORT_EMAIL = 'support@sappchain.co'
 
-// TODO: update to correct values when app is released
-export const APPSTORE_APP_ID = '1563800137'
-export const GOOGLE_PACKAGE_NAME = ''
-// --
+export const APPSTORE_APP_ID = '1569053748'
+export const GOOGLE_PACKAGE_NAME = 'com.sappchat'
 
 export const TRUSTWALLET_APPSTORE_APP_URL =
   'https://apps.apple.com/us/app/trust-crypto-bitcoin-wallet/id1288339409'
