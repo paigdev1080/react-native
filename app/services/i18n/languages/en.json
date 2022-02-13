@@ -686,6 +686,12 @@
         "back": "Back"
       }
     },
+    "channelInfo": {
+      "action": {
+        "deleteChannel": "Delete channel",
+        "leaveChannel": "Leave channel"
+      }
+    },
     "userGroupProfile": {
       "toastMessage": {
         "channelChanged": {

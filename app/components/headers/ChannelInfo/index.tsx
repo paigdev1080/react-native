@@ -9,6 +9,7 @@ import { editIcon } from 'assets/images'
 import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
+import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
@@ -60,6 +61,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
   })
 
   const [deleteChannel] = useMutation(deleteChannelMutation)
+  const [leaveChannel] = useMutation(leaveChannelMutation)
 
   const { name, online, participants, visibilityDescription, isCreator } = useMemo(() => {
     if (!data || !viewer) return {}
@@ -129,6 +131,41 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
     }
   }, [channelId, deleteChannel, navigation])
 
+  const handleChannelLeave = useCallback(async () => {
+    if (!channelId) return
+
+    // TODO: I18n
+    try {
+      Alert.alert('Leave channel?', 'This action is irreversible', [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Leave',
+          style: 'destructive',
+          onPress: async () => {
+            const response = await leaveChannel({
+              variables: { id: channelId },
+              update: ChatChannelUpdater.evict(channelId),
+            })
+
+            if (response.data.leaveChannel.ok) {
+              navigation.navigate(Routes.ChatNavigator, {
+                screen: Routes.Chat,
+              })
+            }
+          },
+        },
+      ])
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, leaveChannel, navigation])
+
   const actionSheetOptions = useMemo(() => {
     const result: Option[] = []
 
@@ -155,6 +192,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
         handleChannelDelete()
         break
       case ActionSheetOptionId.LeaveChannel:
+        handleChannelLeave()
         break
       default:
         break
