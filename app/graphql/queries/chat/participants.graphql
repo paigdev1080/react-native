@@ -1,0 +1,13 @@
+#import "graphql/fragments/chat/cursor.graphql"
+#import "graphql/fragments/chat/participant.graphql"
+
+query ChatParticipants($channelId: ID!, $cursor: String, $limit: Int, $role: ChatParticipantRole) {
+  participants(channelId: $channelId, cursor: $cursor, limit: $limit, role: $role) {
+    cursor {
+      ...ChatCursorFields
+    }
+    rows {
+      ...ChatParticipantFields
+    }
+  }
+}

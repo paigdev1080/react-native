@@ -64,7 +64,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
   return (
     <Column stretch>
       <ChannelList
-        channels={data?.channels?.rows || []}
+        channels={data?.channels?.rows}
         hasMore={hasMore}
         loadingMore={loadingMore}
         onChannelPress={onOpenConversation}
