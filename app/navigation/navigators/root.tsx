@@ -48,7 +48,7 @@ function RootNavigator() {
         android: systemSettingsData.systemSettings.androidMaintenanceModeVersions,
         ios: systemSettingsData.systemSettings.iosMaintenanceModeVersions,
       }) as string[] | undefined
-      if (maintenanceVersions?.includes(VersionNumber.appVersion) || true) {
+      if (maintenanceVersions?.includes(VersionNumber.appVersion)) {
         return <Stack.Screen component={MaintenanceScreen} name={Routes.RootMaintenance} />
       }
     }
