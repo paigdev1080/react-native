@@ -13,7 +13,7 @@ import { CHANNELS_QUERY_LIMIT } from 'constants/values'
 
 import { useAppBecomeActive } from 'hooks'
 
-import { ChannelList, ConversationList } from 'components/blocks'
+import { ChannelList } from 'components/blocks'
 import { Column, GradientButton, Icon } from 'components/ui'
 
 import { FABContainer } from './styles'

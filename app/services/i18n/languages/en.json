@@ -285,7 +285,11 @@
       "title": "Chat"
     },
     "contacts": {
-      "title": "Contact"
+      "title": "Contact",
+      "phrase": {
+        "invitations": "Invitations",
+        "contacts": "Contacts"
+      }
     },
     "wallet": {
       "title": "My Balance"
@@ -307,6 +311,12 @@
       },
       "button": {
         "create": "Create"
+      }
+    },
+    "userSearch": {
+      "phrase": {
+        "globalSearch": "Global Search",
+        "contacts": "Contacts"
       }
     },
     "userProfile": {
@@ -384,10 +394,7 @@
       "title": "Group members",
       "button": {
         "members": "Members",
-        "admins": "Admins",
-        "promoteToAdmin": "Promote",
-        "demoteToMember": "Demote",
-        "remove": "Remove"
+        "admins": "Admins"
       }
     },
     "attachments": {
@@ -590,6 +597,15 @@
     "storybook": {
       "phrase": {
         "useCase": "Use Case"
+      }
+    },
+    "lists": {
+      "participant": {
+        "action": {
+          "promoteToAdmin": "Promote to admin",
+          "demoteToMember": "Demote to member",
+          "remove": "Remove"
+        }
       }
     },
     "photoPicker": {

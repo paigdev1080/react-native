@@ -1,12 +1,11 @@
-import React, { useCallback } from 'react'
-import { pick } from '@styled-system/props'
+import React, { ComponentProps, useCallback } from 'react'
 
 import ChannelItem from 'components/blocks/ListItems/Channel'
 import { Column, FlatList } from 'components/ui'
 
 import { Indicator, ItemSeparator } from './styles'
 
-type Props = {
+type Props = ComponentProps<typeof FlatList> & {
   channels: Api.ChatChannel[]
   hasMore?: boolean
   loadingMore?: boolean
@@ -41,7 +40,7 @@ function ChannelList({
 
   return (
     <FlatList
-      {...pick(rest)}
+      {...rest}
       ItemSeparatorComponent={ItemSeparator}
       ListFooterComponent={renderFooter}
       data={channels}

@@ -1,23 +1,27 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 
 import concat from 'lodash/concat'
+import isEmpty from 'lodash/isEmpty'
 import orderBy from 'lodash/orderBy'
 import reject from 'lodash/reject'
 
+import acceptInviteMutation from 'graphql/mutations/acceptInvite.graphql'
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+import declineInviteMutation from 'graphql/mutations/declineInvite.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 import invitesQuery from 'graphql/queries/invites.graphql'
 
 import { ChatChannelKind } from 'constants/values'
 
-import t from 'services/i18n'
+import t, { useScopedI18n } from 'services/i18n'
 import Shared from 'services/shared'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import List from './List'
+import { ContactInviteList, SectionalContactList, SectionItem } from 'components/blocks'
+import { RefreshControl } from 'components/ui'
 
 const iQuery = {
   query: invitesQuery,
@@ -90,12 +94,15 @@ type Props = {
 }
 
 function MyContacts({ onContactPress, onOpenConversation }: Props) {
-  const { data: cData } = useQuery(cQuery.query, {
+  const s = useScopedI18n('screen.contacts')
+  const [refreshing, setRefreshing] = useState(false)
+
+  const { data: cData, refetch: refetchContacts } = useQuery(cQuery.query, {
     variables: cQuery.variables,
     fetchPolicy: 'network-only',
   })
 
-  const { data: iData } = useQuery(iQuery.query, {
+  const { data: iData, refetch: refetchInvites } = useQuery(iQuery.query, {
     variables: iQuery.variables,
     fetchPolicy: 'network-only',
   })
@@ -106,7 +113,16 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
     },
   })
 
-  const handleInviteAccept = useCallback(
+  const [acceptInvite] = useMutation(acceptInviteMutation)
+  const [declineInvite] = useMutation(declineInviteMutation)
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true)
+    await Promise.all([refetchContacts(), refetchInvites()])
+    setRefreshing(false)
+  }, [refetchContacts, refetchInvites])
+
+  const handleInviteAccepted = useCallback(
     async (invite: Api.Invite) => {
       removeInvite(invite, iQuery)
       addContact(invite, cQuery)
@@ -129,17 +145,73 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
     [createChannel],
   )
 
-  const handleInviteReject = useCallback((invite: Api.Invite) => {
+  const handleInviteAccept = useCallback(
+    async (invite: Api.Invite) => {
+      try {
+        const { data } = await acceptInvite({
+          variables: { inviteToken: invite.inviteToken },
+        })
+
+        if (data.acceptInvite.ok) {
+          handleInviteAccepted(invite)
+        }
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [acceptInvite, handleInviteAccepted],
+  )
+
+  const handleInviteDeclined = useCallback((invite: Api.Invite) => {
     removeInvite(invite, iQuery)
   }, [])
 
+  const handleInviteDecline = useCallback(
+    async (invite: Api.Invite) => {
+      try {
+        const { data } = await declineInvite({
+          variables: { inviteToken: invite.inviteToken },
+        })
+
+        if (data.declineInvite.ok) {
+          handleInviteDeclined(invite)
+        }
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [declineInvite, handleInviteDeclined],
+  )
+
+  const listHeader = useMemo(() => {
+    if (isEmpty(iData?.invites?.rows)) {
+      return null
+    }
+
+    return (
+      <ContactInviteList
+        ListFooterComponent={<SectionItem px={5} title={s('phrase.contacts')} />}
+        ListHeaderComponent={<SectionItem px={5} title={s('phrase.invitations')} />}
+        invites={iData?.invites?.rows}
+        scrollEnabled={false}
+        onInviteAccept={handleInviteAccept}
+        onInviteDecline={handleInviteDecline}
+      />
+    )
+  }, [iData?.invites?.rows, s, handleInviteAccept, handleInviteDecline])
+
   return (
-    <List
-      contacts={cData?.contacts?.rows || []}
-      invites={iData?.invites?.rows || []}
+    <SectionalContactList
+      ListHeaderComponent={listHeader}
+      contacts={cData?.contacts?.rows}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
       onContactPress={onContactPress}
-      onInviteAccept={handleInviteAccept}
-      onInviteReject={handleInviteReject}
     />
   )
 }

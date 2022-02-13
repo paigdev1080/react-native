@@ -58,21 +58,16 @@ const containerCircleCss: styleFn = ({ hasIcon, hasTitle, circle }) => {
   `
 }
 
-const containerStretchStyle: styleFn = ({ stretch }) =>
-  stretch && {
-    flex: 1,
-  }
+const containerStretchCss: styleFn = ({ stretch }) =>
+  stretch &&
+  css`
+    flex: 1;
+  `
 
 export type ContainerProps = MarginProps & PaddingProps & WidthProps
 
-export const Container = styled(TouchableWithoutFeedback).attrs((props) => ({
-  containerStyle: {
-    flexShrink: 1,
-
-    ...containerStretchStyle(props),
-    ...margin(props),
-    ...padding(props),
-  },
+export const Container = styled.TouchableOpacity.attrs(() => ({
+  activeOpacity: 1,
 }))`
   align-items: center;
   justify-content: center;
@@ -84,12 +79,16 @@ export const Container = styled(TouchableWithoutFeedback).attrs((props) => ({
   border-color: ${mapToTheme('components.button.container.border.color')};
   padding-horizontal: ${mapToTheme('components.button.container.paddingHorizontal')};
 
+  ${margin}
+  ${padding}
   ${width}
+
   ${containerDisabledCss}
   ${containerOutlineCss}
   ${containerPressedCss}
   ${containerHasIconCss}
   ${containerCircleCss}
+  ${containerStretchCss}
 `
 
 const titlePressedCss: styleFn = ({ pressed }) =>

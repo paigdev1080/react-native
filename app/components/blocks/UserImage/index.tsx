@@ -31,7 +31,7 @@ function UserImage({ image, label, labelColorString, size, ...restProps }: Props
           backgroundColor={Utils.String.stringToColor(labelColorString || label)}
         >
           <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
-            {(Utils.String.makeAcronym(label) || '').substring(0, 2)}
+            {Utils.String.makeAcronym(label, 2)}
           </Text>
         </FallbackLabelWrapper>
       )
