@@ -298,7 +298,10 @@
       "title": "Add Wallet"
     },
     "channel": {
-      "title": "Channel"
+      "title": "Channel",
+      "button": {
+        "join": "Join"
+      }
     },
     "createConversation": {
       "phrase": {
