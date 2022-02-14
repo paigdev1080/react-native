@@ -33,6 +33,7 @@ export enum Routes {
   ChannelInfo = 'ChannelInfo',
   EditChannelInfo = 'EditChannelInfo',
   ChannelMembers = 'ChannelMembers',
+  ChannelSearch = 'ChannelSearch',
   ChannelUserSearch = 'ChannelUserSearch',
 
   ConversationNavigator = 'ConversationNavigator',

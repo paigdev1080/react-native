@@ -4,6 +4,7 @@ import AppGuideScreen from './AppGuide'
 import AttachmentsScreen from './Attachments'
 import BlockedScreen from './Blocked'
 import ChannelJoinScreen from './ChannelJoin'
+import ChannelSearchScreen from './ChannelSearch'
 import ChannelSettingsScreen from './ChannelSettings'
 import ChatScreen from './Chat'
 import CheckMemoScreen from './CheckMemo'
@@ -42,6 +43,7 @@ export {
   AttachmentsScreen,
   BlockedScreen,
   ChannelJoinScreen,
+  ChannelSearchScreen,
   ChannelSettingsScreen,
   ChatScreen,
   CheckMemoScreen,

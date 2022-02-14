@@ -1,0 +1,13 @@
+#import "graphql/fragments/chat/channel.graphql"
+#import "graphql/fragments/chat/cursor.graphql"
+
+query ChatSearchChannels($kind: ChatChannelKind!, $cursor: String, $limit: Int, $name: String) {
+  searchChannels(kind: $kind, cursor: $cursor, limit: $limit, name: $name) {
+    cursor {
+      ...ChatCursorFields
+    }
+    rows {
+      ...ChatChannelFields
+    }
+  }
+}

@@ -20,6 +20,12 @@ function ChatNavigator() {
     navigation.navigate(Routes.CreateConversation)
   }, [navigation])
 
+  const handleChatSearchChannel = useCallback(() => {
+    navigation.navigate(Routes.ChannelNavigator, {
+      screen: Routes.ChannelSearch,
+    })
+  }, [navigation])
+
   const handleOpenConversation = useCallback(
     (channel: Api.ChatChannel) => {
       if (channel.kind === ChatChannelKind.Broadcast) {
@@ -27,13 +33,12 @@ function ChatNavigator() {
           screen: Routes.Channel,
           params: { channelId: channel.id },
         })
-        return
+      } else {
+        navigation.navigate(Routes.ConversationNavigator, {
+          screen: Routes.Conversation,
+          params: { channelId: channel?.id },
+        })
       }
-
-      navigation.navigate(Routes.ConversationNavigator, {
-        screen: Routes.Conversation,
-        params: { channelId: channel?.id },
-      })
     },
     [navigation],
   )
@@ -56,6 +61,7 @@ function ChatNavigator() {
             {...props}
             onCreateConversation={handleCreateConversation}
             onOpenConversation={handleOpenConversation}
+            onSearchChannel={handleChatSearchChannel}
           />
         )}
       </Stack.Screen>

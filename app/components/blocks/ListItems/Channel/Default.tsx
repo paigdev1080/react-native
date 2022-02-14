@@ -28,7 +28,7 @@ type Props = ContainerProps & {
   onToggleSelection?: () => void
 }
 
-function ChannelItem({ item, onPress, ...rest }: Props) {
+function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
   const { viewer } = useApp()
 
   const participants = viewer ? Utils.Chat.getOtherParticipants(item, viewer) : []
@@ -104,7 +104,7 @@ function ChannelItem({ item, onPress, ...rest }: Props) {
       )}
 
       <Column ml={5} py={4} justifyCenter stretch>
-        <Column height="50px" justifyBetween>
+        <Column height="50px" justifyCenter>
           <Row alignCenter justifyBetween>
             <Text fontSize={2} lineHeight={3} numberOfLines={1} bold stretch>
               {name}
@@ -133,6 +133,6 @@ function ChannelItem({ item, onPress, ...rest }: Props) {
 }
 
 export default memo(
-  ChannelItem,
+  ChannelDefaultItem,
   arePropsEqual<Props>(['onPress']),
 )

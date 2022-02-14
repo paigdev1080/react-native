@@ -1,6 +1,6 @@
 import React, { ComponentProps, useCallback } from 'react'
 
-import ChannelItem from 'components/blocks/ListItems/Channel'
+import ChannelDefaultItem from 'components/blocks/ListItems/Channel/Default'
 import { Column, FlatList } from 'components/ui'
 
 import { Indicator, ItemSeparator } from './styles'
@@ -13,7 +13,7 @@ type Props = ComponentProps<typeof FlatList> & {
   onLoadMore?: () => void
 }
 
-function ChannelList({
+function ChannelDefaultList({
   channels,
   hasMore = false,
   loadingMore = false,
@@ -21,8 +21,8 @@ function ChannelList({
   onLoadMore,
   ...rest
 }: Props) {
-  const renderContact = useCallback(
-    ({ item }) => <ChannelItem item={item} px={5} onPress={() => onChannelPress?.(item)} />,
+  const renderChannel = useCallback(
+    ({ item }) => <ChannelDefaultItem item={item} px={5} onPress={() => onChannelPress?.(item)} />,
     [onChannelPress],
   )
 
@@ -44,11 +44,11 @@ function ChannelList({
       ItemSeparatorComponent={ItemSeparator}
       ListFooterComponent={renderFooter}
       data={channels}
-      renderItem={renderContact}
+      renderItem={renderChannel}
       onEndReached={loadingMore || !hasMore ? undefined : onLoadMore}
       onEndReachedThreshold={loadingMore || !hasMore ? undefined : 0.4}
     />
   )
 }
 
-export default ChannelList
+export default ChannelDefaultList

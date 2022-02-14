@@ -2,6 +2,7 @@ import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'rea
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import joinToChannelMutation from 'graphql/mutations/chat/joinToChannel.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
@@ -11,7 +12,7 @@ import { ATTACHMENT_MAX_SIZE_MB } from 'constants/values'
 import { useApp } from 'services/app'
 import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
-import t from 'services/i18n'
+import t, { useScopedI18n } from 'services/i18n'
 import { useChannelMessages } from 'services/message'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
 import { showError } from 'services/toast'
@@ -29,7 +30,7 @@ import {
   MessageReplyPreview,
 } from 'components/blocks'
 import { KeyboardSpacer } from 'components/new/ui'
-import { Column } from 'components/ui'
+import { Button, Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onMessageAttachmentsPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
@@ -52,6 +53,7 @@ function ChannelScreen({
   onSystemMessageAction,
   onURLPresent,
 }: Props) {
+  const s = useScopedI18n('screen.channel')
   const listRef = useRef<ElementRef<typeof MessageList>>(null)
   const inputRef = useRef<ElementRef<typeof MessageInput>>(null)
 
@@ -79,9 +81,15 @@ function ChannelScreen({
     variables: { channelId },
   })
 
+  const [joinToChannel] = useMutation(joinToChannelMutation, {
+    // TODO: hotfix for lack of proper channel updater
+    refetchQueries: [{ query: channelQuery, variables: { channelId } }],
+  })
+
   const channel = cData?.channel
   const inputValue = eMessage?.content || ''
   const isOwner = channel?.creatorId === viewer?.id
+  const isParticipant = channel?.isParticipant ?? false
 
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
@@ -149,6 +157,17 @@ function ChannelScreen({
     },
     [deleteMessage],
   )
+
+  const handleJoinChannel = async () => {
+    try {
+      await joinToChannel({ variables: { channelId } })
+    } catch (error) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }
 
   const handleEditMessage = useCallback((message: Api.ChatMessage) => {
     setEMessage(message)
@@ -274,6 +293,16 @@ function ChannelScreen({
         onSystemMessageAction={onSystemMessageAction}
         onURLPresent={onURLPresent}
       />
+
+      {!isParticipant && (
+        <Column backgroundColor="backgroundAccent">
+          <SafeAreaView style={{ width: '100%' }} bottom>
+            <Column px={6} py={4} borderTop>
+              <Button title={s('button.join')} onPress={handleJoinChannel} />
+            </Column>
+          </SafeAreaView>
+        </Column>
+      )}
 
       {isOwner && (
         <Column backgroundColor="backgroundAccent">

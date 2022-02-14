@@ -48,6 +48,8 @@ function ChannelHeader({
     skip: !channelId,
   })
 
+  const isParticipant = data?.channel?.isParticipant ?? false
+
   const { isGroup, name, online, participants } = useMemo(() => {
     if (!data || !viewer) return {}
 
@@ -110,7 +112,7 @@ function ChannelHeader({
                 {name}
               </Text>
               <Text color="textContrast" fontSize={0}>
-                {participants.length} subscriber
+                {participants.length} subscribers
               </Text>
               {!isGroup && online && (
                 <Text color="textContrast" fontSize={0} numberOfLines={1} medium>
@@ -118,9 +120,12 @@ function ChannelHeader({
                 </Text>
               )}
             </Details>
-            <HeaderButton onPress={handleChannelInfo}>
-              <Icon glyph={moreVerticalIcon} size={24} tintColor="header.actionIcon.tintColor" />
-            </HeaderButton>
+
+            {isParticipant && (
+              <HeaderButton onPress={handleChannelInfo}>
+                <Icon glyph={moreVerticalIcon} size={24} tintColor="header.actionIcon.tintColor" />
+              </HeaderButton>
+            )}
           </Row>
         </Column>
       </SafeAreaView>
