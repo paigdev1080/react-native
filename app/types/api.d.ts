@@ -1,6 +1,16 @@
 /* eslint max-classes-per-file: 0 */
 
 declare namespace Api {
+  type Cursored<T> = {
+    cursor: {
+      hasNext: boolean
+      hasPrevious: boolean
+      next: string
+      previous: string
+    }
+    rows: T[]
+  }
+
   type Viewer = {
     id: string
     login: string

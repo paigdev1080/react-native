@@ -110,7 +110,7 @@ function ChannelHeader({
                 {name}
               </Text>
               <Text color="textContrast" fontSize={0}>
-                {participants.length} subscriber
+                {participants.length} subscribers
               </Text>
               {!isGroup && online && (
                 <Text color="textContrast" fontSize={0} numberOfLines={1} medium>

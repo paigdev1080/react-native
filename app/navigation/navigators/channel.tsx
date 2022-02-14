@@ -3,11 +3,13 @@ import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
+import { ChatChannelKind } from 'constants/values'
 
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 
 import {
+  ChannelSearchScreen,
   MessageAttachmentsScreen,
   UserGroupMembersScreen,
   UserSearchScreen,
@@ -107,6 +109,23 @@ function ChannelNavigator({ route }) {
     navigation.navigate(Routes.ChannelUserSearch)
   }, [navigation])
 
+  const handleChannelSearchPick = useCallback(
+    (channel: Api.ChatChannel) => {
+      if (channel.kind === ChatChannelKind.Broadcast) {
+        navigation.navigate(Routes.ChannelNavigator, {
+          screen: Routes.Channel,
+          params: { channelId: channel.id },
+        })
+      } else {
+        navigation.navigate(Routes.ConversationNavigator, {
+          screen: Routes.Conversation,
+          params: { channelId: channel?.id },
+        })
+      }
+    },
+    [navigation],
+  )
+
   const handleUserSearchPick = useCallback(
     ({ user }) => {
       navigation.navigate(Routes.ChannelMembers, {
@@ -184,6 +203,15 @@ function ChannelNavigator({ route }) {
         }}
       >
         {(props) => <UserGroupMembersScreen {...props} onSearch={handleChannelMembersSearch} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ChannelSearch}
+        options={{
+          header: (props) => <UtilityHeader {...props} />,
+        }}
+      >
+        {(props) => <ChannelSearchScreen {...props} onPick={handleChannelSearchPick} />}
       </Stack.Screen>
 
       <Stack.Screen
