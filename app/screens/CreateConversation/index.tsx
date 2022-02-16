@@ -7,7 +7,7 @@ import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
 import without from 'lodash/without'
 
-import { channelIcon, listSelectionIcon } from 'assets/images'
+import { channelIcon, groupIcon, listSelectionIcon } from 'assets/images'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
@@ -21,15 +21,17 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { SelectableContactList } from 'components/blocks'
+import { MenuButton, SelectableContactList } from 'components/blocks'
 import { Button, Column, HeaderButton, Icon, Text } from 'components/ui'
 
-import { Container, Footer, MenuButton } from './styles'
+import { Container, Footer } from './styles'
 
 type Props = {
   onOpenConversation: (channel: Api.ChatChannel) => void
+  onCreateChannel: () => void
+  onCreateGroup: () => void
 }
-function CreateConversationScreen({ onOpenConversation }: Props) {
+function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreateGroup }: Props) {
   const [kind, setKind] = useState(ChatChannelKind.Direct)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const s = useScopedI18n('screen.createConversation')
@@ -108,26 +110,11 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
     openConversation(selectedIds)
   }, [selectedIds, openConversation])
 
-  const handleCreateChannel = useCallback(() => {
-    navigation.navigate(Routes.CreateChannel)
-  }, [navigation])
-
   return (
     <Column stretch>
-      <Column>
-        {/* TODO: disabled for now. need to put it back during redesign */}
-        {/* <MenuButton px={5}> */}
-        {/*  <Icon glyph={groupIcon} size={18} /> */}
-        {/*  <Text fontSize={2} ml={4} semiBold> */}
-        {/*    New Group */}
-        {/*  </Text> */}
-        {/* </MenuButton> */}
-        <MenuButton px={5} onPress={handleCreateChannel}>
-          <Icon glyph={channelIcon} size={18} />
-          <Text fontSize={2} ml={4} semiBold>
-            New Channel
-          </Text>
-        </MenuButton>
+      <Column py={4}>
+        <MenuButton image={groupIcon} text={s('phrase.newGroup')} onPress={onCreateGroup} />
+        <MenuButton image={channelIcon} text={s('phrase.newChannel')} onPress={onCreateChannel} />
       </Column>
 
       <Container pb={3} pl={5} pt={3}>
