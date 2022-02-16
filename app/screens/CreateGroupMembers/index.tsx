@@ -6,11 +6,13 @@ import concat from 'lodash/concat'
 import isEmpty from 'lodash/isEmpty'
 import without from 'lodash/without'
 
+import { chevronRightIcon } from 'assets/images'
+
 import contactsQuery from 'graphql/queries/contacts.graphql'
 
 import { useScopedI18n } from 'services/i18n'
 
-import { SelectableContactList } from 'components/blocks'
+import { FloatingButton, SelectableContactList } from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = {
@@ -36,12 +38,15 @@ function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      description:
-        selectedIds.length > 0
-          ? s('phrase.newGroupMembers', { count: selectedIds.length, membersLimit })
-          : s('phrase.newGroupBoundaries', { membersLimit }),
+      description: !isEmpty(selectedIds)
+        ? s('phrase.newGroupMembers', { count: selectedIds.length, membersLimit })
+        : s('phrase.newGroupBoundaries', { membersLimit }),
     })
   }, [membersLimit, navigation, selectedIds, s])
+
+  const handleCreateGroup = useCallback(() => {
+    onSelectMembers(selectedIds)
+  }, [onSelectMembers, selectedIds])
 
   return (
     <Column stretch>
@@ -52,6 +57,10 @@ function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
         selectable
         onContactToggleSelection={handleContactToggleSelection}
       />
+
+      {!isEmpty(selectedIds) && (
+        <FloatingButton icon={chevronRightIcon} onPress={handleCreateGroup} />
+      )}
     </Column>
   )
 }

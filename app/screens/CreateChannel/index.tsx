@@ -4,10 +4,9 @@ import { chevronRightIcon } from 'assets/images'
 
 import Utils from 'utils'
 
-import { FABContainer } from 'screens/Chat/styles'
-
+import { FloatingButton } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
-import { Column, GradientButton, Icon, Row } from 'components/ui'
+import { Column, Row } from 'components/ui'
 
 import { Divider, TextControl } from './styles'
 
@@ -83,16 +82,11 @@ function CreateChannelScreen({ onFinish }: Props) {
           onChangeText={setDescription}
         />
       </Row>
-      <FABContainer bottom={9} right={5}>
-        <GradientButton
-          disabled={!name || name.length < 4}
-          icon={({ tintColor }) => (
-            <Icon glyph={chevronRightIcon} size={17} tintColor={tintColor} />
-          )}
-          secondary={false}
-          onPress={handleFinish}
-        />
-      </FABContainer>
+      <FloatingButton
+        disabled={!name || name.length < 4}
+        icon={chevronRightIcon}
+        onPress={handleFinish}
+      />
     </Column>
   )
 }

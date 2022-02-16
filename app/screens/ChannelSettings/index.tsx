@@ -22,12 +22,16 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { FABContainer } from 'screens/Chat/styles'
 import { TextControl } from 'screens/CreateChannel/styles'
 
-import { ChannelInviteLink, SelectableContactList, UserImage } from 'components/blocks'
+import {
+  ChannelInviteLink,
+  FloatingButton,
+  SelectableContactList,
+  UserImage,
+} from 'components/blocks'
 import { LoaderModal } from 'components/blocks/modals'
-import { Column, GradientButton, Icon, Row, Text } from 'components/ui'
+import { Column, Text } from 'components/ui'
 
 import {
   ChosenRadio,
@@ -245,16 +249,13 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         />
       )}
 
-      <FABContainer bottom={9} right={5}>
-        <GradientButton
-          disabled={!canContinue}
-          icon={({ tintColor }) => (
-            <Icon glyph={chevronRightIcon} size={17} tintColor={tintColor} />
-          )}
-          secondary={false}
-          onPress={handleFinish}
-        />
-      </FABContainer>
+      <FloatingButton
+        bottom={4}
+        disabled={!canContinue}
+        icon={chevronRightIcon}
+        onPress={handleFinish}
+      />
+
       <LoaderModal visible={loading} />
     </Column>
   )
