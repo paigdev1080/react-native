@@ -48,4 +48,34 @@ export default merge(
   input,
 
   { success: palette.jade, textContrast: palette.white },
+
+  // Soft redesign
+
+  {
+    primary: palette.prussianBlue,
+    primaryLight: palette.metallicBlue,
+    primaryDark: palette.cetaceanBlue,
+    accent: palette.brandeisBlue,
+    accentLight: palette.lavender,
+    accentDark: palette.absoluteZero,
+    text: palette.cetaceanBlue,
+    textSecondary: palette.auroMetalSaurus,
+    textClue: palette.cadetBlue,
+    textPlaceholder: palette.manatee,
+    textContrast: palette.white,
+    textDisabled: palette.quickSilver,
+    overlay: palette.cultured,
+    divider: palette.platinum,
+    background: palette.white,
+    backgroundDisabled: palette.antiFlashWhite,
+    success: palette.mountainMeadow,
+    successLight: palette.honeydew,
+    successDark: palette.green,
+    error: palette.coralRed,
+    errorLight: palette.linen,
+    errorDark: palette.ueRed,
+    warning: palette.mikadoYellow,
+    warningLight: palette.cosmicLatte,
+    warningDark: palette.chineseGold,
+  },
 )
