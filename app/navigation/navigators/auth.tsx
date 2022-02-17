@@ -20,7 +20,6 @@ import Utils from 'utils'
 import {
   CheckMemoScreen,
   MemoRestoreScreen,
-  SignInScreen,
   SignUpDoneScreen,
   SignUpMemoScreen,
   SignUpScreen,
@@ -59,10 +58,6 @@ function AuthNavigator() {
     },
     [navigation],
   )
-
-  const handleSignInScreenFinish = useCallback((result) => {
-    set(result)
-  }, [])
 
   const handleSignUpMemoFinish = useCallback(
     (newMemo) => {
@@ -190,23 +185,6 @@ function AuthNavigator() {
         </Stack.Screen>
 
         <Stack.Screen name={Routes.SignUpDone}>{() => <SignUpDoneScreen />}</Stack.Screen>
-
-        <Stack.Screen
-          name={Routes.SignIn}
-          options={{
-            header: (props) => (
-              <GenericHeader
-                {...props}
-                colorless
-                onBack={() => {
-                  navigation.navigate(Routes.Welcome)
-                }}
-              />
-            ),
-          }}
-        >
-          {(props) => <SignInScreen {...props} onFinish={handleSignInScreenFinish} />}
-        </Stack.Screen>
 
         <Stack.Screen
           name={Routes.MemoRestore}

@@ -2,7 +2,6 @@ import activityIndicator from './activityIndicator'
 import button from './button'
 import checkbox from './checkbox'
 import composer from './composer'
-import eyeButton from './eyeButton'
 import gradientButton from './gradientButton'
 import header from './header'
 import link from './link'
@@ -21,7 +20,6 @@ export default {
   button,
   checkbox,
   composer,
-  eyeButton,
   gradientButton,
   header,
   link,

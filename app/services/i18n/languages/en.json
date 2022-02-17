@@ -180,56 +180,6 @@
         "openEmailApp": "Open email app"
       }
     },
-    "setupPassword": {
-      "phrase": {
-        "timeToCreatePassword": ["So, it’s time", "to create password…"],
-        "constraints": "Your password should include at least {{minLength}} characters, {{minNumberCount}} numbers, {{minUppercaseLetterCount}} uppercase letters, {{minCharacterCount}} special characters."
-      },
-      "form": {
-        "label": {
-          "password": "Password",
-          "confirmPassword": "Confirm password"
-        },
-        "error": {
-          "passwordRequired": "Password is required",
-          "passwordInvalid": "Password requirements are not met",
-          "confirmPasswordRequired": "Confirm password is required",
-          "confirmPasswordInvalid": "Confirm password requirements are not met",
-          "confirmPasswordDoesntMatch": "Confirm password should be equal to password"
-        }
-      },
-      "button": {
-        "createPassword": "Create password"
-      }
-    },
-    "setupNewPassword": {
-      "phrase": {
-        "timeToCreateNewPassword": ["So, it’s time", "to create", "new password…"],
-        "constraints": "Just reminder that password should include at least {{minLength}} characters, {{minNumberCount}} numbers, {{minUppercaseLetterCount}} uppercase letters, {{minCharacterCount}} special characters."
-      },
-      "form": {
-        "label": {
-          "password": "Password",
-          "confirmPassword": "Confirm password"
-        },
-        "error": {
-          "passwordRequired": "Password is required",
-          "passwordInvalid": "Password requirements are not met",
-          "confirmPasswordRequired": "Confirm password is required",
-          "confirmPasswordInvalid": "Confirm password requirements are not met",
-          "confirmPasswordDoesntMatch": "Confirm password should be equal to password"
-        }
-      },
-      "button": {
-        "changePassword": "Change password"
-      },
-      "toastMessage": {
-        "passwordChanged": {
-          "title": "Password has been updated",
-          "message": "Now you can use your new password on sign in"
-        }
-      }
-    },
     "resetPassword": {
       "phrase": {
         "dontWorry": ["Don’t worry,", "let’s reset", "your password…"],
