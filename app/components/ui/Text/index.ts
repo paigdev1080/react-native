@@ -3,6 +3,7 @@ import {
   color,
   ColorProps,
   fontSize,
+  fontWeight,
   space,
   SpaceProps,
   styleFn,
@@ -49,6 +50,7 @@ const Text = styled.Text<Props>`
   ${color}
   ${space}
   ${fontSize}
+  ${fontWeight}
   ${width}
   ${styles.fontFamily}
   ${styles.lineHeight}

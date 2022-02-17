@@ -29,7 +29,7 @@ function GroupNavigator() {
   )
 
   const handleMembersSelected = useCallback(
-    (members: string[]) => {
+    (members: Api.Contact[]) => {
       navigation.navigate(Routes.CreateGroup, { members })
     },
     [navigation],
@@ -44,7 +44,7 @@ function GroupNavigator() {
           title: s('phrase.createNewGroup'),
         }}
       >
-        {(props) => <CreateGroupScreen {...props} onComplete={handleOpenConversation} />}
+        {(props) => <CreateGroupScreen {...props} onOpenConversation={handleOpenConversation} />}
       </Stack.Screen>
 
       <Stack.Screen

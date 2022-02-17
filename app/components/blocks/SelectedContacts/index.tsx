@@ -8,7 +8,7 @@ import { Text } from 'components/ui'
 import { SelectLabel, SelectRow, TextControl } from './styles'
 
 type Props = {
-  contacts?: Api.ChatContact[]
+  contacts?: Api.Contact[]
 }
 
 function SelectedContacts({ contacts }: Props) {

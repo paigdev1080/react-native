@@ -16,16 +16,15 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { MenuButton, SelectableContactList } from 'components/blocks'
-import { Column, HeaderButton, Icon, Text } from 'components/ui'
-
-import { Container } from './styles'
+import { MenuButton, SelectableContactList, SeparationTextLine } from 'components/blocks'
+import { Column, HeaderButton, Icon } from 'components/ui'
 
 type Props = {
   onOpenConversation: (channel: Api.ChatChannel) => void
   onCreateChannel: () => void
   onCreateGroup: () => void
 }
+
 function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreateGroup }: Props) {
   const s = useScopedI18n('screen.createConversation')
   const navigation = useNavigation()
@@ -87,9 +86,7 @@ function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreat
         <MenuButton image={channelIcon} text={s('phrase.newChannel')} onPress={onCreateChannel} />
       </Column>
 
-      <Container pb={3} pl={5} pt={3}>
-        <Text>All Contact</Text>
-      </Container>
+      <SeparationTextLine text="All Contact" />
 
       <SelectableContactList
         contacts={data?.contacts?.rows || []}

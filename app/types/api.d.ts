@@ -153,7 +153,6 @@ declare namespace Api {
     id: string
     blockedAt: string | null
     nickname: string | null
-    user: ChatUser
   }
 
   class ChatAttachment {

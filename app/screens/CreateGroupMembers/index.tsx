@@ -16,13 +16,13 @@ import { FloatingButton, SelectableContactList, SelectedContacts } from 'compone
 import { Column } from 'components/ui'
 
 type Props = {
-  onSelectMembers: (members: string[]) => void
+  onSelectMembers: (members: Api.Contact[]) => void
   membersLimit: number
 }
 
 function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const [chosenContacts, setChosenContacts] = useState<Api.ChatContact[]>([])
+  const [chosenContacts, setChosenContacts] = useState<Api.Contact[]>([])
 
   const s = useScopedI18n('screen.createConversation')
   const navigation = useNavigation()
@@ -57,8 +57,8 @@ function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
   }, [membersLimit, navigation, selectedIds, s])
 
   const handleCreateGroup = useCallback(() => {
-    onSelectMembers(selectedIds)
-  }, [onSelectMembers, selectedIds])
+    onSelectMembers(chosenContacts)
+  }, [onSelectMembers, chosenContacts])
 
   return (
     <Column stretch>

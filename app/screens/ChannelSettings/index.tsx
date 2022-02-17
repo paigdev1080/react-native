@@ -41,7 +41,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
   const [loading, setLoading] = useState(false)
   const [channelVisibility, setChannelVisibility] = useState(ChatChannelVisibility.Private)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const [chosenContacts, setChosenContacts] = useState<Api.ChatContact[]>([])
+  const [chosenContacts, setChosenContacts] = useState<Api.Contact[]>([])
 
   const [createChannel] = useMutation(createChannelMutation, {
     // TODO: hotfix for lack of proper channel updater

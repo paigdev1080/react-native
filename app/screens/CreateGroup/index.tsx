@@ -1,30 +1,72 @@
-import React from 'react'
-import { useQuery } from '@apollo/client'
-import { useNavigation } from '@react-navigation/native'
+import React, { useCallback } from 'react'
+import { useMutation } from '@apollo/client'
+import { StackScreenProps } from '@react-navigation/stack'
 
-import contactsQuery from 'graphql/queries/contacts.graphql'
+import map from 'lodash/map'
 
-import { useScopedI18n } from 'services/i18n'
+import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 
-import { SelectableContactList } from 'components/blocks'
+import { ChatChannelKind } from 'constants/values'
+
+import t, { useScopedI18n } from 'services/i18n'
+import { showError } from 'services/toast'
+
+import Utils from 'utils'
+
+import { SelectableContactList, SeparationTextLine } from 'components/blocks'
 import { Column } from 'components/ui'
 
-type Props = {
-  onComplete: (channel?: Api.ChatChannel) => void
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  route: {
+    params?: {
+      members?: Api.Contact[]
+    }
+  }
+  onOpenConversation: (channel?: Api.ChatChannel) => void
 }
 
-function CreateGroupScreen({ onComplete }: Props) {
+function CreateGroupScreen({ onOpenConversation, route }: Props) {
   const s = useScopedI18n('screen.createConversation')
-  const navigation = useNavigation()
+  const kind = ChatChannelKind.Group
+  const members = route.params?.members
 
-  const { data } = useQuery(contactsQuery, {
-    variables: { limit: 10, sort: { column: 'login', order: 'asc' } },
-    fetchPolicy: 'cache-and-network',
+  const [createChannel] = useMutation(createChannelMutation, {
+    onCompleted: (result) => {
+      onOpenConversation(result.createChannel)
+    },
   })
+
+  const openConversation = useCallback(
+    async (usersIds) => {
+      try {
+        await createChannel({
+          variables: {
+            kind,
+            name: null,
+            participants: map(usersIds, (userId) => ({ userId })),
+          },
+        })
+      } catch (error) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [kind, createChannel],
+  )
+
+  const handleCreate = useCallback(() => {
+    openConversation(route.params?.members)
+  }, [route.params?.members, openConversation])
+
+  const membersLabel =
+    members?.length === 1 ? `${members?.length} member` : `${members?.length} members`
 
   return (
     <Column stretch>
-      <SelectableContactList contacts={data?.contacts?.rows || []} selectable={false} />
+      <SeparationTextLine text={membersLabel} />
+      <SelectableContactList contacts={members || []} selectable={false} />
     </Column>
   )
 }
