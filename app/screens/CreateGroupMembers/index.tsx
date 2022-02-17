@@ -12,7 +12,7 @@ import contactsQuery from 'graphql/queries/contacts.graphql'
 
 import { useScopedI18n } from 'services/i18n'
 
-import { FloatingButton, SelectableContactList } from 'components/blocks'
+import { FloatingButton, SelectableContactList, SelectedContacts } from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = {
@@ -22,6 +22,8 @@ type Props = {
 
 function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [chosenContacts, setChosenContacts] = useState<Api.ChatContact[]>([])
+
   const s = useScopedI18n('screen.createConversation')
   const navigation = useNavigation()
 
@@ -37,6 +39,16 @@ function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
   }, [])
 
   useEffect(() => {
+    const newChosenContacts = [] as any
+    data?.contacts?.rows.forEach((row) => {
+      if (selectedIds.indexOf(row.user?.id) !== -1) {
+        newChosenContacts.push(row)
+      }
+    })
+    setChosenContacts(newChosenContacts)
+  }, [data, selectedIds])
+
+  useEffect(() => {
     navigation.setOptions({
       description: !isEmpty(selectedIds)
         ? s('phrase.newGroupMembers', { count: selectedIds.length, membersLimit })
@@ -50,6 +62,9 @@ function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
 
   return (
     <Column stretch>
+      <Column mt={5} px={5}>
+        <SelectedContacts contacts={chosenContacts} />
+      </Column>
       <SelectableContactList
         contacts={data?.contacts?.rows || []}
         pb={!isEmpty(selectedIds) ? 120 : 0}

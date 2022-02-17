@@ -33,6 +33,7 @@ import PhotoPicker from './PhotoPicker'
 import PlayButton from './PlayButton'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
+import SelectedContacts from './SelectedContacts'
 import UserImage from './UserImage'
 import VideoModal from './VideoModal'
 import WalletList from './WalletList'
@@ -70,6 +71,7 @@ export {
   PhotoPicker,
   PlayButton,
   SearchInput,
+  SelectedContacts,
   SectionControl,
   SectionItem,
   SectionalContactList,
