@@ -22,8 +22,7 @@ export default {
     },
     icon: {
       tintColor: {
-        neutral: palette.night80,
-        default: palette.flamingo100,
+        default: palette.night80,
       },
     },
   },

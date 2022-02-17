@@ -3,10 +3,7 @@ const palette = {
   white: '#ffffff',
   clear: 'rgba(0, 0, 0, 0)',
 
-  flamingo100: '#f7532b',
   flamingo75: '#f37456',
-  flamingo50: '#f5927b',
-  flamingo25: '#f8b09f',
 
   night100: '#1f1f1f',
   night80: '#282828',
