@@ -1,5 +1,0 @@
-mutation SignUpByEmail($email: String!, $firstName: String, $lastName: String) {
-  signUpByEmail(email: $email, firstName: $firstName, lastName: $lastName) {
-    ok
-  }
-}
