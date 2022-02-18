@@ -19,17 +19,10 @@ export type Props = ColorProps &
     alignCenter?: boolean
     medium?: boolean
     semiBold?: boolean
-    secondary?: boolean
     shrink?: boolean
     stretch?: boolean
     underline?: boolean
   }
-
-const secondaryCss: styleFn = ({ secondary }: Props) =>
-  secondary &&
-  css`
-    font-family: ${themeGet('fonts.secondary')};
-  `
 
 const mediumCss: styleFn = ({ medium }: Props) =>
   medium &&
@@ -75,7 +68,6 @@ const Text = styled.Text<Props>`
 
   ${alignCenterCss}
   ${mediumCss}
-  ${secondaryCss}
   ${semiBoldCss}
   ${shrinkCss}
   ${stretchCss}
