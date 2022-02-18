@@ -323,7 +323,8 @@
     "createConversation": {
       "form": {
         "label": {
-          "name": "Enter group name",
+          "groupName": "Enter group name",
+          "channelName": "Enter channel name",
           "description": "Descriptional (Optional)"
         }
       },

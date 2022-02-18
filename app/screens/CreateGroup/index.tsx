@@ -118,7 +118,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
           <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
           <TextInput
             ml={5}
-            placeholder={s('form.label.name')}
+            placeholder={s('form.label.groupName')}
             value={name}
             onChangeText={setName}
           />
