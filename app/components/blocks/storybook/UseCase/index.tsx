@@ -25,7 +25,7 @@ function StorybookUseCase({ title, usage, center, children }: Props) {
           </Text>
         </LabelContainer>
 
-        <Text bold>{title}</Text>
+        <Text semiBold>{title}</Text>
 
         {usage ? (
           <Text fontSize={0} mt={1}>

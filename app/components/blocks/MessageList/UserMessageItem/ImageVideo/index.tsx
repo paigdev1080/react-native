@@ -74,7 +74,7 @@ function UserMessageItemImageVideo({ attachments, onLongPress, onPress }: Props)
                     onPress?.(attachment)
                   }}
                 >
-                  <Text color="textContrast" fontSize={6} semiBold>
+                  <Text color="textContrast" fontSize={3} semiBold>
                     +{attachments.length - 4}
                   </Text>
                 </MoreCover>

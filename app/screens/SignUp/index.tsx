@@ -149,7 +149,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
             <Button title={upperCase(s('button.signUp'))} onPress={handleSubmit} />
             <Row mt={6} justifyCenter>
               <Text numberOfLines={1}>{s('phrase.alreadyHaveAccount')}</Text>
-              <Link ml={1} title={s('button.signIn')} bold onPress={onSignIn} />
+              <Link ml={1} title={s('button.signIn')} semiBold onPress={onSignIn} />
             </Row>
           </Column>
         </Column>
@@ -166,7 +166,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
       py={6}
       onLayout={onLayout}
     >
-      <Text color="textTitle" fontSize={6} bold>
+      <Text color="textTitle" fontSize={3} semiBold>
         {s('phrase.signUp')}
       </Text>
       <Text color="textSecondary" mt={3}>

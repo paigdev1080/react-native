@@ -35,11 +35,11 @@ function UnlockStakeModal({ amount, coin, visible, onAction, onClose }: Props) {
           <CloseButton pr={5} right={0} top={0} onPress={onClose}>
             <Icon glyph={crossCircled2Icon} size={20} />
           </CloseButton>
-          <Text fontSize={3} numberOfLines={1} semiBold>
+          <Text fontSize={4} numberOfLines={1} semiBold>
             Unlock Staking
           </Text>
           <Image mt={6} size={102} source={accessImage} />
-          <Text mt={6} alignCenter bold>
+          <Text mt={6} alignCenter semiBold>
             You are about to stake {numeral(amount).format('0.0000[00]')} {coin}. SappChat fee{' '}
             {numeral((amount ?? 0) * SYSTEM_FEE).format('0.0000[00]')} {coin}
           </Text>

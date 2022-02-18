@@ -83,7 +83,7 @@ function ChannelJoinScreen({ route, onChannelOpen }: Props) {
           labelColorString={channel?.id}
           size={120}
         />
-        <Text fontSize={2} mt={5} alignCenter bold>
+        <Text fontSize={2} mt={5} alignCenter semiBold>
           {channel.name}
         </Text>
         {!!channel.description && (

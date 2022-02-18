@@ -87,7 +87,7 @@ function EditProfileScreen(props: Props) {
       />
       <ScrollView mt={SCROLL_VIEW_OFFSET} p={6}>
         <Column mt={4} alignCenter>
-          <Text fontSize={3} mb={2} numberOfLines={1} bold>
+          <Text fontSize={4} mb={2} numberOfLines={1} semiBold>
             {nickname}
           </Text>
 

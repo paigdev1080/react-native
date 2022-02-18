@@ -18,7 +18,7 @@ function DeFiScreenEmptyState({ onPress }: Props) {
       <Image mt={6} size={110} source={emptyDeFiImage} />
       <Text color="textPrimary" fontSize={1} pb={5} pt={6} alignCenter>
         You don&apos;t have any coins staked yet. {'\n'}
-        <Text bold>Let&apos;s stake something!</Text>
+        <Text semiBold>Let&apos;s stake something!</Text>
       </Text>
       <Button title="+ Stake Coin" onPress={onPress} />
     </Column>

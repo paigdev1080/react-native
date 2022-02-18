@@ -1,7 +1,8 @@
+import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
-import { getColor, mapToTheme, styles, ThemeProps } from 'services/theme'
+import { getColor, mapToTheme, ThemeProps } from 'services/theme'
 
 export type ContainerProps = MarginProps
 
@@ -88,9 +89,10 @@ export const Input = styled.TextInput.attrs((props: TextInputProps) => ({
   height: ${mapToTheme('components.textInput.input.height')};
   color: ${mapToTheme('components.textInput.input.color')};
   font-size: ${mapToTheme('components.textInput.input.fontSize')};
+  font-family: ${themeGet('fonts.primary')};
+  font-weight: ${themeGet('fontWeights.0')};
 
   ${inputDisabledCss}
-  ${styles.fontFamily({ light: true })}
 `
 
 export const LeftAccessory = styled.View`

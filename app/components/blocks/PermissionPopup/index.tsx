@@ -40,7 +40,7 @@ function PermissionPopup({ type, visible, onClose }: Props) {
           <OverlayCircles iconProps={ICON[type]} top={4} />
         </CircleContainer>
       )}
-      <Text fontSize={3} mb={20} numberOfLines={1} semiBold>
+      <Text fontSize={4} mb={20} numberOfLines={1} semiBold>
         {s(TITLE[type])}
       </Text>
       <Text fontSize={2} mb={7} numberOfLines={3} alignCenter>

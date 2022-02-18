@@ -1,66 +1,93 @@
+import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import {
   color,
   ColorProps,
-  fontSize,
   space,
   SpaceProps,
   styleFn,
+  typography,
   TypographyProps,
   width,
   WidthProps,
 } from 'styled-system'
-
-import { styles } from 'services/theme'
 
 export type Props = ColorProps &
   SpaceProps &
   TypographyProps &
   WidthProps & {
     alignCenter?: boolean
-    bold?: boolean
-    light?: boolean
     medium?: boolean
-    secondary?: boolean
     semiBold?: boolean
+    secondary?: boolean
     shrink?: boolean
     stretch?: boolean
+    underline?: boolean
   }
 
-const textShrinkCss: styleFn = ({ shrink }: Props) =>
-  shrink &&
+const secondaryCss: styleFn = ({ secondary }: Props) =>
+  secondary &&
   css`
-    flex-shrink: 1;
+    font-family: ${themeGet('fonts.secondary')};
   `
 
-const textStretchCss: styleFn = ({ stretch }: Props) =>
-  stretch &&
+const mediumCss: styleFn = ({ medium }: Props) =>
+  medium &&
   css`
-    flex: 1;
+    font-weight: ${themeGet('fontWeights.1')};
   `
 
-const textAlignCenterCss: styleFn = ({ alignCenter }: Props) =>
+const semiBoldCss: styleFn = ({ semiBold }: Props) =>
+  semiBold &&
+  css`
+    font-weight: ${themeGet('fontWeights.2')};
+  `
+
+const alignCenterCss: styleFn = ({ alignCenter }: Props) =>
   alignCenter &&
   css`
     text-align: center;
   `
 
+const shrinkCss: styleFn = ({ shrink }: Props) =>
+  shrink &&
+  css`
+    flex-shrink: 1;
+  `
+
+const stretchCss: styleFn = ({ stretch }: Props) =>
+  stretch &&
+  css`
+    flex: 1;
+  `
+
+const underlineCss: styleFn = ({ underline }: Props) =>
+  underline &&
+  css`
+    text-decoration-line: underline;
+  `
+
 const Text = styled.Text<Props>`
   ${color}
   ${space}
-  ${fontSize}
+  ${typography}
   ${width}
-  ${styles.fontFamily}
-  ${styles.lineHeight}
-  ${textShrinkCss}
-  ${textStretchCss}
-  ${textAlignCenterCss}
+
+  ${alignCenterCss}
+  ${mediumCss}
+  ${secondaryCss}
+  ${semiBoldCss}
+  ${shrinkCss}
+  ${stretchCss}
+  ${underlineCss}
 `
 
 Text.defaultProps = {
-  color: 'textPrimary',
+  color: 'text',
+  fontFamily: 'primary',
   fontSize: 1,
-  lineHeight: 18,
+  fontWeight: 0,
+  allowFontScaling: false,
 }
 
 export default Text

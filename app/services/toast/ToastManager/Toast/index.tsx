@@ -21,7 +21,7 @@ const Toast = ({ title, message, success, error, info }: Props) => {
       </IndicatorContainer>
 
       <Details>
-        {hasTitle && <Title bold>{title}</Title>}
+        {hasTitle && <Title semiBold>{title}</Title>}
         {hasMessage && <Message hasTitle={hasTitle}>{message}</Message>}
       </Details>
     </Container>

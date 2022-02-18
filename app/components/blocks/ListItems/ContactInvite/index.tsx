@@ -33,7 +33,7 @@ function ContactInviteItem({ item, onAccept, onDecline, ...rest }: Props) {
 
       <Column ml={5} py={5} justifyCenter stretch>
         <Column height="50px" justifyCenter>
-          <Text fontSize={2} numberOfLines={1} bold>
+          <Text fontSize={2} numberOfLines={1} semiBold>
             {nickname}
           </Text>
 

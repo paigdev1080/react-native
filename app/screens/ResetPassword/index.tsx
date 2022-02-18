@@ -106,15 +106,15 @@ function ResetPasswordScreen({ route, onFinish, onSignIn }: Props) {
       p={5}
       onLayout={onLayout}
     >
-      <Text color="textSecondary" fontSize={4} bold>
+      <Text color="textSecondary" fontSize={5} semiBold>
         {s('phrase.dontWorry.0')}
       </Text>
 
-      <Text color="textSecondary" fontSize={4} bold>
+      <Text color="textSecondary" fontSize={5} semiBold>
         {s('phrase.dontWorry.1')}
       </Text>
 
-      <Text color="textSecondary" fontSize={4} mb={7} bold>
+      <Text color="textSecondary" fontSize={5} mb={7} semiBold>
         {s('phrase.dontWorry.2')}
       </Text>
 

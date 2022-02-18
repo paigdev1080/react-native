@@ -7,10 +7,3 @@ export interface TintColorProps<
 > {
   tintColor?: ResponsiveValue<TVal, ThemeType>
 }
-
-export interface FontFamilyProps {
-  bold?: boolean
-  light?: boolean
-  secondary?: boolean
-  fontFamily?: string
-}

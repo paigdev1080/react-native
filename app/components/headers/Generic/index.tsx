@@ -35,7 +35,7 @@ function GenericHeader({ colorless, height, hideBackButton, scene, onBack }: Pro
             </BackButton>
           )}
           {!!options.title && (
-            <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
+            <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold>
               {options.title}
             </Text>
           )}

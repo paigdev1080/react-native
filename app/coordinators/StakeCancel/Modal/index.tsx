@@ -30,7 +30,7 @@ function CancelStakeModal({ visible, onAction, onClose }: Props) {
           <CloseButton pr={5} right={0} top={0} onPress={onClose}>
             <Icon glyph={crossCircled2Icon} size={20} />
           </CloseButton>
-          <Text fontSize={3} numberOfLines={1} semiBold>
+          <Text fontSize={4} numberOfLines={1} semiBold>
             Cancel Staking
           </Text>
           <Image mt={6} size={102} source={accessImage} />

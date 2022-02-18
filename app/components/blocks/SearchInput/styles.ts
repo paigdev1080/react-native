@@ -1,8 +1,9 @@
 import { TextInputProps } from 'react-native'
+import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
 
-import { mapToTheme, styles, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 type ContainerProps = ThemeProps &
   PaddingProps &
@@ -27,8 +28,9 @@ export const Container = styled.TextInput.attrs((props: ContainerProps) => ({
   font-size: ${mapToTheme('components.searchInput.container.fontSize')};
   color: ${mapToTheme('components.searchInput.container.color')};
   background-color: ${mapToTheme('components.searchInput.container.bg')};
+  font-family: ${themeGet('fonts.primary')};
+  font-weight: ${themeGet('fontWeights.1')};
 
   ${padding}
-  ${styles.fontFamily({ medium: true })}
   ${containerStretchCss}
 `

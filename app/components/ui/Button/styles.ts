@@ -1,4 +1,4 @@
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
+import { themeGet } from '@styled-system/theme-get'
 import { UIActivityIndicator } from 'react-native-indicators'
 import styled, { css } from 'styled-components/native'
 import {
@@ -123,12 +123,13 @@ export const Title = styled.Text.attrs({
   font-size: ${mapToTheme('components.button.title.fontSize')};
   line-height: ${mapToTheme('components.button.title.lineHeight')};
   flex-shrink: 1;
+  font-family: ${themeGet('fonts.primary')};
+  font-weight: ${themeGet('fontWeights.2')};
 
   ${titleOutlineCss}
   ${titleDisabledCss}
   ${titleOutlineDisabledCss}
   ${titlePressedCss}
-  ${styles.fontFamily}
 `
 
 type IndicatorColorProps = ThemeProps & {

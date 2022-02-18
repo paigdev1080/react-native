@@ -51,7 +51,7 @@ function MessageInputAudio({ cancelling, duration, ...rest }: Props) {
       <Text ml={3}>{formatDuration(duration)}</Text>
       <Row pr={10} alignCenter justifyEnd stretch>
         {cancelling ? <DeleteIcon /> : <ChevronIcon />}
-        <Text bold={cancelling} color={cancelling ? 'statusNegative' : 'textSecondary'} ml={4}>
+        <Text color={cancelling ? 'statusNegative' : 'textSecondary'} ml={4} semiBold={cancelling}>
           {s(cancelling ? 'phrase.cancel' : 'phrase.slideToCancel')}
         </Text>
       </Row>
