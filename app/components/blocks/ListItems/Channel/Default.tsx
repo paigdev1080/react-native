@@ -106,7 +106,7 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
       <Column ml={5} py={4} justifyCenter stretch>
         <Column height="50px" justifyCenter>
           <Row alignCenter justifyBetween>
-            <Text fontSize={2} lineHeight={3} numberOfLines={1} bold stretch>
+            <Text fontSize={2} lineHeight={3} numberOfLines={1} semiBold stretch>
               {name}
             </Text>
 

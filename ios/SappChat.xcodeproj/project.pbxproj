@@ -11,10 +11,9 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		3E7ADE320BEC4DBD9815A43F /* SF-Pro-Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D2F587B8B8C14CDC8EFF926F /* SF-Pro-Display-Medium.ttf */; };
 		421ED760260CD2C60013620F /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 421ED75D260CD2C60013620F /* Inter-SemiBold.ttf */; };
 		421ED761260CD2C60013620F /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 421ED75D260CD2C60013620F /* Inter-SemiBold.ttf */; };
-		421ED762260CD2C60013620F /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 421ED75E260CD2C60013620F /* Inter-Bold.ttf */; };
-		421ED763260CD2C60013620F /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 421ED75E260CD2C60013620F /* Inter-Bold.ttf */; };
 		421ED764260CD2C60013620F /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 421ED75F260CD2C60013620F /* Inter-Regular.ttf */; };
 		421ED765260CD2C60013620F /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 421ED75F260CD2C60013620F /* Inter-Regular.ttf */; };
 		42257C92261A538E00C03B8D /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 42257C91261A538E00C03B8D /* Inter-Medium.ttf */; };
@@ -22,8 +21,6 @@
 		42A21569267FA6440097AABB /* File.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A21568267FA6440097AABB /* File.swift */; };
 		42A2156A267FA6440097AABB /* File.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A21568267FA6440097AABB /* File.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		90D5640025CAA64200695780 /* SF-Pro-Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7C1C6A0D656E47E6A0A920CB /* SF-Pro-Display-Bold.ttf */; };
-		90D5640325CAA64500695780 /* SF-Pro-Display-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6750D666E9C3425BB62E0DE6 /* SF-Pro-Display-Light.ttf */; };
 		90D5640425CAA64800695780 /* SF-Pro-Display-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 962053D5B0E540CDAD30FD24 /* SF-Pro-Display-Regular.ttf */; };
 		90EB84FF25BB22E70000029D /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 90EB84FE25BB22E70000029D /* Config.xcconfig */; };
 		90EB854225BB27A50000029D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
@@ -31,10 +28,11 @@
 		90EB854725BB27A50000029D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		90EB854825BB27A50000029D /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 90EB84FE25BB22E70000029D /* Config.xcconfig */; };
 		90EB854925BB27A50000029D /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		C2C6DEA2A22B4066A7E69BAA /* SF-Pro-Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7C1C6A0D656E47E6A0A920CB /* SF-Pro-Display-Bold.ttf */; };
+		BC84791327BFD2BB007F3EBE /* SF-Pro-Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D2F587B8B8C14CDC8EFF926F /* SF-Pro-Display-Medium.ttf */; };
+		BC84791427BFD2BE007F3EBE /* SF-Pro-Display-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3DCF6933DE514B6FBC63CD1D /* SF-Pro-Display-SemiBold.ttf */; };
 		C496F049FA81FBA2D6C22DE4 /* libPods-Staging.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 737156413E1AC37E97AC45AD /* libPods-Staging.a */; };
+		D318E9DD1042431BA6076992 /* SF-Pro-Display-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3DCF6933DE514B6FBC63CD1D /* SF-Pro-Display-SemiBold.ttf */; };
 		DE230C5DAE291A0F122D9918 /* libPods-Production.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 18A10B44974743E3AB73316E /* libPods-Production.a */; };
-		F5284EF22F1B47F88D667C0E /* SF-Pro-Display-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6750D666E9C3425BB62E0DE6 /* SF-Pro-Display-Light.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,8 +48,8 @@
 		17740D324383FECBE5512BD3 /* Pods-Staging.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Staging.release.xcconfig"; path = "Target Support Files/Pods-Staging/Pods-Staging.release.xcconfig"; sourceTree = "<group>"; };
 		18A10B44974743E3AB73316E /* libPods-Production.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Production.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1999868C668895CB36BCDD46 /* libPods-SappChat-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SappChat-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DCF6933DE514B6FBC63CD1D /* SF-Pro-Display-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-SemiBold.ttf"; path = "../app/assets/fonts/SF-Pro-Display-SemiBold.ttf"; sourceTree = "<group>"; };
 		421ED75D260CD2C60013620F /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-SemiBold.ttf"; path = "../app/assets/fonts/Inter-SemiBold.ttf"; sourceTree = "<group>"; };
-		421ED75E260CD2C60013620F /* Inter-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Bold.ttf"; path = "../app/assets/fonts/Inter-Bold.ttf"; sourceTree = "<group>"; };
 		421ED75F260CD2C60013620F /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Regular.ttf"; path = "../app/assets/fonts/Inter-Regular.ttf"; sourceTree = "<group>"; };
 		42257C91261A538E00C03B8D /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Inter-Medium.ttf"; path = "../app/assets/fonts/Inter-Medium.ttf"; sourceTree = "<group>"; };
 		4240BB6AEEE05C3ED91F5647 /* Pods-Production.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Production.release.xcconfig"; path = "Target Support Files/Pods-Production/Pods-Production.release.xcconfig"; sourceTree = "<group>"; };
@@ -60,11 +58,9 @@
 		42A21568267FA6440097AABB /* File.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = File.swift; sourceTree = "<group>"; };
 		55AA4B992EEBDC102AF4ED84 /* libPods-SappChat-SappChatTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SappChat-SappChatTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5D8AC6F6C46604E3E3655CBF /* Pods-SappChat.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SappChat.release.xcconfig"; path = "Target Support Files/Pods-SappChat/Pods-SappChat.release.xcconfig"; sourceTree = "<group>"; };
-		6750D666E9C3425BB62E0DE6 /* SF-Pro-Display-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Light.ttf"; path = "../app/assets/fonts/SF-Pro-Display-Light.ttf"; sourceTree = "<group>"; };
 		6BB5F1D99143BE1D32C0D105 /* libPods-SappChat-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SappChat-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		737156413E1AC37E97AC45AD /* libPods-Staging.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Staging.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C07150BA3FF150CAADBDC10 /* Pods-SappChat-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SappChat-tvOS.debug.xcconfig"; path = "Target Support Files/Pods-SappChat-tvOS/Pods-SappChat-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
-		7C1C6A0D656E47E6A0A920CB /* SF-Pro-Display-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Bold.ttf"; path = "../app/assets/fonts/SF-Pro-Display-Bold.ttf"; sourceTree = "<group>"; };
 		7D581B3441093F4142837E6D /* Pods-Staging.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Staging.debug.xcconfig"; path = "Target Support Files/Pods-Staging/Pods-Staging.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = SappChat/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		81D300C390E2ED44985F159D /* Pods-SappChat-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SappChat-tvOSTests.release.xcconfig"; path = "Target Support Files/Pods-SappChat-tvOSTests/Pods-SappChat-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -76,6 +72,7 @@
 		962053D5B0E540CDAD30FD24 /* SF-Pro-Display-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Regular.ttf"; path = "../app/assets/fonts/SF-Pro-Display-Regular.ttf"; sourceTree = "<group>"; };
 		9FA90545B6DC2262649304D1 /* Pods-SappChat-SappChatTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SappChat-SappChatTests.debug.xcconfig"; path = "Target Support Files/Pods-SappChat-SappChatTests/Pods-SappChat-SappChatTests.debug.xcconfig"; sourceTree = "<group>"; };
 		A047C959E1CDFA975CD03E78 /* Pods-SappChat.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SappChat.debug.xcconfig"; path = "Target Support Files/Pods-SappChat/Pods-SappChat.debug.xcconfig"; sourceTree = "<group>"; };
+		D2F587B8B8C14CDC8EFF926F /* SF-Pro-Display-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Medium.ttf"; path = "../app/assets/fonts/SF-Pro-Display-Medium.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
@@ -122,12 +119,11 @@
 			isa = PBXGroup;
 			children = (
 				42257C91261A538E00C03B8D /* Inter-Medium.ttf */,
-				421ED75E260CD2C60013620F /* Inter-Bold.ttf */,
 				421ED75F260CD2C60013620F /* Inter-Regular.ttf */,
 				421ED75D260CD2C60013620F /* Inter-SemiBold.ttf */,
-				7C1C6A0D656E47E6A0A920CB /* SF-Pro-Display-Bold.ttf */,
-				6750D666E9C3425BB62E0DE6 /* SF-Pro-Display-Light.ttf */,
 				962053D5B0E540CDAD30FD24 /* SF-Pro-Display-Regular.ttf */,
+				D2F587B8B8C14CDC8EFF926F /* SF-Pro-Display-Medium.ttf */,
+				3DCF6933DE514B6FBC63CD1D /* SF-Pro-Display-SemiBold.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -286,11 +282,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BC84791427BFD2BE007F3EBE /* SF-Pro-Display-SemiBold.ttf in Resources */,
+				BC84791327BFD2BB007F3EBE /* SF-Pro-Display-Medium.ttf in Resources */,
 				90D5640425CAA64800695780 /* SF-Pro-Display-Regular.ttf in Resources */,
 				421ED765260CD2C60013620F /* Inter-Regular.ttf in Resources */,
-				90D5640325CAA64500695780 /* SF-Pro-Display-Light.ttf in Resources */,
-				421ED763260CD2C60013620F /* Inter-Bold.ttf in Resources */,
-				90D5640025CAA64200695780 /* SF-Pro-Display-Bold.ttf in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				90EB84FF25BB22E70000029D /* Config.xcconfig in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
@@ -306,13 +301,12 @@
 				90EB854725BB27A50000029D /* LaunchScreen.storyboard in Resources */,
 				421ED764260CD2C60013620F /* Inter-Regular.ttf in Resources */,
 				90EB854825BB27A50000029D /* Config.xcconfig in Resources */,
-				421ED762260CD2C60013620F /* Inter-Bold.ttf in Resources */,
 				90EB854925BB27A50000029D /* Images.xcassets in Resources */,
-				C2C6DEA2A22B4066A7E69BAA /* SF-Pro-Display-Bold.ttf in Resources */,
-				F5284EF22F1B47F88D667C0E /* SF-Pro-Display-Light.ttf in Resources */,
 				128DB197335E47D5B551B5EB /* SF-Pro-Display-Regular.ttf in Resources */,
 				42257C92261A538E00C03B8D /* Inter-Medium.ttf in Resources */,
 				421ED760260CD2C60013620F /* Inter-SemiBold.ttf in Resources */,
+				3E7ADE320BEC4DBD9815A43F /* SF-Pro-Display-Medium.ttf in Resources */,
+				D318E9DD1042431BA6076992 /* SF-Pro-Display-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -3,7 +3,6 @@ import components from './components'
 import fonts from './fonts'
 import screen from './screen'
 import shadows from './shadows'
-import typography from './typography'
 
 export default {
   name: 'Main Theme',
@@ -17,6 +16,10 @@ export default {
   fontSizes: [12, 14, 16, 18, 20, 22, 24, 40],
   // --         0   1   2   3   4   5   6   7
   lineHeights: [16, 18, 20, 22, 24, 26, 28, 44],
+  // NOTE: More details in the reference table
+  //       https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight#common_weight_name_mapping
+  // --         0    1    2
+  fontWeights: [400, 500, 600],
   // --
   breakpoints: [320, 375, 414, 480],
 
@@ -24,6 +27,5 @@ export default {
   components,
   screen,
   shadows,
-  typography,
   // --
 }

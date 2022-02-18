@@ -39,13 +39,13 @@ function WalletListItem({ disabled, wallet, width, onLongPress, onPress }: Props
 
       <Row alignCenter>
         <CurrencyIcon coin={wallet.coin} size={16} />
-        <Text color="textContrast" ml={3} numberOfLines={1} bold stretch>
+        <Text color="textContrast" ml={3} numberOfLines={1} semiBold stretch>
           {name}
         </Text>
       </Row>
 
       <Row alignCenter stretch>
-        <Text color="textContrast" fontSize={2} numberOfLines={1} bold stretch>
+        <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold stretch>
           {numeral(balance).format('0,0.0000[00]')}
         </Text>
 

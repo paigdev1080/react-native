@@ -1,8 +1,9 @@
+import { themeGet } from '@styled-system/theme-get'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import styled, { css } from 'styled-components/native'
 import { fontSize, margin, MarginProps, styleFn } from 'styled-system'
 
-import { FontFamilyProps, mapToTheme, styles, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 const containerCenterCss: styleFn = ({ center }) =>
   center &&
@@ -47,15 +48,25 @@ const titleCenterCss: styleFn = ({ center }) =>
     text-align: center;
   `
 
-const titleFontCss: styleFn = ({ bold, light, semiBold }) =>
-  styles.fontFamily({ bold, light, semiBold })
+const titleMediumCss: styleFn = ({ medium }) =>
+  medium &&
+  css`
+    font-weight: ${themeGet('fontWeights.1')};
+  `
 
-type TitleProps = ThemeProps &
-  FontFamilyProps & {
-    center?: boolean
-    disabled: boolean
-    pressed: boolean
-  }
+const titleSemiBoldCss: styleFn = ({ semiBold }) =>
+  semiBold &&
+  css`
+    font-weight: ${themeGet('fontWeights.1')};
+  `
+
+type TitleProps = ThemeProps & {
+  center?: boolean
+  disabled: boolean
+  medium?: boolean
+  pressed: boolean
+  semiBold?: boolean
+}
 
 export const Title = styled.Text<TitleProps>`
   color: ${mapToTheme('components.link.title.color')};
@@ -66,7 +77,8 @@ export const Title = styled.Text<TitleProps>`
   ${titleCenterCss}
   ${titlePressedCss}
   ${titleDisabledCss}
-  ${titleFontCss}
+  ${titleMediumCss}
+  ${titleSemiBoldCss}
   ${fontSize}
   ${margin}
 `

@@ -1,12 +1,13 @@
 import React from 'react'
 import { TextInput as RNTextInput } from 'react-native'
+import { themeGet } from '@styled-system/theme-get'
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
 import { PIN_LENGTH } from 'constants/values'
 
-import { getColor, getFontSize, getSpace } from 'services/theme'
+import { getColor, getSpace } from 'services/theme'
 
 const FIELD_CONTAINER_HEIGHT = 40
 const DOT_SIZE = 10
@@ -37,7 +38,7 @@ const Mask = styled(Dot)`
 `
 
 export const TextInput = styled(RNTextInput).attrs((props) => ({
-  fontSize: getFontSize(1)(props),
+  fontSize: themeGet('fontSizes.1')(props),
   placeholderTextColor: getColor('textPlaceholder')(props),
   textAlign: 'center',
 }))`
@@ -53,7 +54,7 @@ export const PinInput = styled(SmoothPinCodeInput).attrs((props) => ({
   keyboardType: 'number-pad',
   mask: <Mask />,
   placeholder: <Placeholder />,
-  textStyle: { fontSize: getFontSize(1)(props), color: getColor('textPrimary')(props) },
+  textStyle: { fontSize: themeGet('fontSizes.1')(props), color: getColor('textPrimary')(props) },
 }))``
 
 const accessoryContainerRightCss: styleFn = ({ right }) =>

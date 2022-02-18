@@ -1,4 +1,4 @@
 export default {
-  primary: 'Inter-Regular',
-  secondary: 'SFProDisplay-Regular',
+  primary: 'Inter',
+  secondary: 'SF Pro Display',
 }

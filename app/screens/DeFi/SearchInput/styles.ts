@@ -1,9 +1,10 @@
 import { TextInputProps, TouchableWithoutFeedbackProps } from 'react-native'
+import { themeGet } from '@styled-system/theme-get'
 import styled from 'styled-components/native'
-import { height, HeightProps, lineHeight, padding, PaddingProps } from 'styled-system'
+import { height, HeightProps, padding, PaddingProps } from 'styled-system'
 
 import { forPlatform } from 'services/picking'
-import { mapToTheme, styles, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 type InputContainerProps = ThemeProps & PaddingProps & TouchableWithoutFeedbackProps
 
@@ -36,11 +37,11 @@ export const Input = styled.TextInput.attrs((props: InputProps) => ({
   font-size: ${mapToTheme('components.composer.input.fontSize')};
   line-height: ${mapToTheme('components.composer.input.lineHeight')};
   color: ${mapToTheme('components.composer.input.color')};
+  font-family: ${themeGet('fonts.primary')};
+  font-weight: ${themeGet('fontWeights.0')};
 
   ${height}
   ${padding}
-  ${lineHeight}
-  ${styles.fontFamily()}
 `
 
 export const SearchButton = styled.TouchableOpacity`

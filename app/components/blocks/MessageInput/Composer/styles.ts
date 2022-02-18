@@ -1,4 +1,5 @@
 import { TextInputProps, TouchableWithoutFeedbackProps } from 'react-native'
+import { themeGet } from '@styled-system/theme-get'
 import styled from 'styled-components/native'
 import {
   height,
@@ -13,7 +14,7 @@ import {
 } from 'styled-system'
 
 import { forPlatform } from 'services/picking'
-import { mapToTheme, styles, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 type InputContainerProps = ThemeProps & PaddingProps & TouchableWithoutFeedbackProps
 
@@ -47,12 +48,13 @@ export const Input = styled.TextInput.attrs((props: InputProps) => ({
   line-height: ${mapToTheme('components.composer.input.lineHeight')};
   color: ${mapToTheme('components.composer.input.color')};
   max-height: 50px;
+  font-family: ${themeGet('fonts.primary')};
+  font-weight: ${themeGet('fontWeights.0')};
 
   ${height}
   ${padding}
   ${lineHeight}
   ${maxHeight}
-  ${styles.fontFamily()}
 `
 
 export const StickersButton = styled.TouchableOpacity<RightProps>`

@@ -34,7 +34,7 @@ function TransactionSetupScreenWallet({ disabled, wallet, onPress }: Props) {
 
         <Row alignCenter>
           <CurrencyIcon coin={wallet.coin} size={20} />
-          <Text color="textContrast" fontSize={2} ml={3} numberOfLines={1} bold stretch>
+          <Text color="textContrast" fontSize={2} ml={3} numberOfLines={1} semiBold stretch>
             {name}
           </Text>
         </Row>
