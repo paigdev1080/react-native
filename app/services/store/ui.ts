@@ -20,7 +20,7 @@ interface Events {
 }
 
 const INITIAL_STATE: StateValues = {
-  themeId: ThemeID.Dark,
+  themeId: ThemeID.Main,
 }
 
 const module: StoreonModule<State, Events> = (store) => {
