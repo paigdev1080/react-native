@@ -3,12 +3,14 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 
 platform :ios, '11.0'
 
-def pods()
+def pods
   config = use_native_modules!
   permissions_path = '../node_modules/react-native-permissions/ios'
 
+  use_flipper!()
   use_react_native!(
     :path => config[:reactNativePath],
+    # to enable hermes on iOS, change `false` to `true` and then install pods
     :hermes_enabled => false
   )
 
@@ -17,53 +19,15 @@ def pods()
   pod 'Permission-PhotoLibrary', :path => "#{permissions_path}/PhotoLibrary"
 end
 
-target 'Staging' do
-  pods()
-end
+project = Xcodeproj::Project.open "./SappChat.xcodeproj"
 
-target 'Production' do
-  pods()
+project.targets.each do |t|
+  target t.name do
+    pods
+  end
 end
-
-# Enables Flipper.
-#
-# Note that if you have use_frameworks! enabled, Flipper will not work and
-# you should disable these next few lines.
-# use_flipper!({
-#   'Flipper' => '0.70.0',
-#   'Flipper-RSocket' => '1.1',
-#   'Flipper-Folly' => '2.3.0'
-# })
-use_flipper!()
 
 post_install do |installer|
   react_native_post_install(installer)
-  fix_deployment_target(installer)
-
-  # Fix for Flipper-Folly on iOS 14.5
-  # find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
-  #   "atomic_notify_one(state)", "folly::atomic_notify_one(state)")
-  # find_and_replace("Pods/Flipper-Folly/folly/synchronization/DistributedMutex-inl.h",
-  #   "atomic_wait_until(&state, previous | data, deadline)", "folly::atomic_wait_until(&state, previous | data, deadline)")
-end
-
-def find_and_replace(dir, findstr, replacestr)
-  Dir[dir].each do |name|
-      text = File.read(name)
-      replace = text.gsub(findstr,replacestr)
-      if text != replace
-          puts "Fix: " + name
-          File.open(name, "w") { |file| file.puts replace }
-          STDOUT.flush
-      end
-  end
-  Dir[dir + '*/'].each(&method(:find_and_replace))
-end
-
-def fix_deployment_target(installer)
-  installer.pods_project.targets.each do |t|
-    t.build_configurations.each do |config|
-        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '11.0'
-    end
-  end
+  __apply_Xcode_12_5_M1_post_install_workaround(installer)
 end

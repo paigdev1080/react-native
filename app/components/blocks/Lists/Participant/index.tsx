@@ -12,10 +12,13 @@ import { ItemSeparator } from './styles'
 
 type Props = ComponentProps<typeof FlatList> & {
   creatorId?: string
+  hasMore?: boolean
   isViewerAdmin?: boolean
+  loadingMore?: boolean
   participants?: Api.ChatParticipant[]
   onParticipantAccessChange?: (participant: Api.ChatParticipant, admin: boolean) => void
   onParticipantRemove?: (participant: Api.ChatParticipant) => void
+  onLoadMore?: () => void
 }
 
 enum ActionSheetOptionId {
@@ -32,8 +35,11 @@ function ParticipantList({
   participants = [],
   creatorId,
   isViewerAdmin = false,
+  hasMore = false,
+  loadingMore = false,
   onParticipantAccessChange,
   onParticipantRemove,
+  onLoadMore,
   ...rest
 }: Props) {
   const [actionSheetVisible, setActionSheetVisible] = useState(false)
@@ -115,6 +121,8 @@ function ParticipantList({
         ItemSeparatorComponent={ItemSeparator}
         data={participants}
         renderItem={renderUser}
+        onEndReached={loadingMore || !hasMore ? undefined : onLoadMore}
+        onEndReachedThreshold={loadingMore || !hasMore ? undefined : 0.4}
       />
 
       <ActionSheet
