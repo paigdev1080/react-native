@@ -154,11 +154,14 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
         </Text>
       </Row>
 
-      <Divider border="0.5px solid #e8e8e8" mb={5} />
-
-      <Row>
-        <ChannelInviteLink channelInfo={channelData?.channel} />
-      </Row>
+      {channelData?.channel?.creatorId === viewer?.id && (
+        <>
+          <Divider border="0.5px solid #e8e8e8" mb={5} />
+          <Row>
+            <ChannelInviteLink channelInfo={channelData?.channel} />
+          </Row>
+        </>
+      )}
     </Column>
   )
 }

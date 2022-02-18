@@ -1,11 +1,12 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { NetworkStatus, useQuery } from '@apollo/client'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import concat from 'lodash/concat'
 import merge from 'lodash/merge'
 
-import { plusIcon } from 'assets/images'
+import { plusIcon, searchIcon } from 'assets/images'
 
 import channelsQuery from 'graphql/queries/chat/channels.graphql'
 
@@ -13,17 +14,20 @@ import { CHANNELS_QUERY_LIMIT } from 'constants/values'
 
 import { useAppBecomeActive } from 'hooks'
 
-import { ChannelList } from 'components/blocks'
-import { Column, GradientButton, Icon } from 'components/ui'
+import { ChannelDefaultList } from 'components/blocks'
+import { Column, GradientButton, HeaderButton, Icon } from 'components/ui'
 
 import { FABContainer } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
-  onCreateConversation: () => void
-  onOpenConversation: (channel: Api.ChatChannel) => void
+  onCreateConversation?: () => void
+  onOpenConversation?: (channel: Api.ChatChannel) => void
+  onSearchChannel?: () => void
 }
 
-function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
+function ChatScreen({ onCreateConversation, onOpenConversation, onSearchChannel }: Props) {
+  const navigation = useNavigation()
+
   const { data, networkStatus, fetchMore, refetch } = useQuery(channelsQuery, {
     variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null },
     notifyOnNetworkStatusChange: true,
@@ -32,6 +36,16 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
 
   const loadingMore = networkStatus === NetworkStatus.fetchMore
   const hasMore = !!data?.channels?.cursor?.next
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderAccessory: ({ tintColor }) => (
+        <HeaderButton onPress={onSearchChannel}>
+          <Icon glyph={searchIcon} size={17} tintColor={tintColor} />
+        </HeaderButton>
+      ),
+    })
+  }, [navigation, onSearchChannel])
 
   const handleLoadMore = useCallback(() => {
     const cursor = data?.channels?.cursor
@@ -63,7 +77,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation }: Props) {
 
   return (
     <Column stretch>
-      <ChannelList
+      <ChannelDefaultList
         channels={data?.channels?.rows}
         hasMore={hasMore}
         loadingMore={loadingMore}

@@ -1,10 +1,12 @@
-import ChannelItem from './ListItems/Channel'
+import ChannelDefaultItem from './ListItems/Channel/Default'
+import ChannelSearchResultItem from './ListItems/Channel/SearchResult'
 import ContactInviteItem from './ListItems/ContactInvite'
 import ParticipantItem from './ListItems/Participant'
 import SectionItem from './ListItems/Section'
 import SelectableContactItem from './ListItems/SelectableContact'
 import UserContactItem from './ListItems/UserContact'
-import ChannelList from './Lists/Channel'
+import ChannelDefaultList from './Lists/Channel/Default'
+import ChannelSearchResultList from './Lists/Channel/SearchResult'
 import ContactInviteList from './Lists/ContactInvite'
 import ParticipantList from './Lists/Participant'
 import SectionalContactList from './Lists/SectionalContact'
@@ -40,8 +42,10 @@ export * from './storybook'
 export {
   AttachmentModal,
   AttachmentsPreview,
-  ChannelList,
-  ChannelItem,
+  ChannelDefaultList,
+  ChannelSearchResultList,
+  ChannelDefaultItem,
+  ChannelSearchResultItem,
   ChannelInviteLink,
   CommunicationPanel,
   ContactInviteItem,
