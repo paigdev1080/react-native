@@ -4,16 +4,22 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import map from 'lodash/map'
 
+import { checkmarkIcon } from 'assets/images'
+
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 
 import { ChatChannelKind } from 'constants/values'
 
+import { UploadPhotoType } from 'services/api/handlers/uploader'
 import t, { useScopedI18n } from 'services/i18n'
+import Shared from 'services/shared'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
 import {
+  FloatingButton,
   SelectableContactList,
   SeparationLine,
   SeparationTextLine,
@@ -39,8 +45,8 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
   const members = route.params?.members
   const [fileURI, setFileURI] = useState<string | undefined | null>()
   const [pictureFile, setPictureFile] = useState<App.File | undefined | null>()
-  const [groupName, setGroupName] = useState<string>()
-  const [groupDesc, setGroupDesc] = useState<string>()
+  const [name, setName] = useState<string>()
+  const [desc, setDesc] = useState<string>()
 
   const handlePhotoChange = useCallback((file: App.File | null, uri?: string | null) => {
     setPictureFile(file)
@@ -53,16 +59,40 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
     },
   })
 
-  const openConversation = useCallback(
+  const [updateChannel] = useMutation(updateChannelMutation)
+
+  const create = useCallback(
     async (usersIds) => {
       try {
-        await createChannel({
+        // TODO: куда вынести эту логику?
+        const result = await createChannel({
           variables: {
             kind,
-            name: null,
+            name,
+            description: desc,
             participants: map(usersIds, (userId) => ({ userId })),
           },
         })
+
+        let channel: Api.ChatChannel = result?.data?.createChannel
+        if (!channel) return
+
+        if (pictureFile) {
+          const response = await Shared.getApi().uploader.uploadPhoto({
+            image: pictureFile,
+            type: UploadPhotoType.ProfilePhoto,
+          })
+
+          if (response.url) {
+            const updateChannelResult = await updateChannel({
+              variables: {
+                channelId: channel.id,
+                avatarUrl: response.url,
+              },
+            })
+            channel = updateChannelResult?.data?.updateChannel
+          }
+        }
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -70,12 +100,13 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
         })
       }
     },
-    [kind, createChannel],
+    [kind, createChannel, name, desc, pictureFile, updateChannel],
   )
 
   const handleCreate = useCallback(() => {
-    openConversation(route.params?.members)
-  }, [route.params?.members, openConversation])
+    const userIds = route.params?.members?.map((contact) => contact.user?.id)
+    create(userIds)
+  }, [route.params?.members, create])
 
   const membersLabel =
     members?.length === 1 ? `${members?.length} member` : `${members?.length} members`
@@ -88,19 +119,20 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
           <TextInput
             ml={5}
             placeholder={s('form.label.name')}
-            value={groupName}
-            onChangeText={setGroupName}
+            value={name}
+            onChangeText={setName}
           />
         </ContentRow>
         <SeparationLine my={5} />
-        <TextInput
-          placeholder={s('form.label.description')}
-          value={groupDesc}
-          onChangeText={setGroupDesc}
-        />
+        <TextInput placeholder={s('form.label.description')} value={desc} onChangeText={setDesc} />
       </HeaderContainer>
       <SeparationTextLine text={membersLabel} />
       <SelectableContactList contacts={members || []} selectable={false} />
+      <FloatingButton
+        disabled={!name || name.length < 4}
+        icon={checkmarkIcon}
+        onPress={handleCreate}
+      />
     </Column>
   )
 }
