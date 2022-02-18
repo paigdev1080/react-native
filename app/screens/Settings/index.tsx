@@ -19,17 +19,18 @@ import deactivateMutation from 'graphql/mutations/deactivate.graphql'
 import reactivateMutation from 'graphql/mutations/reactivate.graphql'
 
 import { Routes } from 'constants/navigation'
-import { ThemeAppearance } from 'constants/theme'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
-import { setAppearance, useTheme } from 'services/store/theme'
+import { useTheme } from 'services/store/ui'
 import { showError } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
 
 import Utils from 'utils'
 
 import { LogoutCoordinator } from 'coordinators'
+
+import { ThemeID } from 'theme'
 
 import { SettingItem } from 'components/blocks'
 import { Icon, ScrollView, Switch, Text } from 'components/ui'
@@ -54,7 +55,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
   const navigation = useNavigation()
   const { viewer } = useApp()
   const s = useScopedI18n('screen.settings')
-  const { darkMode } = useTheme()
+  const { theme, setThemeId } = useTheme()
   const { connect, connector, createWalletsIfNeeded, disconnect } = useWalletConnect()
 
   const [deactivate] = useMutation(deactivateMutation)
@@ -66,9 +67,12 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     })
   }, [navigation])
 
-  const handleModeChange = useCallback((nextValue) => {
-    setAppearance(nextValue ? ThemeAppearance.Dark : ThemeAppearance.Light)
-  }, [])
+  const handleModeChange = useCallback(
+    (nextValue) => {
+      setThemeId(nextValue ? ThemeID.Dark : ThemeID.Light)
+    },
+    [setThemeId],
+  )
 
   const renderWalletconnectAccessory = useCallback(() => {
     if (!connector.connected) return <></>
@@ -141,11 +145,11 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     <ScrollView py={10}>
       <SettingItem
         px={6}
-        renderAccessory={() => <Switch value={darkMode} onChange={handleModeChange} />}
+        renderAccessory={() => <Switch value={theme.dark} onChange={handleModeChange} />}
         renderIcon={() => <Icon glyph={settingsDarkModeIcon} size={20} />}
         title={s('button.darkMode')}
         onPress={() => {
-          handleModeChange(!darkMode)
+          handleModeChange(!theme.dark)
         }}
       />
 

@@ -10,7 +10,7 @@ import { LINKING } from 'constants/navigation'
 
 import { AppProvider } from 'services/app'
 import { useSession } from 'services/store/session'
-import { useTheme } from 'services/store/theme'
+import { useTheme } from 'services/store/ui'
 import { setRef, ToastManager } from 'services/toast'
 
 import { AudioRecorderCoordinator, ImagePickerCoordinator } from 'coordinators'
@@ -21,7 +21,7 @@ import RootNavigator from './navigators/root'
 
 function Navigation() {
   const { authenticated } = useSession()
-  const { theme, darkMode } = useTheme()
+  const { theme } = useTheme()
 
   const { data, loading } = useQuery(meQuery, {
     skip: !authenticated,
@@ -32,7 +32,7 @@ function Navigation() {
 
   return (
     <ThemeProvider theme={theme}>
-      <AppProvider darkMode={darkMode} viewer={viewer}>
+      <AppProvider darkMode={theme.dark} viewer={viewer}>
         <BottomSheetModalProvider>
           <NavigationContainer linking={LINKING} theme={theme as any}>
             {loading ? <ProgressScreen /> : <RootNavigator />}
