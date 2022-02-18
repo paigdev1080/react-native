@@ -403,7 +403,7 @@ PODS:
     - React-Core
   - RNPermissions (3.0.3):
     - React-Core
-  - RNRate (1.2.6):
+  - RNRate (1.2.9):
     - React-Core
   - RNReanimated (2.4.1):
     - DoubleConversion
@@ -749,7 +749,7 @@ SPEC CHECKSUMS:
   RNGestureHandler: a479ebd5ed4221a810967000735517df0d2db211
   RNLocalize: 99e59cad311ca1b6872b1764514009416ccba03d
   RNPermissions: 034db8a73d562766f990c89abbdeaa5d6e204c67
-  RNRate: cb88d5a0aa7be8bfae67dafbbbba2c9cd5e6faf2
+  RNRate: 94f57c773e155ca0d0aeeba9c10a32bce9030daf
   RNReanimated: 32c91e28f5780937b8efc07ddde1bab8d373fe0b
   RNScreens: b6c9607e6fe47c1b6e2f1910d2acd46dd7ecea3a
   RNSentry: a2b02b326ae4fce91ce7c57d3f7dcf8df4f72269
