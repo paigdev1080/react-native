@@ -14,12 +14,13 @@ import { RichTextHeader } from 'components/headers'
 const Stack = createStackNavigator()
 
 function GroupNavigator() {
-  const navigation = useNavigation()
+  const navigation = useNavigation<any>()
   const s = useScopedI18n('screen.createConversation')
   const membersLimit = 100
 
   const handleOpenConversation = useCallback(
     (channel?: Api.ChatChannel) => {
+      navigation.popToTop() // TODO: hotfix for completely incorrect navigation structure
       navigation.navigate(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
         params: { channelId: channel?.id },
