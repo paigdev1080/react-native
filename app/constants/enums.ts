@@ -77,6 +77,11 @@ export enum DeFiTransactionKind {
   Unstake = 'unstake',
 }
 
+export enum ChatParticipantRole {
+  Admin = 'admin',
+  Member = 'member',
+}
+
 // TODO: kinda mix of events and actions
 export enum Event {
   AttachmentListItemVideoContentStop = 'AttachmentListItemVideoContentStop',

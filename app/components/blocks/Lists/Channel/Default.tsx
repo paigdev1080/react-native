@@ -6,7 +6,7 @@ import { Column, FlatList } from 'components/ui'
 import { Indicator, ItemSeparator } from './styles'
 
 type Props = ComponentProps<typeof FlatList> & {
-  channels: Api.ChatChannel[]
+  channels?: Api.ChatChannel[]
   hasMore?: boolean
   loadingMore?: boolean
   onChannelPress?: (channel: Api.ChatChannel) => void
@@ -14,7 +14,7 @@ type Props = ComponentProps<typeof FlatList> & {
 }
 
 function ChannelDefaultList({
-  channels,
+  channels = [],
   hasMore = false,
   loadingMore = false,
   onChannelPress,

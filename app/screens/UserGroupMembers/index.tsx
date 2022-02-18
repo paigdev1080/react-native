@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { ApolloClient, useApolloClient, useMutation, useQuery } from '@apollo/client'
+import { ApolloClient, NetworkStatus, useApolloClient, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import filter from 'lodash/filter'
-import map from 'lodash/map'
+import concat from 'lodash/concat'
+import merge from 'lodash/merge'
+import reject from 'lodash/reject'
 
 import { plusIcon } from 'assets/images'
 
@@ -11,6 +12,9 @@ import createParticipantsMutation from 'graphql/mutations/chat/createParticipant
 import deleteParticipantsMutation from 'graphql/mutations/chat/deleteParticipants.graphql'
 import setAdminAccessMutation from 'graphql/mutations/chat/setAdminAccess.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
+import participantsQuery from 'graphql/queries/chat/participants.graphql'
+
+import { ChatParticipantRole } from 'constants/enums'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
@@ -39,25 +43,27 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onSearch?: () => void
 }
 
-const updateAdmin = (client: ApolloClient<any>, userId: string, admin: boolean, query: any) => {
+const updateAdmin = (client: ApolloClient<any>, userId: string, query: any) => {
   const data: any = client.readQuery(query)
 
   if (!data) {
     return
   }
 
-  const participants = map(data.channel.participants, (participantItem: Api.ChatParticipant) =>
-    participantItem.user.id === userId ? { ...participantItem, admin } : participantItem,
+  const rows = reject(
+    data.participants.rows,
+    (participantItem: Api.ChatParticipant) => participantItem.user.id === userId,
   )
 
-  client.writeQuery({
-    ...query,
-    data: { channel: { ...data.channel, participants } },
-  })
+  client.writeQuery({ ...query, data: { participants: { ...data.participants, rows } } })
 }
 
 interface ChannelData {
   channel?: Api.ChatChannel
+}
+
+type ParticipantsData = {
+  participants?: Api.Cursored<Api.ChatParticipant>
 }
 
 function UserGroupMembersScreen({ route, onSearch }: Props) {
@@ -69,22 +75,41 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
   const contact = route?.params?.contact
   const { viewer } = useApp()
 
-  const cQuery = useMemo(
+  const participantsQueryFields = useMemo(
     () => ({
-      query: channelQuery,
-      variables: { channelId }, // TODO: match query and operation variable names
+      query: participantsQuery,
+      variables: {
+        channelId,
+        limit: 15,
+        role:
+          currentSection === Section.admins
+            ? ChatParticipantRole.Admin
+            : ChatParticipantRole.Member,
+      },
     }),
-    [channelId],
+    [channelId, currentSection],
   )
 
-  const { data, refetch } = useQuery<ChannelData>(cQuery.query, {
-    variables: cQuery.variables,
+  const { data, refetch, networkStatus, fetchMore } = useQuery<ParticipantsData>(
+    participantsQueryFields.query,
+    {
+      variables: participantsQueryFields.variables,
+      notifyOnNetworkStatusChange: true,
+      fetchPolicy: 'cache-and-network',
+    },
+  )
+
+  const { data: channelData } = useQuery<ChannelData>(channelQuery, {
+    variables: { channelId },
     fetchPolicy: 'cache-and-network',
   })
 
   const [setAdminAccess] = useMutation(setAdminAccessMutation)
   const [createParticipants] = useMutation(createParticipantsMutation)
   const [deleteParticipants] = useMutation(deleteParticipantsMutation)
+
+  const loadingMore = networkStatus === NetworkStatus.fetchMore
+  const hasMore = !!data?.participants?.cursor?.next
 
   useEffect(() => {
     if (user) handleAdd(user.id)
@@ -102,7 +127,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
     [s],
   )
 
-  const isViewerAdmin = Utils.Chat.isUserAdmin(data?.channel, (viewer as any) as Api.User)
+  const isViewerAdmin = Utils.Chat.isUserAdmin(channelData?.channel, (viewer as any) as Api.User)
 
   const handleAdd = useCallback(
     async (userId: string) => {
@@ -146,7 +171,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         })
 
         if (response.data.setAdminAccess.ok) {
-          updateAdmin(client, participant.user.id, admin, cQuery)
+          updateAdmin(client, participant.user.id, participantsQueryFields)
         }
       } catch (error) {
         showError({
@@ -155,8 +180,33 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         })
       }
     },
-    [client, cQuery, channelId, setAdminAccess],
+    [client, participantsQueryFields, channelId, setAdminAccess],
   )
+
+  const handleLoadMore = useCallback(() => {
+    const cursor = data?.participants?.cursor
+
+    if (!hasMore || loadingMore || !cursor) {
+      return
+    }
+
+    fetchMore({
+      variables: {
+        cursor: cursor.next,
+      },
+      // TODO: replace with "typePolicies"
+      updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        const { rows, cursor: nextCursor } = fetchMoreResult?.participants ?? {}
+
+        return merge({}, prev, {
+          participants: {
+            cursor: nextCursor,
+            rows: concat(prev.participants.rows, rows ?? []),
+          },
+        })
+      },
+    })
+  }, [data, loadingMore, hasMore, fetchMore])
 
   return (
     <Column stretch>
@@ -167,13 +217,12 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
       />
 
       <ParticipantList
-        creatorId={data?.channel?.creatorId}
+        creatorId={channelData?.channel?.creatorId}
+        hasMore={hasMore}
         isViewerAdmin={isViewerAdmin}
-        participants={
-          filter(data?.channel?.participants, {
-            admin: currentSection === Section.admins,
-          }) || []
-        }
+        loadingMore={loadingMore}
+        participants={data?.participants?.rows}
+        onLoadMore={handleLoadMore}
         onParticipantAccessChange={handleParticipantAccessChange}
         onParticipantRemove={handleParticipantRemove}
       />
