@@ -56,7 +56,7 @@ function ContactItem({
 
         <Details hasStatus={hasStatus} ml={4}>
           <Row alignCenter>
-            <Title fontSize={2} numberOfLines={1} bold>
+            <Title fontSize={2} numberOfLines={1} semiBold>
               {nickname}
             </Title>
           </Row>

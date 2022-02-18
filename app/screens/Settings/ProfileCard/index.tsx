@@ -32,7 +32,7 @@ function ProfileCard({ style, onPress, ...restProps }: Props) {
         />
 
         <Details hasStatus={hasStatus} mx={4}>
-          <Text fontSize={2} numberOfLines={1} bold>
+          <Text fontSize={2} numberOfLines={1} semiBold>
             {nickname}
           </Text>
 

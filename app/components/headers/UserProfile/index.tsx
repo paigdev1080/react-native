@@ -129,7 +129,7 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
             />
           </TouchableOpacity>
 
-          <Text color="textContrast" fontSize={2} mt={4} numberOfLines={1} px={6} bold>
+          <Text color="textContrast" fontSize={2} mt={4} numberOfLines={1} px={6} semiBold>
             {nickname}
           </Text>
 

@@ -58,7 +58,7 @@ function EditChannelInfoHeader({ scene, previous, navigation }: Props) {
             >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>
-            <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
+            <Text color="textContrast" fontSize={4} lineHeight={22} numberOfLines={1} semiBold>
               Edit
             </Text>
 

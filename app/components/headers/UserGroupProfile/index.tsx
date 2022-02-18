@@ -238,7 +238,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
           )}
 
           <Row mt={4} px={6} alignCenter>
-            <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
+            <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold>
               {name}
             </Text>
           </Row>

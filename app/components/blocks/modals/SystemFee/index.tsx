@@ -32,7 +32,7 @@ function SystemFeeModal({ visible, onHide }: Props) {
       <Handle />
       <Content pb={insets?.bottom}>
         <Column>
-          <Text fontSize={2} alignCenter bold>
+          <Text fontSize={2} alignCenter semiBold>
             SappChat Fee: {numeral(SYSTEM_FEE).format('0%')}
           </Text>
           <Text color="textDustyGrey" mt={5}>

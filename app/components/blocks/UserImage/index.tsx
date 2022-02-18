@@ -30,7 +30,7 @@ function UserImage({ image, label, labelColorString, size, ...restProps }: Props
         <FallbackLabelWrapper
           backgroundColor={Utils.String.stringToColor(labelColorString || label)}
         >
-          <Text color="textContrast" fontSize={2} numberOfLines={1} bold>
+          <Text color="textContrast" fontSize={2} numberOfLines={1} semiBold>
             {Utils.String.makeAcronym(label, 2)}
           </Text>
         </FallbackLabelWrapper>

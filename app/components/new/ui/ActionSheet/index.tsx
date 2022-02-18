@@ -68,7 +68,7 @@ function ActionSheet({ options, scrollEnabled, title, visible, onClose, onSelect
         <Column backgroundColor="background">
           {!!title && (
             <Row justifyCenter>
-              <Text fontSize={2} bold>
+              <Text fontSize={2} semiBold>
                 {title}
               </Text>
             </Row>

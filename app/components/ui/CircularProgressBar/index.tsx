@@ -66,7 +66,7 @@ const CircularProgressBar = ({
         height={size}
         width={size}
       >
-        <Text fontSize={16} style={{ transform: [{ rotate: '45deg' }] }} alignCenter bold>
+        <Text fontSize={16} style={{ transform: [{ rotate: '45deg' }] }} alignCenter semiBold>
           {seconds}s
         </Text>
       </CoverIndicator>

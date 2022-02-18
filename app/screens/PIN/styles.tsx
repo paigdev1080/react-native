@@ -43,7 +43,7 @@ export const PinInput = styled(SmoothPinCodeInput).attrs((props) => ({
   password: true,
   placeholder: <Placeholder />,
   textStyle: {
-    fontSize: themeGet('fontSizes.3')(props),
+    fontSize: themeGet('fontSizes.5')(props),
     color: themeGet('colors.textPrimary')(props),
   },
 }))``

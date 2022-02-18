@@ -166,7 +166,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
       py={6}
       onLayout={onLayout}
     >
-      <Text color="textTitle" fontSize={6} bold>
+      <Text color="textTitle" fontSize={3} semiBold>
         {s('phrase.signUp')}
       </Text>
       <Text color="textSecondary" mt={3}>

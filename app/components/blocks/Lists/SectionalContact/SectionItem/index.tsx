@@ -11,7 +11,7 @@ type Props = {
 function SectionItem({ title }: Props) {
   return (
     <Container pl={5} pt={4}>
-      <Text color="list.item.letter.color" numberOfLines={1} bold>
+      <Text color="list.item.letter.color" numberOfLines={1} semiBold>
         {title}
       </Text>
     </Container>

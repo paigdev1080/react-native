@@ -108,7 +108,7 @@ function ChannelHeader({
               />
             </BackButton>
             <Details ml={4} online={online}>
-              <Text color="textContrast" fontSize={3} lineHeight={22} numberOfLines={1} semiBold>
+              <Text color="textContrast" fontSize={4} lineHeight={22} numberOfLines={1} semiBold>
                 {name}
               </Text>
               <Text color="textContrast" fontSize={0}>

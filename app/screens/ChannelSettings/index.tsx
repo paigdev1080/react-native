@@ -149,7 +149,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
   return (
     <Column pt={5} stretch>
       <Column px={5}>
-        <Text fontSize={2} mb={5} bold>
+        <Text fontSize={2} mb={5} semiBold>
           Channel Type
         </Text>
 

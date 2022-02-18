@@ -34,13 +34,13 @@ function AllowStakeModal({ visible, onFinish }: Props) {
           <CloseButton pr={5} right={0} top={0} onPress={handleClose(false)}>
             <Icon glyph={crossCircled2Icon} size={20} />
           </CloseButton>
-          <Text fontSize={3} numberOfLines={1} semiBold>
+          <Text fontSize={4} numberOfLines={1} semiBold>
             Allow Staking
           </Text>
           <Image mt={6} size={102} source={accessImage} />
           <Text mt={6} alignCenter>
             In order to stake CAKE you need to grant access for CakeVault contract.{' '}
-            <Text bold>Please wait until transaction is complete</Text>
+            <Text semiBold>Please wait until transaction is complete</Text>
           </Text>
 
           <ActionButton mt={6} onPress={handleClose(true)}>

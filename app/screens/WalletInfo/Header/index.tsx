@@ -52,7 +52,7 @@ function WalletInfoScreenHeader({ wallet, onBack }: Props) {
       </Row>
       <Row ml={5} mt={3} alignCenter justifyBetween>
         <Row alignCenter>
-          <Text color="textContrast" fontSize={5} numberOfLines={1} semiBold>
+          <Text color="textContrast" fontSize={6} numberOfLines={1} semiBold>
             {numeral(balance).format('0,0.00[00000000]')}
           </Text>
           <Text color="textContrast" ml={2} medium>

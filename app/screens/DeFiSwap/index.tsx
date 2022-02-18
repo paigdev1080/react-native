@@ -24,14 +24,14 @@ function DeFiSwapScreen({ onBuyCoin }: Props) {
 
   const renderItem = () => (
     <Column pt={110} px={6} alignCenter>
-      <Text fontSize={18} alignCenter bold>
+      <Text fontSize={18} alignCenter semiBold>
         In order to stake on Binance Smart Chain (BSC) you need to have token in which you can swap
         for staking
       </Text>
 
       <Image mb={5} mt={9} size={240} source={swapDeFiImage} />
 
-      <Text fontSize={16} mb={60} alignCenter bold>
+      <Text fontSize={16} mb={60} alignCenter semiBold>
         First, you need to buy BNB.
       </Text>
     </Column>

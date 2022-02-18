@@ -51,7 +51,7 @@ const PromptSheet = forwardRef<Ref, Props>(
     return (
       <BottomSheet ref={sheetRef} hideHeader onClose={onClose}>
         <Column height={70} alignCenter justifyCenter>
-          <Text fontSize={3} semiBold>
+          <Text fontSize={4} semiBold>
             {title}
           </Text>
 

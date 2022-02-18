@@ -35,7 +35,7 @@ function SettingsScreenReactivateModal({ loading, visible, onAction, onClose }: 
           <CloseButton right={5} top={3} onPress={onClose}>
             <Icon glyph={crossCircled2Icon} size={20} />
           </CloseButton>
-          <Text fontSize={3} numberOfLines={1} semiBold>
+          <Text fontSize={4} numberOfLines={1} semiBold>
             {s('title')}
           </Text>
           <Image mt={6} size={102} source={accessImage} />

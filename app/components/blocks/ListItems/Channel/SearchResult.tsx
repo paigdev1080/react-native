@@ -49,7 +49,7 @@ function ChannelSearchResultItem({ item, onPress, ...rest }: Props) {
 
       <Column ml={5} py={4} justifyCenter stretch>
         <Column height="50px" justifyCenter>
-          <Text fontSize={2} lineHeight={3} numberOfLines={1} bold>
+          <Text fontSize={2} lineHeight={3} numberOfLines={1} semiBold>
             {name}
           </Text>
 
