@@ -34,7 +34,9 @@ import PlayButton from './PlayButton'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
 import SelectedContacts from './SelectedContacts'
+import SeparationLine from './SeparationLine'
 import SeparationTextLine from './SeparationTextLine'
+import TextInput from './TextInput'
 import UserImage from './UserImage'
 import VideoModal from './VideoModal'
 import WalletList from './WalletList'
@@ -78,7 +80,9 @@ export {
   SectionalContactList,
   SelectableContactItem,
   SelectableContactList,
+  SeparationLine,
   SeparationTextLine,
+  TextInput,
   UserImage,
   UserContactItem,
   UserContactList,

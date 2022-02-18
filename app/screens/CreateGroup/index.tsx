@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -13,8 +13,16 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { SelectableContactList, SeparationTextLine } from 'components/blocks'
+import {
+  SelectableContactList,
+  SeparationLine,
+  SeparationTextLine,
+  TextInput,
+} from 'components/blocks'
+import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import { Column } from 'components/ui'
+
+import { ContentRow, HeaderContainer } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   route: {
@@ -29,6 +37,15 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
   const s = useScopedI18n('screen.createConversation')
   const kind = ChatChannelKind.Group
   const members = route.params?.members
+  const [fileURI, setFileURI] = useState<string | undefined | null>()
+  const [pictureFile, setPictureFile] = useState<App.File | undefined | null>()
+  const [groupName, setGroupName] = useState<string>()
+  const [groupDesc, setGroupDesc] = useState<string>()
+
+  const handlePhotoChange = useCallback((file: App.File | null, uri?: string | null) => {
+    setPictureFile(file)
+    setFileURI(uri)
+  }, [])
 
   const [createChannel] = useMutation(createChannelMutation, {
     onCompleted: (result) => {
@@ -65,6 +82,23 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
 
   return (
     <Column stretch>
+      <HeaderContainer>
+        <ContentRow>
+          <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
+          <TextInput
+            ml={5}
+            placeholder={s('form.label.name')}
+            value={groupName}
+            onChangeText={setGroupName}
+          />
+        </ContentRow>
+        <SeparationLine my={5} />
+        <TextInput
+          placeholder={s('form.label.description')}
+          value={groupDesc}
+          onChangeText={setGroupDesc}
+        />
+      </HeaderContainer>
       <SeparationTextLine text={membersLabel} />
       <SelectableContactList contacts={members || []} selectable={false} />
     </Column>

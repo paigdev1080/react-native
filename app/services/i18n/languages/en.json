@@ -321,6 +321,12 @@
       }
     },
     "createConversation": {
+      "form": {
+        "label": {
+          "name": "Enter group name",
+          "description": "Descriptional (Optional)"
+        }
+      },
       "phrase": {
         "newMessage": "New Message",
         "newChannel": "New Channel",
