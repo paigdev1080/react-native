@@ -18,7 +18,6 @@ import ChannelInviteLink from './ChannelInviteLink'
 import CommunicationPanel from './CommunicationPanel'
 import CurrencyAmountInput from './CurrencyAmountInput'
 import CurrencyInput from './CurrencyInput'
-import EyeButton from './EyeButton'
 import FloatingButton from './FloatingButton'
 import GifSearch from './GifSearch'
 import ImageModal from './ImageModal'
@@ -58,7 +57,6 @@ export {
   ContactInviteList,
   CurrencyAmountInput,
   CurrencyInput,
-  EyeButton,
   FloatingButton,
   GifSearch,
   ImageModal,
