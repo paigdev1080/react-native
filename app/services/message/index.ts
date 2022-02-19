@@ -122,10 +122,10 @@ function useChannelMessages(channelId?: string) {
     })
   }, [cursor, loadingMore, fetchMore])
 
-  const messages = useMemo(() => [...uploadMessages, ...(data?.messages?.rows ?? [])], [
-    data,
-    uploadMessages,
-  ])
+  const messages = useMemo(
+    () => [...uploadMessages, ...(data?.messages?.rows ?? [])],
+    [data, uploadMessages],
+  )
 
   // -- Mutations
   const [createMessage] = useMutation(createMessageMutation)

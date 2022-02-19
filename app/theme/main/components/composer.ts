@@ -1,5 +1,3 @@
-import chroma from 'chroma-js'
-
 import { forPlatform } from 'services/picking'
 
 import palette from '../palette'

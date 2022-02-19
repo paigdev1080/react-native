@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
 import { pick } from '@styled-system/props'
-import { MarginProps } from 'styled-system'
 
 import { ChatAttachmentKind } from 'constants/enums'
 

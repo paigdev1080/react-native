@@ -5,7 +5,6 @@ import { Rect, Svg } from 'react-native-svg'
 import { Container } from './styles'
 
 type Props = {
-  colorShift?: number
   flip?: boolean
   width?: number
 }
@@ -27,7 +26,7 @@ const COLORS = [
 ]
 
 // TODO: implement color shift
-function DeFiCountdownScreenArc({ colorShift, flip, width, ...rest }: Props) {
+function DeFiCountdownScreenArc({ flip, width, ...rest }: Props) {
   const [colors] = useState(COLORS)
   const height = useMemo(() => (width ?? 0) / ASPECT_RATIO, [width])
 

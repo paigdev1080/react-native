@@ -3,7 +3,7 @@ import { ResponsiveValue, Theme, ThemeValue } from 'styled-system'
 
 export interface TintColorProps<
   ThemeType extends Theme = DefaultTheme,
-  TVal = ThemeValue<'colors', ThemeType>
+  TVal = ThemeValue<'colors', ThemeType>,
 > {
   tintColor?: ResponsiveValue<TVal, ThemeType>
 }

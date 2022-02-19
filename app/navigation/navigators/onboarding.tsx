@@ -36,18 +36,16 @@ function OnboardingNavigator() {
   }, [completeOnboardingStep])
 
   return (
-    <>
-      <Stack.Navigator
-        headerMode="screen"
-        screenOptions={{
-          header: () => null,
-        }}
-      >
-        <Stack.Screen name={Routes.SetupProfile}>
-          {(props) => <SetupProfileScreen {...props} onFinish={handleSetupProfileScreenFinish} />}
-        </Stack.Screen>
-      </Stack.Navigator>
-    </>
+    <Stack.Navigator
+      headerMode="screen"
+      screenOptions={{
+        header: () => null,
+      }}
+    >
+      <Stack.Screen name={Routes.SetupProfile}>
+        {(props) => <SetupProfileScreen {...props} onFinish={handleSetupProfileScreenFinish} />}
+      </Stack.Screen>
+    </Stack.Navigator>
   )
 }
 

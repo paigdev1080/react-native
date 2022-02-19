@@ -53,7 +53,4 @@ function ContactInviteItem({ item, onAccept, onDecline, ...rest }: Props) {
   )
 }
 
-export default memo(
-  ContactInviteItem,
-  arePropsEqual<Props>(['onAccept', 'onDecline']),
-)
+export default memo(ContactInviteItem, arePropsEqual<Props>(['onAccept', 'onDecline']))

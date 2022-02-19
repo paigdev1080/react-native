@@ -1,5 +1,4 @@
-import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Platform } from 'react-native'
+import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -101,11 +100,7 @@ function ConversationScreen({
   }, [channel, readMessages])
 
   const handleSendMessage = useCallback(
-    async (
-      content?: string,
-      attachments: any[] = [],
-      contentType: ChatMessageContentType = ChatMessageContentType.Text,
-    ) => {
+    async (content?: string, contentType: ChatMessageContentType = ChatMessageContentType.Text) => {
       try {
         if (eMessage) {
           setEMessage(null)

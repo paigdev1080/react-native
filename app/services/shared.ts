@@ -23,8 +23,6 @@ class Shared {
     if (!Shared.instance) {
       Shared.instance = this
     }
-
-    return Shared.instance
   }
 
   setApi(api: unknown) {

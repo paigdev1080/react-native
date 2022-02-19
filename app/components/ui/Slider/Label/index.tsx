@@ -8,7 +8,7 @@ type Props = {
   text: string
 }
 
-function Label({ text, ...rest }: Props) {
+function Label({ text }: Props) {
   return (
     <Container>
       <Text fontSize={0} semiBold>

@@ -1,7 +1,6 @@
 import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FlatList, Linking } from 'react-native'
 import { useMutation } from '@apollo/client'
-import { StackScreenProps } from '@react-navigation/stack'
 
 import padStart from 'lodash/padStart'
 
@@ -24,11 +23,9 @@ import { SCREENS } from './constants'
 import Item from './Item'
 import { OpacityButton } from './styles'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string>
-
 const formatValue = (value) => padStart(value, 2, '0')
 
-function AppGuideScreen(props: Props) {
+function AppGuideScreen() {
   const listRef = useRef<ElementRef<typeof FlatList>>(null)
 
   const [loading, setLoading] = useState(false)

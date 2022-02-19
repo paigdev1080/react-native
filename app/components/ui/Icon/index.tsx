@@ -13,7 +13,9 @@ type Props = MarginProps &
     third?: boolean // TODO: this does nothing !!
   }
 
-const Icon = ({ glyph, ...restProps }: Props) => <Container {...restProps} source={glyph} />
+function Icon({ glyph, ...restProps }: Props) {
+  return <Container {...restProps} source={glyph} />
+}
 
 Icon.defaultProps = {
   tintColor: undefined,

@@ -21,7 +21,7 @@ type Props = ContainerProps & {
   onPress?: () => void
 }
 
-const Button = ({
+function Button({
   circle,
   disabled,
   icon,
@@ -35,7 +35,7 @@ const Button = ({
   title,
   onPress,
   ...rest
-}: Props) => {
+}: Props) {
   const [pressed, setPressed] = useState(false)
   const theme = useTheme()
 

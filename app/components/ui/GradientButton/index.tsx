@@ -36,10 +36,11 @@ function GradientButton({
 
   const handlePressIn = useCallback(() => {
     setOpacity(CONTAINER_ACTIVE_OPACITY)
+
     if (disabled === false) {
       onPressIn?.()
     }
-  }, [onPressIn])
+  }, [disabled, onPressIn])
 
   const handleMove = useCallback(
     ({ nativeEvent }) => {
@@ -54,7 +55,7 @@ function GradientButton({
       onPressOut?.()
       onPress?.()
     }
-  }, [onPress, onPressOut])
+  }, [disabled, onPress, onPressOut])
 
   return (
     <Container

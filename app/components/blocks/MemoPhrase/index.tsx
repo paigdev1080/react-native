@@ -4,7 +4,6 @@ import { pick } from '@styled-system/props'
 import map from 'lodash/map'
 
 import Utils from 'utils'
-import string from 'utils/string'
 
 import Item from './Item'
 import { Container, ContainerProps } from './styles'

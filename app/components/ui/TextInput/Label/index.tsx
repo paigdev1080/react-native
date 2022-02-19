@@ -15,7 +15,7 @@ interface Props {
   label: string
 }
 
-const Label = ({ label, active }: Props) => {
+function Label({ label, active }: Props) {
   const position = useSharedValue(0)
   const theme = useTheme()
   const containerValues = useMemo(() => getContainerAnimatedValues(theme), [theme])

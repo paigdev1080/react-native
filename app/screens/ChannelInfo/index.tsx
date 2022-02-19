@@ -140,7 +140,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
           <Text fontSize={2} semiBold>
             Channel member
           </Text>
-          <Text color="textSecondary">{channelData?.channel?.participants.length - 1}</Text>
+          <Text color="textSecondary">{(channelData?.channel?.participants?.length || 1) - 1}</Text>
         </Row>
       </TouchableOpacity>
 

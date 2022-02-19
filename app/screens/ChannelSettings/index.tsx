@@ -27,7 +27,7 @@ import { TextControl } from 'screens/CreateChannel/styles'
 
 import { ChannelInviteLink, SelectableContactList, UserImage } from 'components/blocks'
 import { LoaderModal } from 'components/blocks/modals'
-import { Column, GradientButton, Icon, Row, Text } from 'components/ui'
+import { Column, GradientButton, Icon, Text } from 'components/ui'
 
 import {
   ChosenRadio,

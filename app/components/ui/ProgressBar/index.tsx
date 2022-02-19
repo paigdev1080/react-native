@@ -6,12 +6,14 @@ import { Bar, BarBackground, Container } from './styles'
 
 type Props = PaddingProps & RightProps
 
-const ProgressBar = ({ right, ...restProps }: Props) => (
-  <Container {...pick(restProps)}>
-    <BarBackground>
-      <Bar right={`${right}%`} />
-    </BarBackground>
-  </Container>
-)
+function ProgressBar({ right, ...restProps }: Props) {
+  return (
+    <Container {...pick(restProps)}>
+      <BarBackground>
+        <Bar right={`${right}%`} />
+      </BarBackground>
+    </Container>
+  )
+}
 
 export default ProgressBar

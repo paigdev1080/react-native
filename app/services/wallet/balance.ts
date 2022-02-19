@@ -27,7 +27,7 @@ function processResponse(data: any, wallet: Api.Wallet): number | undefined {
     case COIN.ethereum:
       return data.final_balance / 10 ** 18
     case COIN.tron:
-      return data.data?.[0]?.balance / 10 ** 6
+      return data.data?.[0]?.balance / 10 ** 6 // eslint-disable-line no-unsafe-optional-chaining
     default:
       return undefined
   }

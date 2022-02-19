@@ -9,7 +9,7 @@ type Props = ContainerProps & {
   source?: number | Source
 }
 
-const Image = ({ image, source, ...restProps }: Props) => {
+function Image({ image, source, ...restProps }: Props) {
   const processedSource = useMemo(() => {
     if (source) {
       return source

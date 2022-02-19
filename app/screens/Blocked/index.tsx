@@ -1,6 +1,5 @@
 import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
-import { StackScreenProps } from '@react-navigation/stack'
 
 import isEmpty from 'lodash/isEmpty'
 import reject from 'lodash/reject'
@@ -17,8 +16,6 @@ import Utils from 'utils'
 
 import { PromptSheet, SelectableContactList } from 'components/blocks'
 import { BottomSheet, Column, Icon, Text } from 'components/ui'
-
-type Props = StackScreenProps<Record<string, any | undefined>, string>
 
 const cQuery = {
   query: contactsQuery,
@@ -43,7 +40,7 @@ const removeContact = (cache: ApolloCache<any>, contactId, query: any) => {
   cache.writeQuery({ ...query, data: { contacts: { ...data.contacts, rows } } })
 }
 
-function BlockedScreen(props: Props) {
+function BlockedScreen() {
   const [subject, setSubject] = useState<Api.Contact | null>(null)
   const sheetRef = useRef<ElementRef<typeof BottomSheet>>(null)
   const s = useScopedI18n('screen.blocked')
