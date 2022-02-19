@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
@@ -65,7 +65,7 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
   const renderBackButton = () => {
     if (previous) {
       return (
-        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+        <ActionButton mr={4} onPress={debouncedGoBack}>
           <ChevronIcon />
         </ActionButton>
       )

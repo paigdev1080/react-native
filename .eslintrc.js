@@ -122,6 +122,7 @@ module.exports = {
             '^components/footers(/.*|$)',
             '^components/tabBars(/.*|$)',
             '^components/ui(/.*|$)',
+            '^components/new/headers(/.*|$)',
             '^components/new/ui(/.*|$)',
           ],
 

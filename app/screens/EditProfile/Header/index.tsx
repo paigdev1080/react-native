@@ -1,7 +1,7 @@
 import React, { ElementRef, useCallback, useMemo, useRef, useState } from 'react'
 import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import compact from 'lodash/compact'
 import isEmpty from 'lodash/isEmpty'
@@ -235,7 +235,7 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
       <Column stretch>
         <TopContainer ml={5}>
           <Row fullWidth justifyBetween>
-            <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+            <ActionButton mr={4} onPress={debouncedGoBack}>
               <ChevronIcon />
             </ActionButton>
             <Column justifyCenter>
@@ -250,7 +250,7 @@ function EditProfileHeader({ onFinishUpdatingProfile, onStartUpdatingProfile }: 
         </TopContainer>
       </Column>
     ),
-    [debouncedGoBack.callback, handleUploadPress, s],
+    [debouncedGoBack, handleUploadPress, s],
   )
 
   // styled component with position and z-index is not working as expected

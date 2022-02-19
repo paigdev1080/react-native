@@ -9,12 +9,14 @@ import t from 'services/i18n'
 
 import { ChatScreen } from 'screens'
 
-import { TitledHeader } from 'components/headers'
+import { TitledHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
 function ChatNavigator() {
   const navigation = useNavigation()
+
+  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} />, [])
 
   const handleCreateConversation = useCallback(() => {
     navigation.navigate(Routes.CreateConversation)
@@ -47,7 +49,7 @@ function ChatNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader {...props} colorless />,
+        header: renderTitledHeader,
       }}
     >
       <Stack.Screen

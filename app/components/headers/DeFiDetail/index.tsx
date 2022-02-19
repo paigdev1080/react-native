@@ -1,7 +1,7 @@
 import React from 'react'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import { Coin } from 'constants/enums'
 
@@ -27,7 +27,7 @@ function DeFiDetailHeader({ scene, previous, navigation }: Props) {
         <Row mx={5} alignCenter>
           {!!previous && (
             <Edge>
-              <ActionButton mr={6} onPress={debouncedGoBack.callback}>
+              <ActionButton mr={6} onPress={debouncedGoBack}>
                 <ChevronIcon />
               </ActionButton>
             </Edge>
