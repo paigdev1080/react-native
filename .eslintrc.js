@@ -132,6 +132,6 @@ module.exports = {
       },
     ],
     // Temporary disable these rules until fixed
-    'react/no-unstable-nested-components': 'off',
+    // 'react/no-unstable-nested-components': 'off',
   },
 }

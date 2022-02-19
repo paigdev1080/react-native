@@ -8,14 +8,14 @@ import t from 'services/i18n'
 
 import { ContactsScreen } from 'screens'
 
-import { TitledHeader } from 'components/headers'
+import { TitledHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
 function ContactsNavigator() {
   const navigation = useNavigation()
 
-  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} colorless />, [])
+  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} />, [])
 
   const handleContactsSearchUser = useCallback(() => {
     navigation.navigate(Routes.UserSearch)

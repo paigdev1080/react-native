@@ -8,12 +8,14 @@ import t from 'services/i18n'
 
 import { SettingsScreen } from 'screens'
 
-import { TitledHeader } from 'components/headers'
+import { TitledHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
 function SettingsNavigator() {
   const navigation = useNavigation()
+
+  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} />, [])
 
   const handleSettingsAbout = useCallback(() => {
     navigation.navigate(Routes.AboutNavigator)
@@ -27,7 +29,7 @@ function SettingsNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader extraHeight={44} {...props} />,
+        header: renderTitledHeader,
       }}
     >
       <Stack.Screen
