@@ -15,11 +15,11 @@ import { CHANNELS_QUERY_LIMIT } from 'constants/values'
 
 import { useAppBecomeActive } from 'hooks'
 
-import { ChannelDefaultList } from 'components/blocks'
+import { ChannelDefaultItem } from 'components/blocks'
 import { HeaderButton } from 'components/new/ui'
-import { Column, GradientButton, Icon } from 'components/ui'
+import { Column, FlatList, GradientButton, Icon } from 'components/ui'
 
-import { FABContainer } from './styles'
+import { FABContainer, Indicator, ItemSeparator } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onCreateConversation?: () => void
@@ -77,14 +77,34 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onSearchChannel 
     refetch({ limit: CHANNELS_QUERY_LIMIT, cursor: null }).then()
   })
 
+  const renderChannel = useCallback(
+    ({ item }) => (
+      <ChannelDefaultItem item={item} px={5} py={4} onPress={() => onOpenConversation?.(item)} />
+    ),
+    [onOpenConversation],
+  )
+
+  const renderFooter = useCallback(() => {
+    if (loadingMore) {
+      return (
+        <Column my={4} alignCenter>
+          <Indicator />
+        </Column>
+      )
+    }
+
+    return null
+  }, [loadingMore])
+
   return (
     <Column stretch>
-      <ChannelDefaultList
-        channels={data?.channels?.rows}
-        hasMore={hasMore}
-        loadingMore={loadingMore}
-        onChannelPress={onOpenConversation}
-        onLoadMore={handleLoadMore}
+      <FlatList
+        ItemSeparatorComponent={ItemSeparator}
+        ListFooterComponent={renderFooter}
+        data={data?.channels?.rows}
+        renderItem={renderChannel}
+        onEndReached={loadingMore || !hasMore ? undefined : handleLoadMore}
+        onEndReachedThreshold={loadingMore || !hasMore ? undefined : 0.4}
       />
 
       <FABContainer bottom={6} right={5}>

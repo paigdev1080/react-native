@@ -5,7 +5,6 @@ import ParticipantItem from './ListItems/Participant'
 import SectionItem from './ListItems/Section'
 import SelectableContactItem from './ListItems/SelectableContact'
 import UserContactItem from './ListItems/UserContact'
-import ChannelDefaultList from './Lists/Channel/Default'
 import ChannelSearchResultList from './Lists/Channel/SearchResult'
 import ContactInviteList from './Lists/ContactInvite'
 import ParticipantList from './Lists/Participant'
@@ -41,7 +40,6 @@ export * from './storybook'
 export {
   AttachmentModal,
   AttachmentsPreview,
-  ChannelDefaultList,
   ChannelSearchResultList,
   ChannelDefaultItem,
   ChannelSearchResultItem,

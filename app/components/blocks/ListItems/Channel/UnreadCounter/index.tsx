@@ -1,7 +1,9 @@
 import React from 'react'
 import { pick } from '@styled-system/props'
 
-import { Container, ContainerProps, Value } from './styles'
+import { Text } from 'components/ui'
+
+import { Container, ContainerProps } from './styles'
 
 type Props = ContainerProps & {
   count: number
@@ -12,7 +14,9 @@ function UnreadCounter({ count, ...rest }: Props) {
 
   return (
     <Container {...pick(rest)} px={3}>
-      <Value semiBold>{value}</Value>
+      <Text color="textContrast" fontSize={0} semiBold>
+        {value}
+      </Text>
     </Container>
   )
 }

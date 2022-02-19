@@ -20,7 +20,7 @@ export default function createStore(): Store {
     sessionModule,
     uiModule,
     userInfoModule,
-    persistState([I18N_STATE_KEY, SESSION_STATE_KEY, USER_INFO_STATE_KEY], {
+    persistState([I18N_STATE_KEY, SESSION_STATE_KEY, UI_KEY, USER_INFO_STATE_KEY], {
       storage: AsyncStorage,
     }),
   ])
