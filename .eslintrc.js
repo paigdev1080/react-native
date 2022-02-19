@@ -41,7 +41,7 @@ module.exports = {
   },
   rules: {
     // -- Prettier
-    'prettier/prettier': ['error'],
+    'prettier/prettier': 'error',
     // -- TypeScript
     '@typescript-eslint/camelcase': 'off',
     '@typescript-eslint/explicit-function-return-type': 'off',
@@ -132,6 +132,11 @@ module.exports = {
       },
     ],
     // Temporary disable these rules until fixed
-    // 'react/no-unstable-nested-components': 'off',
+    'react/no-unstable-nested-components': [
+      'off',
+      {
+        allowAsProps: true,
+      },
+    ],
   },
 }

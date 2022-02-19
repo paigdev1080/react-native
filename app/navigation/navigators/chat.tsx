@@ -16,8 +16,6 @@ const Stack = createStackNavigator()
 function ChatNavigator() {
   const navigation = useNavigation()
 
-  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} />, [])
-
   const handleCreateConversation = useCallback(() => {
     navigation.navigate(Routes.CreateConversation)
   }, [navigation])
@@ -49,7 +47,7 @@ function ChatNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: renderTitledHeader,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
       <Stack.Screen

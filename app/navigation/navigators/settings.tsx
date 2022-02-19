@@ -15,8 +15,6 @@ const Stack = createStackNavigator()
 function SettingsNavigator() {
   const navigation = useNavigation()
 
-  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} />, [])
-
   const handleSettingsAbout = useCallback(() => {
     navigation.navigate(Routes.AboutNavigator)
   }, [navigation])
@@ -29,7 +27,7 @@ function SettingsNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: renderTitledHeader,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
       <Stack.Screen

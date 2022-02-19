@@ -15,8 +15,6 @@ const Stack = createStackNavigator()
 function ContactsNavigator() {
   const navigation = useNavigation()
 
-  const renderTitledHeader = useCallback((props) => <TitledHeader {...props} />, [])
-
   const handleContactsSearchUser = useCallback(() => {
     navigation.navigate(Routes.UserSearch)
   }, [navigation])
@@ -44,7 +42,7 @@ function ContactsNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: renderTitledHeader,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
       <Stack.Screen
