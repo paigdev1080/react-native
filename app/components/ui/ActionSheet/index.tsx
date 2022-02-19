@@ -70,7 +70,7 @@ const ActionSheet = forwardRef<Ref, Props>(({ title, options }, ref) => {
   const renderHeader = useCallback(
     () => (
       <Header>
-        <Text fontSize={2} numberOfLines={1} bold>
+        <Text fontSize={2} numberOfLines={1} semiBold>
           {title}
         </Text>
       </Header>

@@ -60,7 +60,7 @@ function TitledHeader({ scene, previous, navigation, colorless = false, extraHei
       return (
         <Column alignStart stretch>
           {title && (
-            <Text colorless={colorless} fontSize={6} numberOfLines={1} semiBold>
+            <Text colorless={colorless} fontSize={3} numberOfLines={1} semiBold>
               {title}
             </Text>
           )}

@@ -169,7 +169,7 @@ function SetupProfileScreen({ onFinish }: Props) {
       onLayout={onLayout}
     >
       <SafeAreaView bottom>
-        <Text color="textSecondary" fontSize={2} mb={5} bold>
+        <Text color="textSecondary" fontSize={2} mb={5} semiBold>
           {s('phrase.greatSlogan')}
         </Text>
 

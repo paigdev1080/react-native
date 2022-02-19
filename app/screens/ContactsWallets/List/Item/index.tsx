@@ -32,7 +32,7 @@ function ContactsWalletsScreenListItem({ contact, coin, onPress }: Props) {
       />
 
       <Column ml={4} stretch>
-        <Text fontSize={2} numberOfLines={1} bold>
+        <Text fontSize={2} numberOfLines={1} semiBold>
           {data.nickname}
         </Text>
         {!!data.walletAddress && (

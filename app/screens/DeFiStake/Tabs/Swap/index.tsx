@@ -91,7 +91,7 @@ function SwapTab({ onFinish }: Props) {
   return (
     <Column justifyBetween stretch>
       <Column px={5}>
-        <Text fontSize={3} lineHeight={27} alignCenter bold>
+        <Text fontSize={4} lineHeight={27} alignCenter semiBold>
           In order to stake CAKE you{'\n'}need to swap it first
         </Text>
 

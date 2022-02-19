@@ -40,7 +40,7 @@ const PINScreen = forwardRef<Ref, Props>(({ info, title, onFinish }: Props, ref)
   return (
     <Column pt={10} alignCenter>
       <Image height={139} source={lockImage} width={147} />
-      <Text fontSize={2} mt={8} bold>
+      <Text fontSize={2} mt={8} semiBold>
         {title || 'Enter PIN'}
       </Text>
       {!!info && (

@@ -34,13 +34,13 @@ function TransactionSetupScreenWallet({ disabled, wallet, onPress }: Props) {
 
         <Row alignCenter>
           <CurrencyIcon coin={wallet.coin} size={20} />
-          <Text color="textContrast" fontSize={2} ml={3} numberOfLines={1} bold stretch>
+          <Text color="textContrast" fontSize={2} ml={3} numberOfLines={1} semiBold stretch>
             {name}
           </Text>
         </Row>
 
         <Row mt={3} alignCenter>
-          <Text color="textContrast" fontSize={5} semiBold>
+          <Text color="textContrast" fontSize={6} semiBold>
             {numeral(balance).format('0,0.0000[00000]')}
           </Text>
           <Text color="textContrast" fontSize={0} ml={2} semiBold>

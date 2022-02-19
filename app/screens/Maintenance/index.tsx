@@ -26,7 +26,7 @@ function MaintenanceScreen() {
       <ScreenGradientBackground />
       <Content>
         <Image size={95} source={maintenanceDownloadImage} />
-        <Text fontSize={2} mt={6} bold>
+        <Text fontSize={2} mt={6} semiBold>
           Download new version
         </Text>
         <Text color="textSecondary" mt={4} width={240} alignCenter>
@@ -34,7 +34,7 @@ function MaintenanceScreen() {
           version
         </Text>
         <Button mt={6} onPress={handleStoreOpen}>
-          <Text color="textContrast" fontSize={2} bold>
+          <Text color="textContrast" fontSize={2} semiBold>
             OK
           </Text>
         </Button>

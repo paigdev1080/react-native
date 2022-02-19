@@ -49,7 +49,7 @@ function DeFiWalletStatusScreen({ onBuyCoin }: Props) {
               </Text>
             </Column>
 
-            <Text fontSize={16} mt={40} px={6} alignCenter bold>
+            <Text fontSize={16} mt={40} px={6} alignCenter semiBold>
               We&apos;re refreshing your wallet status. You can manually refresh in 30seconds if the
               amount didn&apos;t appear
             </Text>

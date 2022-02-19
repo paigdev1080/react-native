@@ -153,7 +153,7 @@ function TransactionItem({ message, nextMessage, showAvatar, viewer, onAction }:
 
           <Row mb={2} alignCenter>
             <CurrencyIcon coin={coin} size={24} />
-            <Amount coin={coin} fontSize={5} ml={1} medium>
+            <Amount coin={coin} fontSize={6} ml={1} medium>
               {numeral(amount).format('0,0.00[0000]')}
             </Amount>
           </Row>

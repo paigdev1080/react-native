@@ -77,7 +77,7 @@ const BottomSheet = forwardRef<Ref, Props>(
 
       return (
         <Column height={54} alignCenter justifyCenter>
-          <Text fontSize={3} semiBold>
+          <Text fontSize={4} semiBold>
             {title}
           </Text>
 

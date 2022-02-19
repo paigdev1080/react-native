@@ -81,7 +81,7 @@ function GifSearch({ onSelect, stickersPresentedWideOpened, screenHeight, ...res
           <Text color="textSecondary" fontSize={0} numberOfLines={2}>
             Powered by
           </Text>
-          <Text color="textSecondary" fontSize={0} bold>
+          <Text color="textSecondary" fontSize={0} semiBold>
             GIPHY
           </Text>
         </Column>

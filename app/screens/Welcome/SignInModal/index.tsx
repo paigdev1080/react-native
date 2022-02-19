@@ -128,8 +128,8 @@ const WelcomeScreenSignInModal = forwardRef<Ref, Props>(
             <Link
               style={{ width: 120, height: 66 }}
               title="Login"
-              bold
               center
+              semiBold
               onPress={handleSubmit}
             />
           </Column>

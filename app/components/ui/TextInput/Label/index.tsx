@@ -52,9 +52,7 @@ const Label = ({ label, active }: Props) => {
 
   return (
     <Container active={active} as={Animated.View} style={containerStyle}>
-      <Text active={active} light>
-        {label}
-      </Text>
+      <Text active={active}>{label}</Text>
     </Container>
   )
 }

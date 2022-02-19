@@ -16,7 +16,7 @@ type Props = {
 function AppGuideScreenListItem({ item, urlHidden, width, onOpenUrl }: Props) {
   return (
     <Column pb={6} width={width} stretch>
-      <Title color="textAppGuide" fontSize={6} numberOfLines={2} top={7} alignCenter semiBold>
+      <Title color="textAppGuide" fontSize={3} numberOfLines={2} top={7} alignCenter semiBold>
         {item?.title}
       </Title>
 

@@ -121,11 +121,11 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
 
   return (
     <Column pt={15} px={15}>
-      <Text color="#0073F7" mb={5} bold>
+      <Text color="#0073F7" mb={5} semiBold>
         Info
       </Text>
       <Row mb={5} justifyBetween>
-        <Text fontSize={2} bold>
+        <Text fontSize={2} semiBold>
           Notification
         </Text>
         <Switch value={notificationEnabled} onChange={handleNotificationsChange} />
@@ -137,7 +137,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
         onPress={handleMembersOpen}
       >
         <Row mb={5} justifyBetween>
-          <Text fontSize={2} bold>
+          <Text fontSize={2} semiBold>
             Channel member
           </Text>
           <Text color="textSecondary">{channelData?.channel?.participants.length - 1}</Text>
@@ -145,7 +145,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
       </TouchableOpacity>
 
       <Row mb={16} justifyBetween>
-        <Text fontSize={2} bold>
+        <Text fontSize={2} semiBold>
           Channel type
         </Text>
         {/* TODO: temp */}

@@ -10,11 +10,11 @@ function SignUpDoneScreen() {
 
   return (
     <Column p={5} justifyCenter stretch>
-      <Text color="textSecondary" fontSize={4} bold>
+      <Text color="textSecondary" fontSize={5} semiBold>
         {s('phrase.thankYou.0')}
       </Text>
 
-      <Text color="textSecondary" fontSize={4} mb={7} bold>
+      <Text color="textSecondary" fontSize={5} mb={7} semiBold>
         {s('phrase.thankYou.1')}
       </Text>
 

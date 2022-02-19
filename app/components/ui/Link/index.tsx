@@ -7,11 +7,11 @@ import { useTheme } from 'services/theme'
 import { Container, ContainerProps, iconTintColor, LeftIcon, RightIcon, Title } from './styles'
 
 type Props = ContainerProps & {
-  bold?: boolean
   center?: boolean
   disabled?: boolean
   leftIcon?: ({ tintColor: string }) => JSX.Element
-  light?: boolean
+  medium?: boolean
+  semiBold?: boolean
   neutral?: boolean
   rightIcon?: ({ tintColor: string }) => JSX.Element
   stretch?: boolean
@@ -21,13 +21,13 @@ type Props = ContainerProps & {
 }
 
 function Link({
-  bold,
   center,
   disabled,
   leftIcon,
-  light,
+  medium,
   neutral,
   rightIcon,
+  semiBold,
   stretch,
   style,
   title,
@@ -65,12 +65,12 @@ function Link({
       )}
 
       <Title
-        bold={bold}
         center={center}
         disabled={disabled}
-        light={light}
+        medium={medium}
         neutral={neutral}
         pressed={pressed}
+        semiBold={semiBold}
       >
         {title}
       </Title>
@@ -85,12 +85,12 @@ function Link({
 }
 
 Link.defaultProps = {
-  bold: undefined,
   center: undefined,
   disabled: undefined,
   leftIcon: undefined,
-  light: undefined,
+  medium: undefined,
   neutral: undefined,
+  semiBold: undefined,
   rightIcon: undefined,
   title: undefined,
   stretch: undefined,

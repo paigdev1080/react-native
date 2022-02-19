@@ -43,7 +43,7 @@ function CustomPhotoPicker({ disabled, photo, previewPhoto, onChange, ...restPro
       >
         <Row alignCenter>
           <Icon glyph={photoPlusIcon} size={15} />
-          <Text color="#0073F7" fontSize={0} ml={3} bold>
+          <Text color="#0073F7" fontSize={0} ml={3} semiBold>
             Set new photo
           </Text>
         </Row>
