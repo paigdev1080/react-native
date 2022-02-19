@@ -71,6 +71,7 @@ module.exports = {
         shorthandLast: true,
       },
     ],
+    'react/no-unstable-nested-components': ['off', { allowAsProps: true }],
     'react/prop-types': ['off', {}],
     'react-hooks/exhaustive-deps': 'error',
     // -- JSX A11y
@@ -129,13 +130,6 @@ module.exports = {
           // Other relative imports
           ['^\\.\\.(?!/?$)', '^\\.\\./?$', '^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
         ],
-      },
-    ],
-    // Temporary disable these rules until fixed
-    'react/no-unstable-nested-components': [
-      'off',
-      {
-        allowAsProps: true,
       },
     ],
   },

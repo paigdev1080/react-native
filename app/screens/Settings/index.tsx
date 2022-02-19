@@ -137,7 +137,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      renderBottomContent: () => <ProfileCard mx={4} onPress={handleProfile} />,
+      renderBottom: () => <ProfileCard mx={4} onPress={handleProfile} />,
     })
   }, [navigation, handleProfile])
 
