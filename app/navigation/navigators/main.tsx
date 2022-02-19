@@ -270,14 +270,13 @@ function MainNavigator() {
         </Stack.Screen>
 
         <Stack.Screen
+          component={BlockedScreen}
           name={Routes.Blocked}
           options={{
             title: t('screen.blocked.title'),
             header: (props) => <RichTextHeader {...props} />,
           }}
-        >
-          {(props) => <BlockedScreen {...props} />}
-        </Stack.Screen>
+        />
 
         <Stack.Screen
           name={Routes.UserProfile}
