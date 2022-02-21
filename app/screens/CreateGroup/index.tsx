@@ -28,7 +28,7 @@ import {
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import { Column } from 'components/ui'
 
-import { ContentRow, HeaderContainer } from './styles'
+import { ContentRow } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   route: {
@@ -113,7 +113,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
 
   return (
     <Column stretch>
-      <HeaderContainer>
+      <Column p={5}>
         <ContentRow>
           <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
           <TextInput
@@ -125,7 +125,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
         </ContentRow>
         <SeparationLine my={5} />
         <TextInput placeholder={s('form.label.description')} value={desc} onChangeText={setDesc} />
-      </HeaderContainer>
+      </Column>
       <SeparationTextLine text={membersLabel} />
       <SelectableContactList contacts={members || []} selectable={false} />
       <FloatingButton

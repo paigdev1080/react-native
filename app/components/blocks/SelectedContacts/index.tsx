@@ -15,7 +15,7 @@ function SelectedContacts({ contacts }: Props) {
   return (
     <SelectRow borderRadius={3} py={!isEmpty(contacts) ? 2 : 0}>
       {(!isEmpty(contacts) &&
-        contacts?.map((contact: any) => (
+        contacts?.map((contact) => (
           <SelectLabel
             backgroundColor="backgroundAccent"
             borderRadius="15px"

@@ -40,7 +40,7 @@ function CreateGroupMembersScreen({ onSelectMembers }: Props) {
   }, [])
 
   useEffect(() => {
-    const newChosenContacts = [] as any
+    const newChosenContacts: Api.Contact[] = []
     data?.contacts?.rows.forEach((row) => {
       if (selectedIds.indexOf(row.user?.id) !== -1) {
         newChosenContacts.push(row)
