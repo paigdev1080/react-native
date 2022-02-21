@@ -25,9 +25,15 @@ type Props = {
   onOpenConversation?: (channel: Api.ChatChannel) => void
   onCreateChannel?: () => void
   onCreateGroup?: () => void
+  onSearch?: () => void
 }
 
-function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreateGroup }: Props) {
+function CreateConversationScreen({
+  onOpenConversation,
+  onCreateChannel,
+  onCreateGroup,
+  onSearch,
+}: Props) {
   const s = useScopedI18n('screen.createConversation')
   const navigation = useNavigation()
 
@@ -74,12 +80,12 @@ function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreat
       title: s('phrase.newMessage'),
       renderAccessory: ({ tintColor }) => (
         // TODO: margin hotfix for RichText header layout
-        <HeaderButton mt={2} onPress={() => {}}>
+        <HeaderButton mt={2} onPress={onSearch}>
           <Icon glyph={searchIcon} height={12} tintColor={tintColor} width={18} />
         </HeaderButton>
       ),
     })
-  }, [navigation, s])
+  }, [navigation, s, onSearch])
 
   return (
     <Column stretch>

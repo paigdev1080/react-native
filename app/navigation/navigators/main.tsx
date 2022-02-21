@@ -221,6 +221,12 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleShowChannelSearch = useCallback(() => {
+    navigation.navigate(Routes.ChannelNavigator, {
+      screen: Routes.ChannelSearch,
+    })
+  }, [navigation])
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
@@ -411,6 +417,7 @@ function MainNavigator() {
               onCreateChannel={handleCreateChannel}
               onCreateGroup={handleCreateGroup}
               onOpenConversation={handleOpenConversation}
+              onSearch={handleShowChannelSearch}
             />
           )}
         </Stack.Screen>
