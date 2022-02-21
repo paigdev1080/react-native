@@ -15,7 +15,6 @@ export const FABContainer = styled.View<FABContainerProps>`
 
 export const ItemSeparator = styled.View`
   height: 2px;
-  background-color: ${themeGet('colors.divider')};
 `
 
 export const Indicator = styled(UIActivityIndicator).attrs((props) => ({
