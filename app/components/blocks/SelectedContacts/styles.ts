@@ -10,6 +10,8 @@ import {
   PaddingProps,
 } from 'styled-system'
 
+import { getColor } from 'services/theme'
+
 import { Row } from 'components/ui'
 
 type SelectLabelProps = BorderRadiusProps
@@ -29,7 +31,9 @@ export const SelectRow = styled(Row)`
 `
 type TextControlProps = HeightProps & PaddingProps
 
-export const TextControl = styled(TextInput)<TextControlProps>`
+export const TextControl = styled(TextInput).attrs((props) => ({
+  placeholderTextColor: getColor('textPlaceholder')(props),
+}))<TextControlProps>`
   flex: 1;
   ${height}
   ${padding}
