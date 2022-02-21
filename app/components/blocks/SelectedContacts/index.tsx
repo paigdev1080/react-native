@@ -17,7 +17,7 @@ function SelectedContacts({ contacts }: Props) {
       {(!isEmpty(contacts) &&
         contacts?.map((contact: any) => (
           <SelectLabel
-            backgroundColor="#F1F1F1"
+            backgroundColor="backgroundAccent"
             borderRadius="15px"
             key={contact.user.login}
             mx={2}
