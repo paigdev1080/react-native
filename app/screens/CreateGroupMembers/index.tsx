@@ -78,7 +78,12 @@ function CreateGroupMembersScreen({ onSelectMembers }: Props) {
       />
 
       {!isEmpty(selectedIds) && (
-        <FloatingButton icon={chevronRightIcon} onPress={handleCreateGroup} />
+        <FloatingButton
+          bottom={9}
+          icon={chevronRightIcon}
+          iconSize={16}
+          onPress={handleCreateGroup}
+        />
       )}
     </Column>
   )

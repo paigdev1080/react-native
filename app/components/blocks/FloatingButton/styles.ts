@@ -1,12 +1,10 @@
 import styled from 'styled-components/native'
-import { bottom, BottomProps, left, LeftProps, right, RightProps } from 'styled-system'
+import { position, PositionProps } from 'styled-system'
 
-type FABContainerProps = BottomProps & LeftProps & RightProps
+type ContainerProps = PositionProps
 
-export const FABContainer = styled.View<FABContainerProps>`
+export const Container = styled.View<ContainerProps>`
   position: absolute;
 
-  ${bottom}
-  ${left}
-  ${right}
+  ${position}
 `

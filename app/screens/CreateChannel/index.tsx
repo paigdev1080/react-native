@@ -63,8 +63,10 @@ function CreateChannelScreen({ onFinish }: Props) {
         />
       </Row>
       <FloatingButton
+        bottom={9}
         disabled={!name || name.length < 4}
         icon={chevronRightIcon}
+        iconSize={16}
         onPress={handleFinish}
       />
     </Column>

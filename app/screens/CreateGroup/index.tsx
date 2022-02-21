@@ -129,8 +129,10 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
       <SeparationTextLine text={membersLabel} />
       <SelectableContactList contacts={members || []} selectable={false} />
       <FloatingButton
+        bottom={9}
         disabled={!name || name.length < 4}
         icon={checkmarkIcon}
+        iconSize={16}
         onPress={handleCreate}
       />
     </Column>

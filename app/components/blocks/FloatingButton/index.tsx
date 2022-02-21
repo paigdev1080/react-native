@@ -1,27 +1,28 @@
-import React, { memo } from 'react'
+import React from 'react'
 import { Source } from 'react-native-fast-image'
 
 import { GradientButton, Icon } from 'components/ui'
 
-import { FABContainer } from './styles'
+import { Container } from './styles'
 
 type Props = {
   disabled?: boolean
   icon: number | Source
+  iconSize: number
   onPress?: () => void
   bottom?: number
 }
 
-function FloatingButton({ bottom, disabled, icon, onPress }: Props) {
+function FloatingButton({ bottom, disabled, icon, iconSize, onPress }: Props) {
   return (
-    <FABContainer bottom={bottom ?? 9} right={5}>
+    <Container bottom={bottom} right={5}>
       <GradientButton
         disabled={disabled}
-        icon={({ tintColor }) => <Icon glyph={icon} size={17} tintColor={tintColor} />}
+        icon={({ tintColor }) => <Icon glyph={icon} size={iconSize} tintColor={tintColor} />}
         onPress={onPress}
       />
-    </FABContainer>
+    </Container>
   )
 }
 
-export default memo(FloatingButton)
+export default FloatingButton

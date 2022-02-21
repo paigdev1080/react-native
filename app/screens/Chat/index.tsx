@@ -82,7 +82,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onSearchChannel 
         onChannelPress={onOpenConversation}
         onLoadMore={handleLoadMore}
       />
-      <FloatingButton bottom={6} icon={plusIcon} onPress={onCreateConversation} />
+      <FloatingButton bottom={6} icon={plusIcon} iconSize={17} onPress={onCreateConversation} />
     </Column>
   )
 }
