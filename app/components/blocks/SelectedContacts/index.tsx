@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React from 'react'
 
 import isEmpty from 'lodash/isEmpty'
 
@@ -49,4 +49,4 @@ function SelectedContacts({ contacts }: Props) {
   )
 }
 
-export default memo(SelectedContacts)
+export default SelectedContacts

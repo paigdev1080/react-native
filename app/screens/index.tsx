@@ -12,6 +12,8 @@ import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateChannelScreen from './CreateChannel'
 import CreateConversationScreen from './CreateConversation'
+import CreateGroupScreen from './CreateGroup'
+import CreateGroupMembersScreen from './CreateGroupMembers'
 import DeFiScreen from './DeFi'
 import DeFiDetailScreen from './DeFiDetails'
 import DeFiStakeScreen from './DeFiStake'
@@ -51,6 +53,8 @@ export {
   ConversationScreen,
   CreateChannelScreen,
   CreateConversationScreen,
+  CreateGroupScreen,
+  CreateGroupMembersScreen,
   DeFiScreen,
   DeFiSwapScreen,
   DeFiStakeScreen,

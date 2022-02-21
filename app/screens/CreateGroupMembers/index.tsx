@@ -10,17 +10,18 @@ import { chevronRightIcon } from 'assets/images'
 
 import contactsQuery from 'graphql/queries/contacts.graphql'
 
+import { CHAT_MEMBERS_LIMIT } from 'constants/values'
+
 import { useScopedI18n } from 'services/i18n'
 
 import { FloatingButton, SelectableContactList, SelectedContacts } from 'components/blocks'
 import { Column } from 'components/ui'
 
 type Props = {
-  onSelectMembers: (members: Api.Contact[]) => void
-  membersLimit: number
+  onSelectMembers?: (members: Api.Contact[]) => void
 }
 
-function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
+function CreateGroupMembersScreen({ onSelectMembers }: Props) {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [chosenContacts, setChosenContacts] = useState<Api.Contact[]>([])
 
@@ -51,13 +52,16 @@ function CreateGroupMembersScreen({ onSelectMembers, membersLimit }: Props) {
   useEffect(() => {
     navigation.setOptions({
       description: !isEmpty(selectedIds)
-        ? s('phrase.newGroupMembers', { count: selectedIds.length, membersLimit })
-        : s('phrase.newGroupBoundaries', { membersLimit }),
+        ? s('phrase.newGroupMembers', {
+            count: selectedIds.length,
+            membersLimit: CHAT_MEMBERS_LIMIT,
+          })
+        : s('phrase.newGroupBoundaries', { membersLimit: CHAT_MEMBERS_LIMIT }),
     })
-  }, [membersLimit, navigation, selectedIds, s])
+  }, [navigation, selectedIds, s])
 
   const handleCreateGroup = useCallback(() => {
-    onSelectMembers(chosenContacts)
+    onSelectMembers?.(chosenContacts)
   }, [onSelectMembers, chosenContacts])
 
   return (

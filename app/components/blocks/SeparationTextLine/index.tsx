@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React from 'react'
 
 import { Text } from 'components/ui'
 
@@ -11,11 +11,11 @@ type Props = {
 function SeparationTextLine({ text }: Props) {
   return (
     <Container pb={3} pl={5} pt={3}>
-      <Text color="textSection" fontSize={1} fontWeight={600}>
+      <Text color="textSection" fontSize={1} semiBold>
         {text}
       </Text>
     </Container>
   )
 }
 
-export default memo(SeparationTextLine)
+export default SeparationTextLine

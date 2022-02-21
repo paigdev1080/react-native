@@ -6,8 +6,7 @@ import { Routes } from 'constants/navigation'
 
 import { useScopedI18n } from 'services/i18n'
 
-import CreateGroupScreen from 'screens/CreateGroup'
-import CreateGroupMembers from 'screens/CreateGroupMembers'
+import { CreateGroupMembersScreen, CreateGroupScreen } from 'screens'
 
 import { RichTextHeader } from 'components/headers'
 
@@ -16,7 +15,6 @@ const Stack = createStackNavigator()
 function GroupNavigator() {
   const navigation = useNavigation<any>()
   const s = useScopedI18n('screen.createConversation')
-  const membersLimit = 100
 
   const handleOpenConversation = useCallback(
     (channel?: Api.ChatChannel) => {
@@ -55,13 +53,7 @@ function GroupNavigator() {
           title: s('phrase.newGroup'),
         }}
       >
-        {(props) => (
-          <CreateGroupMembers
-            {...props}
-            membersLimit={membersLimit}
-            onSelectMembers={handleMembersSelected}
-          />
-        )}
+        {(props) => <CreateGroupMembersScreen {...props} onSelectMembers={handleMembersSelected} />}
       </Stack.Screen>
     </Stack.Navigator>
   )

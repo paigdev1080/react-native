@@ -20,9 +20,9 @@ import { MenuButton, SelectableContactList, SeparationTextLine } from 'component
 import { Column, HeaderButton, Icon } from 'components/ui'
 
 type Props = {
-  onOpenConversation: (channel: Api.ChatChannel) => void
-  onCreateChannel: () => void
-  onCreateGroup: () => void
+  onOpenConversation?: (channel: Api.ChatChannel) => void
+  onCreateChannel?: () => void
+  onCreateGroup?: () => void
 }
 
 function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreateGroup }: Props) {
@@ -31,7 +31,7 @@ function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreat
 
   const [createChannel] = useMutation(createChannelMutation, {
     onCompleted: (data) => {
-      onOpenConversation(data.createChannel)
+      onOpenConversation?.(data.createChannel)
     },
   })
 
