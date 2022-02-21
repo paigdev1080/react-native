@@ -281,6 +281,10 @@
         "contact": {
           "one": "1 contact",
           "other": "{{count}} contacts"
+        },
+        "member": {
+          "one": "1 member",
+          "other": "{{count}} members"
         }
       },
       "button": {

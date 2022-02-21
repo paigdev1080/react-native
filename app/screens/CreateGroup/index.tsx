@@ -36,48 +36,42 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
       members?: Api.Contact[]
     }
   }
-  onOpenConversation: (channel?: Api.ChatChannel) => void
+  onOpenConversation?: (channel?: Api.ChatChannel) => void
 }
 
 function CreateGroupScreen({ onOpenConversation, route }: Props) {
   const s = useScopedI18n('screen.createConversation')
-  const kind = ChatChannelKind.Group
   const members = route.params?.members
   const [fileURI, setFileURI] = useState<string | undefined | null>()
   const [pictureFile, setPictureFile] = useState<App.File | undefined | null>()
   const [name, setName] = useState<string>()
-  const [desc, setDesc] = useState<string>()
+  const [description, setDescription] = useState<string>()
 
   const handlePhotoChange = useCallback((file: App.File | null, uri?: string | null) => {
     setPictureFile(file)
     setFileURI(uri)
   }, [])
 
-  const [createChannel] = useMutation(createChannelMutation, {
-    onCompleted: (result) => {
-      onOpenConversation(result.createChannel)
-    },
-  })
+  const [createChannel] = useMutation(createChannelMutation)
 
   const [updateChannel] = useMutation(updateChannelMutation)
 
   const create = useCallback(
     async (usersIds) => {
       try {
-        // TODO: куда вынести эту логику?
+        // TODO: take this logic out to somewhere else
         const result = await createChannel({
           variables: {
-            kind,
+            kind: ChatChannelKind.Group,
             name,
-            description: desc,
+            description,
             participants: map(usersIds, (userId) => ({ userId })),
           },
         })
 
         let channel: Api.ChatChannel = result?.data?.createChannel
-        if (!channel) return
 
-        if (pictureFile) {
+        if (channel && pictureFile) {
           const response = await Shared.getApi().uploader.uploadPhoto({
             image: pictureFile,
             type: UploadPhotoType.ProfilePhoto,
@@ -93,6 +87,8 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
             channel = updateChannelResult?.data?.updateChannel
           }
         }
+
+        onOpenConversation?.(channel)
       } catch (error) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -100,7 +96,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
         })
       }
     },
-    [kind, createChannel, name, desc, pictureFile, updateChannel],
+    [createChannel, name, description, pictureFile, updateChannel, onOpenConversation],
   )
 
   const handleCreate = useCallback(() => {
@@ -109,7 +105,9 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
   }, [route.params?.members, create])
 
   const membersLabel =
-    members?.length === 1 ? `${members?.length} member` : `${members?.length} members`
+    members?.length === 1
+      ? s('phrase.member.one')
+      : s('phrase.member.other', { count: members?.length })
 
   return (
     <Column stretch>
@@ -124,7 +122,11 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
           />
         </ContentRow>
         <SeparationLine my={5} />
-        <TextInput placeholder={s('form.label.description')} value={desc} onChangeText={setDesc} />
+        <TextInput
+          placeholder={s('form.label.description')}
+          value={description}
+          onChangeText={setDescription}
+        />
       </Column>
       <SeparationTextLine text={membersLabel} />
       <SelectableContactList contacts={members || []} selectable={false} />
