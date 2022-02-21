@@ -1,5 +1,4 @@
-import React from 'react'
-import { Source } from 'react-native-fast-image'
+import React, { ComponentProps } from 'react'
 
 import { GradientButton, Icon } from 'components/ui'
 
@@ -7,7 +6,7 @@ import { Container } from './styles'
 
 type Props = {
   disabled?: boolean
-  icon: number | Source
+  icon: ComponentProps<typeof Icon>['glyph']
   iconSize: number
   onPress?: () => void
   bottom?: number

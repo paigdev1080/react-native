@@ -16,8 +16,10 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { MenuButton, SelectableContactList, SeparationTextLine } from 'components/blocks'
+import { SelectableContactList, SeparationTextLine } from 'components/blocks'
 import { Column, HeaderButton, Icon } from 'components/ui'
+
+import MenuButton from './MenuButton'
 
 type Props = {
   onOpenConversation?: (channel: Api.ChatChannel) => void
@@ -82,8 +84,18 @@ function CreateConversationScreen({ onOpenConversation, onCreateChannel, onCreat
   return (
     <Column stretch>
       <Column py={4}>
-        <MenuButton image={groupIcon} text={s('phrase.newGroup')} onPress={onCreateGroup} />
-        <MenuButton image={channelIcon} text={s('phrase.newChannel')} onPress={onCreateChannel} />
+        <MenuButton
+          icon={groupIcon}
+          iconSize={18}
+          text={s('phrase.newGroup')}
+          onPress={onCreateGroup}
+        />
+        <MenuButton
+          icon={channelIcon}
+          iconSize={18}
+          text={s('phrase.newChannel')}
+          onPress={onCreateChannel}
+        />
       </Column>
 
       <SeparationTextLine text="All Contact" />

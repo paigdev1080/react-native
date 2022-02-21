@@ -22,7 +22,6 @@ import FloatingButton from './FloatingButton'
 import GifSearch from './GifSearch'
 import ImageModal from './ImageModal'
 import MemoPhrase from './MemoPhrase'
-import MenuButton from './MenuButton'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
 import MessageList from './MessageList'
@@ -61,7 +60,6 @@ export {
   GifSearch,
   ImageModal,
   MemoPhrase,
-  MenuButton,
   MessageApplications,
   MessageInput,
   MessageList,
