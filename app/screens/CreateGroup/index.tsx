@@ -135,6 +135,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
         disabled={!name || name.length < 4}
         icon={checkmarkIcon}
         iconSize={16}
+        right={5}
         onPress={handleCreate}
       />
     </Column>

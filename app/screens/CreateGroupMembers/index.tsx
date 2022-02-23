@@ -82,6 +82,7 @@ function CreateGroupMembersScreen({ onSelectMembers }: Props) {
           bottom={9}
           icon={chevronRightIcon}
           iconSize={16}
+          right={5}
           onPress={handleCreateGroup}
         />
       )}

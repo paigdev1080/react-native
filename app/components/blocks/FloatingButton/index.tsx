@@ -1,20 +1,20 @@
 import React, { ComponentProps } from 'react'
+import { pick } from '@styled-system/props'
 
 import { GradientButton, Icon } from 'components/ui'
 
-import { Container } from './styles'
+import { Container, ContainerProps } from './styles'
 
-type Props = {
+type Props = ContainerProps & {
   disabled?: boolean
   icon: ComponentProps<typeof Icon>['glyph']
   iconSize: number
   onPress?: () => void
-  bottom?: number
 }
 
-function FloatingButton({ bottom, disabled, icon, iconSize, onPress }: Props) {
+function FloatingButton({ disabled, icon, iconSize, onPress, ...rest }: Props) {
   return (
-    <Container bottom={bottom} right={5}>
+    <Container {...pick(rest)}>
       <GradientButton
         disabled={disabled}
         icon={({ tintColor }) => <Icon glyph={icon} size={iconSize} tintColor={tintColor} />}

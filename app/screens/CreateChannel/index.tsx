@@ -67,6 +67,7 @@ function CreateChannelScreen({ onFinish }: Props) {
         disabled={!name || name.length < 4}
         icon={chevronRightIcon}
         iconSize={16}
+        right={5}
         onPress={handleFinish}
       />
     </Column>

@@ -213,6 +213,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         disabled={!canContinue}
         icon={chevronRightIcon}
         iconSize={16}
+        right={5}
         onPress={handleFinish}
       />
 
