@@ -20,9 +20,9 @@ import ChannelInfoScreen from 'screens/ChannelInfo'
 import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
 import { MessageAttachmentsHeader, RichTextHeader, UtilityHeader } from 'components/headers'
-import ChannelHeader from 'components/headers/Channel'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
 import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
+import { ConversationHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -88,15 +88,6 @@ function ChannelNavigator({ route }) {
     [navigation],
   )
 
-  const handleChannelInfo = useCallback(
-    (channelId: string) => {
-      navigation.navigate(Routes.ChannelInfo, {
-        channelId,
-      })
-    },
-    [navigation],
-  )
-
   const handleChannelMembersOpen = useCallback(
     (channelId) => {
       currentChannelIdRef.current = channelId
@@ -142,6 +133,15 @@ function ChannelNavigator({ route }) {
     })
   }, [navigation])
 
+  const handleHeaderProfileOpen = useCallback(
+    ({ channelId }: { channelId: string }) => {
+      navigation.navigate(Routes.ChannelInfo, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator headerMode="screen" screenOptions={{}}>
       <Stack.Screen
@@ -149,11 +149,7 @@ function ChannelNavigator({ route }) {
         options={{
           title: t('screen.channel.title'),
           header: (props) => (
-            <ChannelHeader
-              onChannelInfo={handleChannelInfo}
-              {...props}
-              channelId={route.params?.params?.channelId}
-            />
+            <ConversationHeader {...props} onProfileOpen={handleHeaderProfileOpen} />
           ),
         }}
       >

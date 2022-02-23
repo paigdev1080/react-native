@@ -42,7 +42,12 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  onProfileOpen?: (payload: { isGroup: boolean; userId?: string; channelId: string }) => void
+  onProfileOpen?: (payload: {
+    isGroup: boolean
+    isBroadcast?: boolean
+    userId?: string
+    channelId: string
+  }) => void
 }
 
 function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Props) {
@@ -50,38 +55,38 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
   const s = useScopedI18n('header.conversation')
   const channelId = scene.route.params?.channelId
 
-  const { data } = useQuery<ChannelData>(channelQuery, {
+  const { data: channelData } = useQuery<ChannelData>(channelQuery, {
     variables: { channelId },
     skip: !channelId,
   })
-
   const { data: participantsData } = useQuery<ParticipantsData>(participantsQuery, {
     variables: { channelId, limit: 3 },
     skip: !channelId,
   })
+  const channel = channelData?.channel
+  const participants = participantsData?.participants?.rows
 
-  const { isGroup, name, user, participantsCount } = useMemo(() => {
-    if (!data || !viewer) {
-      return { isGroup: false, name: '', user: null, participantsCount: 0 }
+  const { isGroup, isBroadcast, participantsCount, user, name } = useMemo(() => {
+    if (!channel || !viewer?.id) {
+      return { name: '', isGroup: false, isChannel: false, user: null }
     }
-
-    const participants = participantsData?.participants?.rows
 
     return {
-      isGroup: data?.channel?.kind === ChatChannelKind.Group,
-      participantsCount: data?.channel?.participantsCount,
-      name: Utils.Chat.getConversationNameV2(data.channel, viewer.id, participants),
-      // online: Utils.Chat.getParticipantsOnline(participants),
+      isGroup: channel?.kind === ChatChannelKind.Group,
+      isBroadcast: channel?.kind === ChatChannelKind.Broadcast,
+      participantsCount: channel?.participantsCount,
+      name: Utils.Chat.getConversationNameV2(channel, viewer.id, participants),
       user: head(participants)?.user,
     }
-  }, [data, participantsData, viewer])
+  }, [channel, participants, viewer?.id])
 
   const avatar = useMemo(
     () => ({
-      image: isGroup ? data?.channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
-      labelColorString: isGroup ? channelId : user?.id,
+      image:
+        isGroup || isBroadcast ? channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
+      labelColorString: isGroup || isBroadcast ? channelId : user?.id,
     }),
-    [channelId, data, isGroup, user],
+    [channelId, channel, user, isGroup, isBroadcast],
   )
 
   const goBack = useDebouncedCallback(() => {
@@ -91,8 +96,37 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
   }, 50)
 
   const handleProfileOpen = () => {
-    if (channelId) onProfileOpen?.({ isGroup, channelId, userId: user?.id })
+    if (channelId) onProfileOpen?.({ isGroup, isBroadcast, channelId, userId: user?.id })
   }
+
+  const description = useMemo(() => {
+    if (isGroup) {
+      return (
+        <Text color="textSecondary" fontSize={0} medium>
+          {s('phrase.members', { count: participantsCount })}
+        </Text>
+      )
+    }
+
+    if (isBroadcast) {
+      return (
+        <Text color="textSecondary" fontSize={0} medium>
+          {s('phrase.subscribers', { count: participantsCount })}
+        </Text>
+      )
+    }
+
+    /* TODO: temporary disabled */
+    // if (online) {
+    //   return (
+    //     <Text color="textSecondary" fontSize={0} medium>
+    //       {s('phrase.online')}
+    //     </Text>
+    //   )
+    // }
+
+    return null
+  }, [isGroup, isBroadcast, participantsCount, s])
 
   return (
     <Column bg="primary">
@@ -116,18 +150,7 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
             {name}
           </Text>
 
-          {isGroup && (
-            <Text color="textSecondary" fontSize={0} medium>
-              {s('phrase.members', { count: participantsCount })}
-            </Text>
-          )}
-
-          {/* TODO: temporary disabled
-          {!isGroup && online && (
-            <Text color="textSecondary" fontSize={0} medium>
-              {s('phrase.online')}
-            </Text>
-          )} */}
+          {description}
         </Column>
 
         <Row>

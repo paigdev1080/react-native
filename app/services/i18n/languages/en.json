@@ -640,6 +640,10 @@
         "members": {
           "one": "1 member",
           "other": "{{count}} members"
+        },
+        "subscribers": {
+          "one": "1 subscriber",
+          "other": "{{count}} subscribers"
         }
       }
     },
