@@ -15,9 +15,7 @@ const alignStartCss: styleFn = ({ alignStart }: Props) =>
     align-items: flex-start;
   `
 
-const HeaderButton = styled.TouchableOpacity.attrs({
-  activeOpacity: 0.8,
-})<Props>`
+const HeaderButton = styled.TouchableOpacity<Props>`
   height: 36px;
   align-items: flex-end;
   justify-content: center;

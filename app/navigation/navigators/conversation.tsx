@@ -9,7 +9,8 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { ConversationScreen, MessageAttachmentsScreen, WebScreen } from 'screens'
 
-import { ConversationHeader, MessageAttachmentsHeader } from 'components/headers'
+import { MessageAttachmentsHeader } from 'components/headers'
+import { ConversationHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -72,12 +73,23 @@ function ConversationNavigator({ route }) {
     [navigation],
   )
 
+  const handleHeaderProfileOpen = useCallback(
+    ({ userId, channelId, isGroup }: { userId?: string; channelId: string; isGroup: boolean }) => {
+      if (isGroup) {
+        navigation.navigate(Routes.UserGroupProfile, { channelId })
+      } else {
+        navigation.navigate(Routes.UserProfile, { userId, channelId })
+      }
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="float"
       screenOptions={{
         header: (props) => (
-          <ConversationHeader {...props} channelId={route.params?.params?.channelId} />
+          <ConversationHeader {...props} onProfileOpen={handleHeaderProfileOpen} />
         ),
       }}
     >

@@ -1,3 +1,4 @@
+import ConversationHeader from './Conversation'
 import TitledHeader from './Titled'
 
-export { TitledHeader }
+export { ConversationHeader, TitledHeader }

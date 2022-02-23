@@ -1,0 +1,127 @@
+import React, { useMemo } from 'react'
+import { useQuery } from '@apollo/client'
+import { StackActions } from '@react-navigation/native'
+import { StackHeaderProps } from '@react-navigation/stack'
+import { useDebouncedCallback } from 'use-debounce'
+
+import head from 'lodash/head'
+
+import ArrowLeftIcon from 'assets/images/arrowLeft.svg'
+import ThreeDotsIcon from 'assets/images/threeDots.svg'
+
+import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+
+import { ChatChannelKind } from 'constants/values'
+
+import { useApp } from 'services/app'
+import { SafeAreaView } from 'services/safeArea'
+
+import Utils from 'utils'
+
+import { UserImage } from 'components/blocks'
+import { Column, HeaderButton, Row, StatusBar } from 'components/new/ui'
+import { Text } from 'components/ui'
+
+import { BackButton } from './styles'
+
+type ChannelData = {
+  channel: Api.ChatChannel
+}
+
+type Props = StackHeaderProps & {
+  scene: {
+    route?: {
+      params?: {
+        channelId?: string
+      }
+    }
+  }
+  onProfileOpen?: (payload: { isGroup: boolean; userId?: string; channelId: string }) => void
+}
+
+function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Props) {
+  const { viewer } = useApp()
+  const channelId = scene.route.params?.channelId
+
+  const { data } = useQuery<ChannelData>(chatChannelQuery, {
+    variables: { channelId },
+    skip: !channelId,
+  })
+
+  const { isGroup, name, user } = useMemo(() => {
+    if (!data || !viewer) {
+      return { isGroup: false, name: '', user: null }
+    }
+
+    const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
+
+    return {
+      isGroup: data?.channel?.kind === ChatChannelKind.Group,
+      name: Utils.Chat.getConversationName(data.channel, viewer),
+      // online: Utils.Chat.getParticipantsOnline(participants),
+      user: head(participants)?.user,
+    }
+  }, [data, viewer])
+
+  const avatar = useMemo(
+    () => ({
+      image: isGroup ? data?.channel?.avatar?.medium?.url : user?.profile?.avatar?.medium?.url,
+      labelColorString: isGroup ? channelId : user?.id,
+    }),
+    [channelId, data, isGroup, user],
+  )
+
+  const goBack = useDebouncedCallback(() => {
+    if (navigation.isFocused() && navigation.canGoBack()) {
+      navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
+    }
+  }, 50)
+
+  const handleProfileOpen = () => {
+    if (channelId) onProfileOpen?.({ isGroup, channelId, userId: user?.id })
+  }
+
+  return (
+    <Column bg="primary">
+      <StatusBar />
+      <SafeAreaView top />
+
+      <Row height="56px" px={5} alignCenter>
+        <BackButton
+          disabled={!previous}
+          hitSlop={Utils.Presentational.getHitSlop(20)}
+          onPress={goBack}
+        >
+          {!!previous && <ArrowLeftIcon fill="text" mr={4} />}
+
+          <UserImage
+            image={avatar.image}
+            label={name}
+            labelColorString={avatar.labelColorString}
+            size={32}
+          />
+        </BackButton>
+
+        <Column height="32px" mx={3} justifyAround stretch>
+          <Text fontSize={2} numberOfLines={1} semiBold>
+            {name}
+          </Text>
+          {/* TODO: temporary disabled
+          {!isGroup && online && (
+            <Text color="textSecondary" fontSize={0} medium>
+              online
+            </Text>
+          )} */}
+        </Column>
+
+        <Row>
+          <HeaderButton width="26px" onPress={handleProfileOpen}>
+            <ThreeDotsIcon fill="text" />
+          </HeaderButton>
+        </Row>
+      </Row>
+    </Column>
+  )
+}
+
+export default ConversationHeader
