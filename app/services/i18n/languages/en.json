@@ -634,6 +634,15 @@
     }
   },
   "header": {
+    "conversation": {
+      "phrase": {
+        "online": "online",
+        "members": {
+          "one": "1 member",
+          "other": "{{count}} members"
+        }
+      }
+    },
     "main": {
       "button": {
         "back": "Back"

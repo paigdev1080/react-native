@@ -99,6 +99,7 @@ declare namespace Api {
     createdAt: string
     hasUnreadMessages: boolean
     unreadCount: number
+    participantsCount: number
     participants: ChatParticipant[]
     lastMessage: ChatMessage | null
     lastReadAt: string

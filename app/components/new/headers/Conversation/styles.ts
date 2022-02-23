@@ -3,7 +3,7 @@ import { margin, MarginProps } from 'styled-system'
 
 import Utils from 'utils'
 
-type BackButtonProps = MarginProps & TouchableOpacityProps
+type BackButtonProps = MarginProps
 
 export const BackButton = styled.TouchableOpacity.attrs({
   hitSlop: Utils.Presentational.getHitSlop(12),

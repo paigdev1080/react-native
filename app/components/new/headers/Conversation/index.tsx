@@ -14,6 +14,7 @@ import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
+import { useScopedI18n } from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 
 import Utils from 'utils'
@@ -41,6 +42,7 @@ type Props = StackHeaderProps & {
 
 function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Props) {
   const { viewer } = useApp()
+  const s = useScopedI18n('header.conversation')
   const channelId = scene.route.params?.channelId
 
   const { data } = useQuery<ChannelData>(chatChannelQuery, {
@@ -48,15 +50,16 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
     skip: !channelId,
   })
 
-  const { isGroup, name, user } = useMemo(() => {
+  const { isGroup, name, user, participantsCount } = useMemo(() => {
     if (!data || !viewer) {
-      return { isGroup: false, name: '', user: null }
+      return { isGroup: false, name: '', user: null, participantsCount: 0 }
     }
 
     const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
 
     return {
       isGroup: data?.channel?.kind === ChatChannelKind.Group,
+      participantsCount: data?.channel?.participantsCount,
       name: Utils.Chat.getConversationName(data.channel, viewer),
       // online: Utils.Chat.getParticipantsOnline(participants),
       user: head(participants)?.user,
@@ -87,11 +90,7 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
       <SafeAreaView top />
 
       <Row height="56px" px={5} alignCenter>
-        <BackButton
-          disabled={!previous}
-          hitSlop={Utils.Presentational.getHitSlop(20)}
-          onPress={goBack}
-        >
+        <BackButton disabled={!previous} onPress={goBack}>
           {!!previous && <ArrowLeftIcon fill="text" mr={4} />}
 
           <UserImage
@@ -106,10 +105,17 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
           <Text fontSize={2} numberOfLines={1} semiBold>
             {name}
           </Text>
+
+          {isGroup && (
+            <Text color="textSecondary" fontSize={0} medium>
+              {s('phrase.members', { count: participantsCount })}
+            </Text>
+          )}
+
           {/* TODO: temporary disabled
           {!isGroup && online && (
             <Text color="textSecondary" fontSize={0} medium>
-              online
+              {s('phrase.online')}
             </Text>
           )} */}
         </Column>

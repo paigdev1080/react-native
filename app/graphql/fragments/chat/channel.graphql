@@ -10,6 +10,7 @@ fragment ChatChannelFields on ChatChannel {
   description
   creatorId
   isParticipant
+  participantsCount
   unreadCount
   hasUnreadMessages
   lastReadAt
