@@ -36,6 +36,16 @@ export enum ChatChannelVisibility {
   Public = 'public',
 }
 
+export enum ChatMessageContentType {
+  Attachment = 'attachment',
+  Text = 'text',
+}
+
+export enum ChatMessageKind {
+  User = 'user',
+  System = 'system',
+}
+
 export enum ChatMessageSystemKind {
   ParticipantJoined = 'participantJoined',
   ParticipantLeft = 'participantLeft',

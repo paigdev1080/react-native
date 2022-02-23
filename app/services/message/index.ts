@@ -15,9 +15,9 @@ import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreate
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
 import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
 
-import { AttachmentType, ChatAttachmentKind, ChatMessageContentType, Event } from 'constants/enums'
+import { AttachmentType, ChatAttachmentKind, Event } from 'constants/enums'
 import { AppError } from 'constants/errors'
-import { ATTACHMENT_MAX_SIZE_MB } from 'constants/values'
+import { ATTACHMENT_MAX_SIZE_MB, ChatMessageContentType } from 'constants/values'
 
 import { useApp } from 'services/app'
 import EventBus from 'services/eventBus'

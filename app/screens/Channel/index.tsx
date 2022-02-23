@@ -6,8 +6,8 @@ import joinToChannelMutation from 'graphql/mutations/chat/joinToChannel.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
-import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
-import { ATTACHMENT_MAX_SIZE_MB } from 'constants/values'
+import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
+import { ATTACHMENT_MAX_SIZE_MB, ChatMessageContentType } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { uploadAttachments } from 'services/file'

@@ -24,11 +24,6 @@ export enum ChatAttachmentKind {
   Video = 'video',
 }
 
-export enum ChatMessageContentType {
-  Attachment = 'attachment',
-  Text = 'text',
-}
-
 export enum Coin {
   ethereum = 'ethereum',
   bitcoin = 'bitcoin',
