@@ -9,7 +9,8 @@ import head from 'lodash/head'
 import ArrowLeftIcon from 'assets/images/arrowLeft.svg'
 import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
-import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+import channelQuery from 'graphql/queries/chat/channel.graphql'
+import participantsQuery from 'graphql/queries/chat/participants.graphql'
 
 import { ChatChannelKind } from 'constants/values'
 
@@ -29,6 +30,10 @@ type ChannelData = {
   channel: Api.ChatChannel
 }
 
+type ParticipantsData = {
+  participants: Api.Cursored<Api.ChatParticipant>
+}
+
 type Props = StackHeaderProps & {
   scene: {
     route?: {
@@ -45,8 +50,13 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
   const s = useScopedI18n('header.conversation')
   const channelId = scene.route.params?.channelId
 
-  const { data } = useQuery<ChannelData>(chatChannelQuery, {
+  const { data } = useQuery<ChannelData>(channelQuery, {
     variables: { channelId },
+    skip: !channelId,
+  })
+
+  const { data: participantsData } = useQuery<ParticipantsData>(participantsQuery, {
+    variables: { channelId, limit: 3 },
     skip: !channelId,
   })
 
@@ -55,16 +65,16 @@ function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Prop
       return { isGroup: false, name: '', user: null, participantsCount: 0 }
     }
 
-    const participants = Utils.Chat.getOtherParticipants(data.channel, viewer)
+    const participants = participantsData?.participants?.rows
 
     return {
       isGroup: data?.channel?.kind === ChatChannelKind.Group,
       participantsCount: data?.channel?.participantsCount,
-      name: Utils.Chat.getConversationName(data.channel, viewer),
+      name: Utils.Chat.getConversationNameV2(data.channel, viewer.id, participants),
       // online: Utils.Chat.getParticipantsOnline(participants),
       user: head(participants)?.user,
     }
-  }, [data, viewer])
+  }, [data, participantsData, viewer])
 
   const avatar = useMemo(
     () => ({

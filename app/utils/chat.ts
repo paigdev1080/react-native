@@ -14,10 +14,27 @@ const getConversationName = (channel: Api.ChatChannel, viewer: Api.Viewer) => {
   return getParticipantsName(participants)
 }
 
+function getConversationNameV2(
+  channel: Api.ChatChannel,
+  excludeId: string,
+  participants: Api.ChatParticipant[] = [],
+) {
+  if (channel.name) return channel.name
+  if (participants.length) {
+    return getParticipantsName(getOtherParticipantsV2(excludeId, participants))
+  }
+
+  return ''
+}
+
+function getOtherParticipantsV2(excludeId: string, participants: Api.ChatParticipant[] = []) {
+  return reject(participants, { user: { id: excludeId } })
+}
+
 const getOtherParticipants = (channel: Api.ChatChannel, viewer: Api.Viewer) =>
   reject(channel.participants || [], { user: { id: viewer.id } })
 
-const getParticipantsName = (participants: Api.ChatParticipant[]) =>
+const getParticipantsName = (participants: Api.ChatParticipant[] = []) =>
   join(
     map(participants, (item) => UserUtils.getNickname(item.user)),
     ', ',
@@ -76,9 +93,12 @@ const isUserAdmin = (channel?: Api.ChatChannel, user?: Api.User | Api.Viewer) =>
   )
 
 export default {
+  getConversationNameV2,
+  getOtherParticipantsV2,
+  getParticipantsName,
+
   getConversationName,
   getOtherParticipants,
-  getParticipantsName,
   getParticipantsOnline,
   getRelativeTime,
   isLastRead,
