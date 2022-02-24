@@ -32,18 +32,25 @@ function UserMessageItem({
 
   const content = useMemo(() => {
     if (item.content) {
-      return <TextMessage incoming={incoming} message={item} onURLPress={onURLPresent} />
+      return (
+        <TextMessage
+          extended={extended}
+          incoming={incoming}
+          message={item}
+          onURLPress={onURLPresent}
+        />
+      )
     }
 
     const attachment = item.attachments?.[0]
 
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return <AudioMessage incoming={incoming} message={item} />
+        return <AudioMessage extended={extended} incoming={incoming} message={item} />
       default:
         return null
     }
-  }, [item, incoming, onURLPresent])
+  }, [item, incoming, extended, onURLPresent])
 
   return (
     <Row {...pick(rest)}>
