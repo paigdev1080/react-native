@@ -34,13 +34,9 @@ export const AddWalletContainer = styled(Container)<ContainerProps>`
 export const WalletContainer = styled(Container)<WalletContainerProps>`
   background-color: ${getColor('backgroundAccent')};
 `
-export const IconContainer = styled.View<WalletContainerProps>`
-  border-color: ${mapToTheme('components.walletListItem.container.bg', 'coin')};
-  border-width: 1px;
-  border-radius: 13px;
-  height: 26px;
-  width: 26px;
-  margin-top: -12px;
+export const IconContainer = styled.View`
+  height: 24px;
+  width: 24px;
 `
 
 export type CircleProps = {

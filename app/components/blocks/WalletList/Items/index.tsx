@@ -34,7 +34,7 @@ function WalletListItem({ disabled, wallet, width, onLongPress, onPress }: Props
       onPress={onPress}
     >
       <Row ml={5} mr={6} alignCenter stretch>
-        <IconContainer coin={wallet.coin}>
+        <IconContainer>
           <CurrencyIcon coin={wallet.coin} size={24} />
         </IconContainer>
         <Column px={3} stretch>
