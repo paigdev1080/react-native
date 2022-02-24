@@ -21,11 +21,12 @@ type Item =
   | { id: string; type: 'User'; data: Api.ChatMessage }
 
 type Props = ComponentProps<typeof FlatList> & {
+  extended?: boolean
   messages?: Api.ChatMessage[]
   onURLPresent?: (url: string) => void
 }
 
-function MessageList({ messages = [], onURLPresent, ...rest }: Props) {
+function MessageList({ messages = [], extended = false, onURLPresent, ...rest }: Props) {
   const { viewer } = useApp()
 
   const data = useMemo(
@@ -89,6 +90,7 @@ function MessageList({ messages = [], onURLPresent, ...rest }: Props) {
         case 'User':
           return (
             <UserMessageItem
+              extended={extended}
               incoming={incoming}
               item={item.data}
               mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
@@ -106,7 +108,7 @@ function MessageList({ messages = [], onURLPresent, ...rest }: Props) {
           return null
       }
     },
-    [data, viewer?.id, onURLPresent],
+    [data, extended, viewer?.id, onURLPresent],
   )
 
   return (

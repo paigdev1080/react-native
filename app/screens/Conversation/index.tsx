@@ -273,7 +273,7 @@ function ConversationScreen({
 
   return (
     <Column stretch onLayout={handleContainerLayout}>
-      <MessageList messages={messages} onURLPresent={onURLPresent} />
+      <MessageList messages={messages} extended onURLPresent={onURLPresent} />
 
       {/* loadingMore={loadingMore}
         messages={messages || []}

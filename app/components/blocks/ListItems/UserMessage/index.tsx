@@ -7,6 +7,7 @@ import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
 import { Column, Row } from 'components/new/ui'
+import { Text } from 'components/ui'
 
 import Content from './Content'
 import { Bubble } from './styles'
@@ -22,6 +23,7 @@ function UserMessageItem({
   item,
   incoming = false,
   sameUser = false,
+  extended = false,
   onURLPresent,
   ...rest
 }: Props) {
@@ -29,20 +31,26 @@ function UserMessageItem({
 
   return (
     <Row {...pick(rest)}>
-      {incoming && (
-        <Column invisible={sameUser}>
+      {incoming && extended && (
+        <Column invisible={sameUser} justifyEnd>
           <UserImage
             image={item.user?.profile?.avatar?.medium?.url}
             label={nickname}
             labelColorString={item.userId}
-            mr={3}
-            size={34}
+            mr={2}
+            size={33}
           />
         </Column>
       )}
 
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Bubble incoming={incoming} p={3}>
+          {incoming && extended && (
+            <Text color="accent" fontSize={0} mb={2} medium>
+              {nickname}
+            </Text>
+          )}
+
           {!!item.content && (
             <Content incoming={incoming} onURLPress={onURLPresent}>
               {item.content}

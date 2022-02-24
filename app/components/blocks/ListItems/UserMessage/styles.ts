@@ -18,8 +18,7 @@ export const Bubble = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<BubbleProps>`
   flex-shrink: 1;
-  min-width: 60px;
-  min-height: 32px;
+  min-height: 33px;
   border-radius: ${themeGet('space.3')}px;
   border-bottom-right-radius: 0;
   background-color: ${themeGet('colors.accent')};

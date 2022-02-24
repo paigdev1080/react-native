@@ -82,7 +82,7 @@ function Content({ children, incoming = false, onURLPress, ...rest }: Props) {
   }, [children, incoming, onURLPress])
 
   return (
-    <Text color={incoming ? 'text' : 'textContrast'} lineHeight={1} {...pick(rest)}>
+    <Text color={incoming ? 'text' : 'textContrast'} {...pick(rest)}>
       {formattedSegments}
     </Text>
   )
