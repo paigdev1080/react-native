@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react'
+import React, { createContext, useContext, useMemo } from 'react'
 
 type ContextProps = {
   darkMode?: boolean
@@ -11,9 +11,11 @@ type AppProviderProps = ContextProps & {
   children: JSX.Element | JSX.Element[]
 }
 
-export const AppProvider = ({ children, darkMode, viewer }: AppProviderProps) => (
-  <AppContext.Provider value={{ darkMode, viewer }}>{children}</AppContext.Provider>
-)
+export function AppProvider({ children, darkMode, viewer }: AppProviderProps) {
+  const value = useMemo(() => ({ darkMode, viewer }), [darkMode, viewer])
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
+}
 
 AppProvider.defaultProps = {
   darkMode: undefined,

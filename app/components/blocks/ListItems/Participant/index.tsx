@@ -56,7 +56,4 @@ function ParticipantItem({ item, showActions = false, onActions, ...rest }: Prop
   )
 }
 
-export default memo(
-  ParticipantItem,
-  arePropsEqual<Props>(['onActions']),
-)
+export default memo(ParticipantItem, arePropsEqual<Props>(['onActions']))

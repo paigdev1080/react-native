@@ -46,10 +46,10 @@ const CheckMemoScreen = forwardRef<Ref, Props>(({ route, onFinish }: Props, ref)
     setInputValue(memoValue(words))
   }, [])
 
-  const canFinish = useMemo(() => inputValue === memoValue(route?.params?.memo), [
-    inputValue,
-    route,
-  ])
+  const canFinish = useMemo(
+    () => inputValue === memoValue(route?.params?.memo),
+    [inputValue, route],
+  )
 
   useImperativeHandle(
     ref,

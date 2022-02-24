@@ -4,9 +4,11 @@ import { padding, PaddingProps } from 'styled-system'
 
 import { getColor } from 'services/theme'
 
-export const FlatList = styled.FlatList<PaddingProps>`
-  ${padding}
-`
+export const FlatList = styled.FlatList.attrs((props) => ({
+  contentContainerStyle: {
+    ...padding(props),
+  },
+}))<PaddingProps>``
 
 export const ItemSeparator = styled.View`
   height: ${PixelRatio.roundToNearestPixel(0.5)}px;

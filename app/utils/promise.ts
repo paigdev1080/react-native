@@ -13,7 +13,9 @@ function forEachPromise<T>(arr: undefined | T[], handler: Handler<T>) {
 }
 
 function sleep(ms: number): Promise<any> {
-  return new Promise<any>((resolve) => setTimeout(resolve, ms))
+  return new Promise<any>((resolve) => {
+    setTimeout(resolve, ms)
+  })
 }
 
 export default { forEachPromise, sleep }

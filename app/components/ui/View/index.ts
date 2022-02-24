@@ -20,7 +20,7 @@ import { getColor } from 'services/theme'
 
 interface BorderRadiusProps<
   ThemeType extends Theme = RequiredTheme,
-  TVal = ThemeValue<'space', ThemeType>
+  TVal = ThemeValue<'space', ThemeType>,
 > {
   borderBottom?: boolean
   borderTop?: boolean

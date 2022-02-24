@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { pick } from '@styled-system/props'
-
-import debounce from 'lodash/debounce'
+import { useDebouncedCallback } from 'use-debounce'
 
 import GiphyService, { Item as GiphyItem } from 'services/giphy'
 
@@ -34,14 +33,10 @@ function GifSearch({ onSelect, stickersPresentedWideOpened, screenHeight, ...res
     GiphyService.trending({ limit: ITEMS_LIMIT }).then(setTrendingItems)
   }, [])
 
-  const delayedQuery = useCallback(
-    debounce(async () => {
-      if (!query) return
-
-      GiphyService.search(query, { limit: ITEMS_LIMIT }).then(setFoundItems)
-    }, SEARCH_DEBOUNCE),
-    [query],
-  )
+  const delayedQuery = useDebouncedCallback(async () => {
+    if (!query) return
+    GiphyService.search(query, { limit: ITEMS_LIMIT }).then(setFoundItems)
+  }, SEARCH_DEBOUNCE)
 
   const handleListLayout = useCallback(({ nativeEvent }) => {
     setItemSize((nativeEvent.layout.width - (NUM_COLUMNS - 1) * INTER_ITEM_OFFSET) / NUM_COLUMNS)

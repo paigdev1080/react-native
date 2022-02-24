@@ -3,8 +3,6 @@ import { pick } from '@styled-system/props'
 import { DateTime } from 'luxon'
 import { MarginProps } from 'styled-system'
 
-import { Coin } from 'constants/enums'
-
 import { Column, Row, Text } from 'components/ui'
 
 import TransactionsIcon from '../TransactionIcon'
@@ -12,24 +10,6 @@ import { Container } from './styles'
 
 type Props = MarginProps & {
   transaction?: any // TODO: add typing
-}
-
-const transactionTypeData = {
-  credit: {
-    color: 'textSuccess',
-    symbol: '+',
-    image: '',
-  },
-  debit: {
-    color: 'textDanger',
-    symbol: '-',
-    image: '',
-  },
-  swap: {
-    color: 'textSuccess',
-    symbol: '+',
-    image: '',
-  },
 }
 
 function TransactionsItem({ transaction, ...rest }: Props) {

@@ -1,1 +1,3 @@
-export { default as MainTabBar } from './Main'
+import MainTabBar from './Main'
+
+export { MainTabBar }

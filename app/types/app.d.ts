@@ -78,22 +78,6 @@ declare global {
           uploadAttachments.push(chatAttachment)
           this.attachmentUriMap.set(attachment.uri, id)
         })
-
-        return {
-          id: messageId,
-          channelId,
-          userId: user.id,
-          user,
-          contentType: 'ATTACHMENT',
-          content: '',
-          createdAt: DateTime.local().toISO(),
-          transactionId: null,
-          requestCryptoId: null,
-          systemKind: null,
-          read: false,
-          edited: false,
-          attachments: uploadAttachments,
-        }
       }
     }
   }

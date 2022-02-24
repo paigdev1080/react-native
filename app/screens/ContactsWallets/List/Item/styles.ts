@@ -1,5 +1,5 @@
-import styled, { css } from 'styled-components/native'
-import { padding, PaddingProps, styleFn } from 'styled-system'
+import styled from 'styled-components/native'
+import { padding, PaddingProps } from 'styled-system'
 
 export const Container = styled.TouchableOpacity<PaddingProps>`
   flex-direction: row;

@@ -70,15 +70,6 @@ const addChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel, query: an
   cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
 }
 
-// TODO: deprecated
-const removeChannel = (cache: ApolloCache<any>, channel: Api.ChatChannel) => {
-  // const data: any = cache.readQuery(query)
-  // if (!data) return
-  //
-  // const channels = reject(data.channels.channels, { id: channel.id })
-  // cache.writeQuery({ ...query, data: { channels: { ...data.channels, channels } } })
-}
-
 const cQuery = { query: channelsQuery, variables: { limit: CHANNELS_QUERY_LIMIT, cursor: null } }
 
 function ChatManager() {

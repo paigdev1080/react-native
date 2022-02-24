@@ -63,9 +63,10 @@ function WalletScreen({
     [],
   )
 
-  const sheetSnapPoints = useMemo(() => [containerHeight - HEADER_HEIGHT, containerHeight], [
-    containerHeight,
-  ])
+  const sheetSnapPoints = useMemo(
+    () => [containerHeight - HEADER_HEIGHT, containerHeight],
+    [containerHeight],
+  )
 
   const handleContainerLayout = useCallback(({ nativeEvent }) => {
     setContainerHeight(nativeEvent.layout?.height)
@@ -104,6 +105,20 @@ function WalletScreen({
     }
   }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
 
+  const renderHandleComponent = useCallback(
+    () => (
+      <Column px={6}>
+        <SectionControl
+          items={sections}
+          selectedValue={currentSection}
+          light
+          onChange={(value) => setCurrentSection(value as Section)}
+        />
+      </Column>
+    ),
+    [currentSection, sections],
+  )
+
   return (
     <Column stretch>
       <StatusBar barStyle="light-content" />
@@ -115,16 +130,7 @@ function WalletScreen({
         <BottomSheet
           backgroundComponent={() => null}
           enableContentPanningGesture={false}
-          handleComponent={() => (
-            <Column px={6}>
-              <SectionControl
-                items={sections}
-                selectedValue={currentSection}
-                light
-                onChange={(value) => setCurrentSection(value as Section)}
-              />
-            </Column>
-          )}
+          handleComponent={renderHandleComponent}
           overDragResistanceFactor={10}
           snapPoints={sheetSnapPoints}
           onChange={(index) => {

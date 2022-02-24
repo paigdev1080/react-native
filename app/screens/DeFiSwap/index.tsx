@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Dimensions } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import Carousel from 'react-native-snap-carousel'

@@ -69,19 +69,19 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   const handleModeChange = useCallback(
     (nextValue) => {
-      setThemeId(nextValue ? ThemeID.Dark : ThemeID.Light)
+      setThemeId(nextValue ? ThemeID.Dark : ThemeID.Main)
     },
     [setThemeId],
   )
 
   const renderWalletconnectAccessory = useCallback(() => {
-    if (!connector.connected) return <></>
+    if (!connector.connected) return null
 
     return <Text color="genericControlSecondary">{s('phrase.connected')}</Text>
   }, [connector, s])
 
   const renderDeactivateAccessory = useCallback(() => {
-    if (!viewer?.deactivationAt) return <></>
+    if (!viewer?.deactivationAt) return null
 
     return (
       <Text>{DateTime.fromISO(viewer.deactivationAt).toLocaleString(DateTime.DATETIME_SHORT)}</Text>

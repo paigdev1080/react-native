@@ -6,7 +6,7 @@ import { Column, StatusBar } from 'components/ui'
 
 import { Indicator } from './styles'
 
-const ProgressScreen = () => {
+function ProgressScreen() {
   const { darkMode } = useApp()
 
   return (

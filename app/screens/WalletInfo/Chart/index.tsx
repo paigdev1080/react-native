@@ -39,10 +39,7 @@ function WalletInfoScreenChart({ wallet }: Props) {
     })
   }, [])
 
-  const { data: chartData, dataLoaded: chartDataLoaded, loading: chartDataLoading } = useChartData(
-    interval,
-    wallet,
-  )
+  const { data: chartData, dataLoaded: chartDataLoaded } = useChartData(interval, wallet)
 
   if (!chartDataLoaded) {
     return null

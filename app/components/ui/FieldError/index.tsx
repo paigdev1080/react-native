@@ -9,13 +9,15 @@ type Props = {
   style?: StyleProp<ViewStyle>
 }
 
-const FieldError = ({ error, style }: Props) => (
-  <Column style={style}>
-    <Text color="statusNegative" fontSize={0} numberOfLines={2}>
-      {error}
-    </Text>
-  </Column>
-)
+function FieldError({ error, style }: Props) {
+  return (
+    <Column style={style}>
+      <Text color="statusNegative" fontSize={0} numberOfLines={2}>
+        {error}
+      </Text>
+    </Column>
+  )
+}
 
 FieldError.defaultProps = {
   style: undefined,

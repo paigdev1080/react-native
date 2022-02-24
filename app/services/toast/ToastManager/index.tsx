@@ -26,7 +26,6 @@ import { Container } from './styles'
 export { ToastType, Options } from './constants'
 
 type Props = {
-  ref: Ref
   config?: Config
   springConfig?: SpringConfig
   timingConfig?: TimingConfig
@@ -193,7 +192,6 @@ ToastManager.defaultProps = {
   config: CONFIG,
   springConfig: SPRING_CONFIG,
   timingConfig: TIMING_CONFIG,
-  topOffset: undefined,
 }
 
 export default ToastManager

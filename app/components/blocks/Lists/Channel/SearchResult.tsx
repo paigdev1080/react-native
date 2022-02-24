@@ -1,4 +1,4 @@
-import React, { ComponentProps, memo, useCallback, useMemo } from 'react'
+import React, { ComponentProps, useCallback } from 'react'
 
 import ChannelSearchResultItem from 'components/blocks/ListItems/Channel/SearchResult'
 import { FlatList } from 'components/ui'

@@ -63,7 +63,7 @@ function UserMessageItemAudio({ attachment, incoming, onLongPress }: Props) {
       if (!meta?.duration) return
 
       const currentMillis = event.currentTime * 1000
-      setProgress(currentMillis / meta?.duration)
+      setProgress(typeof meta?.duration && meta?.duration > 0 ? currentMillis / meta.duration : 0)
       setCurrentTimeText(Utils.Audio.mSS(currentMillis))
     },
     [meta],

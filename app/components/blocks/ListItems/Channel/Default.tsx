@@ -132,7 +132,4 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
   )
 }
 
-export default memo(
-  ChannelDefaultItem,
-  arePropsEqual<Props>(['onPress']),
-)
+export default memo(ChannelDefaultItem, arePropsEqual<Props>(['onPress']))
