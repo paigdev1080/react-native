@@ -89,7 +89,11 @@ function ConversationNavigator({ route }) {
       headerMode="float"
       screenOptions={{
         header: (props) => (
-          <ConversationHeader {...props} onProfileOpen={handleHeaderProfileOpen} />
+          <ConversationHeader
+            {...props}
+            channelId={route.params?.params?.channelId}
+            onProfileOpen={handleHeaderProfileOpen}
+          />
         ),
       }}
     >

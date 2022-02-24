@@ -273,7 +273,7 @@ function ConversationScreen({
 
   return (
     <Column stretch onLayout={handleContainerLayout}>
-      <MessageList messages={messages || []} />
+      <MessageList messages={messages} onURLPresent={onURLPresent} />
 
       {/* loadingMore={loadingMore}
         messages={messages || []}
@@ -285,7 +285,7 @@ function ConversationScreen({
         onLoadMore={loadMore}
         onMessageReply={handleMessageReply}
         onSystemMessageAction={onSystemMessageAction}
-        onURLPresent={onURLPresent} */}
+        */}
 
       <Column backgroundColor="backgroundAccent">
         <SafeAreaView style={Styles.safeArea} bottom>

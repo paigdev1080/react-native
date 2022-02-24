@@ -35,6 +35,7 @@ type ParticipantsData = {
 }
 
 type Props = StackHeaderProps & {
+  channelId?: string
   scene: {
     route?: {
       params?: {
@@ -50,10 +51,16 @@ type Props = StackHeaderProps & {
   }) => void
 }
 
-function ConversationHeader({ scene, previous, navigation, onProfileOpen }: Props) {
+function ConversationHeader({
+  channelId: channelIdProp,
+  scene,
+  previous,
+  navigation,
+  onProfileOpen,
+}: Props) {
   const { viewer } = useApp()
   const s = useScopedI18n('header.conversation')
-  const channelId = scene.route.params?.channelId
+  const channelId = channelIdProp ?? scene.route.params?.channelId
 
   const { data: channelData } = useQuery<ChannelData>(channelQuery, {
     variables: { channelId },

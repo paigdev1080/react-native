@@ -1,6 +1,8 @@
 import React, { ComponentProps, memo } from 'react'
 import { pick } from '@styled-system/props'
 
+import { arePropsEqual } from 'services/data'
+
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
@@ -13,9 +15,16 @@ type Props = ComponentProps<typeof Row> & {
   sameUser?: boolean
   showAvatar?: boolean
   item: Api.ChatMessage
+  onURLPresent?: (url: string) => void
 }
 
-function UserMessageItem({ item, incoming = false, sameUser = false, ...rest }: Props) {
+function UserMessageItem({
+  item,
+  incoming = false,
+  sameUser = false,
+  onURLPresent,
+  ...rest
+}: Props) {
   const nickname = item.user ? Utils.User.getNickname(item.user) : ''
 
   return (
@@ -35,7 +44,7 @@ function UserMessageItem({ item, incoming = false, sameUser = false, ...rest }: 
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         <Bubble incoming={incoming} p={3}>
           {!!item.content && (
-            <Content incoming={incoming} onURLPress={console.log}>
+            <Content incoming={incoming} onURLPress={onURLPresent}>
               {item.content}
             </Content>
           )}
@@ -45,4 +54,4 @@ function UserMessageItem({ item, incoming = false, sameUser = false, ...rest }: 
   )
 }
 
-export default memo(UserMessageItem)
+export default memo(UserMessageItem, arePropsEqual<Props>(['onURLPresent']))

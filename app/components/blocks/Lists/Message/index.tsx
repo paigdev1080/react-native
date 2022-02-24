@@ -12,7 +12,7 @@ import Utils from 'utils'
 import DateMessageItem from 'components/blocks/ListItems/DateMessage'
 import SystemMessageItem from 'components/blocks/ListItems/SystemMessage'
 import UserMessageItem from 'components/blocks/ListItems/UserMessage'
-import { FlatList, Text } from 'components/ui'
+import { FlatList } from 'components/ui'
 
 type Item =
   | { id: string; type: 'Date'; data: string }
@@ -22,9 +22,10 @@ type Item =
 
 type Props = ComponentProps<typeof FlatList> & {
   messages?: Api.ChatMessage[]
+  onURLPresent?: (url: string) => void
 }
 
-function MessageList({ messages = [], ...rest }: Props) {
+function MessageList({ messages = [], onURLPresent, ...rest }: Props) {
   const { viewer } = useApp()
 
   const data = useMemo(
@@ -94,6 +95,7 @@ function MessageList({ messages = [], ...rest }: Props) {
               pl={incoming ? 5 : 10}
               pr={incoming ? 10 : 5}
               sameUser={sameUser}
+              onURLPresent={onURLPresent}
             />
           )
         case 'System':
@@ -104,13 +106,14 @@ function MessageList({ messages = [], ...rest }: Props) {
           return null
       }
     },
-    [data, viewer?.id],
+    [data, viewer?.id, onURLPresent],
   )
 
   return (
     <FlatList
       {...rest}
       data={data}
+      initialNumToRender={15}
       py={5}
       renderItem={renderItem}
       inverted

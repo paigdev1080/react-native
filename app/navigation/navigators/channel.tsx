@@ -149,7 +149,11 @@ function ChannelNavigator({ route }) {
         options={{
           title: t('screen.channel.title'),
           header: (props) => (
-            <ConversationHeader {...props} onProfileOpen={handleHeaderProfileOpen} />
+            <ConversationHeader
+              {...props}
+              channelId={route.params?.params?.channelId}
+              onProfileOpen={handleHeaderProfileOpen}
+            />
           ),
         }}
       >
