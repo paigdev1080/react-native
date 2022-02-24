@@ -1,10 +1,10 @@
 import { TouchableOpacityProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
-import { space, SpaceProps, styleFn, width, WidthProps } from 'styled-system'
+import { layout, LayoutProps, space, SpaceProps, styleFn } from 'styled-system'
 
-type Props = SpaceProps &
-  TouchableOpacityProps &
-  WidthProps & {
+type Props = LayoutProps &
+  SpaceProps &
+  TouchableOpacityProps & {
     alignStart?: boolean
     onPress?: () => void
   }
@@ -16,12 +16,11 @@ const alignStartCss: styleFn = ({ alignStart }: Props) =>
   `
 
 const HeaderButton = styled.TouchableOpacity<Props>`
-  height: 36px;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
 
+  ${layout}
   ${space}
-  ${width}
 
   ${alignStartCss}
 `

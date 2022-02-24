@@ -38,7 +38,7 @@ function UserMessageItem({
             label={nickname}
             labelColorString={item.userId}
             mr={2}
-            size={33}
+            size={32}
           />
         </Column>
       )}

@@ -142,13 +142,17 @@ function ConversationHeader({
 
       <Row height="56px" px={5} alignCenter>
         <BackButton disabled={!previous} onPress={goBack}>
-          {!!previous && <ArrowLeftIcon fill="text" mr={4} />}
+          {!!previous && (
+            <Column mr={3} size={24} alignCenter justifyCenter>
+              <ArrowLeftIcon fill="text" />
+            </Column>
+          )}
 
           <UserImage
             image={avatar.image}
             label={name}
             labelColorString={avatar.labelColorString}
-            size={32}
+            size={34}
           />
         </BackButton>
 
@@ -161,7 +165,7 @@ function ConversationHeader({
         </Column>
 
         <Row>
-          <HeaderButton width="26px" onPress={handleProfileOpen}>
+          <HeaderButton size={24} onPress={handleProfileOpen}>
             <ThreeDotsIcon fill="text" />
           </HeaderButton>
         </Row>
