@@ -1,15 +1,18 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { StatusBar } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
 import { MarginProps } from 'styled-system'
+
+import { plusIcon } from 'assets/images'
+import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
 import t from 'services/i18n'
 import { showError } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
 
 import { LightSectionControl } from 'components/blocks'
-import { Column, Row } from 'components/ui'
+import { ActionSheet, Column, HeaderButton, Row } from 'components/ui'
 
 import Header from './Header'
 import Requests from './Requests'
@@ -42,6 +45,7 @@ function WalletScreen({
   onWalletSelect,
   ...rest
 }: Props) {
+  const actionSheetRef = useRef<any>()
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
@@ -70,6 +74,10 @@ function WalletScreen({
     [onRequest, onSend],
   )
 
+  const handleAddWallet = useCallback(() => {
+    actionSheetRef.current?.show()
+  }, [])
+
   const testWalletconnect = useCallback(async () => {
     try {
       if (connector.connected) {
@@ -87,12 +95,30 @@ function WalletScreen({
     }
   }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
 
+  const options = useMemo(
+    () => [
+      {
+        arrowHidden: true,
+        label: 'Add Wallet',
+        iconGlyph: plusIcon,
+        iconProps: { width: 17, height: 18 },
+        onPress: testWalletconnect,
+      },
+    ],
+    [testWalletconnect],
+  )
+
   return (
     <Column backgroundColor="backgroundAccent" stretch>
       <StatusBar barStyle="light-content" />
 
       <Column {...pick(rest)} stretch>
         <Header onAction={handleHeaderAction} />
+        <Row position="absolute" right={25}>
+          <HeaderButton onPress={handleAddWallet}>
+            <ThreeDotsIcon fill="text" />
+          </HeaderButton>
+        </Row>
         <Row backgroundColor="background" height="8px" my={4} fullWidth />
         <LightSectionControl
           items={sections}
@@ -112,6 +138,7 @@ function WalletScreen({
 
         <Row backgroundColor="background" height="2px" fullWidth />
       </Column>
+      <ActionSheet options={options} ref={actionSheetRef} title="Wallet options" />
     </Column>
   )
 }
