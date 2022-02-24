@@ -140,7 +140,7 @@ const MessageList = forwardRef<Ref, Props>(
               acc.push({
                 id: `${ItemType.DateSeparator}-${index}`,
                 type: ItemType.DateSeparator,
-                data: DateTime.fromISO(message.createdAt).toISODate(),
+                data: message.createdAt,
               })
             }
           },

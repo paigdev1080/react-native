@@ -1,19 +1,123 @@
-import React, { ComponentProps, useCallback, useMemo, useState } from 'react'
+import React, { ComponentProps, useCallback, useMemo } from 'react'
 import { ListRenderItem } from 'react-native'
 
-import { FlatList } from 'components/ui'
+import transform from 'lodash/transform'
+
+import { ChatMessageKind, ChatMessageSystemKind } from 'constants/values'
+
+import { useApp } from 'services/app'
+
+import Utils from 'utils'
+
+import DateMessageItem from 'components/blocks/ListItems/DateMessage'
+import SystemMessageItem from 'components/blocks/ListItems/SystemMessage'
+import UserMessageItem from 'components/blocks/ListItems/UserMessage'
+import { FlatList, Text } from 'components/ui'
+
+type Item =
+  | { id: string; type: 'Date'; data: string }
+  | { id: string; type: 'System'; data: Api.ChatMessage }
+  | { id: string; type: 'Transaction'; data: Api.ChatMessage }
+  | { id: string; type: 'User'; data: Api.ChatMessage }
 
 type Props = ComponentProps<typeof FlatList> & {
-  messages?: App.ChatMessage[]
+  messages?: Api.ChatMessage[]
 }
 
-function MessageList({ messages = [] }: Props) {
-  const renderMessage = useCallback<ListRenderItem<Api.ChatMessage>>(({ item }) => {
-    console.log(item)
-    return null
-  }, [])
+function MessageList({ messages = [], ...rest }: Props) {
+  const { viewer } = useApp()
 
-  return <FlatList data={messages} renderItem={renderMessage} />
+  const data = useMemo(
+    () =>
+      transform<Api.ChatMessage, Item[]>(
+        messages,
+        (acc, message, index) => {
+          const nextMessage = messages[index + 1] || null
+          const sameDate = Utils.Chat.isSameDate(message, nextMessage)
+
+          if (message.kind === ChatMessageKind.System) {
+            if (
+              message.systemKind === ChatMessageSystemKind.SendCrypto ||
+              message.systemKind === ChatMessageSystemKind.RequestCrypto
+            ) {
+              acc.push({
+                id: `Transaction-${message.transactionId || message.requestCryptoId}`,
+                type: 'Transaction',
+                data: message,
+              })
+            } else {
+              acc.push({
+                id: `Participant-${message.id}`,
+                type: 'System',
+                data: message,
+              })
+            }
+          } else {
+            acc.push({
+              id: `User-${message.id}`,
+              type: 'User',
+              data: message,
+            })
+          }
+
+          if (!sameDate) {
+            acc.push({
+              id: `Date-${index}`,
+              type: 'Date',
+              data: message.createdAt,
+            })
+          }
+        },
+        [],
+      ),
+    [messages],
+  )
+
+  const renderItem = useCallback<ListRenderItem<Item>>(
+    ({ item, index }) => {
+      const nextItem = data[index - 1] || null
+      const currItemUserBased = item.type === 'User' || item.type === 'Transaction'
+      const nextItemUserBased = nextItem?.type === 'User' || nextItem?.type === 'Transaction'
+      const userBased = currItemUserBased && nextItemUserBased
+
+      const sameDate = userBased ? Utils.Chat.isSameDate(item.data, nextItem.data) : false
+      const sameUser = userBased ? Utils.Chat.isSameUser(item.data, nextItem.data) : false
+      const incoming = currItemUserBased ? item.data.userId !== viewer?.id : true
+
+      switch (item.type) {
+        case 'User':
+          return (
+            <UserMessageItem
+              incoming={incoming}
+              item={item.data}
+              mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
+              pl={incoming ? 5 : 10}
+              pr={incoming ? 10 : 5}
+              sameUser={sameUser}
+            />
+          )
+        case 'System':
+          return <SystemMessageItem item={item.data} my={3} px={5} />
+        case 'Date':
+          return <DateMessageItem item={item.data} my={4} />
+        default:
+          return null
+      }
+    },
+    [data, viewer?.id],
+  )
+
+  return (
+    <FlatList
+      {...rest}
+      data={data}
+      py={5}
+      renderItem={renderItem}
+      inverted
+      // onEndReached={loadingMore || !hasMore ? undefined : onLoadMore}
+      // onEndReachedThreshold={loadingMore || !hasMore ? undefined : 0.4}
+    />
+  )
 }
 
 export default MessageList
@@ -146,15 +250,6 @@ export default MessageList
 
 //   return (
 //     <>
-//       <FlatList
-//         {...rest}
-//         ItemSeparatorComponent={ItemSeparator}
-//         data={participants}
-//         renderItem={renderUser}
-//         onEndReached={loadingMore || !hasMore ? undefined : onLoadMore}
-//         onEndReachedThreshold={loadingMore || !hasMore ? undefined : 0.4}
-//       />
-
 //       <ActionSheet
 //         options={actionSheetOptions}
 //         title="Member"

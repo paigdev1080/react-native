@@ -56,7 +56,7 @@ const getRelativeTime = (message: Api.ChatMessage) => {
   return lDT.toLocaleString(DateTime.DATE_SHORT)
 }
 
-const isSameDate = (messageA: App.ChatMessage, messageB: App.ChatMessage | null) => {
+const isSameDate = (messageA: Api.ChatMessage, messageB: Api.ChatMessage | null) => {
   if (!messageB) return false
 
   const lDT = DateTime.fromISO(messageA.createdAt)
