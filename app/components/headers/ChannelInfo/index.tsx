@@ -123,7 +123,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
           },
         },
       ])
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -158,7 +158,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
           },
         },
       ])
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

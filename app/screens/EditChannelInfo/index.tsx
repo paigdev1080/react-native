@@ -72,7 +72,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
               message: response.message,
             })
           }
-        } catch (error) {
+        } catch (error: any) {
           showError({
             title: t('common.toastMessage.error.title'),
             message: Utils.Error.formatMessage(error.message),
@@ -91,7 +91,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
           title: s('toastMessage.channelChanged.title'),
           message: s('toastMessage.channelChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -130,7 +130,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
           },
         },
       ])
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -160,7 +160,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
             title: t('header.userGroupProfile.toastMessage.channelChanged.title'),
             message: t('header.userGroupProfile.toastMessage.channelChanged.message'),
           })
-        } catch (error) {
+        } catch (error: any) {
           showError({
             title: t('common.toastMessage.error.title'),
             message: Utils.Error.formatMessage(error.message),

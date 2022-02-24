@@ -164,7 +164,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
   const handleBlock = useCallback(async () => {
     try {
       await blockContact({ variables: { userId } })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -175,7 +175,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
   const handleUnblock = useCallback(async () => {
     try {
       await unblockContact({ variables: { userId } })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -194,7 +194,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -213,7 +213,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -241,7 +241,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
           title: s('toastMessage.nicknameChanged.title'),
           message: s('toastMessage.nicknameChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -260,7 +260,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
           participants: [{ userId }],
         },
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

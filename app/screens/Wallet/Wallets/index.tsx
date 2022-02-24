@@ -38,7 +38,7 @@ function WalletScreenWallets({ onAdd, onSelect }: Props) {
 
     try {
       await removeWallets({ variables: { walletIds: [optionsWallet.id] } })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

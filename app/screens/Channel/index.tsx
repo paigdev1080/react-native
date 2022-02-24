@@ -110,7 +110,7 @@ function ChannelScreen({
           await createMessage(content, contentType, messageReplyData?.message.id)
           listRef.current?.scrollToBottom()
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -134,7 +134,7 @@ function ChannelScreen({
           await createMessageIncludingAttachment(content, attachments, contentType)
           listRef.current?.scrollToBottom()
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -148,7 +148,7 @@ function ChannelScreen({
     async (message: Api.ChatMessage) => {
       try {
         await deleteMessage(message.id)
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -161,7 +161,7 @@ function ChannelScreen({
   const handleJoinChannel = async () => {
     try {
       await joinToChannel({ variables: { channelId } })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -197,7 +197,7 @@ function ChannelScreen({
           attachments,
           ChatMessageContentType.Attachment,
         )
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: 'Error',
           message: Utils.Error.formatMessage(error.message, { size: ATTACHMENT_MAX_SIZE_MB }),

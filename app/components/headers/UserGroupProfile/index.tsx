@@ -160,7 +160,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
               })
             }
           }
-        } catch (error) {
+        } catch (error: any) {
           showError({
             title: t('common.toastMessage.error.title'),
             message: Utils.Error.formatMessage(error.message),
@@ -181,7 +181,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
           title: s('toastMessage.channelChanged.title'),
           message: s('toastMessage.channelChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

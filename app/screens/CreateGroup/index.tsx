@@ -86,7 +86,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
         }
 
         onOpenConversation?.(channel)
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

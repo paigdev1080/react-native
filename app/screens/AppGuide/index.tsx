@@ -66,7 +66,7 @@ function AppGuideScreen(props: Props) {
       await completeOnboardingStep({
         variables: { step: OnboardingStep.Guide },
       })
-    } catch (error) {
+    } catch (error: any) {
       setLoading(false)
       showError({
         title: t('common.toastMessage.error.title'),

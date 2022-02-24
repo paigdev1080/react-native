@@ -77,7 +77,7 @@ function SwapTab({ onFinish }: Props) {
       if (swapTransaction) {
         onFinish?.()
       }
-    } catch (error) {
+    } catch (error: any) {
       Sentry.captureException({ user: viewer, error })
       showError({
         title: t('common.toastMessage.error.title'),

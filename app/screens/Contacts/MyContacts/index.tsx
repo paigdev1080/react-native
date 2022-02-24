@@ -135,7 +135,7 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
             participants: [{ userId: invite.invitedBy.id }],
           },
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -155,7 +155,7 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
         if (data.acceptInvite.ok) {
           handleInviteAccepted(invite)
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -179,7 +179,7 @@ function MyContacts({ onContactPress, onOpenConversation }: Props) {
         if (data.declineInvite.ok) {
           handleInviteDeclined(invite)
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

@@ -97,7 +97,7 @@ function WalletScreen({
 
       const accounts = await connect()
       await createWalletsIfNeeded(accounts)
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: error.message,

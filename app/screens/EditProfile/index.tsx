@@ -61,7 +61,7 @@ function EditProfileScreen(props: Props) {
           title: s('toastMessage.profileChanged.title'),
           message: s('toastMessage.profileChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

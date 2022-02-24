@@ -109,7 +109,7 @@ function StakeTab({ amount, onFinish }: Props) {
           message: 'Processing transaction',
         })
       }
-    } catch (error) {
+    } catch (error: any) {
       setLoading(false)
       Sentry.captureException({ user: viewer, error })
       showError({
@@ -128,7 +128,7 @@ function StakeTab({ amount, onFinish }: Props) {
 
       try {
         await approveStake()
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

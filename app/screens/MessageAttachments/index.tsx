@@ -87,7 +87,7 @@ function MessageAttachmentsScreen({ navigation, route, onAllAttachmentsDeleted }
 
     try {
       await deleteAttachment(attachment)
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

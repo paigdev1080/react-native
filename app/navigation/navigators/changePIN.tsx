@@ -89,7 +89,7 @@ function ChangePINNavigator() {
 
         showSuccess({ title: s('phrase.success'), message: s('phrase.pinChanged') })
         navigation.goBack()
-      } catch (error) {
+      } catch (error: any) {
         confirmPINScreenRef.current?.setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),
