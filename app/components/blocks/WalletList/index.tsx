@@ -9,9 +9,7 @@ type Props = PaddingProps & {
   refreshEnabled?: boolean
   refreshing?: boolean
   selectionDisabled?: boolean
-  walletAddingEnabled?: boolean
   wallets?: Api.Wallet[]
-  onAdd?: () => void
   onOptions?: (wallet: App.Wallet) => void
   onRefresh?: () => void
   onSelect?: (wallet: App.Wallet) => void
@@ -21,9 +19,7 @@ function WalletList({
   refreshEnabled,
   refreshing,
   selectionDisabled,
-  walletAddingEnabled,
   wallets,
-  onAdd,
   onOptions,
   onRefresh,
   onSelect,
@@ -59,9 +55,7 @@ WalletList.defaultProps = {
   refreshEnabled: false,
   refreshing: false,
   selectionDisabled: false,
-  walletAddingEnabled: undefined,
   wallets: [],
-  onAdd: undefined,
   onOptions: undefined,
   onRefresh: undefined,
   onSelect: undefined,

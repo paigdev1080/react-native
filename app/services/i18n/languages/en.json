@@ -252,7 +252,7 @@
       }
     },
     "wallet": {
-      "title": "My Balance",
+      "title": "Wallet",
       "sections": {
         "wallet": "Wallet",
         "requests": "Requests"

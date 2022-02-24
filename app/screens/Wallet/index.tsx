@@ -1,10 +1,7 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { StatusBar } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
-import { pick } from '@styled-system/props'
-import { MarginProps } from 'styled-system'
 
-import { plusIcon } from 'assets/images'
 import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
 import t from 'services/i18n'
@@ -12,28 +9,32 @@ import { showError } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
 
 import { LightSectionControl } from 'components/blocks'
-import { ActionSheet, Column, HeaderButton, Row } from 'components/ui'
+import { ActionSheet, HeaderButton } from 'components/new/ui'
+import { Column, Row } from 'components/ui'
 
 import Header from './Header'
 import Requests from './Requests'
-import { SheetContainer } from './styles'
 import Transactions from './Transactions'
 import Wallets from './Wallets'
 
-type Props = StackScreenProps<Record<string, any | undefined>, string> &
-  MarginProps & {
-    onRequest?: () => void
-    onRequestAccept?: (request: Api.Request) => void
-    onSend?: () => void
-    onTransactionSelect?: (transaction: Api.Transaction) => void
-    onWalletAdd?: () => void
-    onWalletSelect?: (wallet: App.Wallet) => void
-  }
+type Props = StackScreenProps<Record<string, any | undefined>, string> & {
+  onRequest?: () => void
+  onRequestAccept?: (request: Api.Request) => void
+  onSend?: () => void
+  onTransactionSelect?: (transaction: Api.Transaction) => void
+  onWalletAdd?: () => void
+  onWalletSelect?: (wallet: App.Wallet) => void
+}
+
+enum Option {
+  AddWallet = 1,
+  ImportWallets,
+}
 
 enum Section {
-  wallet = 1,
-  transactions,
-  requests,
+  Wallet = 1,
+  TransactionList,
+  RequestList,
 }
 
 function WalletScreen({
@@ -43,17 +44,31 @@ function WalletScreen({
   onTransactionSelect,
   onWalletAdd,
   onWalletSelect,
-  ...rest
 }: Props) {
-  const actionSheetRef = useRef<any>()
-  const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
+  const [currentSection, setCurrentSection] = useState<Section>(Section.Wallet)
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
 
-  const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
+  const navigation = useNavigation<any>()
+  const { connect, createWalletsIfNeeded } = useWalletConnect()
+
+  const options = useMemo(
+    () => [
+      {
+        id: Option.AddWallet,
+        title: 'Add Wallet',
+      },
+      {
+        id: Option.ImportWallets,
+        title: 'Import Wallets',
+      },
+    ],
+    [],
+  )
 
   const sections = useMemo(
     () => [
-      { value: Section.wallet, label: t('screen.wallet.sections.wallet') },
-      { value: Section.requests, label: t('screen.wallet.sections.requests') },
+      { value: Section.Wallet, label: t('screen.wallet.sections.wallet') },
+      { value: Section.RequestList, label: t('screen.wallet.sections.requests') },
     ],
     [],
   )
@@ -74,17 +89,8 @@ function WalletScreen({
     [onRequest, onSend],
   )
 
-  const handleAddWallet = useCallback(() => {
-    actionSheetRef.current?.show()
-  }, [])
-
-  const testWalletconnect = useCallback(async () => {
+  const importWallets = useCallback(async () => {
     try {
-      if (connector.connected) {
-        onWalletAdd?.()
-        return
-      }
-
       const accounts = await connect()
       await createWalletsIfNeeded(accounts)
     } catch (error: any) {
@@ -93,52 +99,63 @@ function WalletScreen({
         message: error.message,
       })
     }
-  }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
+  }, [connect, createWalletsIfNeeded])
 
-  const options = useMemo(
-    () => [
-      {
-        arrowHidden: true,
-        label: 'Add Wallet',
-        iconGlyph: plusIcon,
-        iconProps: { width: 17, height: 18 },
-        onPress: testWalletconnect,
-      },
-    ],
-    [testWalletconnect],
+  const handleActionSheetClose = useCallback(
+    (optionId) => {
+      setActionSheetVisible(false)
+      switch (optionId) {
+        case Option.AddWallet:
+          onWalletAdd?.()
+          break
+        case Option.ImportWallets:
+          importWallets().then()
+          break
+        default:
+          break
+      }
+    },
+    [importWallets, onWalletAdd],
   )
+
+  useEffect(() => {
+    navigation.setOptions({
+      renderAccessory: ({ tintColor }) => (
+        <HeaderButton
+          width="54px"
+          onPress={() => {
+            setActionSheetVisible(true)
+          }}
+        >
+          <ThreeDotsIcon fill={tintColor} height={16} width={4} />
+        </HeaderButton>
+      ),
+    })
+  }, [navigation])
 
   return (
     <Column backgroundColor="backgroundAccent" stretch>
-      <StatusBar barStyle="light-content" />
-
-      <Column {...pick(rest)} stretch>
-        <Header onAction={handleHeaderAction} />
-        <Row position="absolute" right={25}>
-          <HeaderButton onPress={handleAddWallet}>
-            <ThreeDotsIcon fill="text" />
-          </HeaderButton>
-        </Row>
-        <Row backgroundColor="background" height="8px" my={4} fullWidth />
-        <LightSectionControl
-          items={sections}
-          selectedValue={currentSection}
-          onChange={(value) => setCurrentSection(value as Section)}
-        />
-
-        <SheetContainer>
-          {currentSection === Section.wallet && (
-            <Wallets onAdd={testWalletconnect} onSelect={onWalletSelect} />
-          )}
-          {currentSection === Section.transactions && (
-            <Transactions onSelect={onTransactionSelect} />
-          )}
-          {currentSection === Section.requests && <Requests onAccept={onRequestAccept} />}
-        </SheetContainer>
-
-        <Row backgroundColor="background" height="2px" fullWidth />
+      <Header onAction={handleHeaderAction} />
+      <Row backgroundColor="background" height="8px" fullWidth />
+      <LightSectionControl
+        items={sections}
+        selectedValue={currentSection}
+        onChange={(value) => setCurrentSection(value as Section)}
+      />
+      <Column backgroundColor="backgroundAccent" stretch>
+        {currentSection === Section.Wallet && <Wallets onSelect={onWalletSelect} />}
+        {currentSection === Section.TransactionList && (
+          <Transactions onSelect={onTransactionSelect} />
+        )}
+        {currentSection === Section.RequestList && <Requests onAccept={onRequestAccept} />}
       </Column>
-      <ActionSheet options={options} ref={actionSheetRef} title="Wallet options" />
+      <Row backgroundColor="background" height="2px" fullWidth />
+      <ActionSheet
+        options={options}
+        title="Wallet options"
+        visible={actionSheetVisible}
+        onClose={handleActionSheetClose}
+      />
     </Column>
   )
 }

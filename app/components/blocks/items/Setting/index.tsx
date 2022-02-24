@@ -9,7 +9,7 @@ import { ChevronIcon, Container } from './styles'
 type Props = PaddingProps & {
   arrowHidden?: boolean
   title: string
-  renderAccessory?: () => Element
+  renderAccessory?: () => Element | null
   renderIcon: () => Element
   onPress?: () => void
 }

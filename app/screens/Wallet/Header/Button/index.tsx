@@ -1,35 +1,21 @@
 import React from 'react'
 
-import { Icon, Text } from 'components/ui'
+import { Text } from 'components/ui'
 
 import { Container, IconContainer } from './styles'
 
 type Props = {
   backgroundColor?: string
-  borderColor?: string
-  hidden?: boolean
-  icon?: {
-    glyph: number
-    size: number
-  }
+  icon?: JSX.Element
   title?: string
   onPress?: () => void
 }
 
-function WalletScreenHeaderButton({
-  backgroundColor,
-  borderColor,
-  hidden,
-  icon,
-  title,
-  onPress,
-}: Props) {
+function WalletScreenHeaderButton({ backgroundColor, icon, title, onPress }: Props) {
   return (
-    <Container disabled={hidden} hidden={hidden} onPress={onPress}>
-      <IconContainer backgroundColor={backgroundColor} borderColor={borderColor}>
-        {!!icon && <Icon glyph={icon.glyph} size={icon.size} />}
-      </IconContainer>
-      <Text color="text" mt={3} numberOfLines={1} semiBold>
+    <Container onPress={onPress}>
+      <IconContainer backgroundColor={backgroundColor}>{!!icon && icon}</IconContainer>
+      <Text color="text" mt={3} numberOfLines={1}>
         {title}
       </Text>
     </Container>
@@ -38,8 +24,6 @@ function WalletScreenHeaderButton({
 
 WalletScreenHeaderButton.defaultProps = {
   backgroundColor: undefined,
-  borderColor: undefined,
-  hidden: false,
   icon: undefined,
   title: undefined,
   onPress: undefined,

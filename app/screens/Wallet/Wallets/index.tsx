@@ -1,7 +1,5 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
-
-import { trashIcon } from 'assets/images'
 
 import removeWalletsMutation from 'graphql/mutations/removeWallets.graphql'
 import walletsQuery from 'graphql/queries/wallets.graphql'
@@ -14,16 +12,20 @@ import { showError } from 'services/toast'
 import Utils from 'utils'
 
 import { WalletList } from 'components/blocks'
-import { ActionSheet, Column } from 'components/ui'
+import { ActionSheet } from 'components/new/ui'
+import { Column } from 'components/ui'
+
+enum Option {
+  WalletDelete = 1,
+}
 
 type Props = {
-  onAdd?: () => void
   onSelect?: (wallet: App.Wallet) => void
 }
 
-function WalletScreenWallets({ onAdd, onSelect }: Props) {
-  const actionSheetRef = useRef<any>(null)
+function WalletScreenWallets({ onSelect }: Props) {
   const [refreshing, setRefreshing] = useState(false)
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
   const [optionsWallet, setOptionsWallet] = useState<App.Wallet | undefined>(undefined)
 
   const { data, refetch } = useQuery(walletsQuery, {
@@ -50,7 +52,7 @@ function WalletScreenWallets({ onAdd, onSelect }: Props) {
 
   const handleWalletOptions = useCallback((wallet) => {
     setOptionsWallet(wallet)
-    actionSheetRef.current?.show()
+    setActionSheetVisible(true)
   }, [])
 
   const handleRefetch = useCallback(async () => {
@@ -65,14 +67,24 @@ function WalletScreenWallets({ onAdd, onSelect }: Props) {
   const options = useMemo(
     () => [
       {
-        arrowHidden: true,
-        label: 'Delete',
-        iconGlyph: trashIcon,
-        iconProps: { width: 17, height: 18 },
-        style: 'destructive',
-        onPress: removeWallet,
+        id: Option.WalletDelete,
+        title: 'Delete',
       },
     ],
+    [],
+  )
+
+  const handleActionSheetClose = useCallback(
+    (optionId) => {
+      setActionSheetVisible(false)
+      switch (optionId) {
+        case Option.WalletDelete:
+          removeWallet().then()
+          break
+        default:
+          break
+      }
+    },
     [removeWallet],
   )
 
@@ -82,19 +94,21 @@ function WalletScreenWallets({ onAdd, onSelect }: Props) {
         refreshing={refreshing}
         wallets={data?.wallets}
         refreshEnabled
-        walletAddingEnabled
-        onAdd={onAdd}
         onOptions={handleWalletOptions}
         onRefresh={handleRefetch}
         onSelect={onSelect}
       />
-      <ActionSheet options={options} ref={actionSheetRef} title={actionSheetTitle} />
+      <ActionSheet
+        options={options}
+        title={actionSheetTitle}
+        visible={actionSheetVisible}
+        onClose={handleActionSheetClose}
+      />
     </Column>
   )
 }
 
 WalletScreenWallets.defaultProps = {
-  onAdd: undefined,
   onSelect: undefined,
 }
 
