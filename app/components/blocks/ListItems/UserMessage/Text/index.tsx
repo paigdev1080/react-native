@@ -1,10 +1,13 @@
 import React, { useMemo } from 'react'
-import { pick } from '@styled-system/props'
 import linkify from 'linkify-it'
 
 import transform from 'lodash/transform'
 
+import Utils from 'utils'
+
 import { Text } from 'components/ui'
+
+import { Bubble } from '../styles'
 
 const linkifier = linkify()
 
@@ -29,39 +32,41 @@ linkifier.add('@', {
 })
 
 type Props = React.ComponentProps<typeof Text> & {
-  children?: string
+  message: Api.ChatMessage
+  extended?: boolean
   incoming?: boolean
   onURLPress?: (url: string) => void
 }
 
-function Content({ children, incoming = false, onURLPress, ...rest }: Props) {
+function TextMessage({ message, extended = false, incoming = false, onURLPress }: Props) {
+  const content = message.content || ''
+  const nickname = message.user ? Utils.User.getNickname(message.user) : ''
+
   const formattedSegments = useMemo(() => {
-    if (!children) return null
-
     let last = 0
-    const segments = linkifier.match(children)
+    const segments = linkifier.match(content)
 
-    if (!segments) return children
+    if (!segments) return content
 
     const elements = transform<linkify.Match, (string | JSX.Element)[]>(
       segments,
       (acc, segment, index, items) => {
         const isLastSegment = items.length === index + 1
-        const textPrev = children.substring(last, segment.index)
-        const textNext = children.substring(segment.lastIndex)
+        const textPrev = content.substring(last, segment.index)
+        const textNext = content.substring(segment.lastIndex)
 
         if (textPrev) acc.push(textPrev)
 
         if (segment.schema === '@') {
           acc.push(
-            <Text color={incoming ? 'text' : 'textContrast'} key={segment.text + index} semiBold>
+            <Text color={incoming ? 'accent' : 'textContrast'} key={segment.text + index} semiBold>
               {segment.text}
             </Text>,
           )
         } else {
           acc.push(
             <Text
-              color={incoming ? 'text' : 'textContrast'}
+              color={incoming ? 'accent' : 'textContrast'}
               key={segment.text + index}
               underline
               onPress={() => onURLPress?.(segment.url)}
@@ -79,13 +84,19 @@ function Content({ children, incoming = false, onURLPress, ...rest }: Props) {
     )
 
     return elements
-  }, [children, incoming, onURLPress])
+  }, [content, incoming, onURLPress])
 
   return (
-    <Text color={incoming ? 'text' : 'textContrast'} {...pick(rest)}>
-      {formattedSegments}
-    </Text>
+    <Bubble incoming={incoming} p={3}>
+      {incoming && extended && (
+        <Text color="accent" fontSize={0} mb={2} medium>
+          {nickname}
+        </Text>
+      )}
+
+      <Text color={incoming ? 'text' : 'textContrast'}>{formattedSegments}</Text>
+    </Bubble>
   )
 }
 
-export default Content
+export default TextMessage

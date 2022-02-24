@@ -1,5 +1,7 @@
-import React, { ComponentProps, memo } from 'react'
+import React, { ComponentProps, memo, useMemo } from 'react'
 import { pick } from '@styled-system/props'
+
+import { ChatAttachmentKind } from 'constants/enums'
 
 import { arePropsEqual } from 'services/data'
 
@@ -7,10 +9,9 @@ import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
 import { Column, Row } from 'components/new/ui'
-import { Text } from 'components/ui'
 
-import Content from './Content'
-import { Bubble } from './styles'
+import AudioMessage from './Audio'
+import TextMessage from './Text'
 
 type Props = ComponentProps<typeof Row> & {
   sameUser?: boolean
@@ -29,6 +30,21 @@ function UserMessageItem({
 }: Props) {
   const nickname = item.user ? Utils.User.getNickname(item.user) : ''
 
+  const content = useMemo(() => {
+    if (item.content) {
+      return <TextMessage incoming={incoming} message={item} onURLPress={onURLPresent} />
+    }
+
+    const attachment = item.attachments?.[0]
+
+    switch (attachment?.kind) {
+      case ChatAttachmentKind.Audio:
+        return <AudioMessage incoming={incoming} message={item} />
+      default:
+        return null
+    }
+  }, [item, incoming, onURLPresent])
+
   return (
     <Row {...pick(rest)}>
       {incoming && extended && (
@@ -44,19 +60,7 @@ function UserMessageItem({
       )}
 
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
-        <Bubble incoming={incoming} p={3}>
-          {incoming && extended && (
-            <Text color="accent" fontSize={0} mb={2} medium>
-              {nickname}
-            </Text>
-          )}
-
-          {!!item.content && (
-            <Content incoming={incoming} onURLPress={onURLPresent}>
-              {item.content}
-            </Content>
-          )}
-        </Bubble>
+        {content}
       </Column>
     </Row>
   )

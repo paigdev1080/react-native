@@ -109,7 +109,7 @@ function ConversationHeader({
   const description = useMemo(() => {
     if (isGroup) {
       return (
-        <Text color="textSecondary" fontSize={0} medium>
+        <Text color="textSecondary" fontSize={0} lineHeight={0} medium>
           {s('phrase.members', { count: participantsCount })}
         </Text>
       )
@@ -117,7 +117,7 @@ function ConversationHeader({
 
     if (isBroadcast) {
       return (
-        <Text color="textSecondary" fontSize={0} medium>
+        <Text color="textSecondary" fontSize={0} lineHeight={0} medium>
           {s('phrase.subscribers', { count: participantsCount })}
         </Text>
       )
@@ -157,7 +157,7 @@ function ConversationHeader({
         </BackButton>
 
         <Column height="32px" mx={3} justifyAround stretch>
-          <Text fontSize={2} numberOfLines={1} semiBold>
+          <Text fontSize={2} lineHeight={2} numberOfLines={1} semiBold>
             {name}
           </Text>
 

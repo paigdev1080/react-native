@@ -39,6 +39,7 @@ export type Props = BorderRadiusProps &
     alignStart?: boolean
     borderBottom?: boolean
     borderTop?: boolean
+    circle?: boolean
     fullHeight?: boolean
     fullWidth?: boolean
     invisible?: boolean
@@ -89,6 +90,12 @@ const borderTopCss: styleFn = ({ borderTop }: Props) =>
   css`
     border-color: ${getColor('borderLightest')};
     border-top-width: 1px;
+  `
+
+const circleCss: styleFn = ({ circle }: Props) =>
+  circle &&
+  css`
+    border-radius: 9999px;
   `
 
 const fullHeightCss: styleFn = ({ fullHeight }: Props) =>
@@ -158,6 +165,7 @@ const Element = styled.View<Props>`
   ${borderRadius}
   ${borderBottomCss}
   ${borderTopCss}
+  ${circleCss}
   ${fullHeightCss}
   ${fullWidthCss}
   ${invisibleCss}
