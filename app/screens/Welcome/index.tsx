@@ -62,7 +62,7 @@ function WelcomeScreen({ onForgotPIN, onSignInFinish, onSignUp }: Props) {
 
         await savePIN(values?.pin)
         onSignInFinish?.(response?.data?.signIn)
-      } catch (error) {
+      } catch (error: any) {
         setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),

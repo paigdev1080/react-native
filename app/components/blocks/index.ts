@@ -18,6 +18,7 @@ import ChannelInviteLink from './ChannelInviteLink'
 import CommunicationPanel from './CommunicationPanel'
 import CurrencyAmountInput from './CurrencyAmountInput'
 import CurrencyInput from './CurrencyInput'
+import FloatingButton from './FloatingButton'
 import GifSearch from './GifSearch'
 import ImageModal from './ImageModal'
 import LightSectionControl from './LightSectionControl'
@@ -31,6 +32,10 @@ import PhotoPicker from './PhotoPicker'
 import PlayButton from './PlayButton'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
+import SelectedContacts from './SelectedContacts'
+import SeparationLine from './SeparationLine'
+import SeparationTextLine from './SeparationTextLine'
+import TextInput from './TextInput'
 import UserImage from './UserImage'
 import VideoModal from './VideoModal'
 import WalletList from './WalletList'
@@ -52,6 +57,7 @@ export {
   ContactInviteList,
   CurrencyAmountInput,
   CurrencyInput,
+  FloatingButton,
   GifSearch,
   ImageModal,
   LightSectionControl,
@@ -66,11 +72,15 @@ export {
   PhotoPicker,
   PlayButton,
   SearchInput,
+  SelectedContacts,
   SectionControl,
   SectionItem,
   SectionalContactList,
   SelectableContactItem,
   SelectableContactList,
+  SeparationLine,
+  SeparationTextLine,
+  TextInput,
   UserImage,
   UserContactItem,
   UserContactList,

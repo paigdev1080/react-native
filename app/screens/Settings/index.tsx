@@ -69,19 +69,19 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   const handleModeChange = useCallback(
     (nextValue) => {
-      setThemeId(nextValue ? ThemeID.Dark : ThemeID.Light)
+      setThemeId(nextValue ? ThemeID.Dark : ThemeID.Main)
     },
     [setThemeId],
   )
 
   const renderWalletconnectAccessory = useCallback(() => {
-    if (!connector.connected) return <></>
+    if (!connector.connected) return null
 
     return <Text color="genericControlSecondary">{s('phrase.connected')}</Text>
   }, [connector, s])
 
   const renderDeactivateAccessory = useCallback(() => {
-    if (!viewer?.deactivationAt) return <></>
+    if (!viewer?.deactivationAt) return null
 
     return (
       <Text>{DateTime.fromISO(viewer.deactivationAt).toLocaleString(DateTime.DATETIME_SHORT)}</Text>
@@ -98,7 +98,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
         setLoading(true)
         const mutation = kind === ModalKind.Deactivate ? deactivate : reactivate
         await mutation()
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -137,7 +137,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      renderBottomContent: () => <ProfileCard mx={4} onPress={handleProfile} />,
+      renderBottom: () => <ProfileCard mx={4} onPress={handleProfile} />,
     })
   }, [navigation, handleProfile])
 

@@ -3,7 +3,7 @@ import { Alert } from 'react-native'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import { editIcon } from 'assets/images'
 import ThreeDotsIcon from 'assets/images/threeDots.svg'
@@ -123,7 +123,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
           },
         },
       ])
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -158,7 +158,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
           },
         },
       ])
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -221,7 +221,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
               left={0}
               position="absolute"
               top={4}
-              onPress={debouncedGoBack.callback}
+              onPress={debouncedGoBack}
             >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>

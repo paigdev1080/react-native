@@ -31,43 +31,51 @@ type SwapIconCurrencyProps = {
   coinBottom: string
 }
 
-const CreditIcon = () => (
-  <IconContainer
-    backgroundColor="screen.defiDetails.indicator.credit.backgroundColor"
-    borderColor="screen.defiDetails.indicator.credit.borderColor"
-  >
-    <Icon glyph={arrowIncomingIcon} size={ARROW_ICON_SIZE} />
-  </IconContainer>
-)
+function CreditIcon() {
+  return (
+    <IconContainer
+      backgroundColor="screen.defiDetails.indicator.credit.backgroundColor"
+      borderColor="screen.defiDetails.indicator.credit.borderColor"
+    >
+      <Icon glyph={arrowIncomingIcon} size={ARROW_ICON_SIZE} />
+    </IconContainer>
+  )
+}
 
-const DebitIcon = () => (
-  <IconContainer
-    backgroundColor="screen.defiDetails.indicator.debit.backgroundColor"
-    borderColor="screen.defiDetails.indicator.debit.borderColor"
-  >
-    <Icon glyph={arrowOutgoingIcon} size={ARROW_ICON_SIZE} />
-  </IconContainer>
-)
+function DebitIcon() {
+  return (
+    <IconContainer
+      backgroundColor="screen.defiDetails.indicator.debit.backgroundColor"
+      borderColor="screen.defiDetails.indicator.debit.borderColor"
+    >
+      <Icon glyph={arrowOutgoingIcon} size={ARROW_ICON_SIZE} />
+    </IconContainer>
+  )
+}
 
-const SwapCurrencyIcon = ({ size, coinTop, coinBottom }: SwapIconCurrencyProps) => (
-  <SwapCurrencyIconContainer>
-    <SwapCurrencyIconTop>
-      <CurrencyIcon coin={coinTop} size={size} />
-    </SwapCurrencyIconTop>
-    <SwapCurrencyIconBottom>
-      <CurrencyIcon coin={coinBottom} size={size} />
-    </SwapCurrencyIconBottom>
-  </SwapCurrencyIconContainer>
-)
+function SwapCurrencyIcon({ size, coinTop, coinBottom }: SwapIconCurrencyProps) {
+  return (
+    <SwapCurrencyIconContainer>
+      <SwapCurrencyIconTop>
+        <CurrencyIcon coin={coinTop} size={size} />
+      </SwapCurrencyIconTop>
+      <SwapCurrencyIconBottom>
+        <CurrencyIcon coin={coinBottom} size={size} />
+      </SwapCurrencyIconBottom>
+    </SwapCurrencyIconContainer>
+  )
+}
 
-const SwapIcon = () => (
-  <IconContainer
-    backgroundColor="screen.defiDetails.indicator.swap.backgroundColor"
-    borderColor="screen.defiDetails.indicator.swap.borderColor"
-  >
-    <Icon glyph={arrowExchangeIcon} size={ARROW_ICON_SIZE} tintColor="textContrast" />
-  </IconContainer>
-)
+function SwapIcon() {
+  return (
+    <IconContainer
+      backgroundColor="screen.defiDetails.indicator.swap.backgroundColor"
+      borderColor="screen.defiDetails.indicator.swap.borderColor"
+    >
+      <Icon glyph={arrowExchangeIcon} size={ARROW_ICON_SIZE} tintColor="textContrast" />
+    </IconContainer>
+  )
+}
 
 // TODO: rewrite !!!
 function TransactionsIcon({ coin, kind, size, ...rest }: Props) {

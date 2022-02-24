@@ -20,9 +20,9 @@ const px = (n: number | string) => (isNumber(n) && n !== 0 ? `${n}px` : n)
 
 export const getPx = (n: number | string, scale: number) => px(get(scale, n))
 
-export const mapProps = (mapper: Mapper) => (func: (props: ThemeProps) => unknown) => (
-  props: ThemeProps,
-) => func(mapper(props))
+export const mapProps =
+  (mapper: Mapper) => (func: (props: ThemeProps) => unknown) => (props: ThemeProps) =>
+    func(mapper(props))
 
 export const mapToTheme = (key: Key, propName?: Key) => (props: ThemeProps) =>
   propName ? theme(String(propName), String(key))(props)(props) : theme(String(key))(props)(props)

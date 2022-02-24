@@ -84,10 +84,10 @@ function useAttachmentContent(attachment?: App.ChatAttachment) {
     fetcher(attachment),
   )
 
-  return useMemo(() => (shouldCache(attachment) ? data : attachment?.content?.url), [
-    attachment,
-    data,
-  ])
+  return useMemo(
+    () => (shouldCache(attachment) ? data : attachment?.content?.url),
+    [attachment, data],
+  )
 }
 
 // TODO: don't need this function anymore

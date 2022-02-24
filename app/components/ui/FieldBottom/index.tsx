@@ -9,7 +9,7 @@ type Props = MarginProps & {
   errorHidden?: boolean
 }
 
-const FieldBottom = ({ error, errorHidden, ...restProps }: Props) => {
+function FieldBottom({ error, errorHidden, ...restProps }: Props) {
   let content: JSX.Element | null = null
 
   if (error && !errorHidden) {

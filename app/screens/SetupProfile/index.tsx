@@ -6,8 +6,6 @@ import validate from 'validate.js'
 
 import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
 
-import { Routes } from 'constants/navigation'
-
 import { UploadPhotoType } from 'services/api/handlers/uploader'
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
@@ -105,7 +103,7 @@ function SetupProfileScreen({ onFinish }: Props) {
 
       await updateProfile({ variables })
       onFinish()
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

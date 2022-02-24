@@ -23,7 +23,7 @@ function SearchInput({ placeholder, debounceDelay, stretch, format, onChange }: 
       const nextValue = format?.(rawValue)
 
       setValue(nextValue)
-      debouncedChange.callback(nextValue)
+      debouncedChange(nextValue)
     },
     [debouncedChange, format],
   )

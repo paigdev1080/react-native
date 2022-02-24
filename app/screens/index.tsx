@@ -12,11 +12,12 @@ import ContactsWalletsScreen from './ContactsWallets'
 import ConversationScreen from './Conversation'
 import CreateChannelScreen from './CreateChannel'
 import CreateConversationScreen from './CreateConversation'
+import CreateGroupScreen from './CreateGroup'
+import CreateGroupMembersScreen from './CreateGroupMembers'
 import DeFiScreen from './DeFi'
 import DeFiDetailScreen from './DeFiDetails'
 import DeFiStakeScreen from './DeFiStake'
 import DeFiStakeWithdrawScreen from './DeFiStakeWithdraw'
-import DeFiStakeWithdrawConfirmationScreen from './DeFiStakeWithdrawConfirmation'
 import DeFiSwapScreen from './DeFiSwap'
 import DeFiWalletStatusScreen from './DeFiWalletStatus'
 import MaintenanceScreen from './Maintenance'
@@ -51,11 +52,12 @@ export {
   ConversationScreen,
   CreateChannelScreen,
   CreateConversationScreen,
+  CreateGroupScreen,
+  CreateGroupMembersScreen,
   DeFiScreen,
   DeFiSwapScreen,
   DeFiStakeScreen,
   DeFiStakeWithdrawScreen,
-  DeFiStakeWithdrawConfirmationScreen,
   DeFiDetailScreen,
   DeFiWalletStatusScreen,
   MaintenanceScreen,

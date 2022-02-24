@@ -14,15 +14,14 @@ type Props = {
   borderColor: string
 }
 
-const CircularProgressBar = ({
+function CircularProgressBar({
   progress,
   seconds,
   size,
   borderWidth,
   barColor,
   borderColor,
-  ...restProps
-}: Props) => {
+}: Props) {
   const animatedProgress = useRef(new Animated.Value(0)).current
 
   const animateProgress = useRef((toValue) => {

@@ -122,10 +122,10 @@ function useChannelMessages(channelId?: string) {
     })
   }, [cursor, loadingMore, fetchMore])
 
-  const messages = useMemo(() => [...uploadMessages, ...(data?.messages?.rows ?? [])], [
-    data,
-    uploadMessages,
-  ])
+  const messages = useMemo(
+    () => [...uploadMessages, ...(data?.messages?.rows ?? [])],
+    [data, uploadMessages],
+  )
 
   // -- Mutations
   const [createMessage] = useMutation(createMessageMutation)
@@ -215,7 +215,7 @@ function useChannelMessages(channelId?: string) {
               signedFiles,
               ChatMessageContentType.Attachment,
             )
-          } catch (error) {
+          } catch (error: any) {
             if (error.message === AppError.AttachmentSizeTooLarge) {
               showError({
                 title: 'Error',

@@ -26,39 +26,41 @@ function DeFiStakePagination({ activeSlideIndex, data }: Props) {
     </SeparatorContainer>
   )
 
-  const Indicator = ({ pageNumber, title }: ActiveIndicatorProps) => (
-    <Column mb={4} alignCenter>
-      <Container
-        backgroundColor={
-          pageNumber <= activeSlideIndex + 1
-            ? 'screen.defiDetails.pagination.active.backgroundColor'
-            : 'screen.defiDetails.pagination.inactive.backgroundColor'
-        }
-      >
-        {pageNumber > activeSlideIndex ? (
-          <Text
-            color={pageNumber === activeSlideIndex + 1 ? 'textContrast' : 'textSuccess'}
-            fontSize={0}
-          >
-            {pageNumber}
-          </Text>
-        ) : (
-          <Icon glyph={tickIcon} size={12} tintColor="textContrast" />
-        )}
-      </Container>
-      <LabelContainer>
-        <Text
-          color={pageNumber <= activeSlideIndex + 1 ? 'textPrimary' : 'textPlaceholder'}
-          fontSize={0}
-          numberOfLines={1}
-          width={100}
-          alignCenter
+  function Indicator({ pageNumber, title }: ActiveIndicatorProps) {
+    return (
+      <Column mb={4} alignCenter>
+        <Container
+          backgroundColor={
+            pageNumber <= activeSlideIndex + 1
+              ? 'screen.defiDetails.pagination.active.backgroundColor'
+              : 'screen.defiDetails.pagination.inactive.backgroundColor'
+          }
         >
-          {title}
-        </Text>
-      </LabelContainer>
-    </Column>
-  )
+          {pageNumber > activeSlideIndex ? (
+            <Text
+              color={pageNumber === activeSlideIndex + 1 ? 'textContrast' : 'textSuccess'}
+              fontSize={0}
+            >
+              {pageNumber}
+            </Text>
+          ) : (
+            <Icon glyph={tickIcon} size={12} tintColor="textContrast" />
+          )}
+        </Container>
+        <LabelContainer>
+          <Text
+            color={pageNumber <= activeSlideIndex + 1 ? 'textPrimary' : 'textPlaceholder'}
+            fontSize={0}
+            numberOfLines={1}
+            width={100}
+            alignCenter
+          >
+            {title}
+          </Text>
+        </LabelContainer>
+      </Column>
+    )
+  }
 
   return (
     <Column mx={5} my={7} alignCenter>

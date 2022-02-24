@@ -33,9 +33,10 @@ function useWalletConnect() {
   const { viewer } = useApp()
 
   // TODO: temp solution
-  const address = useMemo(() => Utils.User.getWallet(viewer, Coin.BEP20USDT)?.address ?? '', [
-    viewer,
-  ])
+  const address = useMemo(
+    () => Utils.User.getWallet(viewer, Coin.BEP20USDT)?.address ?? '',
+    [viewer],
+  )
   // --
 
   const connect = useCallback(async () => {

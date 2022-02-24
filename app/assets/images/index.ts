@@ -88,11 +88,6 @@ import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
 import stickersIcon from './icons/stickers.png'
 import supportIcon from './icons/support.png'
-import tabsChatIcon from './icons/tabs/chat.png'
-import tabsContactIcon from './icons/tabs/contact.png'
-import tabsDeFiIcon from './icons/tabs/defi.png'
-import tabsSettingsIcon from './icons/tabs/settings.png'
-import tabsWalletIcon from './icons/tabs/wallet.png'
 import tickIcon from './icons/tick.png'
 import transactionPendingIcon from './icons/transactionPending.png'
 import trashIcon from './icons/trash.png'
@@ -202,11 +197,6 @@ export {
   stickersIcon,
   supportIcon,
   shareIcon,
-  tabsChatIcon,
-  tabsContactIcon,
-  tabsDeFiIcon,
-  tabsSettingsIcon,
-  tabsWalletIcon,
   tickIcon,
   transactionPendingIcon,
   trashIcon,

@@ -62,7 +62,4 @@ function ChannelSearchResultItem({ item, onPress, ...rest }: Props) {
   )
 }
 
-export default memo(
-  ChannelSearchResultItem,
-  arePropsEqual<Props>(['onPress']),
-)
+export default memo(ChannelSearchResultItem, arePropsEqual<Props>(['onPress']))

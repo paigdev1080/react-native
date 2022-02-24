@@ -36,7 +36,6 @@ const messageHasTitleCss: styleFn = ({ hasTitle }) =>
   `
 
 export const Message = styled(Text).attrs({
-  secondary: true,
   numberOfLines: 3,
 })`
   color: ${mapToTheme('components.toast.message.color')};

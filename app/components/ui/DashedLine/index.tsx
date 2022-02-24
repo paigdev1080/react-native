@@ -13,10 +13,10 @@ type Props = MarginProps & {
 
 function DashedLine({ color, ...rest }: Props) {
   const theme = useTheme()
-  const strokeColor = useMemo(() => getColor(color ?? 'genericControlSecondary')({ theme }), [
-    color,
-    theme,
-  ])
+  const strokeColor = useMemo(
+    () => getColor(color ?? 'genericControlSecondary')({ theme }),
+    [color, theme],
+  )
 
   return (
     <Column {...pick(rest)}>

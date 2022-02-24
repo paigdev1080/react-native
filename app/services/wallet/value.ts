@@ -30,9 +30,10 @@ function useWalletValue() {
   const [value, setValue] = useState(0)
   const { data: walletsData } = useQuery(walletsQuery)
 
-  const walletsByCoin = useMemo(() => keyBy(walletsData?.wallets, (wallet) => wallet.coin), [
-    walletsData,
-  ])
+  const walletsByCoin = useMemo(
+    () => keyBy(walletsData?.wallets, (wallet) => wallet.coin),
+    [walletsData],
+  )
 
   const { balance: bitcoinBalance } = useWalletBalance(walletsByCoin[COIN.bitcoin])
   const { balance: cakeBalance } = useWalletBalance(walletsByCoin[COIN.cake])

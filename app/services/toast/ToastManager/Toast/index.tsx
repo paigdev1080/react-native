@@ -10,7 +10,7 @@ type Props = {
   title?: string
 }
 
-const Toast = ({ title, message, success, error, info }: Props) => {
+function Toast({ title, message, success, error, info }: Props) {
   const hasTitle = !!title
   const hasMessage = !!message
 

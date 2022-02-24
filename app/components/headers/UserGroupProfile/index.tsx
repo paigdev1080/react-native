@@ -2,7 +2,7 @@ import React, { ElementRef, useCallback, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import isEmpty from 'lodash/isEmpty'
 
@@ -95,7 +95,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
     if (previous) {
       return (
         <Row fullWidth justifyBetween>
-          <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+          <ActionButton mr={4} onPress={debouncedGoBack}>
             <ChevronIcon />
           </ActionButton>
           {isViewerAdmin && (
@@ -160,7 +160,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
               })
             }
           }
-        } catch (error) {
+        } catch (error: any) {
           showError({
             title: t('common.toastMessage.error.title'),
             message: Utils.Error.formatMessage(error.message),
@@ -181,7 +181,7 @@ function UserGroupProfileHeader({ scene, previous, navigation }: Props) {
           title: s('toastMessage.channelChanged.title'),
           message: s('toastMessage.channelChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

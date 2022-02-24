@@ -42,7 +42,7 @@ class Wallet {
   }
 
   public async requestAccounts(coins: App.TWCoin[]): Promise<string[]> {
-    const request = new AccountsRequest(coins, this.uniqueId('acc_'), this.scheme.app)
+    const request = new AccountsRequest(coins, Wallet.uniqueId('acc_'), this.scheme.app)
 
     try {
       return (await this.sendRequest(request)).split(',')
@@ -53,7 +53,7 @@ class Wallet {
 
   private walletUrl = (path?: string): string => `${this.scheme.wallet}://${path || ''}`
 
-  private uniqueId = (prefix?: string): string => (prefix || '') + Utils.String.uuidv4()
+  static uniqueId = (prefix?: string): string => (prefix || '') + Utils.String.uuidv4()
 
   private handleOpenURL = (event: { url: string }) => {
     const response = parseURL(event.url)
@@ -108,7 +108,7 @@ class Wallet {
       signingInput.amount || 0,
       this.scheme.app,
       send,
-      this.uniqueId('tx_'),
+      Wallet.uniqueId('tx_'),
       signingInput.feePrice,
       signingInput.feeLimit,
     )

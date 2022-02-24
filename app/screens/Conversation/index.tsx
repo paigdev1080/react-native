@@ -1,5 +1,4 @@
-import React, { ElementRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Platform } from 'react-native'
+import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -101,11 +100,7 @@ function ConversationScreen({
   }, [channel, readMessages])
 
   const handleSendMessage = useCallback(
-    async (
-      content?: string,
-      attachments: any[] = [],
-      contentType: ChatMessageContentType = ChatMessageContentType.Text,
-    ) => {
+    async (content?: string, contentType: ChatMessageContentType = ChatMessageContentType.Text) => {
       try {
         if (eMessage) {
           setEMessage(null)
@@ -115,7 +110,7 @@ function ConversationScreen({
           await createMessage(content, contentType, messageReplyData?.message.id)
           listRef.current?.scrollToBottom()
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -139,7 +134,7 @@ function ConversationScreen({
           await createMessageIncludingAttachment(content, attachments, contentType)
           listRef.current?.scrollToBottom()
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -153,7 +148,7 @@ function ConversationScreen({
     async (message: Api.ChatMessage) => {
       try {
         await deleteMessage(message.id)
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -198,7 +193,7 @@ function ConversationScreen({
           attachments,
           ChatMessageContentType.Attachment,
         )
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: 'Error',
           message: Utils.Error.formatMessage(error.message, { size: ATTACHMENT_MAX_SIZE_MB }),

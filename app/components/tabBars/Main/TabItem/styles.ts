@@ -1,58 +1,36 @@
-import styled, { css } from 'styled-components/native'
+import { themeGet } from '@styled-system/theme-get'
+import styled, { css, DefaultTheme } from 'styled-components/native'
 import { styleFn } from 'styled-system'
 
-import { mapToTheme, ThemeProps } from 'services/theme'
+import { Text } from 'components/ui'
 
-import { Icon as IconUI, Text } from 'components/ui'
-
-type ContainerProps = {
-  onPress: () => void
-  onLongPress: () => void
+export function calcIconColor({
+  theme,
+  focused,
+}: {
+  theme: DefaultTheme
+  focused?: boolean
+}): string {
+  if (focused) return themeGet('colors.accent')({ theme })
+  return themeGet('colors.textClue')({ theme })
 }
 
-export const Container = styled.Pressable<ContainerProps>`
-  flex: 1;
-  align-items: center;
-`
-
-export const IconWrapper = styled.View<ThemeProps>`
-  position: absolute;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background-color: ${mapToTheme('components.tabBar.iconWrapper.bg')};
-  border-radius: 20px;
-`
-
-interface Focusable {
+type LabelProps = {
   focused?: boolean
 }
 
-export const Icon = styled(IconUI).attrs((props: Focusable & ThemeProps) => ({
-  tintColor: mapToTheme('components.tabBar.icon.tintColor')(props),
-}))<Focusable>``
-
-export const Label = styled(Text).attrs({
-  medium: true,
-  numberOfLines: 1,
-})<Focusable & ThemeProps>`
-  color: ${mapToTheme('components.tabBar.label.color')};
-`
-
-const focusMarkerVisibleCss: styleFn = ({ visible }) =>
-  visible &&
+const labelFocusedCss: styleFn = ({ focused }: LabelProps) =>
+  focused &&
   css`
-    background-color: ${mapToTheme('components.tabBar.focusMarker.bg')};
+    color: ${themeGet('colors.accent')};
   `
 
-export const FocusMarker = styled.View<{ visible?: boolean }>`
-  position: absolute;
-  width: 62px;
-  height: 62px;
-  border-radius: 31px;
-  top: -11px;
-  background-color: transparent;
+export const Label = styled(Text).attrs({
+  numberOfLines: 1,
+})<LabelProps>`
+  font-size: ${themeGet('fontSizes.0')}px;
+  font-weight: ${themeGet('fontWeights.1')};
+  color: ${themeGet('colors.textClue')};
 
-  ${focusMarkerVisibleCss}
+  ${labelFocusedCss}
 `

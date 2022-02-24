@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from 'react'
 import { useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import head from 'lodash/head'
 
@@ -97,7 +97,7 @@ function ConversationHeader({ channelId: channelIdProp, scene, previous, navigat
       <SafeAreaView top>
         <Column height={56} pt={2} px={5} justifyCenter>
           <Row height={40} alignCenter>
-            <BackButton disabled={!previous} onPress={debouncedGoBack.callback}>
+            <BackButton disabled={!previous} onPress={debouncedGoBack}>
               {!!previous && <ChevronIcon mr={4} />}
               <UserImage
                 image={avatar.image}

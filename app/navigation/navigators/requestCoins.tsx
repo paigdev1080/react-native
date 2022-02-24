@@ -71,7 +71,7 @@ function RequestCoinsNavigator() {
 
         showSuccess({ title: 'Success', message: 'Request has been sent' })
         navigation.goBack()
-      } catch (error) {
+      } catch (error: any) {
         transactionSetupScreenRef.current?.setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),

@@ -1,5 +1,3 @@
-import chroma from 'chroma-js'
-
 import palette from '../palette'
 
 export default {

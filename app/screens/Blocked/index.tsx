@@ -72,7 +72,7 @@ function BlockedScreen(props: Props) {
   const handleUnblock = useCallback(async () => {
     try {
       await unblockContact({ variables: { userId: subject?.user?.id } })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

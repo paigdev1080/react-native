@@ -2,7 +2,7 @@ import React from 'react'
 import { useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import head from 'lodash/head'
 
@@ -76,7 +76,7 @@ function MessageAttachmentsHeader({
   const renderBackButton = () => {
     if (previous) {
       return (
-        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+        <ActionButton mr={4} onPress={debouncedGoBack}>
           <ChevronIcon />
         </ActionButton>
       )

@@ -59,7 +59,4 @@ function UserContactItem({ item, onPress, onAddToContacts, ...rest }: Props) {
   )
 }
 
-export default memo(
-  UserContactItem,
-  arePropsEqual<Props>(['onPress', 'onAddToContacts']),
-)
+export default memo(UserContactItem, arePropsEqual<Props>(['onPress', 'onAddToContacts']))

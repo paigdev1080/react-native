@@ -156,7 +156,7 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
       })
       setSelectedIds(new Set<string>())
       setSelecting(false)
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

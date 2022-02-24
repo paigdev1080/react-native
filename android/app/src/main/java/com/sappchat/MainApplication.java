@@ -51,7 +51,6 @@ public class MainApplication extends Application implements ReactApplication {
   public void onCreate() {
     super.onCreate();
     ReactFontManager.getInstance().addCustomFont(this, "Inter", R.font.inter);
-    ReactFontManager.getInstance().addCustomFont(this, "SF Pro Display", R.font.sf_pro_display);
     SoLoader.init(this, /* native exopackage */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
   }

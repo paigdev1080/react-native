@@ -11,14 +11,7 @@ module.exports = {
     browser: true,
     es6: true,
   },
-  extends: [
-    'airbnb',
-    'airbnb/hooks',
-    'prettier',
-    'prettier/react',
-    'prettier/@typescript-eslint',
-    'plugin:@typescript-eslint/recommended',
-  ],
+  extends: ['airbnb', 'airbnb/hooks', 'prettier', 'plugin:@typescript-eslint/recommended'],
   plugins: ['react', 'prettier', '@typescript-eslint', 'simple-import-sort'],
   settings: {
     'import/resolver': {
@@ -48,7 +41,7 @@ module.exports = {
   },
   rules: {
     // -- Prettier
-    'prettier/prettier': ['error'],
+    'prettier/prettier': 'error',
     // -- TypeScript
     '@typescript-eslint/camelcase': 'off',
     '@typescript-eslint/explicit-function-return-type': 'off',
@@ -57,9 +50,17 @@ module.exports = {
     '@typescript-eslint/no-empty-function': 'off',
     '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/no-extra-semi': 'off',
+    '@typescript-eslint/no-namespace': 'off',
     '@typescript-eslint/no-shadow': 'error',
     '@typescript-eslint/no-unused-vars': 'warn',
     // -- React
+    'react/function-component-definition': [
+      2,
+      {
+        namedComponents: 'function-declaration',
+        unnamedComponents: 'arrow-function',
+      },
+    ],
     'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }],
     'react/jsx-props-no-spreading': 'off',
     'react/require-default-props': 'off',
@@ -70,8 +71,9 @@ module.exports = {
         shorthandLast: true,
       },
     ],
+    'react/no-unstable-nested-components': ['off', { allowAsProps: true }],
     'react/prop-types': ['off', {}],
-    'react-hooks/exhaustive-deps': 'warn',
+    'react-hooks/exhaustive-deps': 'error',
     // -- JSX A11y
     'jsx-a11y/anchor-is-valid': 'off',
     // -- Import
@@ -86,7 +88,7 @@ module.exports = {
       },
     ],
     'import/prefer-default-export': 'off',
-    // -- ESlint
+    // -- ESLint
     'no-bitwise': 'off',
     'no-plusplus': 'off',
     'no-shadow': 'off',
@@ -121,6 +123,7 @@ module.exports = {
             '^components/footers(/.*|$)',
             '^components/tabBars(/.*|$)',
             '^components/ui(/.*|$)',
+            '^components/new/headers(/.*|$)',
             '^components/new/ui(/.*|$)',
           ],
 

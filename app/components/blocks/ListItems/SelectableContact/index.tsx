@@ -66,7 +66,4 @@ function SelectableContactItem({
   )
 }
 
-export default memo(
-  SelectableContactItem,
-  arePropsEqual<Props>(['onPress', 'onToggleSelection']),
-)
+export default memo(SelectableContactItem, arePropsEqual<Props>(['onPress', 'onToggleSelection']))

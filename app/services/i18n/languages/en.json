@@ -268,12 +268,27 @@
       }
     },
     "createConversation": {
+      "form": {
+        "label": {
+          "groupName": "Enter group name",
+          "channelName": "Enter channel name",
+          "description": "Descriptional (Optional)"
+        }
+      },
       "phrase": {
         "newMessage": "New Message",
+        "newChannel": "New Channel",
         "newGroup": "New Group",
+        "createNewGroup": "Create new group",
+        "newGroupBoundaries": "up to {{membersLimit}} members",
+        "newGroupMembers": "{{count}} of {{membersLimit}} selected",
         "contact": {
           "one": "1 contact",
           "other": "{{count}} contacts"
+        },
+        "member": {
+          "one": "1 member",
+          "other": "{{count}} members"
         }
       },
       "button": {
