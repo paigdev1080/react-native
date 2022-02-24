@@ -58,7 +58,7 @@ function CreateConversationScreen({
             participants: map(usersIds, (userId) => ({ userId })),
           },
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

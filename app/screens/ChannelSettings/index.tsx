@@ -128,7 +128,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
 
       setLoading(false)
       onFinish?.(channel)
-    } catch (error) {
+    } catch (error: any) {
       setLoading(false)
       showError({
         title: t('common.toastMessage.error.title'),

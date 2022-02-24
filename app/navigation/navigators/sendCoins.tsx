@@ -83,7 +83,7 @@ function SendCoinsNavigator() {
         pinScreenRef.current?.reset()
         pinScreenRef.current?.setLoading(false)
         navigation.goBack()
-      } catch (error) {
+      } catch (error: any) {
         pinScreenRef.current?.setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),

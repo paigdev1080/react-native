@@ -41,7 +41,7 @@ module.exports = {
   },
   rules: {
     // -- Prettier
-    'prettier/prettier': ['error'],
+    'prettier/prettier': 'error',
     // -- TypeScript
     '@typescript-eslint/camelcase': 'off',
     '@typescript-eslint/explicit-function-return-type': 'off',
@@ -71,6 +71,7 @@ module.exports = {
         shorthandLast: true,
       },
     ],
+    'react/no-unstable-nested-components': ['off', { allowAsProps: true }],
     'react/prop-types': ['off', {}],
     'react-hooks/exhaustive-deps': 'error',
     // -- JSX A11y
@@ -122,6 +123,7 @@ module.exports = {
             '^components/footers(/.*|$)',
             '^components/tabBars(/.*|$)',
             '^components/ui(/.*|$)',
+            '^components/new/headers(/.*|$)',
             '^components/new/ui(/.*|$)',
           ],
 
@@ -130,7 +132,5 @@ module.exports = {
         ],
       },
     ],
-    // Temporary disable these rules until fixed
-    'react/no-unstable-nested-components': 'off',
   },
 }

@@ -1,13 +1,11 @@
 import React from 'react'
-import { BottomTabNavigationOptions, createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 
-import {
-  tabsChatIcon,
-  tabsContactIcon,
-  tabsDeFiIcon,
-  tabsSettingsIcon,
-  tabsWalletIcon,
-} from 'assets/images'
+import TabsChatIcon from 'assets/images/tabs/chat.svg'
+import TabsContactIcon from 'assets/images/tabs/contact.svg'
+import TabsDefiIcon from 'assets/images/tabs/defi.svg'
+import TabsSettingsIcon from 'assets/images/tabs/settings.svg'
+import TabsWalletIcon from 'assets/images/tabs/wallet.svg'
 
 import { Routes } from 'constants/navigation'
 
@@ -34,86 +32,46 @@ function TabsNavigator() {
       <Tab.Screen
         component={ChatNavigator}
         name={Routes.ChatNavigator}
-        options={
-          {
-            tabBarLabel: s('chat'),
-            tabBarIconGlyph: tabsChatIcon,
-            tabBarIconProps: {
-              style: {
-                width: 20,
-                height: 20,
-              },
-            },
-          } as BottomTabNavigationOptions // NOTE: temporary type casts
-        }
+        options={{
+          tabBarLabel: s('chat'),
+          tabBarIcon: ({ color }) => <TabsChatIcon fill={color} />,
+        }}
       />
 
       <Tab.Screen
         component={ContactsNavigator}
         name={Routes.ContactNavigator}
-        options={
-          {
-            tabBarLabel: s('contact'),
-            tabBarIconGlyph: tabsContactIcon,
-            tabBarIconProps: {
-              style: {
-                width: 20,
-                height: 24,
-              },
-            },
-          } as BottomTabNavigationOptions
-        }
+        options={{
+          tabBarLabel: s('contact'),
+          tabBarIcon: ({ color }) => <TabsContactIcon fill={color} />,
+        }}
       />
 
       <Tab.Screen
         component={WalletNavigator}
         name={Routes.WalletNavigator}
-        options={
-          {
-            tabBarLabel: s('wallet'),
-            tabBarIconGlyph: tabsWalletIcon,
-            tabBarIconProps: {
-              style: {
-                width: 21,
-                height: 18,
-              },
-            },
-          } as BottomTabNavigationOptions
-        }
+        options={{
+          tabBarLabel: s('wallet'),
+          tabBarIcon: ({ color }) => <TabsWalletIcon fill={color} />,
+        }}
       />
 
       <Tab.Screen
         component={DeFiNavigator}
         name={Routes.DeFiNavigator}
-        options={
-          {
-            tabBarLabel: s('defi'),
-            tabBarIconGlyph: tabsDeFiIcon,
-            tabBarIconProps: {
-              style: {
-                width: 24,
-                height: 24,
-              },
-            },
-          } as BottomTabNavigationOptions
-        }
+        options={{
+          tabBarLabel: s('defi'),
+          tabBarIcon: ({ color }) => <TabsDefiIcon fill={color} />,
+        }}
       />
 
       <Tab.Screen
         component={SettingsNavigator}
         name={Routes.SettingsNavigator}
-        options={
-          {
-            tabBarLabel: s('settings'),
-            tabBarIconGlyph: tabsSettingsIcon,
-            tabBarIconProps: {
-              style: {
-                width: 22,
-                height: 22,
-              },
-            },
-          } as BottomTabNavigationOptions
-        }
+        options={{
+          tabBarLabel: s('settings'),
+          tabBarIcon: ({ color }) => <TabsSettingsIcon fill={color} />,
+        }}
       />
     </Tab.Navigator>
   )

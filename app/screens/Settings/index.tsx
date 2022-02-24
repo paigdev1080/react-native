@@ -98,7 +98,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
         setLoading(true)
         const mutation = kind === ModalKind.Deactivate ? deactivate : reactivate
         await mutation()
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -137,7 +137,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      renderBottomContent: () => <ProfileCard mx={4} onPress={handleProfile} />,
+      renderBottom: () => <ProfileCard mx={4} onPress={handleProfile} />,
     })
   }, [navigation, handleProfile])
 

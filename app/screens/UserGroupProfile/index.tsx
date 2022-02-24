@@ -131,7 +131,7 @@ function UserGroupProfileScreen({
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -150,7 +150,7 @@ function UserGroupProfileScreen({
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -170,7 +170,7 @@ function UserGroupProfileScreen({
         update: ChatChannelUpdater.evict(channelId),
       })
       onDeleteChannel()
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -185,7 +185,7 @@ function UserGroupProfileScreen({
         update: ChatChannelUpdater.evict(channelId),
       })
       onLeaveChannel()
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -219,7 +219,7 @@ function UserGroupProfileScreen({
           title: s('toastMessage.nameChanged.title'),
           message: s('toastMessage.nameChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

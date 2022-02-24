@@ -187,7 +187,7 @@ const MessageList = forwardRef<Ref, Props>(
 
       try {
         await deleteAttachment(currentAttachment)
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

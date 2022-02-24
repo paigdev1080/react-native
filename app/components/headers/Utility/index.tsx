@@ -1,7 +1,7 @@
 import React from 'react'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import { SafeAreaView } from 'services/safeArea'
 
@@ -29,7 +29,7 @@ function UtilityHeader({ scene, previous, navigation }: Props) {
   const renderBackButton = () => {
     if (previous) {
       return (
-        <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+        <ActionButton mr={4} onPress={debouncedGoBack}>
           <ChevronIcon />
         </ActionButton>
       )

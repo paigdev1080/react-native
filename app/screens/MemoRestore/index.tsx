@@ -46,7 +46,7 @@ function MemoRestoreScreen({ onFinish }: Props) {
           },
         })
         onFinish?.()
-      } catch (error) {
+      } catch (error: any) {
         setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),

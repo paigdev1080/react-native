@@ -127,7 +127,7 @@ function DeFiStakeWithdrawScreen({ route, onFinish }: Props) {
           message: 'Processing transaction',
         })
       }
-    } catch (error) {
+    } catch (error: any) {
       setLoading(false)
       Sentry.captureException({ user: viewer, error })
       showError({

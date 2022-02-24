@@ -73,7 +73,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -92,7 +92,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

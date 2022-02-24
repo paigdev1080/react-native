@@ -2,7 +2,7 @@ import React from 'react'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { useTheme } from 'styled-components'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import { SafeAreaView } from 'services/safeArea'
 import { getColor } from 'services/theme'
@@ -43,7 +43,7 @@ function RichTextHeader({ scene, previous, navigation }: Props) {
     if (previous) {
       return (
         <Edge>
-          <ActionButton mr={4} onPress={debouncedGoBack.callback}>
+          <ActionButton mr={4} onPress={debouncedGoBack}>
             <ChevronIcon />
           </ActionButton>
         </Edge>

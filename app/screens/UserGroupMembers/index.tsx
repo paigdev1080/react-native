@@ -136,7 +136,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
           variables: { channelId, participants: [{ userId }] },
         })
         await refetch() // TODO: temp solution
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -153,7 +153,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
           variables: { channelId, userIds: [participant.user.id] },
         })
         await refetch() // TODO: temp solution
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
@@ -173,7 +173,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         if (response.data.setAdminAccess.ok) {
           updateAdmin(client, participant.user.id, participantsQueryFields)
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

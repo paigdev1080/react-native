@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
-import { useDebouncedCallback } from 'use-debounce/lib'
+import { useDebouncedCallback } from 'use-debounce'
 
 import isFunction from 'lodash/isFunction'
 
@@ -54,7 +54,7 @@ function EditChannelInfoHeader({ scene, previous, navigation }: Props) {
               left={0}
               position="absolute"
               top={4}
-              onPress={debouncedGoBack.callback}
+              onPress={debouncedGoBack}
             >
               {!!previous && <ChevronIcon mr={4} />}
             </BackButton>

@@ -1,4 +1,6 @@
 import ActionSheet from './ActionSheet'
+import HeaderButton from './HeaderButton'
 import KeyboardSpacer from './KeyboardSpacer'
+import StatusBar from './StatusBar'
 
-export { ActionSheet, KeyboardSpacer }
+export { ActionSheet, HeaderButton, KeyboardSpacer, StatusBar }
