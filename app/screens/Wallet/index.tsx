@@ -9,9 +9,9 @@ import t from 'services/i18n'
 import { showError } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
 
-import { SectionControl } from 'components/blocks'
+import { LightSectionControl, SectionControl } from 'components/blocks'
 import Wallet from 'components/blocks/WalletList/Items/Wallet'
-import { Column, ScreenGradientBackground, ScreenShadowContainer } from 'components/ui'
+import { Column, Row, ScreenGradientBackground, ScreenShadowContainer } from 'components/ui'
 
 import Header from './Header'
 import Requests from './Requests'
@@ -105,14 +105,18 @@ function WalletScreen({
   }, [connector, connect, createWalletsIfNeeded, onWalletAdd])
 
   return (
-    <Column stretch>
+    <Column backgroundColor="backgroundAccent" stretch>
       <StatusBar barStyle="light-content" />
-      <ScreenGradientBackground />
 
       <Column {...pick(rest)} stretch onLayout={handleContainerLayout}>
-        <Header height={HEADER_HEIGHT} opacity={headerOpacity} onAction={handleHeaderAction} />
-
-        <BottomSheet
+        <Header onAction={handleHeaderAction} />
+        <Row backgroundColor="background" height="8px" my={4} fullWidth />
+        <LightSectionControl
+          items={sections}
+          selectedValue={currentSection}
+          onChange={(value) => setCurrentSection(value as Section)}
+        />
+        {/* <BottomSheet
           backgroundComponent={() => null}
           enableContentPanningGesture={false}
           handleComponent={() => (
@@ -141,9 +145,9 @@ function WalletScreen({
             )}
             {currentSection === Section.requests && <Requests onAccept={onRequestAccept} />}
           </SheetContainer>
-        </BottomSheet>
+        </BottomSheet> */}
 
-        <ScreenShadowContainer hideTop />
+        {/* <ScreenShadowContainer hideTop /> */}
       </Column>
     </Column>
   )

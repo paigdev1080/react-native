@@ -29,7 +29,7 @@ function WalletScreenHeaderButton({
       <IconContainer backgroundColor={backgroundColor} borderColor={borderColor}>
         {!!icon && <Icon glyph={icon.glyph} size={icon.size} />}
       </IconContainer>
-      <Text color="textContrast" mt={3} numberOfLines={1} semiBold>
+      <Text color="text" mt={3} numberOfLines={1} semiBold>
         {title}
       </Text>
     </Container>

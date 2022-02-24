@@ -32,7 +32,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
 
   return (
     <Container height={height} opacity={opacity} px={5} py={3}>
-      <Text color="textContrast" fontSize={2} numberOfLines={1}>
+      <Text color="text" fontSize={2} numberOfLines={1}>
         My Balance
       </Text>
       <Row height={30} mt={3}>
@@ -43,7 +43,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
             </EyeIconContainer>
           </BalanceButtonContainer>
         )}
-        <Text color="textContrast" fontSize={3} semiBold>
+        <Text color="text" fontSize={3} semiBold>
           {numeral(value).format('$0,0.00')}
         </Text>
       </Row>

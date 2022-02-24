@@ -20,6 +20,7 @@ import CurrencyAmountInput from './CurrencyAmountInput'
 import CurrencyInput from './CurrencyInput'
 import GifSearch from './GifSearch'
 import ImageModal from './ImageModal'
+import LightSectionControl from './LightSectionControl'
 import MemoPhrase from './MemoPhrase'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
@@ -53,6 +54,7 @@ export {
   CurrencyInput,
   GifSearch,
   ImageModal,
+  LightSectionControl,
   MemoPhrase,
   MessageApplications,
   MessageInput,
