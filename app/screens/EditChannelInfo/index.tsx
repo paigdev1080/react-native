@@ -16,8 +16,7 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Divider, TextControl } from 'screens/CreateChannel/styles'
-
+import { SeparationLine, TextInput } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import CustomSetNewPhoto from 'components/blocks/CustomSetNewPhoto'
 import { LoaderModal } from 'components/blocks/modals'
@@ -36,6 +35,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
 
   const navigation = useNavigation()
   const s = useScopedI18n('header.userGroupProfile')
+  const sc = useScopedI18n('screen.createConversation')
 
   const channelId = route.params?.channelId
 
@@ -179,20 +179,9 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
           size={56}
           onChange={handlePhotoChange}
         />
-        <TextControl
-          autoCapitalize="none"
-          autoCorrect={false}
-          border="1px solid #e6e6e6"
-          borderRadius={10}
-          height={46}
-          left={56 + 32}
-          pb={4}
-          pl={4}
-          placeholder="Enter channel name"
-          position="absolute"
-          pt={4}
-          right={5}
-          top={3}
+        <TextInput
+          ml={5}
+          placeholder={sc('form.label.channelName')}
           value={name}
           onChangeText={setName}
         />
@@ -200,21 +189,11 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
       <Row px={5}>
         <CustomSetNewPhoto onChange={handlePhotoChange} />
       </Row>
-      <Divider border=".5px solid #e8e8e8" m={5} />
+      <SeparationLine m={5} />
       <Row>
-        <TextControl
-          autoCapitalize="none"
-          autoCorrect={false}
-          border="1px solid #e6e6e6"
-          borderRadius={10}
-          height={46}
-          left={16}
-          pb={4}
-          pl={4}
-          placeholder="Description (optional)"
-          position="absolute"
-          pt={4}
-          right={5}
+        <TextInput
+          mx={5}
+          placeholder={sc('form.label.description')}
           value={description}
           onChangeText={setDescription}
         />

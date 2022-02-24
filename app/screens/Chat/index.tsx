@@ -15,11 +15,9 @@ import { CHANNELS_QUERY_LIMIT } from 'constants/values'
 
 import { useAppBecomeActive } from 'hooks'
 
-import { ChannelDefaultList } from 'components/blocks'
+import { ChannelDefaultList, FloatingButton } from 'components/blocks'
 import { HeaderButton } from 'components/new/ui'
-import { Column, GradientButton, Icon } from 'components/ui'
-
-import { FABContainer } from './styles'
+import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onCreateConversation?: () => void
@@ -86,13 +84,13 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onSearchChannel 
         onChannelPress={onOpenConversation}
         onLoadMore={handleLoadMore}
       />
-
-      <FABContainer bottom={6} right={5}>
-        <GradientButton
-          icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
-          onPress={onCreateConversation}
-        />
-      </FABContainer>
+      <FloatingButton
+        bottom={6}
+        icon={plusIcon}
+        iconSize={17}
+        right={5}
+        onPress={onCreateConversation}
+      />
     </Column>
   )
 }
