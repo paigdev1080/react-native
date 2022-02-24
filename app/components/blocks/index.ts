@@ -21,6 +21,7 @@ import CurrencyInput from './CurrencyInput'
 import FloatingButton from './FloatingButton'
 import GifSearch from './GifSearch'
 import ImageModal from './ImageModal'
+import LightSectionControl from './LightSectionControl'
 import MemoPhrase from './MemoPhrase'
 import MessageApplications from './MessageApplications'
 import MessageInput from './MessageInput'
@@ -59,6 +60,7 @@ export {
   FloatingButton,
   GifSearch,
   ImageModal,
+  LightSectionControl,
   MemoPhrase,
   MessageApplications,
   MessageInput,

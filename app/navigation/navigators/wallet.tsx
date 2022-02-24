@@ -4,9 +4,12 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
+import t from 'services/i18n'
 import { useSafeAreaInsets } from 'services/safeArea'
 
 import { WalletInfoScreen, WalletScreen } from 'screens'
+
+import { TitledHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -67,14 +70,18 @@ function WalletNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: () => null,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
-      <Stack.Screen name={Routes.Wallet}>
+      <Stack.Screen
+        name={Routes.Wallet}
+        options={{
+          title: t('screen.wallet.title'),
+        }}
+      >
         {(props) => (
           <WalletScreen
             {...props}
-            mt={insets.top}
             onRequest={handleWalletRequest}
             onRequestAccept={handleWalletRequestAccept}
             onSend={handleWalletSend}
@@ -85,7 +92,12 @@ function WalletNavigator() {
         )}
       </Stack.Screen>
 
-      <Stack.Screen name={Routes.WalletInfo}>
+      <Stack.Screen
+        name={Routes.WalletInfo}
+        options={{
+          header: () => null,
+        }}
+      >
         {(props) => (
           <WalletInfoScreen
             {...props}

@@ -2,13 +2,14 @@ import React, { useMemo } from 'react'
 import { pick } from '@styled-system/props'
 import { MarginProps } from 'styled-system'
 
+import BitcoinIcon from 'assets/images/icons/coins/bitcoin.svg'
+import EthereumIcon from 'assets/images/icons/coins/ethereum.svg'
+
 import { COIN } from 'constants/wallet'
 
 import { Column } from 'components/ui/View'
 
-import BitcoinIcon from './Bitcoin'
 import CakeIcon from './Cake'
-import EthereumIcon from './Ethereum'
 import { Placeholder } from './styles'
 import TronIcon from './Tron'
 import USDTIcon from './USDT'
@@ -23,11 +24,11 @@ function CurrencyIcon({ coin, size, ...rest }: Props) {
   const content = useMemo(() => {
     switch (coin) {
       case COIN.bitcoin:
-        return <BitcoinIcon size={size} />
+        return <BitcoinIcon />
       case COIN.cake:
         return <CakeIcon size={size} />
       case COIN.ethereum:
-        return <EthereumIcon size={size} />
+        return <EthereumIcon />
       case COIN.tron:
         return <TronIcon size={size} />
       case COIN.usdt:

@@ -1,13 +1,13 @@
 import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
-import { BackgroundColorProps, BorderColorProps, styleFn } from 'styled-system'
+import { BackgroundColorProps, styleFn } from 'styled-system'
 
 import { getSpace } from 'services/theme'
 
 type ContainerProps = { hidden?: boolean }
-type IconContainerProps = BackgroundColorProps & BorderColorProps
+type IconContainerProps = BackgroundColorProps
 
-const ICON_CONTAINER_SIZE = 32
+const ICON_CONTAINER_SIZE = 42
 
 const containerHiddenCss: styleFn = ({ hidden }) =>
   hidden &&
@@ -28,20 +28,12 @@ const backgroundColor: styleFn = ({ backgroundColor: color }) =>
     background-color: ${themeGet(color)};
   `
 
-const borderColor: styleFn = ({ borderColor: color }) =>
-  color &&
-  css`
-    border-color: ${themeGet(color)};
-  `
-
 export const IconContainer = styled.View<IconContainerProps>`
   align-items: center;
   justify-content: center;
   width: ${ICON_CONTAINER_SIZE}px;
   height: ${ICON_CONTAINER_SIZE}px;
-  border: solid 2px transparent;
   border-radius: ${getSpace(2)}px;
 
   ${backgroundColor}
-  ${borderColor}
 `

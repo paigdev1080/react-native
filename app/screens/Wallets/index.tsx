@@ -21,7 +21,7 @@ function WalletsScreen({ onWalletSelect }: Props) {
   }
 
   return (
-    <Column p={5}>
+    <Column p={5} stretch>
       <WalletList wallets={data?.wallets} onSelect={onWalletSelect} />
     </Column>
   )
