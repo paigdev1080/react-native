@@ -18,8 +18,8 @@ const titleActiveCss: styleFn = ({ active }) =>
   `
 
 export const Title = styled(Text).attrs({
-  fontSize: 2,
-  semiBold: true,
+  fontSize: 1,
+  medium: true,
 })<ThemeProps>`
   color: ${getColor('textClue')};
 
