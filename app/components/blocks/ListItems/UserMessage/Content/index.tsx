@@ -54,14 +54,14 @@ function Content({ children, incoming = false, onURLPress, ...rest }: Props) {
 
         if (segment.schema === '@') {
           acc.push(
-            <Text color="accentDark" key={segment.text + index} semiBold>
+            <Text color={incoming ? 'text' : 'textContrast'} key={segment.text + index} semiBold>
               {segment.text}
             </Text>,
           )
         } else {
           acc.push(
             <Text
-              color="accentDark"
+              color={incoming ? 'text' : 'textContrast'}
               key={segment.text + index}
               underline
               onPress={() => onURLPress?.(segment.url)}
@@ -79,7 +79,7 @@ function Content({ children, incoming = false, onURLPress, ...rest }: Props) {
     )
 
     return elements
-  }, [children, onURLPress])
+  }, [children, incoming, onURLPress])
 
   return (
     <Text color={incoming ? 'text' : 'textContrast'} lineHeight={1} {...pick(rest)}>
