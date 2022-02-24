@@ -95,7 +95,7 @@ function AudioMessage({ message, incoming = false, extended = false }: Props) {
   return (
     <Bubble incoming={incoming} p={3} stretch>
       {incoming && extended && (
-        <Text color="accent" fontSize={0} mb={2} medium>
+        <Text color="accent" fontSize={0} mb={3} medium>
           {nickname}
         </Text>
       )}

@@ -6,7 +6,7 @@ import { Text } from 'components/ui'
 export const Value = styled(Text).attrs({
   numberOfLines: 2,
 })`
-  font-size: ${themeGet('fontSizes.0')}px;
   text-align: center;
+  font-size: ${themeGet('fontSizes.0')}px;
   color: ${themeGet('colors.textClue')};
 `

@@ -39,21 +39,21 @@ type Props = React.ComponentProps<typeof Text> & {
 }
 
 function TextMessage({ message, extended = false, incoming = false, onURLPress }: Props) {
-  const content = message.content || ''
   const nickname = message.user ? Utils.User.getNickname(message.user) : ''
+  const value = message.content || ''
 
   const formattedSegments = useMemo(() => {
     let last = 0
-    const segments = linkifier.match(content)
+    const segments = linkifier.match(value)
 
-    if (!segments) return content
+    if (!segments) return value
 
     const elements = transform<linkify.Match, (string | JSX.Element)[]>(
       segments,
       (acc, segment, index, items) => {
         const isLastSegment = items.length === index + 1
-        const textPrev = content.substring(last, segment.index)
-        const textNext = content.substring(segment.lastIndex)
+        const textPrev = value.substring(last, segment.index)
+        const textNext = value.substring(segment.lastIndex)
 
         if (textPrev) acc.push(textPrev)
 
@@ -84,12 +84,12 @@ function TextMessage({ message, extended = false, incoming = false, onURLPress }
     )
 
     return elements
-  }, [content, incoming, onURLPress])
+  }, [value, incoming, onURLPress])
 
   return (
     <Bubble incoming={incoming} p={3}>
       {incoming && extended && (
-        <Text color="accent" fontSize={0} mb={2} medium>
+        <Text color="accent" fontSize={0} mb={3} medium>
           {nickname}
         </Text>
       )}
