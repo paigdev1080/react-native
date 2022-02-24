@@ -3,7 +3,7 @@ import Video, { OnProgressData } from 'react-native-video'
 
 import Utils from 'utils'
 
-import { Row } from 'components/new/ui'
+import { Column, Row } from 'components/new/ui'
 import { Text } from 'components/ui'
 
 import { Bubble } from '../styles'
@@ -21,9 +21,12 @@ type Props = {
   message: Api.ChatMessage
 }
 
+const DEFAULT_TIME_TEXT = Utils.Audio.mSS(0)
+
 function AudioMessage({ message, incoming = false, extended = false }: Props) {
   const [playbackState, setPlaybackState] = useState<PlaybackState>(PlaybackState.Initial)
   const [progress, setProgress] = useState(0)
+  const [playbackText, setPlaybackText] = useState(DEFAULT_TIME_TEXT)
 
   const nickname = message.user ? Utils.User.getNickname(message.user) : ''
   const attachment = message.attachments[0]
@@ -33,6 +36,11 @@ function AudioMessage({ message, incoming = false, extended = false }: Props) {
     () =>
       typeof attachment?.meta === 'string' ? JSON.parse(attachment.meta) : attachment?.meta || {},
     [attachment],
+  )
+
+  const durationText = useMemo(
+    () => (meta?.duration ? Utils.Audio.mSS(meta.duration) : DEFAULT_TIME_TEXT),
+    [meta],
   )
 
   const handleAction = () => {
@@ -61,6 +69,7 @@ function AudioMessage({ message, incoming = false, extended = false }: Props) {
     setTimeout(() => {
       try {
         setProgress(0)
+        setPlaybackText(DEFAULT_TIME_TEXT)
       } catch (error) {} // eslint-disable-line no-empty
     }, 100)
   }
@@ -80,6 +89,7 @@ function AudioMessage({ message, incoming = false, extended = false }: Props) {
         ? playbackMillis / durationMillis
         : 0,
     )
+    setPlaybackText(Utils.Audio.mSS(playbackMillis))
   }
 
   return (
@@ -90,9 +100,21 @@ function AudioMessage({ message, incoming = false, extended = false }: Props) {
         </Text>
       )}
 
-      <Row alignCenter>
+      <Row>
         <PlayButton incoming={incoming} playbackState={playbackState} onPress={handleAction} />
-        <Bar incoming={incoming} ml={3} progress={progress} />
+
+        <Column ml={3} justifyCenter stretch>
+          <Bar incoming={incoming} progress={progress} />
+
+          <Row mt={2} justifyBetween>
+            <Text color={incoming ? 'text' : 'textContrast'} fontSize={0}>
+              {playbackText}
+            </Text>
+            <Text color={incoming ? 'text' : 'textContrast'} fontSize={0}>
+              {durationText}
+            </Text>
+          </Row>
+        </Column>
       </Row>
 
       {playbackState !== PlaybackState.Initial && (

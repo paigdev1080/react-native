@@ -94,8 +94,8 @@ function MessageList({ messages = [], extended = false, onURLPresent, ...rest }:
               incoming={incoming}
               item={item.data}
               mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
-              pl={incoming ? 5 : 10}
-              pr={incoming ? 10 : 5}
+              pl={incoming ? 5 : 11}
+              pr={incoming ? 11 : 5}
               sameUser={sameUser}
               onURLPresent={onURLPresent}
             />

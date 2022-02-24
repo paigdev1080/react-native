@@ -11,7 +11,6 @@ import { AttachmentListItem } from 'components/blocks/ListItems'
 import UserImage from 'components/blocks/UserImage'
 import { Column, Hyperlink, Icon, Row } from 'components/ui'
 
-import Audio from './Audio'
 import ImageVideo from './ImageVideo'
 import ReplyToMessage from './ReplyToMessage'
 import { ATTACHMENT_SIZE, Bubble, Time } from './styles'
@@ -94,20 +93,21 @@ function UserMessageItem({
           />
         )
       case ChatAttachmentKind.Audio:
-        return (
-          <Audio
-            attachment={attachment}
-            incoming={info.incoming}
-            key={attachment.id}
-            onLongPress={() => {
-              onMessageActions?.(attachment)
-            }}
-          />
-        )
+        break
+      // return (
+      //   <Audio
+      //     attachment={attachment}
+      //     incoming={info.incoming}
+      //     key={attachment.id}
+      //     onLongPress={() => {
+      //       onMessageActions?.(attachment)
+      //     }}
+      //   />
+      // )
       default:
         return null
     }
-  }, [info, message, onAttachmentPresent, onMessageActions])
+  }, [message, onAttachmentPresent, onMessageActions])
 
   const readStatus = useMemo(() => {
     if (info.incoming) return null

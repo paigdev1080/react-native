@@ -14,7 +14,7 @@ function Bar({ incoming = false, progress = 0, ...rest }: Props) {
   const progressPercentage = useMemo(() => `${progress * 100}%`, [progress])
 
   return (
-    <Row {...pick(rest)} height="4px" alignCenter stretch>
+    <Row {...pick(rest)} height="4px" alignCenter>
       <Track incoming={incoming} />
       <ProgressTrack incoming={incoming} width={progressPercentage} />
     </Row>
