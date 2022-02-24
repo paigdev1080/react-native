@@ -19,11 +19,12 @@ type Props = {
   extended?: boolean
   incoming?: boolean
   message: Api.ChatMessage
+  onLongPress?: () => void
 }
 
 const DEFAULT_TIME_TEXT = Utils.Audio.mSS(0)
 
-function AudioMessage({ message, incoming = false, extended = false }: Props) {
+function AudioMessage({ message, incoming = false, extended = false, onLongPress }: Props) {
   const [playbackState, setPlaybackState] = useState<PlaybackState>(PlaybackState.Initial)
   const [progress, setProgress] = useState(0)
   const [playbackText, setPlaybackText] = useState(DEFAULT_TIME_TEXT)
@@ -93,7 +94,7 @@ function AudioMessage({ message, incoming = false, extended = false }: Props) {
   }
 
   return (
-    <Bubble incoming={incoming} p={3} stretch>
+    <Bubble incoming={incoming} p={3} stretch onLongPress={() => onLongPress?.()}>
       {incoming && extended && (
         <Text color="accent" fontSize={0} mb={3} medium>
           {nickname}

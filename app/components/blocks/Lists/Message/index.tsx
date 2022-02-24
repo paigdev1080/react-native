@@ -1,4 +1,12 @@
-import React, { ComponentProps, useCallback, useMemo } from 'react'
+import React, {
+  ComponentProps,
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ListRenderItem } from 'react-native'
 
 import transform from 'lodash/transform'
@@ -6,12 +14,16 @@ import transform from 'lodash/transform'
 import { ChatMessageKind, ChatMessageSystemKind } from 'constants/values'
 
 import { useApp } from 'services/app'
+import { deleteAttachment } from 'services/data'
+import t, { useScopedI18n } from 'services/i18n'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
 import DateMessageItem from 'components/blocks/ListItems/DateMessage'
 import SystemMessageItem from 'components/blocks/ListItems/SystemMessage'
 import UserMessageItem from 'components/blocks/ListItems/UserMessage'
+import { ActionSheet, ActivityIndicator, Column } from 'components/new/ui'
 import { FlatList } from 'components/ui'
 
 type Item =
@@ -20,249 +32,284 @@ type Item =
   | { id: string; type: 'Transaction'; data: Api.ChatMessage }
   | { id: string; type: 'User'; data: Api.ChatMessage }
 
+enum SheetOptionId {
+  DeleteAttachment = 1,
+  DeleteMessage,
+  EditMessage,
+  Reply,
+}
+
+interface SheetOption {
+  id: SheetOptionId
+  title: string
+}
+
 type Props = ComponentProps<typeof FlatList> & {
+  actionsDisabled?: boolean
   extended?: boolean
+  loadingMore?: boolean
   messages?: Api.ChatMessage[]
+  onAttachmentPresent?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
+  onDeleteMessage?: (message: Api.ChatMessage) => void
+  onEditMessage?: (message: Api.ChatMessage) => void
+  onLoadMore?: () => void
+  onMessageReply?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
+  onSystemMessageAction?: (message: Api.ChatMessage) => void
   onURLPresent?: (url: string) => void
 }
 
-function MessageList({ messages = [], extended = false, onURLPresent, ...rest }: Props) {
-  const { viewer } = useApp()
-
-  const data = useMemo(
-    () =>
-      transform<Api.ChatMessage, Item[]>(
-        messages,
-        (acc, message, index) => {
-          const nextMessage = messages[index + 1] || null
-          const sameDate = Utils.Chat.isSameDate(message, nextMessage)
-
-          if (message.kind === ChatMessageKind.System) {
-            if (
-              message.systemKind === ChatMessageSystemKind.SendCrypto ||
-              message.systemKind === ChatMessageSystemKind.RequestCrypto
-            ) {
-              acc.push({
-                id: `Transaction-${message.transactionId || message.requestCryptoId}`,
-                type: 'Transaction',
-                data: message,
-              })
-            } else {
-              acc.push({
-                id: `Participant-${message.id}`,
-                type: 'System',
-                data: message,
-              })
-            }
-          } else {
-            acc.push({
-              id: `User-${message.id}`,
-              type: 'User',
-              data: message,
-            })
-          }
-
-          if (!sameDate) {
-            acc.push({
-              id: `Date-${index}`,
-              type: 'Date',
-              data: message.createdAt,
-            })
-          }
-        },
-        [],
-      ),
-    [messages],
-  )
-
-  const renderItem = useCallback<ListRenderItem<Item>>(
-    ({ item, index }) => {
-      const nextItem = data[index - 1] || null
-      const currItemUserBased = item.type === 'User' || item.type === 'Transaction'
-      const nextItemUserBased = nextItem?.type === 'User' || nextItem?.type === 'Transaction'
-      const userBased = currItemUserBased && nextItemUserBased
-
-      const sameDate = userBased ? Utils.Chat.isSameDate(item.data, nextItem.data) : false
-      const sameUser = userBased ? Utils.Chat.isSameUser(item.data, nextItem.data) : false
-      const incoming = currItemUserBased ? item.data.userId !== viewer?.id : true
-
-      switch (item.type) {
-        case 'User':
-          return (
-            <UserMessageItem
-              extended={extended}
-              incoming={incoming}
-              item={item.data}
-              mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
-              pl={incoming ? 5 : 11}
-              pr={incoming ? 11 : 5}
-              sameUser={sameUser}
-              onURLPresent={onURLPresent}
-            />
-          )
-        case 'System':
-          return <SystemMessageItem item={item.data} my={3} px={5} />
-        case 'Date':
-          return <DateMessageItem item={item.data} my={4} />
-        default:
-          return null
-      }
-    },
-    [data, extended, viewer?.id, onURLPresent],
-  )
-
-  return (
-    <FlatList
-      {...rest}
-      data={data}
-      initialNumToRender={15}
-      py={5}
-      renderItem={renderItem}
-      inverted
-      // onEndReached={loadingMore || !hasMore ? undefined : onLoadMore}
-      // onEndReachedThreshold={loadingMore || !hasMore ? undefined : 0.4}
-    />
-  )
+interface Ref {
+  scrollTo: (payload: { offset: number; animated?: boolean }) => void
+  scrollToBottom: (animated?: boolean) => void
 }
 
+const MessageList = forwardRef<Ref, Props>(
+  (
+    {
+      messages = [],
+      extended = false,
+      actionsDisabled = false,
+      loadingMore = false,
+      onAttachmentPresent,
+      onDeleteMessage,
+      onEditMessage,
+      onLoadMore,
+      onMessageReply,
+      onSystemMessageAction,
+      onURLPresent,
+      ...rest
+    },
+    ref,
+  ) => {
+    const listRef = useRef<any>()
+    const [currentMessage, setCurrentMessage] = useState<Api.ChatMessage>()
+    const [sheetVisible, setSheetVisible] = useState(false)
+    const [currentAttachment, setCurrentAttachment] = useState<Api.ChatAttachment>()
+    const { viewer } = useApp()
+    const s = useScopedI18n('block.lists.message')
+
+    const data = useMemo(
+      () =>
+        transform<Api.ChatMessage, Item[]>(
+          messages,
+          (acc, message, index) => {
+            const nextMessage = messages[index + 1] || null
+            const sameDate = Utils.Chat.isSameDate(message, nextMessage)
+
+            if (message.kind === ChatMessageKind.System) {
+              if (
+                message.systemKind === ChatMessageSystemKind.SendCrypto ||
+                message.systemKind === ChatMessageSystemKind.RequestCrypto
+              ) {
+                acc.push({
+                  id: `Transaction-${message.transactionId || message.requestCryptoId}`,
+                  type: 'Transaction',
+                  data: message,
+                })
+              } else {
+                acc.push({ id: `Participant-${message.id}`, type: 'System', data: message })
+              }
+            } else {
+              acc.push({ id: `User-${message.id}`, type: 'User', data: message })
+            }
+
+            if (!sameDate) {
+              acc.push({ id: `Date-${index}`, type: 'Date', data: message.createdAt })
+            }
+          },
+          [],
+        ),
+      [messages],
+    )
+
+    const sheetOptions = useMemo(() => {
+      if (!currentMessage) return []
+
+      const result: SheetOption[] = []
+
+      if (currentMessage.userId === viewer?.id) {
+        if (currentAttachment) {
+          result.push({
+            id: SheetOptionId.DeleteAttachment,
+            title: s('action.message.option.deleteAttachment'),
+          })
+        }
+        result.push({
+          id: SheetOptionId.DeleteMessage,
+          title: s('action.message.option.deleteMessage'),
+        })
+        if (currentMessage.content) {
+          result.push({
+            id: SheetOptionId.EditMessage,
+            title: s('action.message.option.editMessage'),
+          })
+        }
+      }
+      result.push({
+        id: SheetOptionId.Reply,
+        title: s('action.message.option.reply'),
+      })
+
+      return result
+    }, [currentAttachment, currentMessage, viewer, s])
+
+    const scrollTo = useCallback((options: { animated?: boolean; offset: number }) => {
+      if (listRef.current && options) {
+        listRef.current.scrollToOffset(options)
+      }
+    }, [])
+
+    const scrollToBottom = useCallback(
+      (animated = true) => {
+        scrollTo({ offset: 0, animated })
+      },
+      [scrollTo],
+    )
+
+    useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
+
+    const handleMessageActions = useCallback(
+      (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => {
+        if (actionsDisabled) return
+
+        setCurrentMessage(message)
+        setCurrentAttachment(attachment)
+        setSheetVisible(true)
+      },
+      [actionsDisabled],
+    )
+
+    const handleAttachmentPresent = useCallback(
+      (message: Api.ChatMessage, attachment: Api.ChatAttachment) => {
+        onAttachmentPresent?.(message, attachment)
+      },
+      [onAttachmentPresent],
+    )
+
+    const handleDeleteAttachment = useCallback(async () => {
+      if (!currentAttachment) return
+
+      try {
+        await deleteAttachment(currentAttachment)
+      } catch (error: any) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      } finally {
+        setCurrentAttachment(undefined)
+      }
+    }, [currentAttachment])
+
+    const handleSheetClose = useCallback(
+      (optionId) => {
+        setSheetVisible(false)
+
+        if (!currentMessage) return
+
+        switch (optionId) {
+          case SheetOptionId.DeleteAttachment:
+            handleDeleteAttachment().then()
+            break
+          case SheetOptionId.DeleteMessage:
+            onDeleteMessage?.(currentMessage)
+            break
+          case SheetOptionId.EditMessage:
+            onEditMessage?.(currentMessage)
+            break
+          case SheetOptionId.Reply:
+            onMessageReply?.(currentMessage, currentAttachment)
+            break
+          default:
+            break
+        }
+      },
+      [
+        currentAttachment,
+        currentMessage,
+        handleDeleteAttachment,
+        onDeleteMessage,
+        onEditMessage,
+        onMessageReply,
+      ],
+    )
+
+    const renderItem = useCallback<ListRenderItem<Item>>(
+      ({ item, index }) => {
+        const nextItem = data[index - 1] || null
+        const currItemUserBased = item.type === 'User' || item.type === 'Transaction'
+        const nextItemUserBased = nextItem?.type === 'User' || nextItem?.type === 'Transaction'
+        const userBased = currItemUserBased && nextItemUserBased
+
+        const sameDate = userBased ? Utils.Chat.isSameDate(item.data, nextItem.data) : false
+        const sameUser = userBased ? Utils.Chat.isSameUser(item.data, nextItem.data) : false
+        const incoming = currItemUserBased ? item.data.userId !== viewer?.id : true
+
+        switch (item.type) {
+          case 'User':
+            return (
+              <UserMessageItem
+                extended={extended}
+                incoming={incoming}
+                item={item.data}
+                mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
+                pl={incoming ? 5 : 11}
+                pr={incoming ? 11 : 5}
+                sameUser={sameUser}
+                onAttachmentPresent={(attachment: Api.ChatAttachment) => {
+                  handleAttachmentPresent(item.data, attachment)
+                }}
+                onMessageActions={(attachment?: Api.ChatAttachment) => {
+                  handleMessageActions(item.data, attachment)
+                }}
+                onURLPresent={onURLPresent}
+              />
+            )
+          case 'System':
+            return <SystemMessageItem item={item.data} my={3} px={5} />
+          case 'Date':
+            return <DateMessageItem item={item.data} my={4} />
+          default:
+            return null
+        }
+      },
+      [data, extended, viewer?.id, onURLPresent, handleAttachmentPresent, handleMessageActions],
+    )
+
+    const renderFooter = useCallback(() => {
+      if (!loadingMore) return null
+
+      return (
+        <Column mb={4} alignCenter>
+          <ActivityIndicator color="accent" size={24} />
+        </Column>
+      )
+    }, [loadingMore])
+
+    return (
+      <>
+        <FlatList
+          {...rest}
+          ListFooterComponent={renderFooter}
+          data={data}
+          initialNumToRender={15}
+          py={5}
+          ref={listRef}
+          renderItem={renderItem}
+          inverted
+          onEndReached={loadingMore ? undefined : onLoadMore}
+          onEndReachedThreshold={loadingMore ? undefined : 0.4}
+        />
+
+        <ActionSheet
+          options={sheetOptions}
+          title={s('action.message.title')}
+          visible={sheetVisible}
+          onClose={handleSheetClose}
+        />
+      </>
+    )
+  },
+)
+
 export default MessageList
-
-// import { ListRenderItem } from 'react-native'
-
-// import { useApp } from 'services/app'
-// import { useScopedI18n } from 'services/i18n'
-
-// import ParticipantItem from 'components/blocks/ListItems/Participant'
-// import { ActionSheet } from 'components/new/ui'
-// import { FlatList } from 'components/ui'
-
-// import { ItemSeparator } from './styles'
-
-// type Props = ComponentProps<typeof FlatList> & {
-//   // actionsDisabled?: boolean
-//   // loadingMore: boolean
-//   // messages: App.ChatMessage[]
-//   // showAvatar: boolean
-//   // onAttachmentPresent?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
-//   // onDeleteMessage?: (message: Api.ChatMessage) => void
-//   // onEditMessage?: (message: Api.ChatMessage) => void
-//   // onLoadMore: () => void
-//   // onMessageReply?: (message: Api.ChatMessage, attachment?: App.ChatAttachment) => void
-//   // onSystemMessageAction?: (message: Api.ChatMessage) => void
-//   // onURLPresent?: (url: string) => void
-//   // creatorId?: string
-//   // hasMore?: boolean
-//   // isViewerAdmin?: boolean
-//   // loadingMore?: boolean
-//   // participants?: Api.ChatParticipant[]
-//   // onParticipantAccessChange?: (participant: Api.ChatParticipant, admin: boolean) => void
-//   // onParticipantRemove?: (participant: Api.ChatParticipant) => void
-//   // onLoadMore?: () => void
-// }
-
-// enum ActionSheetOptionId {
-//   PromoteToAdmin = 'PromoteToAdmin',
-//   DemoteToMember = 'DemoteToMember',
-//   Remove = 'Remove',
-// }
-// interface Option {
-//   id: ActionSheetOptionId
-//   title: string
-// }
-
-// function ParticipantList({
-//   participants = [],
-//   creatorId,
-//   isViewerAdmin = false,
-//   hasMore = false,
-//   loadingMore = false,
-//   onParticipantAccessChange,
-//   onParticipantRemove,
-//   onLoadMore,
-//   ...rest
-// }: Props) {
-//   const [actionSheetVisible, setActionSheetVisible] = useState(false)
-//   const [currentParticipant, setCurrentParticipant] = useState<Api.ChatParticipant>()
-//   const { viewer } = useApp()
-//   const s = useScopedI18n('block.lists.participant')
-
-//   const actionSheetOptions = useMemo(() => {
-//     if (!currentParticipant) return []
-
-//     const result: Option[] = []
-
-//     if (currentParticipant.admin) {
-//       result.push({
-//         id: ActionSheetOptionId.DemoteToMember,
-//         title: s('action.demoteToMember'),
-//       })
-//     } else {
-//       result.push({
-//         id: ActionSheetOptionId.PromoteToAdmin,
-//         title: s('action.promoteToAdmin'),
-//       })
-//     }
-
-//     if (currentParticipant.user?.id !== viewer?.id) {
-//       result.push({
-//         id: ActionSheetOptionId.Remove,
-//         title: s('action.remove'),
-//       })
-//     }
-
-//     return result
-//   }, [currentParticipant, viewer?.id, s])
-
-//   const handleSheetClose = useCallback(
-//     (optionId?: string | number) => {
-//       setActionSheetVisible(false)
-
-//       if (!currentParticipant || !optionId) return
-
-//       switch (optionId as ActionSheetOptionId) {
-//         case ActionSheetOptionId.PromoteToAdmin:
-//           onParticipantAccessChange?.(currentParticipant, true)
-//           break
-//         case ActionSheetOptionId.DemoteToMember:
-//           onParticipantAccessChange?.(currentParticipant, false)
-//           break
-//         case ActionSheetOptionId.Remove:
-//           onParticipantRemove?.(currentParticipant)
-//           break
-//         default:
-//           break
-//       }
-//     },
-//     [currentParticipant, onParticipantAccessChange, onParticipantRemove],
-//   )
-
-//   const handleItemActions = useCallback((item: Api.ChatParticipant) => {
-//     setCurrentParticipant(item)
-//     setActionSheetVisible(true)
-//   }, [])
-
-//   const renderUser = useCallback<ListRenderItem<Api.ChatParticipant>>(
-//     ({ item }) => (
-//       <ParticipantItem
-//         item={item}
-//         px={5}
-//         showActions={item.user?.id !== creatorId && isViewerAdmin}
-//         onActions={() => handleItemActions(item)}
-//       />
-//     ),
-//     [creatorId, isViewerAdmin, handleItemActions],
-//   )
-
-//   return (
-//     <>
-//       <ActionSheet
-//         options={actionSheetOptions}
-//         title="Member"
-//         visible={actionSheetVisible}
-//         onClose={handleSheetClose}
-//       />
-//     </>
-//   )
-// }
-
-// export default ParticipantList

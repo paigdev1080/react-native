@@ -559,6 +559,25 @@
           "demoteToMember": "Demote to member",
           "remove": "Remove"
         }
+      },
+      "message": {
+        "participantItem": {
+          "phrase": {
+            "participantJoined": "{{nickname}} has joined the channel",
+            "participantLeft": "{{nickname}} has left the channel"
+          }
+        },
+        "action": {
+          "message": {
+            "title": "Message",
+            "option": {
+              "editMessage": "Edit message",
+              "deleteMessage": "Delete message",
+              "deleteAttachment": "Delete attachment",
+              "reply": "Reply"
+            }
+          }
+        }
       }
     },
     "listItems": {

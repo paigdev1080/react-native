@@ -12,60 +12,84 @@ type Props = {
   extended?: boolean
   incoming?: boolean
   message: Api.ChatMessage
+  onAttachmentPress?: (attachment: App.ChatAttachment) => void
+  onAttachmentLongPress?: (attachment: App.ChatAttachment) => void
+  onLongPress?: () => void
 }
 
 const LARGE_PHOTO_RATIO = 223 / 150
 const SMALL_PHOTO_RATIO = 110 / 70
 
-function ImageVideoMessage({ message, incoming, extended }: Props) {
+function ImageVideoMessage({
+  message,
+  incoming,
+  extended,
+  onAttachmentPress,
+  onAttachmentLongPress,
+  onLongPress,
+}: Props) {
   const nickname = message.user ? Utils.User.getNickname(message.user) : ''
 
   const content = useMemo(() => {
+    const renderCell = (
+      attachment: Api.ChatAttachment,
+      { stretch, ml, ratio = 1 }: { stretch?: boolean; ml?: number; ratio?: number } = {},
+    ) => (
+      <Cell
+        attachment={attachment}
+        ml={ml}
+        ratio={ratio}
+        stretch={stretch}
+        onLongPress={() => onAttachmentLongPress?.(attachment)}
+        onPress={() => onAttachmentPress?.(attachment)}
+      />
+    )
+
+    if (message.attachments.length === 0) {
+      return null
+    }
     if (message.attachments.length === 1) {
-      return <Cell attachment={message.attachments[0]} ratio={LARGE_PHOTO_RATIO} />
+      return renderCell(message.attachments[0], { ratio: LARGE_PHOTO_RATIO })
     }
     if (message.attachments.length === 2) {
       return (
         <Row>
-          <Cell attachment={message.attachments[0]} ratio={SMALL_PHOTO_RATIO} stretch />
-          <Cell attachment={message.attachments[1]} ml={1} ratio={SMALL_PHOTO_RATIO} stretch />
+          {renderCell(message.attachments[0], { ratio: SMALL_PHOTO_RATIO, stretch: true })}
+          {renderCell(message.attachments[1], { ratio: SMALL_PHOTO_RATIO, stretch: true, ml: 1 })}
         </Row>
       )
     }
     if (message.attachments.length === 3) {
       return (
         <Column>
-          <Cell attachment={message.attachments[0]} ratio={LARGE_PHOTO_RATIO} />
+          {renderCell(message.attachments[0], { ratio: LARGE_PHOTO_RATIO })}
 
           <Row mt={1}>
-            <Cell attachment={message.attachments[1]} ratio={SMALL_PHOTO_RATIO} stretch />
-            <Cell attachment={message.attachments[2]} ml={1} ratio={SMALL_PHOTO_RATIO} stretch />
-          </Row>
-        </Column>
-      )
-    }
-    if (message.attachments.length >= 4) {
-      // TODO: Handle more than 4 attachments
-      return (
-        <Column>
-          <Row>
-            <Cell attachment={message.attachments[0]} ratio={SMALL_PHOTO_RATIO} stretch />
-            <Cell attachment={message.attachments[1]} ml={1} ratio={SMALL_PHOTO_RATIO} stretch />
-          </Row>
-
-          <Row mt={1}>
-            <Cell attachment={message.attachments[2]} ratio={SMALL_PHOTO_RATIO} stretch />
-            <Cell attachment={message.attachments[3]} ml={1} ratio={SMALL_PHOTO_RATIO} stretch />
+            {renderCell(message.attachments[1], { ratio: SMALL_PHOTO_RATIO, stretch: true })}
+            {renderCell(message.attachments[2], { ratio: SMALL_PHOTO_RATIO, stretch: true, ml: 1 })}
           </Row>
         </Column>
       )
     }
 
-    return null
-  }, [message.attachments])
+    // TODO: Handle more than 4 attachments
+    return (
+      <Column>
+        <Row>
+          {renderCell(message.attachments[0], { ratio: SMALL_PHOTO_RATIO, stretch: true })}
+          {renderCell(message.attachments[1], { ratio: SMALL_PHOTO_RATIO, stretch: true, ml: 1 })}
+        </Row>
+
+        <Row mt={1}>
+          {renderCell(message.attachments[2], { ratio: SMALL_PHOTO_RATIO, stretch: true })}
+          {renderCell(message.attachments[3], { ratio: SMALL_PHOTO_RATIO, stretch: true, ml: 1 })}
+        </Row>
+      </Column>
+    )
+  }, [message.attachments, onAttachmentPress, onAttachmentLongPress])
 
   return (
-    <Bubble incoming={incoming} stretch>
+    <Bubble incoming={incoming} stretch onLongPress={() => onLongPress?.()}>
       {incoming && extended && (
         <Column p={3}>
           <Text color="accent" fontSize={0} medium>
@@ -74,7 +98,7 @@ function ImageVideoMessage({ message, incoming, extended }: Props) {
         </Column>
       )}
 
-      <Column p={1} pt={0}>
+      <Column p={1} pt={incoming && extended ? 0 : 1}>
         {content}
       </Column>
     </Bubble>

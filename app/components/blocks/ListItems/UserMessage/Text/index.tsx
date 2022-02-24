@@ -35,10 +35,17 @@ type Props = React.ComponentProps<typeof Text> & {
   message: Api.ChatMessage
   extended?: boolean
   incoming?: boolean
+  onLongPress?: () => void
   onURLPress?: (url: string) => void
 }
 
-function TextMessage({ message, extended = false, incoming = false, onURLPress }: Props) {
+function TextMessage({
+  message,
+  extended = false,
+  incoming = false,
+  onLongPress,
+  onURLPress,
+}: Props) {
   const nickname = message.user ? Utils.User.getNickname(message.user) : ''
   const value = message.content || ''
 
@@ -87,7 +94,7 @@ function TextMessage({ message, extended = false, incoming = false, onURLPress }
   }, [value, incoming, onURLPress])
 
   return (
-    <Bubble incoming={incoming} p={3}>
+    <Bubble incoming={incoming} p={3} onLongPress={() => onLongPress?.()}>
       {incoming && extended && (
         <Text color="accent" fontSize={0} mb={3} medium>
           {nickname}

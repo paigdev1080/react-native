@@ -99,240 +99,238 @@ const MessageList = forwardRef<Ref, Props>(
     const { viewer } = useApp()
     const s = useScopedI18n('block.messageList')
 
-    const data = useMemo(
-      () =>
-        transform(
-          messages,
-          (acc: Item[], message, index) => {
-            const nextMessage = messages[index + 1] || null
-            const sameDate = Utils.Chat.isSameDate(message, nextMessage)
+    // const data = useMemo(
+    //   () =>
+    //     transform(
+    //       messages,
+    //       (acc: Item[], message, index) => {
+    //         const nextMessage = messages[index + 1] || null
+    //         const sameDate = Utils.Chat.isSameDate(message, nextMessage)
 
-            if (
-              message.systemKind === ChatMessageSystemKind.SendCrypto ||
-              message.systemKind === ChatMessageSystemKind.RequestCrypto
-            ) {
-              acc.push({
-                showAvatar,
-                id: `${ItemType.Transaction}-${message.transactionId || message.requestCryptoId}`,
-                type: ItemType.Transaction,
-                data: message,
-              })
-            } else if (
-              message.systemKind === ChatMessageSystemKind.ParticipantJoined ||
-              message.systemKind === ChatMessageSystemKind.ParticipantLeft
-            ) {
-              acc.push({
-                showAvatar,
-                id: `${ItemType.Participant}-${message.id}`,
-                type: ItemType.Participant,
-                data: message,
-              })
-            } else {
-              acc.push({
-                showAvatar,
-                id: `${ItemType.UserMessage}-${message.id}`,
-                type: ItemType.UserMessage,
-                data: message,
-              })
-            }
+    //         if (
+    //           message.systemKind === ChatMessageSystemKind.SendCrypto ||
+    //           message.systemKind === ChatMessageSystemKind.RequestCrypto
+    //         ) {
+    //           acc.push({
+    //             showAvatar,
+    //             id: `${ItemType.Transaction}-${message.transactionId || message.requestCryptoId}`,
+    //             type: ItemType.Transaction,
+    //             data: message,
+    //           })
+    //         } else if (
+    //           message.systemKind === ChatMessageSystemKind.ParticipantJoined ||
+    //           message.systemKind === ChatMessageSystemKind.ParticipantLeft
+    //         ) {
+    //           acc.push({
+    //             showAvatar,
+    //             id: `${ItemType.Participant}-${message.id}`,
+    //             type: ItemType.Participant,
+    //             data: message,
+    //           })
+    //         } else {
+    //           acc.push({
+    //             showAvatar,
+    //             id: `${ItemType.UserMessage}-${message.id}`,
+    //             type: ItemType.UserMessage,
+    //             data: message,
+    //           })
+    //         }
 
-            if (!sameDate) {
-              acc.push({
-                id: `${ItemType.DateSeparator}-${index}`,
-                type: ItemType.DateSeparator,
-                data: message.createdAt,
-              })
-            }
-          },
-          [],
-        ),
-      [showAvatar, messages],
-    )
+    //         if (!sameDate) {
+    //           acc.push({
+    //             id: `${ItemType.DateSeparator}-${index}`,
+    //             type: ItemType.DateSeparator,
+    //             data: message.,
+    //           })
+    //         }
+    //       },
+    //       [],
+    //     ),
+    //   [showAvatar, messages],
+    // )
 
-    const keyExtractor = useCallback((item: Item) => item.id, [])
+    // const keyExtractor = useCallback((item: Item) => item.id, [])
 
-    const scrollTo = useCallback((options: { animated?: boolean; offset: number }) => {
-      if (listRef.current && options) {
-        listRef.current.scrollToOffset(options)
-      }
-    }, [])
+    // const scrollTo = useCallback((options: { animated?: boolean; offset: number }) => {
+    //   if (listRef.current && options) {
+    //     listRef.current.scrollToOffset(options)
+    //   }
+    // }, [])
 
-    const scrollToBottom = useCallback(
-      (animated = true) => {
-        scrollTo({ offset: 0, animated })
-      },
-      [scrollTo],
-    )
+    // const scrollToBottom = useCallback(
+    //   (animated = true) => {
+    //     scrollTo({ offset: 0, animated })
+    //   },
+    //   [scrollTo],
+    // )
 
-    const handleMessageActions = useCallback(
-      (message: Api.ChatMessage) => (attachment?: Api.ChatAttachment) => {
-        if (actionsDisabled) return
+    // const handleMessageActions = useCallback(
+    //   (message: Api.ChatMessage) => (attachment?: Api.ChatAttachment) => {
+    //     if (actionsDisabled) return
 
-        setCurrentMessage(message)
-        setCurrentAttachment(attachment)
-        setActionSheetVisible(true)
-      },
-      [actionsDisabled],
-    )
+    //     setCurrentMessage(message)
+    //     setCurrentAttachment(attachment)
+    //     setActionSheetVisible(true)
+    //   },
+    //   [actionsDisabled],
+    // )
 
-    const handleAttachmentPresent = useCallback(
-      (message) => (attachment) => {
-        onAttachmentPresent?.(message, attachment)
-      },
-      [onAttachmentPresent],
-    )
+    // const handleAttachmentPresent = useCallback(
+    //   (message) => (attachment) => {
+    //     onAttachmentPresent?.(message, attachment)
+    //   },
+    //   [onAttachmentPresent],
+    // )
 
-    const handleDeleteAttachment = useCallback(async () => {
-      if (!currentAttachment) return
+    // const handleDeleteAttachment = useCallback(async () => {
+    //   if (!currentAttachment) return
 
-      try {
-        await deleteAttachment(currentAttachment)
-      } catch (error) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
-      } finally {
-        setCurrentAttachment(undefined)
-      }
-    }, [currentAttachment])
+    //   try {
+    //     await deleteAttachment(currentAttachment)
+    //   } catch (error) {
+    //     showError({
+    //       title: t('common.toastMessage.error.title'),
+    //       message: Utils.Error.formatMessage(error.message),
+    //     })
+    //   } finally {
+    //     setCurrentAttachment(undefined)
+    //   }
+    // }, [currentAttachment])
 
-    const renderItem = useCallback(
-      ({ item, index }) => {
-        const nextItem = data[index - 1] || null
-        const nextItemUserBased =
-          nextItem?.type === ItemType.UserMessage ||
-          nextItem?.type === ItemType.Transaction ||
-          nextItem?.type === ItemType.Participant
+    // const renderItem = useCallback(
+    //   ({ item, index }) => {
+    //     const nextItem = data[index - 1] || null
+    //     const nextItemUserBased =
+    //       nextItem?.type === ItemType.UserMessage ||
+    //       nextItem?.type === ItemType.Transaction ||
+    //       nextItem?.type === ItemType.Participant
 
-        switch (item.type) {
-          case ItemType.UserMessage:
-            return (
-              <UserMessageItem
-                message={item.data}
-                nextMessage={nextItemUserBased ? nextItem.data : null}
-                showAvatar={item.showAvatar}
-                viewer={viewer}
-                onAttachmentPresent={handleAttachmentPresent(item.data)}
-                onMessageActions={handleMessageActions(item.data)}
-                onURLPresent={onURLPresent}
-              />
-            )
-          case ItemType.Participant:
-            return (
-              <ParticipantItem
-                message={item.data}
-                nextMessage={nextItemUserBased ? nextItem.data : null}
-                showAvatar={item.showAvatar}
-                viewer={viewer}
-              />
-            )
-          case ItemType.Transaction:
-            return (
-              <TransactionItem
-                message={item.data}
-                nextMessage={nextItemUserBased ? nextItem.data : null}
-                showAvatar={item.showAvatar}
-                viewer={viewer}
-                onAction={() => {
-                  onSystemMessageAction?.(item.data)
-                }}
-              />
-            )
-          case ItemType.DateSeparator:
-            return <DateSeparatorItem date={item.data} />
-          default:
-            return null
-        }
-      },
+    //     switch (item.type) {
+    //       case ItemType.UserMessage:
+    //         return (
+    //           <UserMessageItem
+    //             message={item.data}
+    //             nextMessage={nextItemUserBased ? nextItem.data : null}
+    //             showAvatar={item.showAvatar}
+    //             viewer={viewer}
 
-      [
-        data,
-        handleAttachmentPresent,
-        handleMessageActions,
-        viewer,
-        onSystemMessageAction,
-        onURLPresent,
-      ],
-    )
+    //           />
+    //         )
+    //       case ItemType.Participant:
+    //         return (
+    //           <ParticipantItem
+    //             message={item.data}
+    //             nextMessage={nextItemUserBased ? nextItem.data : null}
+    //             showAvatar={item.showAvatar}
+    //             viewer={viewer}
+    //           />
+    //         )
+    //       case ItemType.Transaction:
+    //         return (
+    //           <TransactionItem
+    //             message={item.data}
+    //             nextMessage={nextItemUserBased ? nextItem.data : null}
+    //             showAvatar={item.showAvatar}
+    //             viewer={viewer}
+    //             onAction={() => {
+    //               onSystemMessageAction?.(item.data)
+    //             }}
+    //           />
+    //         )
+    //       case ItemType.DateSeparator:
+    //         return <DateSeparatorItem date={item.data} />
+    //       default:
+    //         return null
+    //     }
+    //   },
 
-    const messageSheetOptions = useMemo(() => {
-      if (!currentMessage) return []
+    //   [
+    //     data,
+    //     handleAttachmentPresent,
+    //     handleMessageActions,
+    //     viewer,
+    //     onSystemMessageAction,
+    //     onURLPresent,
+    //   ],
+    // )
 
-      const result: ActionSheetProps['options'] = []
+    // const messageSheetOptions = useMemo(() => {
+    //   if (!currentMessage) return []
 
-      if (currentMessage.userId === viewer?.id) {
-        if (currentAttachment) {
-          result.push({
-            id: ActionSheetOption.DeleteAttachment,
-            title: s('action.message.option.deleteAttachment'),
-          })
-        }
+    //   const result: ActionSheetProps['options'] = []
 
-        result.push({
-          id: ActionSheetOption.DeleteMessage,
-          title: s('action.message.option.deleteMessage'),
-        })
+    //   if (currentMessage.userId === viewer?.id) {
+    //     if (currentAttachment) {
+    //       result.push({
+    //         id: ActionSheetOption.DeleteAttachment,
+    //         title: s('action.message.option.deleteAttachment'),
+    //       })
+    //     }
 
-        if (currentMessage.content) {
-          result.push({
-            id: ActionSheetOption.EditMessage,
-            title: s('action.message.option.editMessage'),
-          })
-        }
-      }
+    //     result.push({
+    //       id: ActionSheetOption.DeleteMessage,
+    //       title: s('action.message.option.deleteMessage'),
+    //     })
 
-      result.push({
-        id: ActionSheetOption.Reply,
-        title: s('action.message.option.reply'),
-      })
+    //     if (currentMessage.content) {
+    //       result.push({
+    //         id: ActionSheetOption.EditMessage,
+    //         title: s('action.message.option.editMessage'),
+    //       })
+    //     }
+    //   }
 
-      return result
-    }, [currentAttachment, currentMessage, viewer, s])
+    //   result.push({
+    //     id: ActionSheetOption.Reply,
+    //     title: s('action.message.option.reply'),
+    //   })
 
-    const renderFooter = useCallback(() => {
-      if (!loadingMore) return null
+    //   return result
+    // }, [currentAttachment, currentMessage, viewer, s])
 
-      return (
-        <Column mb={4} alignCenter>
-          <Indicator />
-        </Column>
-      )
-    }, [loadingMore])
+    // const renderFooter = useCallback(() => {
+    //   if (!loadingMore) return null
 
-    const handleActionSheetClose = useCallback(
-      (option) => {
-        setActionSheetVisible(false)
-        if (!currentMessage) return
+    //   return (
+    //     <Column mb={4} alignCenter>
+    //       <Indicator />
+    //     </Column>
+    //   )
+    // }, [loadingMore])
 
-        switch (option) {
-          case ActionSheetOption.DeleteAttachment:
-            handleDeleteAttachment().then()
-            break
-          case ActionSheetOption.DeleteMessage:
-            onDeleteMessage?.(currentMessage)
-            break
-          case ActionSheetOption.EditMessage:
-            onEditMessage?.(currentMessage)
-            break
-          case ActionSheetOption.Reply:
-            onMessageReply?.(currentMessage, currentAttachment)
-            break
-          default:
-            break
-        }
-      },
-      [
-        currentAttachment,
-        currentMessage,
-        handleDeleteAttachment,
-        onDeleteMessage,
-        onEditMessage,
-        onMessageReply,
-      ],
-    )
+    // const handleActionSheetClose = useCallback(
+    //   (option) => {
+    //     setActionSheetVisible(false)
+    //     if (!currentMessage) return
 
-    useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
+    //     switch (option) {
+    //       case ActionSheetOption.DeleteAttachment:
+    //         handleDeleteAttachment().then()
+    //         break
+    //       case ActionSheetOption.DeleteMessage:
+    //         onDeleteMessage?.(currentMessage)
+    //         break
+    //       case ActionSheetOption.EditMessage:
+    //         onEditMessage?.(currentMessage)
+    //         break
+    //       case ActionSheetOption.Reply:
+    //         onMessageReply?.(currentMessage, currentAttachment)
+    //         break
+    //       default:
+    //         break
+    //     }
+    //   },
+    //   [
+    //     currentAttachment,
+    //     currentMessage,
+    //     handleDeleteAttachment,
+    //     onDeleteMessage,
+    //     onEditMessage,
+    //     onMessageReply,
+    //   ],
+    // )
+
+    // useImperativeHandle(ref, () => ({ scrollTo, scrollToBottom }), [scrollTo, scrollToBottom])
 
     return (
       <>

@@ -18,6 +18,8 @@ type Props = ComponentProps<typeof Row> & {
   sameUser?: boolean
   showAvatar?: boolean
   item: Api.ChatMessage
+  onAttachmentPresent?: (attachment: App.ChatAttachment) => void
+  onMessageActions?: (attachment?: App.ChatAttachment) => void
   onURLPresent?: (url: string) => void
 }
 
@@ -26,6 +28,8 @@ function UserMessageItem({
   incoming = false,
   sameUser = false,
   extended = false,
+  onAttachmentPresent,
+  onMessageActions,
   onURLPresent,
   ...rest
 }: Props) {
@@ -38,6 +42,7 @@ function UserMessageItem({
           extended={extended}
           incoming={incoming}
           message={item}
+          onLongPress={onMessageActions}
           onURLPress={onURLPresent}
         />
       )
@@ -48,13 +53,29 @@ function UserMessageItem({
     switch (attachment?.kind) {
       case ChatAttachmentKind.Image:
       case ChatAttachmentKind.Video:
-        return <ImageVideoMessage extended={extended} incoming={incoming} message={item} />
+        return (
+          <ImageVideoMessage
+            extended={extended}
+            incoming={incoming}
+            message={item}
+            onAttachmentLongPress={onMessageActions}
+            onAttachmentPress={onAttachmentPresent}
+            onLongPress={onMessageActions}
+          />
+        )
       case ChatAttachmentKind.Audio:
-        return <AudioMessage extended={extended} incoming={incoming} message={item} />
+        return (
+          <AudioMessage
+            extended={extended}
+            incoming={incoming}
+            message={item}
+            onLongPress={onMessageActions}
+          />
+        )
       default:
         return null
     }
-  }, [item, incoming, extended, onURLPresent])
+  }, [item, incoming, extended, onURLPresent, onMessageActions, onAttachmentPresent])
 
   return (
     <Row {...pick(rest)}>
@@ -77,4 +98,7 @@ function UserMessageItem({
   )
 }
 
-export default memo(UserMessageItem, arePropsEqual<Props>(['onURLPresent']))
+export default memo(
+  UserMessageItem,
+  arePropsEqual<Props>(['onAttachmentPresent', 'onMessageActions', 'onURLPresent']),
+)
