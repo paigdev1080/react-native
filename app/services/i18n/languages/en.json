@@ -564,8 +564,8 @@
     "listItems": {
       "systemMessage": {
         "phrase": {
-          "participantJoined": "{{nickname}} has joined the channel",
-          "participantLeft": "{{nickname}} has left the channel"
+          "participantJoined": "has joined the channel",
+          "participantLeft": "has left the channel"
         }
       }
     },

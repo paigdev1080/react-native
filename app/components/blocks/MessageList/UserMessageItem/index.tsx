@@ -68,15 +68,15 @@ function UserMessageItem({
     const attachment = message.attachments?.[0]
 
     switch (attachment?.kind) {
-      case ChatAttachmentKind.Image:
-      case ChatAttachmentKind.Video:
-        return (
-          <ImageVideo
-            attachments={message.attachments}
-            onLongPress={onMessageActions}
-            onPress={onAttachmentPresent}
-          />
-        )
+      // case ChatAttachmentKind.Image:
+      // case ChatAttachmentKind.Video:
+      //   return (
+      //     <ImageVideo
+      //       attachments={message.attachments}
+      //       onLongPress={onMessageActions}
+      //       onPress={onAttachmentPresent}
+      //     />
+      //   )
       case ChatAttachmentKind.Animation:
         return (
           <AttachmentListItem

@@ -8,7 +8,8 @@ import { useScopedI18n } from 'services/i18n'
 import Utils from 'utils'
 
 import { Row } from 'components/new/ui'
-import { Text } from 'components/ui'
+
+import { Value } from './styles'
 
 type Props = ComponentProps<typeof Row> & {
   item: Api.ChatMessage
@@ -22,19 +23,25 @@ function SystemMessageItem({ item, ...rest }: Props) {
 
     switch (item.systemKind) {
       case ChatMessageSystemKind.ParticipantJoined:
-        return s('phrase.participantJoined', { nickname })
+        return (
+          <Value>
+            <Value medium>{nickname}</Value> {s('phrase.participantJoined')}
+          </Value>
+        )
       case ChatMessageSystemKind.ParticipantLeft:
-        return s('phrase.participantLeft', { nickname })
+        return (
+          <Value>
+            <Value medium>{nickname}</Value> {s('phrase.participantLeft')}
+          </Value>
+        )
       default:
-        return item.content
+        return <Value>{item.content}</Value>
     }
   }, [item, s])
 
   return (
     <Row {...pick(rest)} justifyCenter>
-      <Text color="textClue" fontSize={0} alignCenter medium>
-        {content}
-      </Text>
+      {content}
     </Row>
   )
 }

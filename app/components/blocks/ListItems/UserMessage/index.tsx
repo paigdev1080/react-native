@@ -11,6 +11,7 @@ import UserImage from 'components/blocks/UserImage'
 import { Column, Row } from 'components/new/ui'
 
 import AudioMessage from './Audio'
+import ImageVideoMessage from './ImageVideo'
 import TextMessage from './Text'
 
 type Props = ComponentProps<typeof Row> & {
@@ -45,6 +46,9 @@ function UserMessageItem({
     const attachment = item.attachments?.[0]
 
     switch (attachment?.kind) {
+      case ChatAttachmentKind.Image:
+      case ChatAttachmentKind.Video:
+        return <ImageVideoMessage extended={extended} incoming={incoming} message={item} />
       case ChatAttachmentKind.Audio:
         return <AudioMessage extended={extended} incoming={incoming} message={item} />
       default:
