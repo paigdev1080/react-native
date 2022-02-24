@@ -33,6 +33,10 @@ export enum Routes {
   ChannelSearch = 'ChannelSearch',
   ChannelUserSearch = 'ChannelUserSearch',
 
+  CreateGroup = 'CreateGroup',
+  CreateGroupMembers = 'CreateGroupMembers',
+  GroupNavigator = 'GroupNavigator',
+
   ConversationNavigator = 'ConversationNavigator',
   Conversation = 'Conversation',
   ConversationMessageAttachments = 'ConversationMessageAttachments',

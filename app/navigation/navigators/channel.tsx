@@ -172,15 +172,13 @@ function ChannelNavigator({ route }) {
       <Stack.Screen
         name={Routes.ChannelInfo}
         options={{
-          header: (props) => (
-            <ChannelInfoHeader {...props} channelId={route.params?.params?.channelId} />
-          ),
+          header: (props) => <ChannelInfoHeader {...props} channelId={route.params?.channelId} />,
         }}
       >
         {(props) => (
           <ChannelInfoScreen
             {...props}
-            channelId={route.params?.params?.channelId}
+            channelId={route.params?.channelId}
             onMembersOpen={handleChannelMembersOpen}
           />
         )}
