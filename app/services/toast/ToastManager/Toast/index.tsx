@@ -1,6 +1,7 @@
 import React from 'react'
 
-import { Container, Details, Indicator, IndicatorContainer, Message, Title } from './styles'
+import Indicator from './Indicator'
+import { Container, Details, Message, Title } from './styles'
 
 type Props = {
   error?: boolean
@@ -15,14 +16,16 @@ function Toast({ title, message, success, error, info }: Props) {
   const hasMessage = !!message
 
   return (
-    <Container>
-      <IndicatorContainer>
-        <Indicator error={error} info={info} success={success} />
-      </IndicatorContainer>
+    <Container error={error} info={info} success={success}>
+      <Indicator error={error} info={info} success={success} />
 
       <Details>
-        {hasTitle && <Title semiBold>{title}</Title>}
-        {hasMessage && <Message hasTitle={hasTitle}>{message}</Message>}
+        {hasTitle && !hasMessage && <Title semiBold>{title}</Title>}
+        {hasMessage && (
+          <Message hasTitle={hasTitle} medium>
+            {message}
+          </Message>
+        )}
       </Details>
     </Container>
   )

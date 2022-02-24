@@ -5,21 +5,35 @@ import { mapToTheme } from 'services/theme'
 
 import { Text } from 'components/ui'
 
+const containerColorCss: styleFn = ({ success, error, info }) => {
+  let color = 'components.toast.container.backgroundColor.info'
+  if (success) color = 'components.toast.container.backgroundColor.success'
+  if (info) color = 'components.toast.container.backgroundColor.info'
+  if (error) color = 'components.toast.container.backgroundColor.error'
+  return css`
+    background-color: ${mapToTheme(color)};
+  `
+}
+
 export const Container = styled.View`
   flex-direction: row;
   margin-horizontal: ${mapToTheme('components.toast.container.marginHorizontal')};
+  padding-horizontal: ${mapToTheme('components.toast.container.paddingHorizontal')};
   min-height: ${mapToTheme('components.toast.container.minHeight')};
   border-width: ${mapToTheme('components.toast.container.border.width')};
   border-color: ${mapToTheme('components.toast.container.border.color')};
   border-radius: ${mapToTheme('components.toast.container.border.radius')};
-  background-color: ${mapToTheme('components.toast.container.backgroundColor')};
   overflow: hidden;
+  align-items: center;
+  ${containerColorCss}
 `
 
 export const Details = styled.View`
   flex: 1;
   padding-vertical: ${mapToTheme('components.toast.details.paddingVertical')};
   padding-right: ${mapToTheme('components.toast.details.paddingRight')};
+  padding-left: ${mapToTheme('components.toast.details.paddingLeft')};
+  justify-content: center;
 `
 
 export const Title = styled(Text).attrs({
@@ -42,16 +56,4 @@ export const Message = styled(Text).attrs({
   font-size: ${mapToTheme('components.toast.message.fontSize')};
 
   ${messageHasTitleCss}
-`
-
-export const IndicatorContainer = styled.View`
-  padding-vertical: ${mapToTheme('components.toast.indicatorContainer.paddingVertical')};
-  padding-horizontal: ${mapToTheme('components.toast.indicatorContainer.paddingHorizontal')};
-`
-
-export const Indicator = styled.View`
-  width: ${mapToTheme('components.toast.indicator.size')};
-  aspect-ratio: 1;
-  border-radius: ${mapToTheme('components.toast.indicator.border.radius')};
-  background-color: ${mapToTheme('components.toast.indicator.backgroundColor')};
 `
