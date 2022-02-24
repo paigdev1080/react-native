@@ -51,6 +51,7 @@ import ChangePINNavigator from './changePIN'
 import ChannelNavigator from './channel'
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
+import GroupNavigator from './group'
 import RequestCoinsNavigator from './requestCoins'
 import RequestDetailNavigator from './requestDetail'
 import SendCoinsNavigator from './sendCoins'
@@ -120,6 +121,16 @@ function MainNavigator() {
     },
     [navigation],
   )
+
+  const handleCreateChannel = useCallback(() => {
+    navigation.navigate(Routes.CreateChannel)
+  }, [navigation])
+
+  const handleCreateGroup = useCallback(() => {
+    navigation.navigate(Routes.GroupNavigator, {
+      screen: Routes.CreateGroupMembers,
+    })
+  }, [navigation])
 
   const handleAttachmentsOpen = useCallback(
     (channelId: string) => {
@@ -210,6 +221,12 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleShowChannelSearch = useCallback(() => {
+    navigation.navigate(Routes.ChannelNavigator, {
+      screen: Routes.ChannelSearch,
+    })
+  }, [navigation])
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
@@ -232,6 +249,7 @@ function MainNavigator() {
         <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={ChannelNavigator} name={Routes.ChannelNavigator} />
+        <Stack.Screen component={GroupNavigator} name={Routes.GroupNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
         <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator} />
@@ -394,7 +412,13 @@ function MainNavigator() {
           }}
         >
           {(props) => (
-            <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation} />
+            <CreateConversationScreen
+              {...props}
+              onCreateChannel={handleCreateChannel}
+              onCreateGroup={handleCreateGroup}
+              onOpenConversation={handleOpenConversation}
+              onSearch={handleShowChannelSearch}
+            />
           )}
         </Stack.Screen>
 

@@ -2,20 +2,20 @@ import React, { useCallback, useEffect, useState } from 'react'
 
 import { chevronRightIcon } from 'assets/images'
 
+import { useScopedI18n } from 'services/i18n'
+
 import Utils from 'utils'
 
-import { FABContainer } from 'screens/Chat/styles'
-
+import { FloatingButton, SeparationLine, TextInput } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
-import { Column, GradientButton, Icon, Row } from 'components/ui'
-
-import { Divider, TextControl } from './styles'
+import { Column, Row } from 'components/ui'
 
 type Props = {
   onFinish?: (data: App.ChannelCreateData) => void
 }
 
 function CreateChannelScreen({ onFinish }: Props) {
+  const s = useScopedI18n('screen.createConversation')
   const [name, setName] = useState<string | undefined>(undefined)
   const [description, setDescription] = useState<string | undefined>(undefined)
   const [fileURI, setFileURI] = useState<string | undefined | null>(undefined)
@@ -43,56 +43,33 @@ function CreateChannelScreen({ onFinish }: Props) {
     })
   }, [name, description, fileURI, invitationToken, pictureFile, onFinish])
 
-  // TODO: unbelievably bad layout. should be rewritten
   return (
-    <Column pt={4} stretch>
-      <Row mb={4} px={5} alignCenter>
+    <Column pt={4} px={5} stretch>
+      <Row alignCenter>
         <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
-        <TextControl
-          autoCapitalize="none"
-          autoCorrect={false}
-          border="1px solid #e6e6e6"
-          borderRadius={10}
-          height={46}
+        <TextInput
           ml={5}
-          pb={4}
-          pl={4}
-          placeholder="Enter channel name"
-          pt={4}
+          placeholder={s('form.label.channelName')}
           value={name}
           onChangeText={setName}
         />
       </Row>
-      <Divider border=".5px solid #e8e8e8" mx={5} my={2} />
+      <SeparationLine my={5} />
       <Row>
-        <TextControl
-          autoCapitalize="none"
-          autoCorrect={false}
-          border="1px solid #e6e6e6"
-          borderRadius={10}
-          height={46}
-          left={16}
-          pb={4}
-          pl={4}
-          placeholder="Description (optional)"
-          position="absolute"
-          pt={4}
-          right={5}
-          top={16}
+        <TextInput
+          placeholder={s('form.label.description')}
           value={description}
           onChangeText={setDescription}
         />
       </Row>
-      <FABContainer bottom={9} right={5}>
-        <GradientButton
-          disabled={!name || name.length < 4}
-          icon={({ tintColor }) => (
-            <Icon glyph={chevronRightIcon} size={17} tintColor={tintColor} />
-          )}
-          secondary={false}
-          onPress={handleFinish}
-        />
-      </FABContainer>
+      <FloatingButton
+        bottom={9}
+        disabled={!name || name.length < 4}
+        icon={chevronRightIcon}
+        iconSize={16}
+        right={5}
+        onPress={handleFinish}
+      />
     </Column>
   )
 }

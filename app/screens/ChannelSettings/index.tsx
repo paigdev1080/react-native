@@ -22,21 +22,16 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { FABContainer } from 'screens/Chat/styles'
-import { TextControl } from 'screens/CreateChannel/styles'
-
-import { ChannelInviteLink, SelectableContactList, UserImage } from 'components/blocks'
-import { LoaderModal } from 'components/blocks/modals'
-import { Column, GradientButton, Icon, Row, Text } from 'components/ui'
-
 import {
-  ChosenRadio,
-  ChosenRadioCircle,
-  NotChosenRadio,
-  RadioButtonContainer,
-  SelectLabel,
-  SelectRow,
-} from './styles'
+  ChannelInviteLink,
+  FloatingButton,
+  SelectableContactList,
+  SelectedContacts,
+} from 'components/blocks'
+import { LoaderModal } from 'components/blocks/modals'
+import { Column, Text } from 'components/ui'
+
+import { ChosenRadio, ChosenRadioCircle, NotChosenRadio, RadioButtonContainer } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onFinish?: (channel: Api.ChatChannel) => void
@@ -46,7 +41,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
   const [loading, setLoading] = useState(false)
   const [channelVisibility, setChannelVisibility] = useState(ChatChannelVisibility.Private)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const [chosenContacts, setChosenContacts] = useState([])
+  const [chosenContacts, setChosenContacts] = useState<Api.Contact[]>([])
 
   const [createChannel] = useMutation(createChannelMutation, {
     // TODO: hotfix for lack of proper channel updater
@@ -200,39 +195,7 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         )}
 
         {channelVisibility === ChatChannelVisibility.Public && (
-          <SelectRow borderRadius={3} py={chosenContacts.length ? '6px' : 0}>
-            {(chosenContacts.length &&
-              chosenContacts.map((contact: any) => (
-                <SelectLabel
-                  backgroundColor="#F1F1F1"
-                  borderRadius="15px"
-                  key={contact.user.login}
-                  mx={3}
-                  my={1}
-                >
-                  <UserImage
-                    image={contact.user.profile?.avatar?.medium?.url}
-                    label={contact.user.login}
-                    labelColorString={contact.user.id}
-                    size={30}
-                  />
-                  <Text fontSize={0} numberOfLines={1} pl={4} pr={4}>
-                    {contact.user.login}
-                  </Text>
-                </SelectLabel>
-              ))) || (
-              <TextControl
-                autoCapitalize="none"
-                autoCorrect={false}
-                editable={false}
-                height={46}
-                pb={4}
-                pl={4}
-                placeholder="Add people"
-                pt={4}
-              />
-            )}
-          </SelectRow>
+          <SelectedContacts contacts={chosenContacts} />
         )}
       </Column>
 
@@ -245,16 +208,15 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
         />
       )}
 
-      <FABContainer bottom={9} right={5}>
-        <GradientButton
-          disabled={!canContinue}
-          icon={({ tintColor }) => (
-            <Icon glyph={chevronRightIcon} size={17} tintColor={tintColor} />
-          )}
-          secondary={false}
-          onPress={handleFinish}
-        />
-      </FABContainer>
+      <FloatingButton
+        bottom={4}
+        disabled={!canContinue}
+        icon={chevronRightIcon}
+        iconSize={16}
+        right={5}
+        onPress={handleFinish}
+      />
+
       <LoaderModal visible={loading} />
     </Column>
   )
