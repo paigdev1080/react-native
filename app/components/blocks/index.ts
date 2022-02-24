@@ -30,7 +30,6 @@ import MessageInput from './MessageInput'
 import MessageReplyPreview from './MessageReplyPreview'
 import PermissionPopup from './PermissionPopup'
 import PhotoPicker from './PhotoPicker'
-import PlayButton from './PlayButton'
 import SearchInput from './SearchInput'
 import SectionControl from './SectionControl'
 import UserImage from './UserImage'
@@ -65,7 +64,6 @@ export {
   ParticipantList,
   PermissionPopup,
   PhotoPicker,
-  PlayButton,
   SearchInput,
   SectionControl,
   SectionItem,

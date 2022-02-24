@@ -4,6 +4,7 @@ import { padding, PaddingProps, styleFn } from 'styled-system'
 
 type BubbleProps = PaddingProps & {
   incoming?: boolean
+  stretch?: boolean
 }
 
 const bubbleIncomingCss: styleFn = ({ incoming }: BubbleProps) =>
@@ -12,6 +13,12 @@ const bubbleIncomingCss: styleFn = ({ incoming }: BubbleProps) =>
     background-color: ${themeGet('colors.accentLight')};
     border-bottom-right-radius: ${themeGet('space.3')}px;
     border-bottom-left-radius: 0;
+  `
+
+const bubbleStretchCss: styleFn = ({ stretch }: BubbleProps) =>
+  stretch &&
+  css`
+    flex: 1;
   `
 
 export const Bubble = styled.TouchableOpacity.attrs({
@@ -26,4 +33,5 @@ export const Bubble = styled.TouchableOpacity.attrs({
   ${padding}
 
   ${bubbleIncomingCss}
+  ${bubbleStretchCss}
 `

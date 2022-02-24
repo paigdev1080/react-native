@@ -66,9 +66,9 @@ function UserMessageItem({
         </Column>
       )}
 
-      <Column alignEnd={!incoming} alignStart={incoming} stretch>
+      <Row justifyEnd={!incoming} stretch>
         {content}
-      </Column>
+      </Row>
     </Row>
   )
 }

@@ -1,5 +1,6 @@
 export enum PlaybackState {
-  Pause,
-  Processing,
-  Play,
+  Initial = 'Initial',
+  Processing = 'Processing',
+  Pause = 'Pause',
+  Play = 'Play',
 }
