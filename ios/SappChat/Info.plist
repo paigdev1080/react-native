@@ -72,12 +72,9 @@
 	<string>$(PRODUCT_NAME) would like access to your photo gallery so you can share your photos and videos</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>SF-Pro-Display-Regular.ttf</string>
 		<string>Inter-SemiBold.ttf</string>
 		<string>Inter-Medium.ttf</string>
 		<string>Inter-Regular.ttf</string>
-		<string>SF-Pro-Display-Medium.ttf</string>
-		<string>SF-Pro-Display-SemiBold.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
