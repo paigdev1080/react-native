@@ -18,7 +18,7 @@ function Indicator({ height, count, index }: Props) {
 
   useEffect(() => {
     Animated.timing(animation, {
-      duration: 250,
+      duration: 200,
       useNativeDriver: true,
       easing: Easing.in(Easing.linear),
       toValue: (index || 0) * lineWidth,

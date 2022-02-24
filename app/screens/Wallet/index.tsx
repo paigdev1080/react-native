@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { StatusBar } from 'react-native'
-import BottomSheet from '@gorhom/bottom-sheet'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
 import { MarginProps } from 'styled-system'
@@ -9,13 +8,12 @@ import t from 'services/i18n'
 import { showError } from 'services/toast'
 import { useWalletConnect } from 'services/walletconnect'
 
-import { LightSectionControl, SectionControl } from 'components/blocks'
-import Wallet from 'components/blocks/WalletList/Items/Wallet'
-import { Column, Row, ScreenGradientBackground, ScreenShadowContainer } from 'components/ui'
+import { LightSectionControl } from 'components/blocks'
+import { Column, Row } from 'components/ui'
 
 import Header from './Header'
 import Requests from './Requests'
-import { HEADER_HEIGHT, SheetContainer } from './styles'
+import { SheetContainer } from './styles'
 import Transactions from './Transactions'
 import Wallets from './Wallets'
 
@@ -44,32 +42,17 @@ function WalletScreen({
   onWalletSelect,
   ...rest
 }: Props) {
-  const [containerHeight, setContainerHeight] = useState(0)
-  const [headerOpacity, setHeaderOpacity] = useState(1)
   const [currentSection, setCurrentSection] = useState<Section>(Section.wallet)
 
   const { connector, connect, createWalletsIfNeeded } = useWalletConnect()
 
-  // TODO: localize
   const sections = useMemo(
     () => [
-      { value: Section.wallet, label: 'Wallet' },
-      // {
-      //   value: Section.transactions,
-      //   label: 'Transactions',
-      // },
-      { value: Section.requests, label: 'Requests' },
+      { value: Section.wallet, label: t('screen.wallet.sections.wallet') },
+      { value: Section.requests, label: t('screen.wallet.sections.requests') },
     ],
     [],
   )
-
-  const sheetSnapPoints = useMemo(() => [containerHeight - HEADER_HEIGHT, containerHeight], [
-    containerHeight,
-  ])
-
-  const handleContainerLayout = useCallback(({ nativeEvent }) => {
-    setContainerHeight(nativeEvent.layout?.height)
-  }, [])
 
   const handleHeaderAction = useCallback(
     (action) => {
@@ -108,7 +91,7 @@ function WalletScreen({
     <Column backgroundColor="backgroundAccent" stretch>
       <StatusBar barStyle="light-content" />
 
-      <Column {...pick(rest)} stretch onLayout={handleContainerLayout}>
+      <Column {...pick(rest)} stretch>
         <Header onAction={handleHeaderAction} />
         <Row backgroundColor="background" height="8px" my={4} fullWidth />
         <LightSectionControl
@@ -116,38 +99,18 @@ function WalletScreen({
           selectedValue={currentSection}
           onChange={(value) => setCurrentSection(value as Section)}
         />
-        {/* <BottomSheet
-          backgroundComponent={() => null}
-          enableContentPanningGesture={false}
-          handleComponent={() => (
-            <Column px={6}>
-              <SectionControl
-                items={sections}
-                selectedValue={currentSection}
-                light
-                onChange={(value) => setCurrentSection(value as Section)}
-              />
-            </Column>
-          )}
-          overDragResistanceFactor={10}
-          snapPoints={sheetSnapPoints}
-          onChange={(index) => {
-            // TODO: find a way to animate opacity
-            setHeaderOpacity(1 - index)
-          }}
-        >
-          <SheetContainer>
-            {currentSection === Section.wallet && (
-              <Wallets onAdd={testWalletconnect} onSelect={onWalletSelect} />
-            )}
-            {currentSection === Section.transactions && (
-              <Transactions onSelect={onTransactionSelect} />
-            )}
-            {currentSection === Section.requests && <Requests onAccept={onRequestAccept} />}
-          </SheetContainer>
-        </BottomSheet> */}
 
-        {/* <ScreenShadowContainer hideTop /> */}
+        <SheetContainer>
+          {currentSection === Section.wallet && (
+            <Wallets onAdd={testWalletconnect} onSelect={onWalletSelect} />
+          )}
+          {currentSection === Section.transactions && (
+            <Transactions onSelect={onTransactionSelect} />
+          )}
+          {currentSection === Section.requests && <Requests onAccept={onRequestAccept} />}
+        </SheetContainer>
+
+        <Row backgroundColor="background" height="2px" fullWidth />
       </Column>
     </Column>
   )

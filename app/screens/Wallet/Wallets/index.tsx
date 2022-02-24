@@ -77,7 +77,7 @@ function WalletScreenWallets({ onAdd, onSelect }: Props) {
   )
 
   return (
-    <Column p={5} stretch>
+    <Column pt={3} stretch>
       <WalletList
         refreshing={refreshing}
         wallets={data?.wallets}
