@@ -26,9 +26,7 @@ import {
   TextInput,
 } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
-import { Column } from 'components/ui'
-
-import { ContentRow } from './styles'
+import { Column, Row } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   route: {
@@ -47,14 +45,13 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
   const [name, setName] = useState<string>()
   const [description, setDescription] = useState<string>()
 
+  const [createChannel] = useMutation(createChannelMutation)
+  const [updateChannel] = useMutation(updateChannelMutation)
+
   const handlePhotoChange = useCallback((file: App.File | null, uri?: string | null) => {
     setPictureFile(file)
     setFileURI(uri)
   }, [])
-
-  const [createChannel] = useMutation(createChannelMutation)
-
-  const [updateChannel] = useMutation(updateChannelMutation)
 
   const create = useCallback(
     async (usersIds) => {
@@ -104,15 +101,10 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
     create(userIds)
   }, [route.params?.members, create])
 
-  const membersLabel =
-    members?.length === 1
-      ? s('phrase.member.one')
-      : s('phrase.member.other', { count: members?.length })
-
   return (
     <Column stretch>
       <Column p={5}>
-        <ContentRow>
+        <Row alignCenter>
           <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
           <TextInput
             ml={5}
@@ -120,7 +112,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
             value={name}
             onChangeText={setName}
           />
-        </ContentRow>
+        </Row>
         <SeparationLine my={5} />
         <TextInput
           placeholder={s('form.label.description')}
@@ -128,7 +120,7 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
           onChangeText={setDescription}
         />
       </Column>
-      <SeparationTextLine text={membersLabel} />
+      <SeparationTextLine text={s('phrase.member', { count: members?.length ?? 0 })} />
       <SelectableContactList contacts={members || []} selectable={false} />
       <FloatingButton
         bottom={9}

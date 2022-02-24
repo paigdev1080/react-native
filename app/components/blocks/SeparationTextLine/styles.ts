@@ -1,11 +1,8 @@
 import styled from 'styled-components/native'
-import { padding, PaddingProps } from 'styled-system'
 
-import { getColor } from 'services/theme'
+import { getColor, getSpace } from 'services/theme'
 
-type ContainerProps = PaddingProps
-
-export const Container = styled.View<ContainerProps>`
+export const Container = styled.View`
+  padding: ${getSpace(3)}px ${getSpace(5)}px;
   background-color: ${getColor('backgroundAccent')};
-  ${padding}
 `

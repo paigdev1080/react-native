@@ -80,6 +80,7 @@ function CreateConversationScreen({
       title: s('phrase.newMessage'),
       renderAccessory: ({ tintColor }) => (
         // TODO: margin hotfix for RichText header layout
+        // TODO: looks like we don't need this button
         <HeaderButton mt={2} onPress={onSearch}>
           <Icon glyph={searchIcon} height={12} tintColor={tintColor} width={18} />
         </HeaderButton>

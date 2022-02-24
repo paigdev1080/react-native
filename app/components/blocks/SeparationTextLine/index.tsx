@@ -10,7 +10,7 @@ type Props = {
 
 function SeparationTextLine({ text }: Props) {
   return (
-    <Container pb={3} pl={5} pt={3}>
+    <Container>
       <Text color="textSection" fontSize={1} semiBold>
         {text}
       </Text>
