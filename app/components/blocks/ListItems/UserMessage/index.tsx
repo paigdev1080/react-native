@@ -28,7 +28,7 @@ function UserMessageItem({
   const nickname = item.user ? Utils.User.getNickname(item.user) : ''
 
   return (
-    <Row {...pick(rest)} alignEnd>
+    <Row {...pick(rest)}>
       {incoming && (
         <Column invisible={sameUser}>
           <UserImage
@@ -36,7 +36,7 @@ function UserMessageItem({
             label={nickname}
             labelColorString={item.userId}
             mr={3}
-            size={32}
+            size={34}
           />
         </Column>
       )}
