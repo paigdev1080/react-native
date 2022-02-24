@@ -20,6 +20,7 @@
     "patch": "patch-package",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
     "clean:android": "cd android/ && ./gradlew clean",
+    "typecheck": "ttsc -p .",
     "lint": "eslint 'app/**/*.{js,ts,jsx,tsx}' --fix",
     "lint:styles": "stylelint 'app/**/*.{js,ts,jsx,tsx}'",
     "version:bump:build": "react-native-version -b",

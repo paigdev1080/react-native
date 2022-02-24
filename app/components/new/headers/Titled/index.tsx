@@ -37,9 +37,9 @@ function TitledHeader({ scene, extraHeight }: Props) {
           </Text>
         </Column>
 
-        {options.renderAccessory && (
+        {!!options.renderAccessory && (
           <Column ml={4}>
-            {options.renderAccessory?.({
+            {options.renderAccessory({
               tintColor: themeGet('colors.text')({ theme }),
               activeTintColor: themeGet('colors.accent')({ theme }),
             })}
@@ -47,7 +47,7 @@ function TitledHeader({ scene, extraHeight }: Props) {
         )}
       </Row>
 
-      {extraHeight && <Row height={extraHeight}>{options.renderBottom?.()}</Row>}
+      {!!extraHeight && <Row height={extraHeight}>{options.renderBottom?.()}</Row>}
     </Column>
   )
 }
