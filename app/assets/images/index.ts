@@ -75,13 +75,6 @@ import plusIcon from './icons/plus.png'
 import profitIcon from './icons/profit.png'
 import replyArrowIcon from './icons/replyArrow.png'
 import searchIcon from './icons/search.png'
-import settingsAboutIcon from './icons/settings/about.png'
-import settingsBlockedIcon from './icons/settings/blocked.png'
-import settingsDarkModeIcon from './icons/settings/darkMode.png'
-import settingsDeactivateIcon from './icons/settings/deactivate.png'
-import settingsLanguageIcon from './icons/settings/language.png'
-import settingsLogOutIcon from './icons/settings/logOut.png'
-import settingsPrivacyIcon from './icons/settings/privacy.png'
 import shareIcon from './icons/share.png'
 import smartphoneIcon from './icons/smartphone.png'
 import smileIcon from './icons/smile.png'
@@ -94,7 +87,6 @@ import trashIcon from './icons/trash.png'
 import trashBinIcon from './icons/trashBin.png'
 import userAvatarIcon from './icons/userAvatar.png'
 import userAvatarDarkIcon from './icons/userAvatarDark.png'
-import walletconnectSmallIcon from './icons/walletconnectSmall.png'
 import accessImage from './access.png'
 import confettiImage from './confetti.png'
 import emptyDeFiImage from './emptyDeFi.png'
@@ -184,13 +176,6 @@ export {
   playCircledIcon,
   plusIcon,
   searchIcon,
-  settingsAboutIcon,
-  settingsBlockedIcon,
-  settingsDarkModeIcon,
-  settingsDeactivateIcon,
-  settingsLanguageIcon,
-  settingsLogOutIcon,
-  settingsPrivacyIcon,
   smartphoneIcon,
   smileIcon,
   sortIcon,
@@ -205,7 +190,6 @@ export {
   trustwalletSmallImage,
   userAvatarIcon,
   userAvatarDarkIcon,
-  walletconnectSmallIcon,
   accessImage,
   confettiImage,
   lockImage,

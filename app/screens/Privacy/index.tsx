@@ -1,7 +1,7 @@
 import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { lockFilledIcon, settingsBlockedIcon } from 'assets/images'
+import { lockFilledIcon } from 'assets/images'
 
 import { useScopedI18n } from 'services/i18n'
 
@@ -25,12 +25,7 @@ function PrivacyScreen({ onChangePIN, onOpenBlocked }: Props) {
         onPress={onChangePIN}
       />
       <Row mx={6} my={3} borderTop />
-      <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={settingsBlockedIcon} size={20} />}
-        title={s('button.blocked')}
-        onPress={onOpenBlocked}
-      />
+      <SettingItem px={6} title={s('button.blocked')} onPress={onOpenBlocked} />
     </ScrollView>
   )
 }

@@ -1,46 +1,26 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import { pick } from '@styled-system/props'
-import { PaddingProps } from 'styled-system'
 
-import { Row, Text } from 'components/ui'
+import { Text } from 'components/ui'
 
-import { ChevronIcon, Container } from './styles'
+import { Container, ContainerProps, IconContainer } from './styles'
 
-type Props = PaddingProps & {
-  arrowHidden?: boolean
+type Props = ContainerProps & {
+  accessory?: Element
+  disabled?: boolean
+  icon?: Element
   title: string
-  renderAccessory?: () => Element | null
-  renderIcon: () => Element
   onPress?: () => void
 }
 
-function SettingItem({
-  arrowHidden,
-  title,
-  renderIcon,
-  renderAccessory,
-  onPress,
-  ...restProps
-}: Props) {
-  const accessory = useMemo(() => {
-    if (renderAccessory) {
-      return renderAccessory()
-    }
-
-    return !arrowHidden ? <ChevronIcon /> : null
-  }, [arrowHidden, renderAccessory])
-
+function SettingItem({ accessory, disabled, icon, title, onPress, ...restProps }: Props) {
   return (
-    <Container {...pick(restProps)} onPress={onPress}>
-      <Row mr={3} width={24} justifyCenter>
-        {renderIcon()}
-      </Row>
-
-      <Text numberOfLines={1} stretch>
+    <Container {...pick(restProps)} disabled={disabled} onPress={onPress}>
+      {!!icon && <IconContainer mr={4}>{icon}</IconContainer>}
+      <Text numberOfLines={1} medium stretch>
         {title}
       </Text>
-
-      {accessory}
+      {!!accessory && accessory}
     </Container>
   )
 }
