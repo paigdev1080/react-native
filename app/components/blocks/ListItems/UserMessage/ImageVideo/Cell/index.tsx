@@ -1,11 +1,10 @@
-import React, { useMemo } from 'react'
-import { pick } from '@styled-system/props'
+import React from 'react'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
-import { useAttachmentContent } from 'services/data'
-
-import { Container, ContainerProps, Image } from './styles'
+import ImageCell from './Image'
+import { ContainerProps } from './styles'
+import VideoCell from './Video'
 
 type Props = ContainerProps & {
   attachment: Api.ChatAttachment
@@ -14,28 +13,16 @@ type Props = ContainerProps & {
   onPress?: () => void
 }
 
-function Cell({ attachment, ratio, stretch, onPress, onLongPress, ...rest }: Props) {
-  const filename = useAttachmentContent(attachment)
+function Cell({ attachment, ...rest }: Props) {
+  if (attachment.kind === ChatAttachmentKind.Image) {
+    return <ImageCell {...rest} attachment={attachment} />
+  }
 
-  const content = useMemo(() => {
-    if (attachment.kind === ChatAttachmentKind.Image) {
-      return <Image source={{ uri: filename }} />
-    }
+  if (attachment.kind === ChatAttachmentKind.Video) {
+    return <VideoCell {...rest} attachment={attachment} />
+  }
 
-    return null
-  }, [attachment, filename])
-
-  return (
-    <Container
-      {...pick(rest)}
-      aspectRatio={ratio}
-      stretch={stretch}
-      onLongPress={() => onLongPress?.()}
-      onPress={() => onPress?.()}
-    >
-      {content}
-    </Container>
-  )
+  return null
 }
 
 export default Cell

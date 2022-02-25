@@ -3,8 +3,6 @@ import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
-import { Image as ImageUI } from 'components/ui'
-
 export type ContainerProps = MarginProps &
   TouchableOpacityProps & {
     aspectRatio?: number
@@ -32,13 +30,4 @@ export const Container = styled.TouchableOpacity.attrs({
 
   ${containerAspectRatioCss}
   ${containerStretchCss}
-`
-
-export const Image = styled(ImageUI)`
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: ${themeGet('space.3')}px;
 `
