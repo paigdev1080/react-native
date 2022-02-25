@@ -1,28 +1,31 @@
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
-import { padding, PaddingProps } from 'styled-system'
+import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
-import { backArrowIcon } from 'assets/images'
+import { getColor, getSpace } from 'services/theme'
 
-import { Icon } from 'components/ui'
+export type ContainerProps = MarginProps & PaddingProps
+type IconContainerProps = MarginProps
 
-type ContainerProps = PaddingProps
+const ICON_CONTAINER_SIZE = 17
 
-export const Container = styled(TouchableOpacity).attrs({
-  activeOpacity: 0.7,
+export const Container = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.6,
 })<ContainerProps>`
   height: 56px;
   flex-direction: row;
   align-items: center;
+  padding: 0 ${getSpace(5)}px;
+  background-color: ${getColor('primary')};
 
+  ${margin}
   ${padding}
 `
 
-export const ChevronIcon = styled(Icon).attrs({
-  glyph: backArrowIcon,
-  tintColor: 'list.chevronIcon.tintColor',
-})`
-  width: 8px;
-  height: 14px;
-  transform: rotateY(180deg);
+export const IconContainer = styled.View<IconContainerProps>`
+  align-items: center;
+  justify-content: center;
+  width: ${ICON_CONTAINER_SIZE}px;
+  height: ${ICON_CONTAINER_SIZE}px;
+
+  ${margin}
 `

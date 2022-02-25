@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react'
+import React from 'react'
 import { StackHeaderProps } from '@react-navigation/stack'
 import { themeGet } from '@styled-system/theme-get'
 import { useTheme } from 'styled-components'
@@ -13,8 +13,8 @@ type Props = StackHeaderProps & {
     descriptor: {
       options: {
         title?: string
-        renderAccessory?: (data: { tintColor: string; activeTintColor: string }) => JSX.Element
-        renderBottom?: () => ReactNode
+        renderAccessory?: (data: { tintColor: string; activeTintColor: string }) => Element
+        renderBottom?: () => Element
       }
     }
   }
@@ -47,7 +47,7 @@ function TitledHeader({ scene, extraHeight }: Props) {
         )}
       </Row>
 
-      {!!extraHeight && <Row height={extraHeight}>{options.renderBottom?.()}</Row>}
+      <Row height={extraHeight}>{options.renderBottom?.()}</Row>
     </Column>
   )
 }

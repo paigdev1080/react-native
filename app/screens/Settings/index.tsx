@@ -1,19 +1,16 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Alert } from 'react-native'
 import { useMutation } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import { DateTime } from 'luxon'
 
-import {
-  settingsAboutIcon,
-  settingsDarkModeIcon,
-  settingsDeactivateIcon,
-  // settingsLanguageIcon,
-  settingsLogOutIcon,
-  settingsPrivacyIcon,
-  walletconnectSmallIcon,
-} from 'assets/images'
+import BedtimeIcon from 'assets/images/icons/bedtime.svg'
+import ExitIcon from 'assets/images/icons/exit.svg'
+import InfoOutlinedIcon from 'assets/images/icons/infoOutlined.svg'
+import LockIcon from 'assets/images/icons/lock.svg'
+import StopIcon from 'assets/images/icons/stop.svg'
+import WalletConnectIcon from 'assets/images/icons/walletConnect.svg'
 
 import deactivateMutation from 'graphql/mutations/deactivate.graphql'
 import reactivateMutation from 'graphql/mutations/reactivate.graphql'
@@ -33,10 +30,10 @@ import { LogoutCoordinator } from 'coordinators'
 import { ThemeID } from 'theme'
 
 import { SettingItem } from 'components/blocks'
-import { Icon, ScrollView, Switch, Text } from 'components/ui'
+import { ScrollView, Switch, Text } from 'components/ui'
 
 import { DeactivateModal, ReactivateModal } from './Modals'
-import { ProfileCard } from './styles'
+import ProfileCard from './ProfileCard'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onAbout?: () => void
@@ -74,14 +71,14 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     [setThemeId],
   )
 
-  const renderWalletconnectAccessory = useCallback(() => {
-    if (!connector.connected) return null
+  const renderWalletconnectAccessory = useMemo(() => {
+    if (!connector.connected) return undefined
 
     return <Text color="genericControlSecondary">{s('phrase.connected')}</Text>
   }, [connector, s])
 
-  const renderDeactivateAccessory = useCallback(() => {
-    if (!viewer?.deactivationAt) return null
+  const renderDeactivateAccessory = useMemo(() => {
+    if (!viewer?.deactivationAt) return undefined
 
     return (
       <Text>{DateTime.fromISO(viewer.deactivationAt).toLocaleString(DateTime.DATETIME_SHORT)}</Text>
@@ -137,62 +134,38 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      renderBottom: () => <ProfileCard mx={4} onPress={handleProfile} />,
+      renderBottom: () => <ProfileCard pr={6} onPress={handleProfile} />,
     })
   }, [navigation, handleProfile])
 
   return (
-    <ScrollView py={10}>
+    <ScrollView pt={3}>
       <SettingItem
-        px={6}
-        renderAccessory={() => <Switch value={theme.dark} onChange={handleModeChange} />}
-        renderIcon={() => <Icon glyph={settingsDarkModeIcon} size={20} />}
+        accessory={<Switch value={theme.dark} onChange={handleModeChange} />}
+        icon={<BedtimeIcon fill="text" />}
         title={s('button.darkMode')}
-        onPress={() => {
-          handleModeChange(!theme.dark)
-        }}
+        disabled
       />
-
+      <SettingItem icon={<LockIcon />} mt={1} title={s('button.privacy')} onPress={onPrivacy} />
+      <SettingItem icon={<InfoOutlinedIcon />} mt={1} title={s('button.about')} onPress={onAbout} />
       <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={settingsPrivacyIcon} height={21} width={16} />}
-        title={s('button.privacy')}
-        onPress={onPrivacy}
-      />
-
-      {/* <SettingItem
-        renderIcon={() => <Icon glyph={settingsLanguageIcon} size={20} />}
-        title={s('button.language')}
-      /> */}
-
-      <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={settingsAboutIcon} size={20} />}
-        title={s('button.about')}
-        onPress={onAbout}
-      />
-
-      <SettingItem
-        px={6}
-        renderAccessory={renderWalletconnectAccessory}
-        renderIcon={() => <Icon glyph={walletconnectSmallIcon} height={20} width={18} />}
+        accessory={renderWalletconnectAccessory}
+        icon={<WalletConnectIcon />}
+        mt={1}
         title={s('button.walletconnect')}
         onPress={handleWalletconnectAction}
       />
-
       <SettingItem
-        px={6}
-        renderAccessory={renderDeactivateAccessory}
-        renderIcon={() => <Icon glyph={settingsDeactivateIcon} height={25} width={24} />}
+        accessory={renderDeactivateAccessory}
+        icon={<StopIcon />}
+        mt={1}
         title={s(viewer?.deactivationAt ? 'button.reactivate' : 'button.deactivate')}
         onPress={handleActivationAction}
       />
-
       <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={settingsLogOutIcon} size={20} />}
+        icon={<ExitIcon />}
+        mt={1}
         title={s('button.logOut')}
-        arrowHidden
         onPress={LogoutCoordinator.start}
       />
 
@@ -204,7 +177,6 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
           setModalKind(undefined)
         }}
       />
-
       <ReactivateModal
         loading={loading}
         visible={modalKind === ModalKind.Reactivate}
