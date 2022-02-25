@@ -11,15 +11,16 @@ import stakingPoolQuery from 'graphql/queries/stakingPool.graphql'
 import { Coin, StakingPool } from 'constants/enums'
 import { BSC_SCAN_WALLET_ADDRESS_URL, PANCAKE_SWAP_URL, SYSTEM_FEE } from 'constants/values'
 
+import { useScopedI18n } from 'services/i18n'
 import TokensService from 'services/tokens'
 import { getCAKEInfo } from 'services/web3/contracts'
 
 import Utils from 'utils'
 
+import { Button } from 'components/blocks'
 import { SystemFeeModal } from 'components/blocks/modals'
-import { Button as DefaultBtn, Column, /* Image, */ Row, Text } from 'components/ui'
+import { Column, /* Image, */ Row, Text } from 'components/ui'
 
-import Button from './Button'
 import Chart from './Chart'
 import LinkItem from './LinkItem'
 // import { FlatList, ItemSeparator } from './styles'
@@ -36,6 +37,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
   const [info, setInfo] = useState<any | undefined>(undefined)
   const [cakeUsdt, setCakeUsdt] = useState(0)
   const [systemFeeModalVisible, setSystemFeeModalVisible] = useState(false)
+  const s = useScopedI18n('screen.defi')
 
   const { data: stakeData } = useQuery(stakeByPoolAndWalletQuery, {
     variables: {
@@ -143,14 +145,18 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
             {/* Buttons */}
             <Row mb={35} mt={15} justifyBetween>
               <Button
-                title="Explorer"
+                title={s('button.explorer')}
+                secondary
+                stretch
                 onPress={() => {
                   onURLOpen?.(`${BSC_SCAN_WALLET_ADDRESS_URL}${stake?.wallet?.address}`)
                 }}
               />
               <Row mx={3} />
               <Button
-                title="Project site"
+                title={s('button.projectSite')}
+                secondary
+                stretch
                 onPress={() => {
                   onURLOpen?.(PANCAKE_SWAP_URL)
                 }}
@@ -228,11 +234,12 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
         </Column>
 
         <Row px={5} justifyBetween>
-          <DefaultBtn title="+ STAKE" stretch onPress={onStake} />
+          <Button title={s('button.stake')} primary stretch onPress={onStake} />
           <Row mx={3} />
-          <DefaultBtn
+          <Button
             disabled={unstakeDisabled}
-            title="- UNSTAKE"
+            title={s('button.unstak')}
+            primary
             stretch
             onPress={handleUnstake}
           />

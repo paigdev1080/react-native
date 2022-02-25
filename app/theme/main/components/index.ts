@@ -5,6 +5,7 @@ import composer from './composer'
 import gradientButton from './gradientButton'
 import header from './header'
 import link from './link'
+import mainButton from './mainButton'
 import photoPicker from './photoPicker'
 import searchInput from './searchInput'
 import sectionControl from './sectionControl'
@@ -23,6 +24,7 @@ export default {
   gradientButton,
   header,
   link,
+  mainButton,
   photoPicker,
   searchInput,
   sectionControl,

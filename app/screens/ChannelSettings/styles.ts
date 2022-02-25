@@ -13,16 +13,7 @@ import {
   MarginProps,
 } from 'styled-system'
 
-import { Container } from 'screens/DeFi/Header/Button/styles'
-
 import { Row } from 'components/ui'
-
-type ButtonContainer = LayoutProps & MarginProps
-export const ButtonContainer = styled(Container)<ButtonContainer>`
-  flex-direction: row;
-  ${layout}
-  ${margin}
-`
 
 type RadioButtonContainerProps = MarginProps & FlexboxProps
 export const RadioButtonContainer = styled(TouchableOpacity)<RadioButtonContainerProps>`
