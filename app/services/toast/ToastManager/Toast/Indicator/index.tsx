@@ -7,21 +7,22 @@ import WarningMark from 'assets/images/toast/warning.svg'
 
 type Props = {
   error?: boolean
-  info?: boolean
   success?: boolean
+  warning?: boolean
 }
 
-function Indicator({ success, error, info }: Props) {
+function Indicator({ success, error, warning }: Props) {
   if (error) return <ErrorMark />
   if (success) return <SuccessMark />
-  if (info) return <InfoMark />
-  return <WarningMark />
+  if (warning) return <WarningMark />
+
+  return <InfoMark />
 }
 
 Indicator.defaultProps = {
   error: undefined,
-  info: undefined,
   success: undefined,
+  warning: undefined,
 }
 
 export default Indicator

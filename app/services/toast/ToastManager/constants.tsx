@@ -4,6 +4,7 @@ import Toast from './Toast'
 
 export enum ToastType {
   Success = 'Success',
+  Warning = 'Warning',
   Error = 'Error',
   Info = 'Info',
 }
@@ -20,8 +21,9 @@ export type Config = {
 
 export const CONFIG: Config = {
   [ToastType.Success]: (props) => <Toast success {...props} />,
+  [ToastType.Warning]: (props) => <Toast warning {...props} />,
   [ToastType.Error]: (props) => <Toast error {...props} />,
-  [ToastType.Info]: (props) => <Toast info {...props} />,
+  [ToastType.Info]: (props) => <Toast {...props} />,
 }
 
 export type TimingConfig = {

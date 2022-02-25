@@ -3,24 +3,19 @@ import palette from '../palette'
 export default {
   container: {
     backgroundColor: {
-      info: {
-        default: palette.mikadoYellow,
-      },
-      error: {
-        default: palette.coralRed,
-      },
-      success: {
-        default: palette.mountainMeadow,
-      },
-      warning: {
-        default: palette.brandeisBlue,
-      },
+      default: palette.brandeisBlue,
+      error: palette.coralRed,
+      success: palette.mountainMeadow,
+      warning: palette.mikadoYellow,
     },
     marginHorizontal: {
       default: '16px',
     },
     paddingHorizontal: {
       default: '16px',
+    },
+    paddingVertical: {
+      default: '18px',
     },
     minHeight: {
       default: '56px',
@@ -37,17 +32,6 @@ export default {
       },
     },
   },
-  details: {
-    paddingVertical: {
-      default: '6px',
-    },
-    paddingRight: {
-      default: '6px',
-    },
-    paddingLeft: {
-      default: '8px',
-    },
-  },
   title: {
     color: {
       default: palette.white,
@@ -62,11 +46,6 @@ export default {
     },
     fontSize: {
       default: '14px',
-    },
-    hasTitle: {
-      marginTop: {
-        default: '0px',
-      },
     },
   },
 }
