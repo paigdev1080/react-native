@@ -11,6 +11,7 @@ import { ChatChannelKind, ChatMessageSystemKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { arePropsEqual } from 'services/data'
+import t from 'services/i18n'
 
 import Utils from 'utils'
 
@@ -43,20 +44,13 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
 
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return '🎤 Audio'
+        return `🎤 ${t('data.messagePreview.audio')}`
       case ChatAttachmentKind.Image:
-        return '📷 Image'
+        return `🖼️ ${t('data.messagePreview.photo')}`
       case ChatAttachmentKind.Video:
-        return '📹 Video'
-      default:
-        break
-    }
-
-    switch (item.lastMessage?.systemKind) {
-      case ChatMessageSystemKind.RequestCrypto:
-        return '💰 Request'
-      case ChatMessageSystemKind.SendCrypto:
-        return '💰 Transaction'
+        return `📹 ${t('data.messagePreview.video')}`
+      case ChatAttachmentKind.Animation:
+        return `💫 ${t('data.messagePreview.animation')}`
       default:
         break
     }

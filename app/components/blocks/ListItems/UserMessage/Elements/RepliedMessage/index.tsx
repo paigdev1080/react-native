@@ -41,6 +41,8 @@ function RepliedMessage({ message, incoming = false, ...rest }: Props) {
         return t('data.messagePreview.photo')
       case ChatAttachmentKind.Video:
         return t('data.messagePreview.video')
+      case ChatAttachmentKind.Animation:
+        return t('data.messagePreview.animation')
       default:
         return content
     }

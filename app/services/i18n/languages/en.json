@@ -40,7 +40,8 @@
     "messagePreview": {
       "audio": "Voice",
       "photo": "Photo",
-      "video": "Video"
+      "video": "Video",
+      "animation": "Sticker"
     }
   },
   "navigator": {
