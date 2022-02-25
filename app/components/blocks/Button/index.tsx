@@ -9,19 +9,27 @@ type Props = ContainerProps & {
   primary?: boolean
   secondary?: boolean
   stretch?: boolean
+  disabled?: boolean
 }
 
-function Button({ title, onPress, primary, secondary, stretch, ...rest }: Props) {
+function Button({ disabled, title, onPress, primary, secondary, stretch, ...rest }: Props) {
   return (
     <Container
       {...pick(rest)}
+      disabled={disabled}
       primary={primary}
       secondary={secondary}
       stretch={stretch}
       tertiary
       onPress={onPress}
     >
-      <Title color="textContrast" numberOfLines={1} primary={primary} secondary={secondary}>
+      <Title
+        color="textContrast"
+        disabled={disabled}
+        numberOfLines={1}
+        primary={primary}
+        secondary={secondary}
+      >
         {title}
       </Title>
     </Container>
@@ -34,6 +42,7 @@ Button.defaultProps = {
   primary: false,
   secondary: false,
   stretch: false,
+  disabled: false,
 }
 
 export default Button

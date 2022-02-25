@@ -21,6 +21,18 @@ const containerStretchCss: styleFn = ({ stretch }) =>
     flex: 1;
   `
 
+const titleDisabledCss: styleFn = ({ disabled }) =>
+  disabled &&
+  css`
+    color: ${mapToTheme('components.mainButton.disabled.title.color')};
+  `
+
+const containerDisabledCss: styleFn = ({ disabled }) =>
+  disabled &&
+  css`
+    background-color: ${mapToTheme('components.mainButton.disabled.container.backgroundColor')};
+  `
+
 export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<
   ContainerProps & ThemeProps
 >`
@@ -34,6 +46,7 @@ export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<
   ${margin}
   ${width}
   ${containerStretchCss}
+  ${containerDisabledCss}
 `
 
 export const Title = styled(Text).attrs((props: ThemeProps) => ({
@@ -41,4 +54,5 @@ export const Title = styled(Text).attrs((props: ThemeProps) => ({
   semiBold: props.primary,
 }))`
   font-size: ${mapToTheme('components.mainButton.title.fontSize')};
+  ${titleDisabledCss}
 `

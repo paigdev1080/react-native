@@ -22,4 +22,16 @@ export default {
       secondary: '14px',
     },
   },
+  disabled: {
+    container: {
+      backgroundColor: {
+        default: palette.platinum,
+      },
+    },
+    title: {
+      color: {
+        default: palette.philippineGray,
+      },
+    },
+  },
 }
