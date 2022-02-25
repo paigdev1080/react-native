@@ -23,19 +23,17 @@ function AnimationMessageType({ message, incoming, extended, onLongPress }: Prop
   const filename = useAttachmentContent(attachment)
 
   return (
-    <Column width="50%">
-      <Container stretch onLongPress={() => onLongPress?.()}>
-        {incoming && extended && (
-          <Column pb={3}>
-            <Text color="accent" fontSize={0} medium>
-              {nickname}
-            </Text>
-          </Column>
-        )}
+    <Container onLongPress={() => onLongPress?.()}>
+      {incoming && extended && (
+        <Column pb={3}>
+          <Text color="accent" fontSize={0} medium>
+            {nickname}
+          </Text>
+        </Column>
+      )}
 
-        <Image source={{ uri: filename }} />
-      </Container>
-    </Column>
+      <Image source={{ uri: filename }} />
+    </Container>
   )
 }
 
