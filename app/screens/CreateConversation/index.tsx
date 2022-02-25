@@ -105,7 +105,7 @@ function CreateConversationScreen({
         />
       </Column>
 
-      <SeparationTextLine text="All Contact" />
+      <SeparationTextLine text="All Contacts" />
 
       <SelectableContactList
         contacts={data?.contacts?.rows || []}
