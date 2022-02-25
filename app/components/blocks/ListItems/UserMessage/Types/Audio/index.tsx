@@ -6,7 +6,7 @@ import Utils from 'utils'
 import { Column, Row } from 'components/new/ui'
 import { Text } from 'components/ui'
 
-import { Bubble } from '../styles'
+import { Bubble } from '../../Elements'
 import Bar from './Bar'
 import { PlaybackState } from './constants'
 import PlayButton from './PlayButton'
@@ -24,7 +24,7 @@ type Props = {
 
 const DEFAULT_TIME_TEXT = Utils.Audio.mSS(0)
 
-function AudioMessage({ message, incoming = false, extended = false, onLongPress }: Props) {
+function AudioMessageType({ message, incoming = false, extended = false, onLongPress }: Props) {
   const [playbackState, setPlaybackState] = useState<PlaybackState>(PlaybackState.Initial)
   const [progress, setProgress] = useState(0)
   const [playbackText, setPlaybackText] = useState(DEFAULT_TIME_TEXT)
@@ -131,4 +131,4 @@ function AudioMessage({ message, incoming = false, extended = false, onLongPress
   )
 }
 
-export default AudioMessage
+export default AudioMessageType

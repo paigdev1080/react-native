@@ -37,7 +37,7 @@
         "singleUserGroupName": "New group with %{nickname}"
       }
     },
-    "messageKindPreview": {
+    "messagePreview": {
       "audio": "Voice message",
       "photo": "Photo",
       "video": "Video"

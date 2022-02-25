@@ -21,7 +21,7 @@ const bubbleStretchCss: styleFn = ({ stretch }: BubbleProps) =>
     flex: 1;
   `
 
-export const Bubble = styled.TouchableOpacity.attrs({
+const Bubble = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<BubbleProps>`
   flex-shrink: 1;
@@ -35,3 +35,5 @@ export const Bubble = styled.TouchableOpacity.attrs({
   ${bubbleIncomingCss}
   ${bubbleStretchCss}
 `
+
+export default Bubble

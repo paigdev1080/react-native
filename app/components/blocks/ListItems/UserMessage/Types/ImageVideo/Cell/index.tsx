@@ -1,14 +1,13 @@
-import React, { useCallback } from 'react'
+import React, { ComponentProps, useCallback } from 'react'
 
 import { ChatAttachmentKind, Event } from 'constants/enums'
 
 import EventBus from 'services/eventBus'
 
-import ImageCell from './Image'
-import { ContainerProps } from './styles'
-import VideoCell from './Video'
+import { Container } from './Elements'
+import { ImageCellType, VideoCellType } from './Types'
 
-type Props = ContainerProps & {
+type Props = ComponentProps<typeof Container> & {
   attachment: Api.ChatAttachment
   ratio: number
   onLongPress?: () => void
@@ -21,11 +20,11 @@ function Cell({ attachment, ...rest }: Props) {
   }, [attachment])
 
   if (attachment.kind === ChatAttachmentKind.Image) {
-    return <ImageCell {...rest} attachment={attachment} />
+    return <ImageCellType {...rest} attachment={attachment} />
   }
 
   if (attachment.kind === ChatAttachmentKind.Video) {
-    return <VideoCell {...rest} attachment={attachment} onUploadCancel={handleUploadCancel} />
+    return <VideoCellType {...rest} attachment={attachment} onUploadCancel={handleUploadCancel} />
   }
 
   return null

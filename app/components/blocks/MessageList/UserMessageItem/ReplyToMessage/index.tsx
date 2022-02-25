@@ -32,11 +32,11 @@ function ReplyToMessage({ message, ...rest }: Props) {
   const contentDescription = useMemo(() => {
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return t('data.messageKindPreview.audio')
+        return t('data.messagePreview.audio')
       case ChatAttachmentKind.Image:
-        return t('data.messageKindPreview.photo')
+        return t('data.messagePreview.photo')
       case ChatAttachmentKind.Video:
-        return t('data.messageKindPreview.video')
+        return t('data.messagePreview.video')
       default:
         return message?.content
     }

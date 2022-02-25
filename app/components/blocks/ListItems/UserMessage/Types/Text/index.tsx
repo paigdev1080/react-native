@@ -7,7 +7,7 @@ import Utils from 'utils'
 
 import { Text } from 'components/ui'
 
-import { Bubble } from '../styles'
+import { Bubble, RepliedMessage } from '../../Elements'
 
 const linkifier = linkify()
 
@@ -39,7 +39,7 @@ type Props = React.ComponentProps<typeof Text> & {
   onURLPress?: (url: string) => void
 }
 
-function TextMessage({
+function TextMessageType({
   message,
   extended = false,
   incoming = false,
@@ -101,9 +101,11 @@ function TextMessage({
         </Text>
       )}
 
+      {!!message.replyTo && <RepliedMessage incoming={incoming} mb={3} message={message.replyTo} />}
+
       <Text color={incoming ? 'text' : 'textContrast'}>{formattedSegments}</Text>
     </Bubble>
   )
 }
 
-export default TextMessage
+export default TextMessageType

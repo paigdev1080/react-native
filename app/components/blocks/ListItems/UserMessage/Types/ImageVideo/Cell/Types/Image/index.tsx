@@ -1,19 +1,19 @@
-import React from 'react'
+import React, { ComponentProps } from 'react'
 import { pick } from '@styled-system/props'
 
 import { useAttachmentContent } from 'services/data'
 
-import { Container, ContainerProps } from '../styles'
+import { Container } from '../../Elements'
 import { Image } from './styles'
 
-type Props = ContainerProps & {
+type Props = ComponentProps<typeof Container> & {
   attachment: Api.ChatAttachment
   ratio: number
   onLongPress?: () => void
   onPress?: () => void
 }
 
-function ImageCell({ attachment, ratio, stretch, onPress, onLongPress, ...rest }: Props) {
+function ImageCellType({ attachment, ratio, stretch, onPress, onLongPress, ...rest }: Props) {
   const filename = useAttachmentContent(attachment)
 
   return (
@@ -29,4 +29,4 @@ function ImageCell({ attachment, ratio, stretch, onPress, onLongPress, ...rest }
   )
 }
 
-export default ImageCell
+export default ImageCellType

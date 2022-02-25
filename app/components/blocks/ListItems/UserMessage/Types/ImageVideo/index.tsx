@@ -5,7 +5,7 @@ import Utils from 'utils'
 import { Column, Row } from 'components/new/ui'
 import { Text } from 'components/ui'
 
-import { Bubble } from '../styles'
+import { Bubble } from '../../Elements'
 import Cell from './Cell'
 
 type Props = {
@@ -20,7 +20,7 @@ type Props = {
 const LARGE_PHOTO_RATIO = 223 / 150
 const SMALL_PHOTO_RATIO = 110 / 70
 
-function ImageVideoMessage({
+function ImageVideoMessageType({
   message,
   incoming,
   extended,
@@ -114,4 +114,4 @@ function ImageVideoMessage({
   )
 }
 
-export default ImageVideoMessage
+export default ImageVideoMessageType

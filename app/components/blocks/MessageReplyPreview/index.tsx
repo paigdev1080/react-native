@@ -14,7 +14,7 @@ import { Column, Icon, Image, Row, Text } from 'components/ui'
 import { CancelButton } from './styles'
 
 type Props = {
-  attachment?: App.ChatAttachment
+  attachment?: Api.ChatAttachment
   borderTop?: boolean
   message: Api.ChatMessage
   onCancel?: () => void
@@ -34,11 +34,11 @@ function MessageReplyPreview({ attachment, borderTop, message, onCancel }: Props
   const contentDescription = useMemo(() => {
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return t('data.messageKindPreview.audio')
+        return t('data.messagePreview.audio')
       case ChatAttachmentKind.Image:
-        return t('data.messageKindPreview.photo')
+        return t('data.messagePreview.photo')
       case ChatAttachmentKind.Video:
-        return t('data.messageKindPreview.video')
+        return t('data.messagePreview.video')
       default:
         return message?.content
     }

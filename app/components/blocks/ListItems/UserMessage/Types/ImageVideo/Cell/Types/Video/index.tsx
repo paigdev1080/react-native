@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { ComponentProps, useRef } from 'react'
 import { Platform } from 'react-native'
 import { pick } from '@styled-system/props'
 
@@ -6,13 +6,12 @@ import PlayCircleFilled from 'assets/images/playCircleFilled.svg'
 
 import { useAttachmentContent } from 'services/data'
 
-import UploadControl from 'components/blocks/ListItems/UserMessage/ImageVideo/Cell/UploadControl'
 import { Column } from 'components/new/ui'
 
-import { Container, ContainerProps } from '../styles'
+import { Container, UploadControl } from '../../Elements'
 import { Video } from './styles'
 
-type Props = ContainerProps & {
+type Props = ComponentProps<typeof Container> & {
   attachment: Api.ChatAttachment
   ratio: number
   onLongPress?: () => void
@@ -20,7 +19,7 @@ type Props = ContainerProps & {
   onUploadCancel?: () => void
 }
 
-function VideoCell({
+function VideoCellType({
   attachment,
   ratio,
   stretch,
@@ -68,4 +67,4 @@ function VideoCell({
   )
 }
 
-export default VideoCell
+export default VideoCellType

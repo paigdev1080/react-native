@@ -1,3 +1,4 @@
+import { ChatAttachmentKind } from 'constants/enums'
 import {
   ChatChannelKind,
   ChatMessageContentType,
@@ -195,31 +196,6 @@ declare global {
       id: string
       blockedAt: string | null
       nickname: string | null
-    }
-
-    class ChatAttachment {
-      id: string
-
-      kind: 'animation' | 'audio' | 'image' | 'link' | 'video'
-
-      content: {
-        url: string
-        description?: string
-        imageUrl?: string
-        siteName?: string
-        title?: string
-      }
-
-      message: {
-        id: string
-        userId: string
-      }
-
-      meta?: any
-
-      isUpload?: boolean
-
-      progressUpdated?: (progress: number) => void
     }
 
     type ChatUnreadCounter = {

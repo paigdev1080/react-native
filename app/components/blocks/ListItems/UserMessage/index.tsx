@@ -10,13 +10,10 @@ import Utils from 'utils'
 import UserImage from 'components/blocks/UserImage'
 import { Column, Row } from 'components/new/ui'
 
-import AudioMessage from './Audio'
-import ImageVideoMessage from './ImageVideo'
-import TextMessage from './Text'
+import { AudioMessageType, ImageVideoMessageType, TextMessageType } from './Types'
 
 type Props = ComponentProps<typeof Row> & {
   sameUser?: boolean
-  showAvatar?: boolean
   item: Api.ChatMessage
   onAttachmentPresent?: (attachment: App.ChatAttachment) => void
   onMessageActions?: (attachment?: App.ChatAttachment) => void
@@ -38,7 +35,7 @@ function UserMessageItem({
   const content = useMemo(() => {
     if (item.content) {
       return (
-        <TextMessage
+        <TextMessageType
           extended={extended}
           incoming={incoming}
           message={item}
@@ -54,7 +51,7 @@ function UserMessageItem({
       case ChatAttachmentKind.Image:
       case ChatAttachmentKind.Video:
         return (
-          <ImageVideoMessage
+          <ImageVideoMessageType
             extended={extended}
             incoming={incoming}
             message={item}
@@ -65,7 +62,7 @@ function UserMessageItem({
         )
       case ChatAttachmentKind.Audio:
         return (
-          <AudioMessage
+          <AudioMessageType
             extended={extended}
             incoming={incoming}
             message={item}
