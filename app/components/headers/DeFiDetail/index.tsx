@@ -33,7 +33,7 @@ function DeFiDetailHeader({ scene, previous, navigation }: Props) {
             </Edge>
           )}
           <CurrencyIcon coin={Coin.CAKE} mr={4} size={36} />
-          <Text color="textContrast" fontSize={2} semiBold>
+          <Text color="text" fontSize={2} semiBold>
             Auto CAKE
           </Text>
         </Row>
