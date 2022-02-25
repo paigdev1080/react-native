@@ -48,7 +48,6 @@ import eyeIcon from './icons/eye.png'
 import eyeCrossedIcon from './icons/eyeCrossed.png'
 import eyeFilledIcon from './icons/eyeFilled.png'
 import eyeFilledSmallIcon from './icons/eyeFilledSmall.png'
-import feedbackIcon from './icons/feedback.png'
 import foreignLinkIcon from './icons/foreignLink.png'
 import galleryIcon from './icons/gallery.png'
 import galleryPermissionIcon from './icons/galleryPermission.png'
@@ -80,7 +79,6 @@ import smartphoneIcon from './icons/smartphone.png'
 import smileIcon from './icons/smile.png'
 import sortIcon from './icons/sort.png'
 import stickersIcon from './icons/stickers.png'
-import supportIcon from './icons/support.png'
 import tickIcon from './icons/tick.png'
 import transactionPendingIcon from './icons/transactionPending.png'
 import trashIcon from './icons/trash.png'
@@ -92,7 +90,6 @@ import confettiImage from './confetti.png'
 import emptyDeFiImage from './emptyDeFi.png'
 import lockImage from './lock.png'
 import logoImage from './logo.png'
-import logoBorderlessSmallImage from './logoBorderlessSmall.png'
 import logoTitledImage from './logoTitled.png'
 import maintenanceDownloadImage from './maintenanceDownload.png'
 import swapDeFiImage from './swapDeFi.png'
@@ -150,7 +147,6 @@ export {
   eyeCrossedIcon,
   eyeFilledIcon,
   eyeFilledSmallIcon,
-  feedbackIcon,
   galleryIcon,
   galleryPermissionIcon,
   groupIcon,
@@ -180,7 +176,6 @@ export {
   smileIcon,
   sortIcon,
   stickersIcon,
-  supportIcon,
   shareIcon,
   tickIcon,
   transactionPendingIcon,
@@ -194,7 +189,6 @@ export {
   confettiImage,
   lockImage,
   logoImage,
-  logoBorderlessSmallImage,
   logoTitledImage,
   maintenanceDownloadImage,
   swapDeFiImage,
