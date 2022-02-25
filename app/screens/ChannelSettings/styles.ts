@@ -7,8 +7,6 @@ import {
   BorderRadiusProps,
   flexbox,
   FlexboxProps,
-  layout,
-  LayoutProps,
   margin,
   MarginProps,
 } from 'styled-system'

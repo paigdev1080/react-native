@@ -104,7 +104,7 @@
         "explorer": "Explorer",
         "projectSite": "Project site",
         "stake": "+ STAKE",
-        "unstak": "- UNSTAK"
+        "unstake": "- UNSTAKE"
       }
     },
     "defiWalletStatus": {

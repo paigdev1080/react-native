@@ -238,7 +238,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
           <Row mx={3} />
           <Button
             disabled={unstakeDisabled}
-            title={s('button.unstak')}
+            title={s('button.unstake')}
             primary
             stretch
             onPress={handleUnstake}
