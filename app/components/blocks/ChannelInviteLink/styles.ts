@@ -1,9 +1,7 @@
 import styled from 'styled-components/native'
-import { layout, LayoutProps, margin, MarginProps } from 'styled-system'
+import { layout, LayoutProps, margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
-import { getSpace } from 'services/theme'
-
-import { Container } from 'screens/DeFi/Header/Button/styles' // TODO: just wow
+import { getSpace, mapToTheme, ThemeProps } from 'services/theme'
 
 export const Content = styled.View`
   flex-direction: row;
@@ -11,6 +9,17 @@ export const Content = styled.View`
   height: 46px;
   padding: 0 ${getSpace(4)}px;
   border: 1px solid #e6e6e6;
+  border-radius: 8px;
+`
+
+type ContainerProps = PaddingProps & ThemeProps
+
+const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<ContainerProps>`
+  ${padding}
+  background-color: ${mapToTheme('components.button.container.backgroundColor')};
+
+  justify-content: center;
+  align-items: center;
   border-radius: 8px;
 `
 

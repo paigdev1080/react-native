@@ -93,6 +93,20 @@
     }
   },
   "screen": {
+    "defi": {
+      "title": "DeFi",
+      "phrase": {
+        "noCoins": "You don't have any coins staked yet.\n",
+        "stakeCoinsTitle": "Let's stake something!"
+      },
+      "button": {
+        "stakeCoin": "+ Stake Coin",
+        "explorer": "Explorer",
+        "projectSite": "Project site",
+        "stake": "+ STAKE",
+        "unstake": "- UNSTAKE"
+      }
+    },
     "defiWalletStatus": {
       "title": "BNB"
     },

@@ -4,6 +4,12 @@ import palette from '../palette'
 
 export default {
   list: {
+    border: {
+      color: palette.mirage,
+    },
+    background: {
+      color: palette.mirage,
+    },
     separator: {
       bg: chroma(palette.gray80).alpha(0.08).css(),
     },

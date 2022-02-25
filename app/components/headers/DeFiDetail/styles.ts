@@ -1,40 +1,16 @@
-import { TouchableOpacityProps } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import styled from 'styled-components/native'
-import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
+import { padding, PaddingProps } from 'styled-system'
 
-import { backArrowIcon } from 'assets/images'
+type ActionButtonProps = PaddingProps
 
-import { getColor, mapToTheme, ThemeProps } from 'services/theme'
-
-import Utils from 'utils'
-
-import { Icon } from 'components/ui'
-
-type ContainerProps = PaddingProps & ThemeProps
-
-type ActionButtonProps = MarginProps & TouchableOpacityProps
-
-export const Container = styled.View<ContainerProps>`
-  background-color: ${mapToTheme('components.header.generic.background')};
-
-  ${padding}
-`
-export const Edge = styled.View``
-
-export const ActionButton = styled(TouchableOpacity).attrs({
-  hitSlop: Utils.Presentational.getHitSlop(12),
+export const ActionButton = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<ActionButtonProps>`
+  flex-direction: row;
   align-items: center;
+  justify-content: flex-end;
+  width: 40px;
+  height: 100%;
 
-  ${margin}
-`
-
-export const ChevronIcon = styled(Icon).attrs((props: ThemeProps) => ({
-  glyph: backArrowIcon,
-  tintColor: getColor('header.chevronIcon.tintColor')(props),
-}))`
-  width: 8px;
-  height: 14px;
+  ${padding}
 `

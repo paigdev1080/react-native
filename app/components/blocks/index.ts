@@ -14,6 +14,7 @@ import SelectableContactList from './Lists/SelectableContact'
 import UserContactList from './Lists/UserContact'
 import AttachmentModal from './AttachmentModal'
 import AttachmentsPreview from './AttachmentsPreview'
+import Button from './Button'
 import ChannelInviteLink from './ChannelInviteLink'
 import CommunicationPanel from './CommunicationPanel'
 import CurrencyAmountInput from './CurrencyAmountInput'
@@ -47,6 +48,7 @@ export * from './storybook'
 export {
   AttachmentModal,
   AttachmentsPreview,
+  Button,
   ChannelDefaultList,
   ChannelSearchResultList,
   ChannelDefaultItem,

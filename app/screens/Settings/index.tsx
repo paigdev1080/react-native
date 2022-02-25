@@ -71,13 +71,13 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     [setThemeId],
   )
 
-  const renderWalletconnectAccessory = useMemo(() => {
+  const walletconnectAccessory = useMemo(() => {
     if (!connector.connected) return undefined
 
     return <Text color="genericControlSecondary">{s('phrase.connected')}</Text>
   }, [connector, s])
 
-  const renderDeactivateAccessory = useMemo(() => {
+  const deactivateAccessory = useMemo(() => {
     if (!viewer?.deactivationAt) return undefined
 
     return (
@@ -149,14 +149,14 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
       <SettingItem icon={<LockIcon />} mt={1} title={s('button.privacy')} onPress={onPrivacy} />
       <SettingItem icon={<InfoOutlinedIcon />} mt={1} title={s('button.about')} onPress={onAbout} />
       <SettingItem
-        accessory={renderWalletconnectAccessory}
+        accessory={walletconnectAccessory}
         icon={<WalletConnectIcon />}
         mt={1}
         title={s('button.walletconnect')}
         onPress={handleWalletconnectAction}
       />
       <SettingItem
-        accessory={renderDeactivateAccessory}
+        accessory={deactivateAccessory}
         icon={<StopIcon />}
         mt={1}
         title={s(viewer?.deactivationAt ? 'button.reactivate' : 'button.deactivate')}

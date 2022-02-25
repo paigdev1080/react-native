@@ -43,6 +43,7 @@ import {
   UserProfileHeader,
   UtilityHeader,
 } from 'components/headers'
+import { MainHeader } from 'components/new/headers'
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
@@ -318,7 +319,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.DeFiStake}
           options={{
-            header: (props) => <RichTextHeader {...props} />,
+            header: (props) => <MainHeader {...props} />,
             title: 'Stake Cake',
           }}
         >
@@ -335,7 +336,7 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStakeWithdraw}
-          options={{ header: (props) => <RichTextHeader {...props} />, title: 'Unstake' }}
+          options={{ header: (props) => <MainHeader {...props} />, title: 'Unstake' }}
         >
           {(props) => (
             <SafeAreaView bottom>
@@ -443,7 +444,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.Web}
           options={{
-            header: (props) => <RichTextHeader {...props} />,
+            header: (props) => <MainHeader {...props} />,
           }}
         >
           {(props) => (

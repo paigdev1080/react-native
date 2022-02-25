@@ -3,15 +3,17 @@ import { useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { pick } from '@styled-system/props'
 
+import { plusIcon } from 'assets/images'
+
 import stakesQuery from 'graphql/queries/stakes.graphql'
 
 import { SafeAreaView } from 'services/safeArea'
 
+import { FloatingButton } from 'components/blocks'
 import { StakeListItem } from 'components/blocks/ListItems'
 import { Column, RefreshControl } from 'components/ui'
 
 import DeFiScreenEmptyState from './Empty'
-import Header from './Header'
 // import SearchInput from './SearchInput'
 import { FlatList, ItemSeparator } from './styles'
 
@@ -60,8 +62,6 @@ function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
 
   return (
     <Column {...pick(rest)} stretch>
-      <Header onPress={onStake} />
-
       {/* NOTE: search input temporary removed */}
       {/* <Column mb={5}> */}
       {/*  <SearchInput */}
@@ -80,6 +80,7 @@ function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
         renderItem={renderItem}
       />
+      <FloatingButton bottom={6} icon={plusIcon} iconSize={17} right={5} onPress={onStake} />
     </Column>
   )
 }

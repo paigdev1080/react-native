@@ -4,9 +4,12 @@ import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
 
+import t from 'services/i18n'
 import { useWalletConnect } from 'services/walletconnect'
 
 import { DeFiScreen } from 'screens'
+
+import { TitledHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -40,10 +43,15 @@ function DeFiNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: () => null,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
-      <Stack.Screen name={Routes.DeFi}>
+      <Stack.Screen
+        name={Routes.DeFi}
+        options={{
+          title: t('screen.defi.title'),
+        }}
+      >
         {(props) => (
           <DeFiScreen {...props} onStake={handleStake} onStakeSelect={handleStakeSelect} />
         )}

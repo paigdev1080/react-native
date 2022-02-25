@@ -4,6 +4,8 @@ import { useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import CrossIcon from 'assets/images/icons/cross.svg'
+
 import stakeByPoolAndWalletQuery from 'graphql/queries/stakeByPoolAndWallet.graphql'
 
 import { Coin, StakingPool } from 'constants/enums'
@@ -13,8 +15,6 @@ import { useApp } from 'services/app'
 import Utils from 'utils'
 
 import { StakeCancelCoordinator } from 'coordinators'
-
-import { Text } from 'components/ui'
 
 import StakeTab from './Tabs/Stake'
 import SwapTab from './Tabs/Swap'
@@ -61,7 +61,7 @@ function DeFiStakeScreen({ onFinish, onStakeCancel }: Props) {
     const stake = stakeData?.stakeByPoolAndWallet
 
     navigation.setOptions({
-      renderAccessory: () =>
+      renderAccessory: ({ tintColor }) =>
         stake?.activeWizard ? (
           <HeaderCancelButton
             onPress={() => {
@@ -72,7 +72,7 @@ function DeFiStakeScreen({ onFinish, onStakeCancel }: Props) {
               })
             }}
           >
-            <Text color="textContrast">Cancel</Text>
+            <CrossIcon fill={tintColor} />
           </HeaderCancelButton>
         ) : null,
     })
