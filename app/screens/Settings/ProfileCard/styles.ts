@@ -1,69 +1,23 @@
-import { TouchableOpacity } from 'react-native-gesture-handler'
-import styled, { css } from 'styled-components/native'
-import { margin, MarginProps, padding, PaddingProps, styleFn } from 'styled-system'
+import styled from 'styled-components/native'
+import { padding, PaddingProps } from 'styled-system'
 
-import { backArrowIcon } from 'assets/images'
+import { getColor, getSpace } from 'services/theme'
 
-import { getColor, styles } from 'services/theme'
+import { Text as TextUI } from 'components/ui'
 
-import { Icon, Text as TextUI } from 'components/ui'
+export type ContainerProps = PaddingProps
+export const IMAGE_SIZE = 50
 
-type ContainerProps = MarginProps
-
-export const Container = styled.View<ContainerProps>`
-  height: 78px;
-  border-radius: 4px;
-  background-color: ${getColor('settings.profileCard.container.bg')};
-
-  ${margin}
-  ${styles.shadowComposite}
-`
-
-type ContentProps = PaddingProps
-
-export const Content = styled(TouchableOpacity).attrs((props) => ({
+export const Container = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
-  containerStyle: {
-    flex: 1,
-    ...padding(props),
-  },
-}))<ContentProps>`
-  flex: 1;
+})<ContainerProps>`
   flex-direction: row;
-  align-items: center;
-`
-
-type DetailsProps = MarginProps & {
-  hasStatus: boolean
-}
-
-const detailsHasStatusCss: styleFn = ({ hasStatus }) =>
-  hasStatus
-    ? css`
-        justify-content: space-around;
-      `
-    : css`
-        justify-content: center;
-      `
-
-export const Details = styled.View<DetailsProps>`
   flex: 1;
-  height: 50px;
+  padding: ${getSpace(5)}px;
 
-  ${margin}
-  ${detailsHasStatusCss}
+  ${padding}
 `
 
 export const Text = styled(TextUI)`
-  flex-shrink: 1;
   color: ${getColor('settings.profileCard.text.color')};
-`
-
-export const ChevronIcon = styled(Icon).attrs({
-  glyph: backArrowIcon,
-  tintColor: 'settings.profileCard.chevronIcon.tintColor',
-})`
-  width: 8px;
-  height: 14px;
-  transform: rotateY(180deg);
 `

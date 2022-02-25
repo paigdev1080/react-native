@@ -47,7 +47,7 @@ function TitledHeader({ scene, extraHeight }: Props) {
         )}
       </Row>
 
-      {!!extraHeight && <Row height={extraHeight}>{options.renderBottom?.()}</Row>}
+      <Row height={extraHeight}>{options.renderBottom?.()}</Row>
     </Column>
   )
 }

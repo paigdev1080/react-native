@@ -36,7 +36,7 @@ import { SettingItem } from 'components/blocks'
 import { Icon, ScrollView, Switch, Text } from 'components/ui'
 
 import { DeactivateModal, ReactivateModal } from './Modals'
-import { ProfileCard } from './styles'
+import ProfileCard from './ProfileCard'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onAbout?: () => void
@@ -137,12 +137,12 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
 
   useEffect(() => {
     navigation.setOptions({
-      renderBottom: () => <ProfileCard mx={4} onPress={handleProfile} />,
+      renderBottom: () => <ProfileCard pr={6} onPress={handleProfile} />,
     })
   }, [navigation, handleProfile])
 
   return (
-    <ScrollView py={10}>
+    <ScrollView>
       <SettingItem
         px={6}
         renderAccessory={() => <Switch value={theme.dark} onChange={handleModeChange} />}
