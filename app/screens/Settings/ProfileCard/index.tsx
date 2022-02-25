@@ -1,46 +1,47 @@
 import React from 'react'
-import { ViewStyle } from 'react-native'
 import { pick } from '@styled-system/props'
-import { MarginProps } from 'styled-system'
+
+import ChevronRightIcon from 'assets/images/icons/chevronRight.svg'
 
 import { useApp } from 'services/app'
 
 import Utils from 'utils'
 
 import { UserImage } from 'components/blocks'
+import { Column, Text } from 'components/ui'
 
-import { ChevronIcon, Container, Content, Details, Text } from './styles'
+import { Container, ContainerProps, IMAGE_SIZE } from './styles'
 
-type Props = MarginProps & {
-  style?: ViewStyle
-  onPress: () => void
+type Props = ContainerProps & {
+  onPress?: () => void
 }
 
-function ProfileCard({ style, onPress, ...restProps }: Props) {
+function ProfileCard({ onPress, ...rest }: Props) {
   const { viewer } = useApp()
-  const hasStatus = !!viewer?.profile?.statusMessage
   const nickname = Utils.User.getNickname(viewer)
 
   return (
-    <Container {...pick(restProps)} shadow="card" style={style}>
-      <Content pl={4} pr={6} onPress={onPress}>
-        <UserImage
-          image={viewer?.profile?.avatar?.medium?.url}
-          label={nickname}
-          labelColorString={viewer?.id}
-          size={50}
-        />
+    <Container {...pick(rest)} onPress={onPress}>
+      <UserImage
+        image={viewer?.profile?.avatar?.medium?.url}
+        label={nickname}
+        labelColorString={viewer?.id}
+        size={IMAGE_SIZE}
+      />
 
-        <Details hasStatus={hasStatus} mx={4}>
-          <Text fontSize={2} numberOfLines={1} semiBold>
-            {nickname}
+      <Column ml={4} justifyCenter stretch>
+        <Text fontSize={2} numberOfLines={1} semiBold>
+          {nickname}
+        </Text>
+        {!!viewer?.profile?.statusMessage && (
+          <Text mt={2} numberOfLines={2}>
+            {viewer.profile.statusMessage}
           </Text>
-
-          {hasStatus && <Text numberOfLines={1}>{viewer?.profile?.statusMessage}</Text>}
-        </Details>
-
-        <ChevronIcon />
-      </Content>
+        )}
+      </Column>
+      <Column height={IMAGE_SIZE} ml={4} justifyCenter>
+        <ChevronRightIcon fill="text" />
+      </Column>
     </Container>
   )
 }

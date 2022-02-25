@@ -10,7 +10,7 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { AboutAppScreen, AboutScreen, WebScreen } from 'screens'
 
-import { GenericHeader } from 'components/headers'
+import { MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -21,7 +21,7 @@ function AboutNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+        header: (props) => <MainHeader {...props} />,
       }}
     >
       <Stack.Screen
@@ -45,14 +45,6 @@ function AboutNavigator() {
       <Stack.Screen
         name={Routes.AboutApp}
         options={{
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.AboutRoot)
-              }}
-            />
-          ),
           title: t('screen.aboutApp.title'),
         }}
       >
@@ -74,14 +66,6 @@ function AboutNavigator() {
       <Stack.Screen
         name={Routes.AboutTermsOfService}
         options={{
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.AboutApp)
-              }}
-            />
-          ),
           title: t('screen.termsOfService.title'),
         }}
       >
@@ -95,14 +79,6 @@ function AboutNavigator() {
       <Stack.Screen
         name={Routes.AboutPrivacy}
         options={{
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.AboutApp)
-              }}
-            />
-          ),
           title: t('screen.privacyPolicy.title'),
         }}
       >

@@ -19,7 +19,6 @@ import { LogoutCoordinator, StakeCancelCoordinator } from 'coordinators'
 
 import {
   AttachmentsScreen,
-  BlockedScreen,
   ChannelSettingsScreen,
   CreateChannelScreen,
   CreateConversationScreen,
@@ -28,7 +27,6 @@ import {
   DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
-  PrivacyScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
@@ -54,6 +52,7 @@ import EditProfileNavigator from './editProfile'
 import GroupNavigator from './group'
 import RequestCoinsNavigator from './requestCoins'
 import RequestDetailNavigator from './requestDetail'
+import SecurityPrivacyNavigator from './securityPrivacy'
 import SendCoinsNavigator from './sendCoins'
 import SystemMessageNavigator from './systemMessage'
 import TabsNavigator from './tabs'
@@ -158,14 +157,6 @@ function MainNavigator() {
     [navigation],
   )
 
-  const handlePrivacyChangePIN = useCallback(() => {
-    navigation.navigate(Routes.ChangePINNavigator)
-  }, [navigation])
-
-  const handlePrivacyOpenBlocked = useCallback(() => {
-    navigation.navigate(Routes.Blocked)
-  }, [navigation])
-
   const handleUserGroupMembersSearch = useCallback(() => {
     navigation.navigate(Routes.UserSearch, { referrer: Routes.UserGroupMembers })
   }, [navigation])
@@ -261,6 +252,7 @@ function MainNavigator() {
         />
         <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator} />
         <Stack.Screen component={ChangePINNavigator} name={Routes.ChangePINNavigator} />
+        <Stack.Screen component={SecurityPrivacyNavigator} name={Routes.SecurityPrivacyNavigator} />
 
         <Stack.Screen
           name={Routes.UserSearch}
@@ -270,31 +262,6 @@ function MainNavigator() {
         >
           {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick} />}
         </Stack.Screen>
-
-        <Stack.Screen
-          name={Routes.Privacy}
-          options={{
-            title: t('screen.privacy.title'),
-            header: (props) => <RichTextHeader {...props} />,
-          }}
-        >
-          {(props) => (
-            <PrivacyScreen
-              {...props}
-              onChangePIN={handlePrivacyChangePIN}
-              onOpenBlocked={handlePrivacyOpenBlocked}
-            />
-          )}
-        </Stack.Screen>
-
-        <Stack.Screen
-          component={BlockedScreen}
-          name={Routes.Blocked}
-          options={{
-            title: t('screen.blocked.title'),
-            header: (props) => <RichTextHeader {...props} />,
-          }}
-        />
 
         <Stack.Screen
           name={Routes.UserProfile}

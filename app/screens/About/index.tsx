@@ -3,12 +3,14 @@ import { Linking } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import Rate from 'react-native-rate'
 
-import { feedbackIcon, logoBorderlessSmallImage, supportIcon } from 'assets/images'
+import HelpCenterIcon from 'assets/images/icons/helpCenter.svg'
+import LogoLetterIcon from 'assets/images/icons/logoLetter.svg'
+import ThumbsUpDownIcon from 'assets/images/icons/thumbsUpDown.svg'
 
 import { APPSTORE_APP_ID, GOOGLE_PACKAGE_NAME, SUPPORT_EMAIL } from 'constants/values'
 
 import { SettingItem } from 'components/blocks'
-import { Column, Icon } from 'components/ui'
+import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onAboutApp?: () => void
@@ -36,23 +38,11 @@ function AboutScreen({ onAboutApp }: Props) {
 
   return (
     <Column py={3}>
+      <SettingItem icon={<LogoLetterIcon />} title="About Sappchat" onPress={onAboutApp} />
+      <SettingItem icon={<ThumbsUpDownIcon />} mt={1} title="Feedback" onPress={handleRate} />
       <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={logoBorderlessSmallImage} height={25} width={24} />}
-        title="About Sappchat"
-        onPress={onAboutApp}
-      />
-
-      <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={feedbackIcon} height={25} width={24} />}
-        title="Feedback"
-        onPress={handleRate}
-      />
-
-      <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={supportIcon} height={25} width={24} />}
+        icon={<HelpCenterIcon />}
+        mt={1}
         title="Help / Contact"
         onPress={handleSupportEmail}
       />

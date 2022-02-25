@@ -1,3 +1,4 @@
+import MainHeader from './Main'
 import TitledHeader from './Titled'
 
-export { TitledHeader }
+export { MainHeader, TitledHeader }

@@ -1,12 +1,13 @@
 import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import { lockFilledIcon, settingsBlockedIcon } from 'assets/images'
+import LockIcon from 'assets/images/icons/lock.svg'
+import StopIcon from 'assets/images/icons/stop.svg'
 
 import { useScopedI18n } from 'services/i18n'
 
 import { SettingItem } from 'components/blocks'
-import { Icon, Row, ScrollView } from 'components/ui'
+import { Column } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onChangePIN?: () => void
@@ -17,21 +18,10 @@ function PrivacyScreen({ onChangePIN, onOpenBlocked }: Props) {
   const s = useScopedI18n('screen.privacy')
 
   return (
-    <ScrollView>
-      <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={lockFilledIcon} size={20} tintColor="genericPrimary" />}
-        title={s('button.changePIN')}
-        onPress={onChangePIN}
-      />
-      <Row mx={6} my={3} borderTop />
-      <SettingItem
-        px={6}
-        renderIcon={() => <Icon glyph={settingsBlockedIcon} size={20} />}
-        title={s('button.blocked')}
-        onPress={onOpenBlocked}
-      />
-    </ScrollView>
+    <Column py={3}>
+      <SettingItem icon={<LockIcon />} title={s('button.changePIN')} onPress={onChangePIN} />
+      <SettingItem icon={<StopIcon />} mt={1} title={s('button.blocked')} onPress={onOpenBlocked} />
+    </Column>
   )
 }
 
