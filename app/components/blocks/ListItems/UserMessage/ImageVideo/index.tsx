@@ -33,11 +33,17 @@ function ImageVideoMessage({
   const content = useMemo(() => {
     const renderCell = (
       attachment: Api.ChatAttachment,
-      { stretch, ml, ratio = 1 }: { stretch?: boolean; ml?: number; ratio?: number } = {},
+      {
+        stretch,
+        ml,
+        mt,
+        ratio = 1,
+      }: { stretch?: boolean; ml?: number; mt?: number; ratio?: number } = {},
     ) => (
       <Cell
         attachment={attachment}
         ml={ml}
+        mt={mt}
         ratio={ratio}
         stretch={stretch}
         onLongPress={() => onAttachmentLongPress?.(attachment)}
@@ -53,10 +59,13 @@ function ImageVideoMessage({
     }
     if (message.attachments.length === 2) {
       return (
-        <Row>
-          {renderCell(message.attachments[0], { ratio: SMALL_PHOTO_RATIO, stretch: true })}
-          {renderCell(message.attachments[1], { ratio: SMALL_PHOTO_RATIO, stretch: true, ml: 1 })}
-        </Row>
+        <Column>
+          {renderCell(message.attachments[0], { ratio: LARGE_PHOTO_RATIO })}
+
+          <Row mt={1}>
+            {renderCell(message.attachments[1], { ratio: LARGE_PHOTO_RATIO, stretch: true })}
+          </Row>
+        </Column>
       )
     }
     if (message.attachments.length === 3) {
