@@ -10,7 +10,6 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { AboutAppScreen, AboutScreen, WebScreen } from 'screens'
 
-import { GenericHeader } from 'components/headers'
 import { MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
