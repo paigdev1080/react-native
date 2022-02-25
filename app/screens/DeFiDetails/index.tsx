@@ -85,7 +85,7 @@ function DeFiDetailScreen({ route, onStake, onUnstake, onURLOpen }: Props) {
 
   return (
     <>
-      <Column fullHeight justifyBetween stretch>
+      <Column justifyBetween stretch>
         <Column stretch>
           <Column mb={25} mx={5}>
             {/* Stake balance & graph */}
