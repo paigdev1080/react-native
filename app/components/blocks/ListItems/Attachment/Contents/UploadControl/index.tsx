@@ -8,7 +8,7 @@ import { Icon } from 'components/ui'
 import { Container, CONTAINER_SIZE, ProgressContainer } from './styles'
 
 type Props = {
-  attachment?: App.ChatAttachment
+  attachment?: Api.ChatAttachment
   onPress?: () => void
 }
 

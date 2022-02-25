@@ -10,13 +10,18 @@ import Utils from 'utils'
 import UserImage from 'components/blocks/UserImage'
 import { Column, Row } from 'components/new/ui'
 
-import { AudioMessageType, ImageVideoMessageType, TextMessageType } from './Types'
+import {
+  AnimationMessageType,
+  AudioMessageType,
+  ImageVideoMessageType,
+  TextMessageType,
+} from './Types'
 
 type Props = ComponentProps<typeof Row> & {
   sameUser?: boolean
   item: Api.ChatMessage
-  onAttachmentPresent?: (attachment: App.ChatAttachment) => void
-  onMessageActions?: (attachment?: App.ChatAttachment) => void
+  onAttachmentPresent?: (attachment: Api.ChatAttachment) => void
+  onMessageActions?: (attachment?: Api.ChatAttachment) => void
   onURLPresent?: (url: string) => void
 }
 
@@ -57,6 +62,15 @@ function UserMessageItem({
             message={item}
             onAttachmentLongPress={onMessageActions}
             onAttachmentPress={onAttachmentPresent}
+            onLongPress={onMessageActions}
+          />
+        )
+      case ChatAttachmentKind.Animation:
+        return (
+          <AnimationMessageType
+            extended={extended}
+            incoming={incoming}
+            message={item}
             onLongPress={onMessageActions}
           />
         )

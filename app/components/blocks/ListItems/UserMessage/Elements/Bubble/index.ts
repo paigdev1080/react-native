@@ -1,11 +1,13 @@
+import { TouchableOpacityProps } from 'react-native'
 import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import { padding, PaddingProps, styleFn } from 'styled-system'
 
-type BubbleProps = PaddingProps & {
-  incoming?: boolean
-  stretch?: boolean
-}
+type BubbleProps = PaddingProps &
+  TouchableOpacityProps & {
+    incoming?: boolean
+    stretch?: boolean
+  }
 
 const bubbleIncomingCss: styleFn = ({ incoming }: BubbleProps) =>
   incoming &&

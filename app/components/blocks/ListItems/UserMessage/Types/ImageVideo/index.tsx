@@ -12,8 +12,8 @@ type Props = {
   extended?: boolean
   incoming?: boolean
   message: Api.ChatMessage
-  onAttachmentPress?: (attachment: App.ChatAttachment) => void
-  onAttachmentLongPress?: (attachment: App.ChatAttachment) => void
+  onAttachmentPress?: (attachment: Api.ChatAttachment) => void
+  onAttachmentLongPress?: (attachment: Api.ChatAttachment) => void
   onLongPress?: () => void
 }
 

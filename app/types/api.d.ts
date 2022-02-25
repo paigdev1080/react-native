@@ -41,6 +41,23 @@ declare global {
       replyHeader: ReplyHeader
     }
 
+    interface ChatAttachment {
+      id: string
+      kind: ChatAttachmentKind
+      meta?: any
+      content: {
+        url: string
+        description?: string
+        imageUrl?: string
+        siteName?: string
+        title?: string
+      }
+      message: ChatMessage
+
+      // Client-side fields
+      isUpload?: boolean
+      progressUpdated?: (progress: number) => void
+    }
     interface ReplyHeader {
       replyToAttachmentId: string | null
     }
