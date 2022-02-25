@@ -16,7 +16,7 @@ import Utils from 'utils'
 
 import { PINScreen } from 'screens'
 
-import { GenericHeader } from 'components/headers'
+import { MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -89,7 +89,7 @@ function ChangePINNavigator() {
 
         showSuccess({ title: s('phrase.success'), message: s('phrase.pinChanged') })
         navigation.goBack()
-      } catch (error) {
+      } catch (error: any) {
         confirmPINScreenRef.current?.setLoading(false)
         showError({
           title: t('common.toastMessage.error.title'),
@@ -104,7 +104,7 @@ function ChangePINNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <GenericHeader {...props} onBack={navigation.goBack} />,
+        header: (props) => <MainHeader {...props} />,
       }}
     >
       <Stack.Screen
@@ -149,14 +149,6 @@ function ChangePINNavigator() {
         name={Routes.ChangePINConfirm}
         options={{
           title: s('screen.confirmPIN.title'),
-          header: (props) => (
-            <GenericHeader
-              {...props}
-              onBack={() => {
-                navigation.navigate(Routes.ChangePINNew)
-              }}
-            />
-          ),
         }}
       >
         {(props) => (

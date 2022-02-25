@@ -1,44 +1,45 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 
-import concat from 'lodash/concat'
-import isEmpty from 'lodash/isEmpty'
 import map from 'lodash/map'
-import without from 'lodash/without'
 
-import { channelIcon, listSelectionIcon } from 'assets/images'
+import { channelIcon, groupIcon, searchIcon } from 'assets/images'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
 import contactsQuery from 'graphql/queries/contacts.graphql'
 
-import { Routes } from 'constants/navigation'
 import { ChatChannelKind } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
-import { SafeAreaView } from 'services/safeArea'
 import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { SelectableContactList } from 'components/blocks'
-import { Button, Column, HeaderButton, Icon, Text } from 'components/ui'
+import { SelectableContactList, SeparationTextLine } from 'components/blocks'
+import { Column, HeaderButton, Icon } from 'components/ui'
 
-import { Container, Footer, MenuButton } from './styles'
+import MenuButton from './MenuButton'
 
 type Props = {
-  onOpenConversation: (channel: Api.ChatChannel) => void
+  onOpenConversation?: (channel: Api.ChatChannel) => void
+  onCreateChannel?: () => void
+  onCreateGroup?: () => void
+  onSearch?: () => void
 }
-function CreateConversationScreen({ onOpenConversation }: Props) {
-  const [kind, setKind] = useState(ChatChannelKind.Direct)
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
+
+function CreateConversationScreen({
+  onOpenConversation,
+  onCreateChannel,
+  onCreateGroup,
+  onSearch,
+}: Props) {
   const s = useScopedI18n('screen.createConversation')
   const navigation = useNavigation()
-  const selectable = kind === ChatChannelKind.Group
 
   const [createChannel] = useMutation(createChannelMutation, {
     onCompleted: (data) => {
-      onOpenConversation(data.createChannel)
+      onOpenConversation?.(data.createChannel)
     },
   })
 
@@ -52,19 +53,19 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
       try {
         await createChannel({
           variables: {
-            kind,
+            kind: ChatChannelKind.Direct,
             name: null,
             participants: map(usersIds, (userId) => ({ userId })),
           },
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),
         })
       }
     },
-    [kind, createChannel],
+    [createChannel],
   )
 
   const handleContactPress = useCallback(
@@ -74,82 +75,42 @@ function CreateConversationScreen({ onOpenConversation }: Props) {
     [openConversation],
   )
 
-  const handleContactToggleSelection = useCallback((contact: Api.Contact, selected: boolean) => {
-    setSelectedIds((prevState) =>
-      selected ? concat(prevState, contact.user.id) : without(prevState, contact.user.id),
-    )
-  }, [])
-
-  const toggleMode = useCallback(() => {
-    setKind((prevState) =>
-      prevState === ChatChannelKind.Direct ? ChatChannelKind.Group : ChatChannelKind.Direct,
-    )
-  }, [])
-
   useEffect(() => {
     navigation.setOptions({
-      title: selectable ? s('phrase.newGroup') : s('phrase.newMessage'),
-      description: selectable ? s('phrase.contact', { count: selectedIds.length }) : '',
-
-      renderAccessory: ({ tintColor, activeTintColor }) => {
-        const color = selectable ? activeTintColor : tintColor
-
-        return (
-          // TODO: margin hotfix for RichText header layout
-          <HeaderButton mt={2} onPress={toggleMode}>
-            <Icon glyph={listSelectionIcon} height={12} tintColor={color} width={18} />
-          </HeaderButton>
-        )
-      },
+      title: s('phrase.newMessage'),
+      renderAccessory: ({ tintColor }) => (
+        // TODO: margin hotfix for RichText header layout
+        // TODO: looks like we don't need this button
+        <HeaderButton mt={2} onPress={onSearch}>
+          <Icon glyph={searchIcon} height={12} tintColor={tintColor} width={18} />
+        </HeaderButton>
+      ),
     })
-  }, [selectedIds, selectable, navigation, s, toggleMode])
-
-  const handleCreate = useCallback(() => {
-    openConversation(selectedIds)
-  }, [selectedIds, openConversation])
-
-  const handleCreateChannel = useCallback(() => {
-    navigation.navigate(Routes.CreateChannel)
-  }, [navigation])
+  }, [navigation, s, onSearch])
 
   return (
     <Column stretch>
-      <Column>
-        {/* TODO: disabled for now. need to put it back during redesign */}
-        {/* <MenuButton px={5}> */}
-        {/*  <Icon glyph={groupIcon} size={18} /> */}
-        {/*  <Text fontSize={2} ml={4} semiBold> */}
-        {/*    New Group */}
-        {/*  </Text> */}
-        {/* </MenuButton> */}
-        <MenuButton px={5} onPress={handleCreateChannel}>
-          <Icon glyph={channelIcon} size={18} />
-          <Text fontSize={2} ml={4} semiBold>
-            New Channel
-          </Text>
-        </MenuButton>
+      <Column py={4}>
+        <MenuButton
+          icon={groupIcon}
+          iconSize={18}
+          text={s('phrase.newGroup')}
+          onPress={onCreateGroup}
+        />
+        <MenuButton
+          icon={channelIcon}
+          iconSize={18}
+          text={s('phrase.newChannel')}
+          onPress={onCreateChannel}
+        />
       </Column>
 
-      <Container pb={3} pl={5} pt={3}>
-        <Text>All Contact</Text>
-      </Container>
+      <SeparationTextLine text="All Contacts" />
 
       <SelectableContactList
         contacts={data?.contacts?.rows || []}
-        pb={selectable && !isEmpty(selectedIds) ? 120 : 0}
-        selectable={selectable}
-        selectedIds={selectedIds}
         onContactPress={handleContactPress}
-        onContactToggleSelection={handleContactToggleSelection}
       />
-
-      {selectable && !isEmpty(selectedIds) && (
-        <Footer p={5}>
-          <SafeAreaView bottom>
-            <Button title={s('button.create')} onPress={handleCreate} />
-          </SafeAreaView>
-        </Footer>
-      )}
     </Column>
   )
 }

@@ -126,7 +126,7 @@ function UserSearchScreen({ route, onPick }: Props) {
         if (data.inviteUserById.ok) {
           handleUserInvited(user)
         }
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

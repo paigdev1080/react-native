@@ -33,6 +33,10 @@ export enum Routes {
   ChannelSearch = 'ChannelSearch',
   ChannelUserSearch = 'ChannelUserSearch',
 
+  CreateGroup = 'CreateGroup',
+  CreateGroupMembers = 'CreateGroupMembers',
+  GroupNavigator = 'GroupNavigator',
+
   ConversationNavigator = 'ConversationNavigator',
   Conversation = 'Conversation',
   ConversationMessageAttachments = 'ConversationMessageAttachments',
@@ -64,8 +68,6 @@ export enum Routes {
 
   SettingsNavigator = 'SettingsNavigator',
   Settings = 'Settings',
-  Privacy = 'Privacy',
-  Blocked = 'Blocked',
 
   HomeNavigator = 'HomeNavigator',
   Home = 'HomeNavigator',
@@ -117,6 +119,10 @@ export enum Routes {
 
   ChannelJoinNavigator = 'ChannelJoinNavigator',
   ChannelJoinRoot = 'ChannelJoinRoot',
+
+  SecurityPrivacyNavigator = 'SecurityPrivacyNavigator',
+  SecurityPrivacyRoot = 'SecurityPrivacyRoot',
+  SecurityPrivacyBlocked = 'SecurityPrivacyBlocked',
 }
 
 export enum DeepRoutes {

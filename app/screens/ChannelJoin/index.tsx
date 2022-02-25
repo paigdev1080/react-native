@@ -61,7 +61,7 @@ function ChannelJoinScreen({ route, onChannelOpen }: Props) {
       setLoading(true)
       await joinToChannelByInvitationToken({ variables: { token: route.params.token } })
       onChannelOpen?.(channel)
-    } catch (error) {
+    } catch (error: any) {
       setLoading(false)
       showError({
         title: t('common.toastMessage.error.title'),

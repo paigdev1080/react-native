@@ -27,7 +27,7 @@ async function getTokenInfo(tokenId: string): Promise<TokenInfo> {
       priceBNB: result?.data?.price_BNB,
       updatedAt: DateTime.fromMillis(result?.updated_at),
     }
-  } catch (error) {
+  } catch (error: any) {
     // eslint-disable-next-line no-console
     console.error(`Failed to get token info`, error)
     throw error

@@ -65,7 +65,7 @@ function ResetPasswordScreen({ route, onFinish, onSignIn }: Props) {
       })
 
       onFinish(response?.data?.requestChangeEmailPassword?.ok)
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

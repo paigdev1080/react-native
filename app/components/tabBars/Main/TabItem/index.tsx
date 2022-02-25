@@ -14,8 +14,8 @@ type Props = {
     | string
     | ((props: { focused: boolean; color: string; position: LabelPosition }) => ReactNode)
     | undefined
-  onPress: () => void
-  onLongPress: () => void
+  onPress?: () => void
+  onLongPress?: () => void
 }
 
 function TabItem({ label, icon, focused, onPress, onLongPress }: Props) {

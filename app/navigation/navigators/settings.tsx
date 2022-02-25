@@ -20,14 +20,14 @@ function SettingsNavigator() {
   }, [navigation])
 
   const handleSettingsPrivacy = useCallback(() => {
-    navigation.navigate(Routes.Privacy)
+    navigation.navigate(Routes.SecurityPrivacyNavigator)
   }, [navigation])
 
   return (
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <TitledHeader extraHeight="44px" {...props} />,
+        header: (props) => <TitledHeader {...props} />,
       }}
     >
       <Stack.Screen

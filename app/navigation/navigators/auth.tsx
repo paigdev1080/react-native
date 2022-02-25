@@ -83,7 +83,7 @@ function AuthNavigator() {
 
       await savePIN(pin)
       set(result?.data?.signUp)
-    } catch (error) {
+    } catch (error: any) {
       checkMemoScreenRef.current?.setLoading(false)
       showError({
         title: t('common.toastMessage.error.title'),

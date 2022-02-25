@@ -13,9 +13,7 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { Divider } from 'screens/CreateChannel/styles'
-
-import { ChannelInviteLink } from 'components/blocks'
+import { ChannelInviteLink, SeparationLine } from 'components/blocks'
 import { Column, Row, Switch, Text } from 'components/ui'
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
@@ -75,7 +73,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -94,7 +92,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
           },
         }),
       })
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
@@ -156,7 +154,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
 
       {channelData?.channel?.creatorId === viewer?.id && (
         <>
-          <Divider border="0.5px solid #e8e8e8" mb={5} />
+          <SeparationLine mb={5} />
           <Row>
             <ChannelInviteLink channelInfo={channelData?.channel} />
           </Row>

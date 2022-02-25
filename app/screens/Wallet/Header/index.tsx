@@ -1,7 +1,9 @@
 import React from 'react'
 import numeral from 'numeral'
 
-import { arrowIncomingIcon, arrowOutgoingIcon, eyeFilledSmallIcon } from 'assets/images'
+import { eyeFilledSmallIcon } from 'assets/images'
+import ArrowIncoming from 'assets/images/icons/arrowIncoming.svg'
+import ArrowOutgoing from 'assets/images/icons/arrowOutgoing.svg'
 
 import useWalletValue from 'services/wallet/value'
 
@@ -32,7 +34,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
 
   return (
     <Container height={height} opacity={opacity} px={5} py={3}>
-      <Text color="textContrast" fontSize={2} numberOfLines={1}>
+      <Text color="text" fontSize={2} numberOfLines={1}>
         My Balance
       </Text>
       <Row height={30} mt={3}>
@@ -43,53 +45,31 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
             </EyeIconContainer>
           </BalanceButtonContainer>
         )}
-        <Text color="textContrast" fontSize={3} semiBold>
+        <Text color="text" fontSize={3} semiBold>
           {numeral(value).format('$0,0.00')}
         </Text>
       </Row>
-      <Row mt={6}>
-        <Button
-          backgroundColor="screen.wallet.button.send.backgroundColor"
-          borderColor="screen.wallet.button.send.borderColor"
-          icon={{
-            glyph: arrowOutgoingIcon,
-            size: 25,
-          }}
-          title="Send"
-          onPress={() => {
-            onAction?.(Action.Send)
-          }}
-        />
+      <Row mt={5}>
         <Button
           backgroundColor="screen.wallet.button.request.backgroundColor"
-          borderColor="screen.wallet.button.request.borderColor"
-          icon={{
-            glyph: arrowIncomingIcon,
-            size: 25,
-          }}
-          title="Request"
+          icon={<ArrowIncoming height={15} width={15} />}
+          title="Receive"
           onPress={() => {
             onAction?.(Action.Request)
           }}
         />
         <Button
-          backgroundColor="screen.wallet.button.exchange.backgroundColor"
-          borderColor="screen.wallet.button.exchange.borderColor"
-          title="Exchange"
-          hidden
+          backgroundColor="screen.wallet.button.send.backgroundColor"
+          icon={<ArrowOutgoing height={15} width={15} />}
+          title="Send"
           onPress={() => {
-            onAction?.(Action.Exchange)
+            onAction?.(Action.Send)
           }}
         />
-        <Button
-          backgroundColor="screen.wallet.button.defi.backgroundColor"
-          borderColor="screen.wallet.button.defi.borderColor"
-          title="DeFi"
-          hidden
-          onPress={() => {
-            onAction?.(Action.DeFi)
-          }}
-        />
+        {/* TODO: temp rows for fix layout */}
+        <Row stretch />
+        <Row stretch />
+        {/* -- */}
       </Row>
     </Container>
   )

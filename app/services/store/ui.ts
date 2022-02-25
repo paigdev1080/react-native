@@ -56,4 +56,5 @@ function useTheme() {
   return { theme, setThemeId }
 }
 
-export { KEY, module, useTheme, State, Events }
+export default module
+export { KEY, useTheme, State, Events }

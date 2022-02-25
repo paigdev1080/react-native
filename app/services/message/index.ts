@@ -215,7 +215,7 @@ function useChannelMessages(channelId?: string) {
               signedFiles,
               ChatMessageContentType.Attachment,
             )
-          } catch (error) {
+          } catch (error: any) {
             if (error.message === AppError.AttachmentSizeTooLarge) {
               showError({
                 title: 'Error',

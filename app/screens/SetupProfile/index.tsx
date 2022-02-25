@@ -103,7 +103,7 @@ function SetupProfileScreen({ onFinish }: Props) {
 
       await updateProfile({ variables })
       onFinish()
-    } catch (error) {
+    } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),

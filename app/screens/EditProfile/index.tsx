@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react'
 import { PixelRatio } from 'react-native'
 import { useMutation } from '@apollo/client'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import isEmpty from 'lodash/isEmpty'
 
@@ -22,9 +23,11 @@ import { Column, Row, ScrollView, Text } from 'components/ui'
 import StatusForm from './StatusForm'
 import { EditStatusContainer, EditStatusIcon } from './styles'
 
+type Props = StackScreenProps<Record<string, any | undefined>>
+
 const SCROLL_VIEW_OFFSET = PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)
 
-function EditProfileScreen() {
+function EditProfileScreen(props: Props) {
   const [statusFormVisible, setStatusFormVisible] = useState(false)
   const [updatingProfile, setUpdatingProfile] = useState(false)
 
@@ -58,7 +61,7 @@ function EditProfileScreen() {
           title: s('toastMessage.profileChanged.title'),
           message: s('toastMessage.profileChanged.message'),
         })
-      } catch (error) {
+      } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
           message: Utils.Error.formatMessage(error.message),

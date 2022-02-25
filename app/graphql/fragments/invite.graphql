@@ -1,8 +1,12 @@
+#import "./contact.graphql"
 #import "./userProfile.graphql"
 
 fragment InviteFields on Invite {
   id
   inviteToken
+  invitedPhone
+  invitedUserId
+  creatorId
 
   invitedBy {
     id
@@ -11,5 +15,23 @@ fragment InviteFields on Invite {
     profile {
       ...UserProfileFields
     }
+    contact {
+      ...ContactFields
+    }
   }
+
+  invitedUser {
+    id
+    login
+
+    profile {
+      ...UserProfileFields
+    }
+    contact {
+      ...ContactFields
+    }
+  }
+
+  createdAt
+  updatedAt
 }

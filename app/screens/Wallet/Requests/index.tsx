@@ -1,4 +1,4 @@
-import React, { ElementRef, useCallback, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 
 import declineRequestMutation from 'graphql/mutations/declineRequest.graphql'
@@ -7,7 +7,8 @@ import requestsQuery from 'graphql/queries/requests.graphql'
 import { Direction, RequestState } from 'constants/enums'
 
 import { RequestListItem } from 'components/blocks/ListItems'
-import { ActionSheet, RefreshControl, Text } from 'components/ui'
+import { ActionSheet } from 'components/new/ui'
+import { RefreshControl, Text } from 'components/ui'
 
 import { FlatList, ItemSeparator } from './styles'
 
@@ -22,14 +23,28 @@ type Props = {
 
 // TODO: localize
 function WalletScreenHeaderRequests({ onAccept }: Props) {
-  const actionSheetRef = useRef<ElementRef<typeof ActionSheet>>(null)
   const [refreshing, setRefreshing] = useState(false)
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
   const [currentRequest, setCurrentRequest] = useState<Api.Request | undefined>(undefined)
 
   const [declineRequest] = useMutation(declineRequestMutation)
   const { data, loading, refetch } = useQuery(requestsQuery, {
     variables: { limit: 1000, direction: Direction.incoming, state: RequestState.pending },
   })
+
+  const actionSheetOptions = useMemo(
+    () => [
+      {
+        id: Option.Accept,
+        title: 'Accept',
+      },
+      {
+        id: Option.Decline,
+        title: 'Decline',
+      },
+    ],
+    [],
+  )
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true)
@@ -39,34 +54,39 @@ function WalletScreenHeaderRequests({ onAccept }: Props) {
 
   const handleItemPress = useCallback((item) => {
     setCurrentRequest(item)
-    actionSheetRef.current?.show()
+    setActionSheetVisible(true)
   }, [])
 
-  const actionSheetOptions = useMemo(
-    () => [
-      {
-        label: 'Accept',
-        value: Option.Accept,
-        onPress: () => {
-          if (!currentRequest) return
+  const handleAccept = useCallback(() => {
+    if (!currentRequest) return
 
-          onAccept?.(currentRequest)
-          setCurrentRequest(undefined)
-        },
-      },
-      {
-        label: 'Decline',
-        value: Option.Decline,
-        onPress: async () => {
-          if (!currentRequest) return
+    onAccept?.(currentRequest)
+    setCurrentRequest(undefined)
+  }, [currentRequest, onAccept])
 
-          await declineRequest({ variables: { id: currentRequest.id } })
-          await refetch()
-          setCurrentRequest(undefined)
-        },
-      },
-    ],
-    [currentRequest, declineRequest, refetch, onAccept],
+  const handleDecline = useCallback(async () => {
+    if (!currentRequest) return
+
+    await declineRequest({ variables: { id: currentRequest.id } })
+    await refetch()
+    setCurrentRequest(undefined)
+  }, [currentRequest, declineRequest, refetch])
+
+  const handleActionSheetClose = useCallback(
+    (optionId) => {
+      setActionSheetVisible(false)
+      switch (optionId) {
+        case Option.Accept:
+          handleAccept()
+          break
+        case Option.Decline:
+          handleDecline().then()
+          break
+        default:
+          break
+      }
+    },
+    [handleAccept, handleDecline],
   )
 
   return (
@@ -96,7 +116,12 @@ function WalletScreenHeaderRequests({ onAccept }: Props) {
           />
         )}
       />
-      <ActionSheet options={actionSheetOptions} ref={actionSheetRef} title="Request" />
+      <ActionSheet
+        options={actionSheetOptions}
+        title="Request"
+        visible={actionSheetVisible}
+        onClose={handleActionSheetClose}
+      />
     </>
   )
 }

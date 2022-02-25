@@ -19,7 +19,6 @@ import { LogoutCoordinator, StakeCancelCoordinator } from 'coordinators'
 
 import {
   AttachmentsScreen,
-  BlockedScreen,
   ChannelSettingsScreen,
   CreateChannelScreen,
   CreateConversationScreen,
@@ -28,7 +27,6 @@ import {
   DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
-  PrivacyScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
@@ -45,14 +43,17 @@ import {
   UserProfileHeader,
   UtilityHeader,
 } from 'components/headers'
+import { MainHeader } from 'components/new/headers'
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
 import ChannelNavigator from './channel'
 import ConversationNavigator from './conversation'
 import EditProfileNavigator from './editProfile'
+import GroupNavigator from './group'
 import RequestCoinsNavigator from './requestCoins'
 import RequestDetailNavigator from './requestDetail'
+import SecurityPrivacyNavigator from './securityPrivacy'
 import SendCoinsNavigator from './sendCoins'
 import SystemMessageNavigator from './systemMessage'
 import TabsNavigator from './tabs'
@@ -121,6 +122,16 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleCreateChannel = useCallback(() => {
+    navigation.navigate(Routes.CreateChannel)
+  }, [navigation])
+
+  const handleCreateGroup = useCallback(() => {
+    navigation.navigate(Routes.GroupNavigator, {
+      screen: Routes.CreateGroupMembers,
+    })
+  }, [navigation])
+
   const handleAttachmentsOpen = useCallback(
     (channelId: string) => {
       navigation.navigate(Routes.Attachments, { channelId })
@@ -146,14 +157,6 @@ function MainNavigator() {
     },
     [navigation],
   )
-
-  const handlePrivacyChangePIN = useCallback(() => {
-    navigation.navigate(Routes.ChangePINNavigator)
-  }, [navigation])
-
-  const handlePrivacyOpenBlocked = useCallback(() => {
-    navigation.navigate(Routes.Blocked)
-  }, [navigation])
 
   const handleUserGroupMembersSearch = useCallback(() => {
     navigation.navigate(Routes.UserSearch, { referrer: Routes.UserGroupMembers })
@@ -210,6 +213,12 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleShowChannelSearch = useCallback(() => {
+    navigation.navigate(Routes.ChannelNavigator, {
+      screen: Routes.ChannelSearch,
+    })
+  }, [navigation])
+
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
@@ -232,6 +241,7 @@ function MainNavigator() {
         <Stack.Screen component={TabsNavigator} name={Routes.TabsNavigator} />
         <Stack.Screen component={ConversationNavigator} name={Routes.ConversationNavigator} />
         <Stack.Screen component={ChannelNavigator} name={Routes.ChannelNavigator} />
+        <Stack.Screen component={GroupNavigator} name={Routes.GroupNavigator} />
         <Stack.Screen component={SendCoinsNavigator} name={Routes.SendCoinsNavigator} />
         <Stack.Screen component={RequestCoinsNavigator} name={Routes.RequestCoinsNavigator} />
         <Stack.Screen component={RequestDetailNavigator} name={Routes.RequestDetailNavigator} />
@@ -243,6 +253,7 @@ function MainNavigator() {
         />
         <Stack.Screen component={AboutNavigator} name={Routes.AboutNavigator} />
         <Stack.Screen component={ChangePINNavigator} name={Routes.ChangePINNavigator} />
+        <Stack.Screen component={SecurityPrivacyNavigator} name={Routes.SecurityPrivacyNavigator} />
 
         <Stack.Screen
           name={Routes.UserSearch}
@@ -252,31 +263,6 @@ function MainNavigator() {
         >
           {(props) => <UserSearchScreen {...props} onPick={handleUserSearchPick} />}
         </Stack.Screen>
-
-        <Stack.Screen
-          name={Routes.Privacy}
-          options={{
-            title: t('screen.privacy.title'),
-            header: (props) => <RichTextHeader {...props} />,
-          }}
-        >
-          {(props) => (
-            <PrivacyScreen
-              {...props}
-              onChangePIN={handlePrivacyChangePIN}
-              onOpenBlocked={handlePrivacyOpenBlocked}
-            />
-          )}
-        </Stack.Screen>
-
-        <Stack.Screen
-          component={BlockedScreen}
-          name={Routes.Blocked}
-          options={{
-            title: t('screen.blocked.title'),
-            header: (props) => <RichTextHeader {...props} />,
-          }}
-        />
 
         <Stack.Screen
           name={Routes.UserProfile}
@@ -333,7 +319,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.DeFiStake}
           options={{
-            header: (props) => <RichTextHeader {...props} />,
+            header: (props) => <MainHeader {...props} />,
             title: 'Stake Cake',
           }}
         >
@@ -350,7 +336,7 @@ function MainNavigator() {
 
         <Stack.Screen
           name={Routes.DeFiStakeWithdraw}
-          options={{ header: (props) => <RichTextHeader {...props} />, title: 'Unstake' }}
+          options={{ header: (props) => <MainHeader {...props} />, title: 'Unstake' }}
         >
           {(props) => (
             <SafeAreaView bottom>
@@ -393,7 +379,13 @@ function MainNavigator() {
           }}
         >
           {(props) => (
-            <CreateConversationScreen {...props} onOpenConversation={handleOpenConversation} />
+            <CreateConversationScreen
+              {...props}
+              onCreateChannel={handleCreateChannel}
+              onCreateGroup={handleCreateGroup}
+              onOpenConversation={handleOpenConversation}
+              onSearch={handleShowChannelSearch}
+            />
           )}
         </Stack.Screen>
 
@@ -452,7 +444,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.Web}
           options={{
-            header: (props) => <RichTextHeader {...props} />,
+            header: (props) => <MainHeader {...props} />,
           }}
         >
           {(props) => (

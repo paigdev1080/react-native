@@ -2,13 +2,10 @@ import React from 'react'
 import { StackScreenProps } from '@react-navigation/stack'
 import VersionNumber from 'react-native-version-number'
 
-import { chevronRightIcon } from 'assets/images'
-
 import AppConfig from 'config/app'
 
-import { Column, Icon, Text } from 'components/ui'
-
-import { Button } from './styles'
+import { SettingItem } from 'components/blocks'
+import { Column, Text } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onPrivacy?: () => void
@@ -20,28 +17,18 @@ const isHermes = () => typeof HermesInternal === 'object' && HermesInternal !== 
 // TODO: localize
 function AboutAppScreen({ onPrivacy, onTermsOfService }: Props) {
   return (
-    <Column px={5} py={6}>
-      <Text fontSize={2} numberOfLines={1} medium>
-        Version
-      </Text>
-      <Text color="textDescription" mt={3} numberOfLines={1} medium>
-        {VersionNumber.appVersion} ({VersionNumber.buildVersion}) {!!isHermes() && 'H'}
-        {AppConfig.isProduction ? 'P' : 'S'}
-      </Text>
-
-      <Button mt={8} onPress={onTermsOfService}>
-        <Text fontSize={2} numberOfLines={1} medium>
-          Terms of Service
+    <Column py={3}>
+      <Column backgroundColor="primary" px={5} py={4}>
+        <Text numberOfLines={1} medium>
+          Version
         </Text>
-        <Icon glyph={chevronRightIcon} height={16} tintColor="textPrimary" width={9} />
-      </Button>
-
-      <Button mt={6} onPress={onPrivacy}>
-        <Text fontSize={2} numberOfLines={1} medium>
-          Privacy Policy
+        <Text color="textDescription" mt={2} numberOfLines={1}>
+          {VersionNumber.appVersion} ({VersionNumber.buildVersion}) {!!isHermes() && 'H'}
+          {AppConfig.isProduction ? 'P' : 'S'}
         </Text>
-        <Icon glyph={chevronRightIcon} height={16} tintColor="textPrimary" width={9} />
-      </Button>
+      </Column>
+      <SettingItem mt={1} title="Terms of Service" onPress={onTermsOfService} />
+      <SettingItem mt={1} title="Privacy Policy" onPress={onPrivacy} />
     </Column>
   )
 }

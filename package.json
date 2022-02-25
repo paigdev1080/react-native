@@ -1,6 +1,6 @@
 {
   "name": "boilerplate",
-  "version": "1.0.14",
+  "version": "1.0.20",
   "private": true,
   "scripts": {
     "start": "npx react-native start",
@@ -20,6 +20,7 @@
     "patch": "patch-package",
     "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && rm -rf ios/build && rm -rf node_modules/ && yarn cache clean && yarn install",
     "clean:android": "cd android/ && ./gradlew clean",
+    "typecheck": "ttsc -p .",
     "lint": "eslint 'app/**/*.{js,ts,jsx,tsx}' --fix",
     "lint:styles": "stylelint 'app/**/*.{js,ts,jsx,tsx}'",
     "version:bump:build": "react-native-version -b",
@@ -187,6 +188,7 @@
     "stylelint-config-recommended": "3.0.0",
     "stylelint-config-styled-components": "0.1.1",
     "stylelint-processor-styled-components": "1.10.0",
+    "ttypescript": "1.5.13",
     "typescript": "4.5.5"
   },
   "lint-staged": {
