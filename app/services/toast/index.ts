@@ -26,6 +26,10 @@ export function showInfo(options: Options) {
   toast?.show({ ...options, type: ToastType.Info })
 }
 
+export function showWarning(options: Options) {
+  toast?.show({ ...options, type: ToastType.Warning })
+}
+
 export function hide() {
   toast?.hide()
 }

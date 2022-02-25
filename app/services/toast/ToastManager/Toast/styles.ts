@@ -1,57 +1,40 @@
-import styled, { css } from 'styled-components/native'
-import { styleFn } from 'styled-system'
+import styled from 'styled-components/native'
 
 import { mapToTheme } from 'services/theme'
 
 import { Text } from 'components/ui'
 
+const TEXT_LINE_HEIGHT = 20
+
 export const Container = styled.View`
   flex-direction: row;
   margin-horizontal: ${mapToTheme('components.toast.container.marginHorizontal')};
+  padding: ${mapToTheme('components.toast.container.paddingVertical')}
+    ${mapToTheme('components.toast.container.paddingHorizontal')};
   min-height: ${mapToTheme('components.toast.container.minHeight')};
+  background-color: ${mapToTheme('components.toast.container.backgroundColor')};
   border-width: ${mapToTheme('components.toast.container.border.width')};
   border-color: ${mapToTheme('components.toast.container.border.color')};
   border-radius: ${mapToTheme('components.toast.container.border.radius')};
-  background-color: ${mapToTheme('components.toast.container.backgroundColor')};
   overflow: hidden;
-`
-
-export const Details = styled.View`
-  flex: 1;
-  padding-vertical: ${mapToTheme('components.toast.details.paddingVertical')};
-  padding-right: ${mapToTheme('components.toast.details.paddingRight')};
 `
 
 export const Title = styled(Text).attrs({
   numberOfLines: 1,
+  lineHeight: TEXT_LINE_HEIGHT,
 })`
+  align-items: center;
+  min-height: ${TEXT_LINE_HEIGHT}px;
   font-size: ${mapToTheme('components.toast.title.fontSize')};
   color: ${mapToTheme('components.toast.title.color')};
 `
 
-const messageHasTitleCss: styleFn = ({ hasTitle }) =>
-  hasTitle &&
-  css`
-    margin-top: ${mapToTheme('components.toast.message.hasTitle.marginTop')};
-  `
-
 export const Message = styled(Text).attrs({
   numberOfLines: 3,
+  lineHeight: TEXT_LINE_HEIGHT,
 })`
+  align-items: center;
+  min-height: ${TEXT_LINE_HEIGHT}px;
   color: ${mapToTheme('components.toast.message.color')};
   font-size: ${mapToTheme('components.toast.message.fontSize')};
-
-  ${messageHasTitleCss}
-`
-
-export const IndicatorContainer = styled.View`
-  padding-vertical: ${mapToTheme('components.toast.indicatorContainer.paddingVertical')};
-  padding-horizontal: ${mapToTheme('components.toast.indicatorContainer.paddingHorizontal')};
-`
-
-export const Indicator = styled.View`
-  width: ${mapToTheme('components.toast.indicator.size')};
-  aspect-ratio: 1;
-  border-radius: ${mapToTheme('components.toast.indicator.border.radius')};
-  background-color: ${mapToTheme('components.toast.indicator.backgroundColor')};
 `

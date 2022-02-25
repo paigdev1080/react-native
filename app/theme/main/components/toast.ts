@@ -3,76 +3,49 @@ import palette from '../palette'
 export default {
   container: {
     backgroundColor: {
-      default: palette.white,
+      default: palette.brandeisBlue,
+      error: palette.coralRed,
+      success: palette.mountainMeadow,
+      warning: palette.mikadoYellow,
     },
     marginHorizontal: {
       default: '16px',
     },
+    paddingHorizontal: {
+      default: '16px',
+    },
+    paddingVertical: {
+      default: '18px',
+    },
     minHeight: {
-      default: '60px',
+      default: '56px',
     },
     border: {
       width: {
-        default: '1px',
+        default: '0px',
       },
       color: {
         default: palette.night80,
       },
       radius: {
-        default: '12px',
+        default: '4px',
       },
-    },
-  },
-  details: {
-    paddingVertical: {
-      default: '6px',
-    },
-    paddingRight: {
-      default: '6px',
     },
   },
   title: {
     color: {
-      default: palette.night100,
+      default: palette.white,
     },
     fontSize: {
-      default: '16px',
+      default: '14px',
     },
   },
   message: {
     color: {
-      default: palette.night100,
+      default: palette.white,
     },
     fontSize: {
-      default: '12px',
-    },
-    hasTitle: {
-      marginTop: {
-        default: '8px',
-      },
-    },
-  },
-  indicatorContainer: {
-    paddingVertical: {
-      default: '12px',
-    },
-    paddingHorizontal: {
-      default: '8px',
-    },
-  },
-  indicator: {
-    size: {
-      default: '8px',
-    },
-    backgroundColor: {
-      info: palette.flamingo75,
-      error: palette.redOrange,
-      default: palette.shamrock,
-    },
-    border: {
-      radius: {
-        default: '4px',
-      },
+      default: '14px',
     },
   },
 }
