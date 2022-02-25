@@ -1,5 +1,3 @@
-/* eslint max-classes-per-file: 0 */
-
 import {
   ChatChannelKind,
   ChatMessageContentType,
@@ -202,6 +200,8 @@ declare global {
     class ChatAttachment {
       id: string
 
+      kind: 'animation' | 'audio' | 'image' | 'link' | 'video'
+
       content: {
         url: string
         description?: string
@@ -210,14 +210,16 @@ declare global {
         title?: string
       }
 
-      kind: 'animation' | 'audio' | 'image' | 'link' | 'video'
-
-      meta?: any
-
       message: {
         id: string
         userId: string
       }
+
+      meta?: any
+
+      isUpload?: boolean
+
+      progressUpdated?: (progress: number) => void
     }
 
     type ChatUnreadCounter = {

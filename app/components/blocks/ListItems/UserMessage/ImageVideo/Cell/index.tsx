@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 
-import { ChatAttachmentKind } from 'constants/enums'
+import { ChatAttachmentKind, Event } from 'constants/enums'
+
+import EventBus from 'services/eventBus'
 
 import ImageCell from './Image'
 import { ContainerProps } from './styles'
@@ -14,12 +16,16 @@ type Props = ContainerProps & {
 }
 
 function Cell({ attachment, ...rest }: Props) {
+  const handleUploadCancel = useCallback(() => {
+    EventBus.trigger(Event.AttachmentUploadStop, attachment?.content.url)
+  }, [attachment])
+
   if (attachment.kind === ChatAttachmentKind.Image) {
     return <ImageCell {...rest} attachment={attachment} />
   }
 
   if (attachment.kind === ChatAttachmentKind.Video) {
-    return <VideoCell {...rest} attachment={attachment} />
+    return <VideoCell {...rest} attachment={attachment} onUploadCancel={handleUploadCancel} />
   }
 
   return null

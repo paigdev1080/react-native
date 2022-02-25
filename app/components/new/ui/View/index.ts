@@ -34,6 +34,7 @@ export type Props = BorderRadiusProps &
   LayoutProps &
   SpaceProps &
   PositionProps & {
+    absoluteFill?: boolean
     alignCenter?: boolean
     alignEnd?: boolean
     alignStart?: boolean
@@ -50,6 +51,16 @@ export type Props = BorderRadiusProps &
     noShrink?: boolean
     stretch?: boolean
   }
+
+const absoluteFillCss: styleFn = ({ absoluteFill }: Props) =>
+  absoluteFill &&
+  css`
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  `
 
 const alignStartCss: styleFn = ({ alignStart }: Props) =>
   alignStart &&
@@ -159,6 +170,7 @@ const Element = styled.View<Props>`
 
   ${position}
 
+  ${absoluteFillCss}
   ${alignCenterCss}
   ${alignEndCss}
   ${alignStartCss}

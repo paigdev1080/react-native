@@ -1,0 +1,16 @@
+diff --git a/node_modules/react-native-circular-progress/src/CircularProgress.js b/node_modules/react-native-circular-progress/src/CircularProgress.js
+index 3de2d77..ad95cd1 100644
+--- a/node_modules/react-native-circular-progress/src/CircularProgress.js
++++ b/node_modules/react-native-circular-progress/src/CircularProgress.js
+@@ -132,7 +132,10 @@ export default class CircularProgress extends React.PureComponent {
+ }
+ 
+ CircularProgress.propTypes = {
+-  style: PropTypes.object,
++  style: PropTypes.oneOfType([
++    PropTypes.object,
++    PropTypes.array
++  ]),
+   size: PropTypes.oneOfType([
+     PropTypes.number,
+     PropTypes.instanceOf(Animated.Value),
