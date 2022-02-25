@@ -122,7 +122,7 @@ function WalletScreen({
     navigation.setOptions({
       renderAccessory: ({ tintColor }) => (
         <HeaderButton
-          width="54px"
+          size={24}
           onPress={() => {
             setActionSheetVisible(true)
           }}
