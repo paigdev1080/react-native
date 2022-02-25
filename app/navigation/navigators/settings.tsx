@@ -20,7 +20,7 @@ function SettingsNavigator() {
   }, [navigation])
 
   const handleSettingsPrivacy = useCallback(() => {
-    navigation.navigate(Routes.Privacy)
+    navigation.navigate(Routes.SecurityPrivacyNavigator)
   }, [navigation])
 
   return (

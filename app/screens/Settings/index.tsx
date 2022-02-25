@@ -142,7 +142,7 @@ function SettingsScreen({ onAbout, onPrivacy }: Props) {
     <ScrollView pt={3}>
       <SettingItem
         accessory={<Switch value={theme.dark} onChange={handleModeChange} />}
-        icon={<BedtimeIcon />}
+        icon={<BedtimeIcon fill="text" />}
         title={s('button.darkMode')}
         disabled
       />
