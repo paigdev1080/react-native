@@ -3,12 +3,13 @@ import { pick } from '@styled-system/props'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
+import { useAttachmentContent } from 'services/data'
 import t from 'services/i18n'
 
 import Utils from 'utils'
 
 import { Column, Row } from 'components/new/ui'
-import { Text } from 'components/ui'
+import { Image, Text } from 'components/ui'
 
 import { VerticalLine } from './styles'
 
@@ -18,9 +19,19 @@ type Props = ComponentProps<typeof Row> & {
 }
 
 function RepliedMessage({ message, incoming = false, ...rest }: Props) {
-  const kind = message.attachments?.[0]?.kind || null
+  const attachment = message.attachments?.[0]
+  const kind = attachment?.kind || ''
   const content = message?.content || ''
+  const filepath = useAttachmentContent(attachment)
   const nickname = message.user ? Utils.User.getNickname(message.user) : ''
+
+  const preview = useMemo(() => {
+    if (kind === ChatAttachmentKind.Image) {
+      return <Image borderRadius={2} image={filepath} mr={3} size={40} />
+    }
+
+    return null
+  }, [kind, filepath])
 
   const description = useMemo(() => {
     switch (kind) {
@@ -36,14 +47,16 @@ function RepliedMessage({ message, incoming = false, ...rest }: Props) {
   }, [kind, content])
 
   return (
-    <Row {...pick(rest)} minHeight="34px" pl={3}>
+    <Row {...pick(rest)} minHeight="32px" pl={3} alignCenter>
       <VerticalLine incoming={incoming} />
 
-      <Column justifyBetween>
+      {preview}
+
+      <Column height="32px" justifyBetween>
         <Text color={incoming ? 'accent' : 'textContrast'} fontSize={0} numberOfLines={1} medium>
           {nickname}
         </Text>
-        <Text fontSize={0} numberOfLines={1}>
+        <Text color={incoming ? 'text' : 'textContrast'} fontSize={0} numberOfLines={1}>
           {description}
         </Text>
       </Column>

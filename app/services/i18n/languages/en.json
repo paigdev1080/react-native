@@ -38,7 +38,7 @@
       }
     },
     "messagePreview": {
-      "audio": "Voice message",
+      "audio": "Voice",
       "photo": "Photo",
       "video": "Video"
     }
@@ -187,10 +187,7 @@
     },
     "signUpDone": {
       "phrase": {
-        "thankYou": [
-          "Thank you!",
-          "One more step…"
-        ],
+        "thankYou": ["Thank you!", "One more step…"],
         "sentLink": "We've sent the verification link to your email. Please check your email box to finish the registration."
       },
       "button": {
@@ -199,11 +196,7 @@
     },
     "resetPassword": {
       "phrase": {
-        "dontWorry": [
-          "Don’t worry,",
-          "let’s reset",
-          "your password…"
-        ],
+        "dontWorry": ["Don’t worry,", "let’s reset", "your password…"],
         "enterYourEmail": "Enter your email address and click button below to change your password.",
         "iRemember": "Oh, now I remember."
       },
@@ -223,10 +216,7 @@
     },
     "resetPasswordDone": {
       "phrase": {
-        "almostDone": [
-          "We’re",
-          "almost done…"
-        ],
+        "almostDone": ["We’re", "almost done…"],
         "gotRequest": "We've got your forgot password request. Please check your email box to proceed."
       },
       "button": {
