@@ -1,7 +1,9 @@
-import React, { ComponentProps, useMemo } from 'react'
+import React, { ComponentProps, memo, useMemo } from 'react'
 import { pick } from '@styled-system/props'
 
 import { ChatMessageSystemKind } from 'constants/values'
+
+import { arePropsEqual } from 'services/data'
 
 import Utils from 'utils'
 
@@ -52,7 +54,7 @@ function TransactionMessageItem({
       default:
         return null
     }
-  }, [item, incoming, extended])
+  }, [item, incoming, extended, onAction])
 
   return (
     <Row {...pick(rest)}>
@@ -79,4 +81,4 @@ function TransactionMessageItem({
   )
 }
 
-export default TransactionMessageItem
+export default memo(TransactionMessageItem, arePropsEqual<Props>(['onAction']))
