@@ -44,6 +44,37 @@ interface SheetOption {
   title: string
 }
 
+interface ItemMeta {
+  sameUser: boolean
+  incoming: boolean
+  mb?: number
+  pl?: number
+  pr?: number
+}
+
+function getItemMeta(item: Item, prevItem: Item | null, viewerId?: string) {
+  const itemPersonified = item.type === 'User' || item.type === 'Transaction'
+  const prevItemPersonified = prevItem?.type === 'User' || prevItem?.type === 'Transaction'
+  const bothPersonified = itemPersonified && prevItemPersonified
+  const sameUser = bothPersonified ? Utils.Chat.isSameUser(item.data, prevItem.data) : false
+  const incoming = itemPersonified ? item.data.userId !== viewerId : false
+  const meta: ItemMeta = { sameUser, incoming }
+
+  if (itemPersonified) {
+    if (prevItem) meta.mb = prevItemPersonified ? 3 : 4
+    meta.pl = incoming ? 5 : 11
+    meta.pr = incoming ? 11 : 5
+  } else if (item.type === 'System') {
+    if (prevItem) meta.mb = 4
+    meta.pl = 5
+    meta.pr = 5
+  } else if (item.type === 'Date') {
+    if (prevItem) meta.mb = 4
+  }
+
+  return meta
+}
+
 type Props = ComponentProps<typeof FlatList> & {
   actionsDisabled?: boolean
   extended?: boolean
@@ -236,14 +267,8 @@ const MessageList = forwardRef<Ref, Props>(
 
     const renderItem = useCallback<ListRenderItem<Item>>(
       ({ item, index }) => {
-        const nextItem = data[index - 1] || null
-        const currItemUserBased = item.type === 'User' || item.type === 'Transaction'
-        const nextItemUserBased = nextItem?.type === 'User' || nextItem?.type === 'Transaction'
-        const userBased = currItemUserBased && nextItemUserBased
-
-        const sameDate = userBased ? Utils.Chat.isSameDate(item.data, nextItem.data) : false
-        const sameUser = userBased ? Utils.Chat.isSameUser(item.data, nextItem.data) : false
-        const incoming = currItemUserBased ? item.data.userId !== viewer?.id : true
+        const prevItem = data[index - 1] || null
+        const { sameUser, incoming, mb, pl, pr } = getItemMeta(item, prevItem, viewer?.id)
 
         switch (item.type) {
           case 'User':
@@ -252,9 +277,9 @@ const MessageList = forwardRef<Ref, Props>(
                 extended={extended}
                 incoming={incoming}
                 item={item.data}
-                mb={sameDate ? (sameUser ? 2 : 3) : 0} // eslint-disable-line no-nested-ternary
-                pl={incoming ? 5 : 11}
-                pr={incoming ? 11 : 5}
+                mb={mb}
+                pl={pl}
+                pr={pr}
                 sameUser={sameUser}
                 onAttachmentPresent={(attachment: Api.ChatAttachment) => {
                   handleAttachmentPresent(item.data, attachment)
@@ -266,9 +291,9 @@ const MessageList = forwardRef<Ref, Props>(
               />
             )
           case 'System':
-            return <SystemMessageItem item={item.data} my={3} px={5} />
+            return <SystemMessageItem item={item.data} mb={mb} pl={pl} pr={pr} />
           case 'Date':
-            return <DateMessageItem item={item.data} my={4} />
+            return <DateMessageItem item={item.data} mb={mb} />
           default:
             return null
         }
