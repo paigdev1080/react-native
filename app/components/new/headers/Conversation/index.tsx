@@ -78,12 +78,14 @@ function ConversationHeader({
       return { name: '', isGroup: false, isChannel: false, user: null }
     }
 
+    const otherParticipants = Utils.Chat.getOtherParticipantsV2(viewer.id, participants)
+
     return {
       isGroup: channel?.kind === ChatChannelKind.Group,
       isBroadcast: channel?.kind === ChatChannelKind.Broadcast,
       participantsCount: channel?.participantsCount,
-      name: Utils.Chat.getConversationNameV2(channel, viewer.id, participants),
-      user: head(participants)?.user,
+      name: Utils.Chat.getConversationNameV2(channel, viewer.id, otherParticipants),
+      user: head(otherParticipants)?.user,
     }
   }, [channel, participants, viewer?.id])
 
