@@ -19,6 +19,8 @@ import {
 } from './Types'
 
 type Props = ComponentProps<typeof Row> & {
+  extended?: boolean
+  incoming?: boolean
   sameUser?: boolean
   item: Api.ChatMessage
   onAttachmentPresent?: (attachment: Api.ChatAttachment) => void

@@ -52,7 +52,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
       <Row mt={5}>
         <Button
           backgroundColor="screen.wallet.button.request.backgroundColor"
-          icon={<ArrowIncoming height={15} width={15} />}
+          icon={<ArrowIncoming fill="textContrast" />}
           title="Receive"
           onPress={() => {
             onAction?.(Action.Request)
@@ -60,7 +60,7 @@ function WalletScreenHeader({ height, opacity, onAction, onVisibilityPress }: Pr
         />
         <Button
           backgroundColor="screen.wallet.button.send.backgroundColor"
-          icon={<ArrowOutgoing height={15} width={15} />}
+          icon={<ArrowOutgoing fill="textContrast" />}
           title="Send"
           onPress={() => {
             onAction?.(Action.Send)

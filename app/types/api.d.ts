@@ -4,6 +4,7 @@ import {
   ChatMessageContentType,
   ChatMessageKind,
   ChatMessageSystemKind,
+  Coin,
 } from 'constants/values'
 
 declare global {

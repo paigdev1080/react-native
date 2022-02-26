@@ -22,15 +22,16 @@ import Utils from 'utils'
 
 import DateMessageItem from 'components/blocks/ListItems/DateMessage'
 import SystemMessageItem from 'components/blocks/ListItems/SystemMessage'
+import TransactionMessageItem from 'components/blocks/ListItems/TransactionMessage'
 import UserMessageItem from 'components/blocks/ListItems/UserMessage'
 import { ActionSheet, ActivityIndicator, Column } from 'components/new/ui'
 import { FlatList } from 'components/ui'
 
 type Item =
   | { id: string; type: 'Date'; data: string }
+  | { id: string; type: 'User'; data: Api.ChatMessage }
   | { id: string; type: 'System'; data: Api.ChatMessage }
   | { id: string; type: 'Transaction'; data: Api.ChatMessage }
-  | { id: string; type: 'User'; data: Api.ChatMessage }
 
 enum SheetOptionId {
   DeleteAttachment = 1,
@@ -53,15 +54,15 @@ interface ItemMeta {
 }
 
 function getItemMeta(item: Item, prevItem: Item | null, viewerId?: string) {
-  const itemPersonified = item.type === 'User' || item.type === 'Transaction'
-  const prevItemPersonified = prevItem?.type === 'User' || prevItem?.type === 'Transaction'
-  const bothPersonified = itemPersonified && prevItemPersonified
-  const sameUser = bothPersonified ? Utils.Chat.isSameUser(item.data, prevItem.data) : false
-  const incoming = itemPersonified ? item.data.userId !== viewerId : false
+  const itemPersonalized = item.type === 'User' || item.type === 'Transaction'
+  const prevItemPersonalized = prevItem?.type === 'User' || prevItem?.type === 'Transaction'
+  const bothPersonalized = itemPersonalized && prevItemPersonalized
+  const sameUser = bothPersonalized ? Utils.Chat.isSameUser(item.data, prevItem.data) : false
+  const incoming = itemPersonalized ? item.data.userId !== viewerId : false
   const meta: ItemMeta = { sameUser, incoming }
 
-  if (itemPersonified) {
-    if (prevItem) meta.mb = prevItemPersonified ? 3 : 4
+  if (itemPersonalized) {
+    if (prevItem) meta.mb = prevItemPersonalized ? 3 : 4
     meta.pl = incoming ? 5 : 11
     meta.pr = incoming ? 11 : 5
   } else if (item.type === 'System') {
@@ -290,6 +291,20 @@ const MessageList = forwardRef<Ref, Props>(
                 onURLPresent={onURLPresent}
               />
             )
+          case 'Transaction':
+            return (
+              <TransactionMessageItem
+                extended={extended}
+                incoming={incoming}
+                item={item.data}
+                mb={mb}
+                pl={pl}
+                pr={pr}
+                onAction={() => {
+                  onSystemMessageAction?.(item.data)
+                }}
+              />
+            )
           case 'System':
             return <SystemMessageItem item={item.data} mb={mb} pl={pl} pr={pr} />
           case 'Date':
@@ -298,7 +313,15 @@ const MessageList = forwardRef<Ref, Props>(
             return null
         }
       },
-      [data, extended, viewer?.id, onURLPresent, handleAttachmentPresent, handleMessageActions],
+      [
+        data,
+        extended,
+        viewer?.id,
+        onURLPresent,
+        onSystemMessageAction,
+        handleAttachmentPresent,
+        handleMessageActions,
+      ],
     )
 
     const renderFooter = useCallback(() => {

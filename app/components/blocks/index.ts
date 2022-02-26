@@ -6,6 +6,7 @@ import ParticipantItem from './ListItems/Participant'
 import SectionItem from './ListItems/Section'
 import SelectableContactItem from './ListItems/SelectableContact'
 import SystemMessageItem from './ListItems/SystemMessage'
+import TransactionMessageItem from './ListItems/TransactionMessage'
 import UserContactItem from './ListItems/UserContact'
 import UserMessageItem from './ListItems/UserMessage'
 import ChannelSearchResultList from './Lists/Channel/SearchResult'
@@ -85,6 +86,7 @@ export {
   SeparationLine,
   SeparationTextLine,
   TextInput,
+  TransactionMessageItem,
   UserImage,
   UserContactItem,
   UserContactList,

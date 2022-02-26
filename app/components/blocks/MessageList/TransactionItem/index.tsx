@@ -8,8 +8,7 @@ import { doubleTickIcon, pencil2Icon, tickIcon } from 'assets/images'
 import requestQuery from 'graphql/queries/request.graphql'
 import transactionQuery from 'graphql/queries/transaction.graphql'
 
-import { RequestState } from 'constants/enums'
-import { ChatMessageSystemKind } from 'constants/values'
+import { ChatMessageSystemKind, RequestState } from 'constants/values'
 
 import { useTransactionValue } from 'services/wallet/value'
 
@@ -37,9 +36,9 @@ type Props = {
 }
 
 const REQUEST_STATE_TEXT_HASH = {
-  [RequestState.pending]: 'Pending',
-  [RequestState.accepted]: 'Sent',
-  [RequestState.declined]: 'Declined',
+  [RequestState.Pending]: 'Pending',
+  [RequestState.Accepted]: 'Sent',
+  [RequestState.Declined]: 'Declined',
 }
 
 function TransactionItem({ message, nextMessage, showAvatar, viewer, onAction }: Props) {

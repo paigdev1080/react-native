@@ -4,7 +4,8 @@ import { useMutation, useQuery } from '@apollo/client'
 import declineRequestMutation from 'graphql/mutations/declineRequest.graphql'
 import requestsQuery from 'graphql/queries/requests.graphql'
 
-import { Direction, RequestState } from 'constants/enums'
+import { Direction } from 'constants/enums'
+import { RequestState } from 'constants/values'
 
 import { RequestListItem } from 'components/blocks/ListItems'
 import { ActionSheet } from 'components/new/ui'
@@ -29,7 +30,7 @@ function WalletScreenHeaderRequests({ onAccept }: Props) {
 
   const [declineRequest] = useMutation(declineRequestMutation)
   const { data, loading, refetch } = useQuery(requestsQuery, {
-    variables: { limit: 1000, direction: Direction.incoming, state: RequestState.pending },
+    variables: { limit: 1000, direction: Direction.incoming, state: RequestState.Pending },
   })
 
   const actionSheetOptions = useMemo(

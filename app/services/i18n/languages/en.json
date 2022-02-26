@@ -42,6 +42,11 @@
       "photo": "Photo",
       "video": "Video",
       "animation": "Sticker"
+    },
+    "requestState": {
+      "pending": "Pending",
+      "declined": "Declined",
+      "accepted": "Accepted"
     }
   },
   "navigator": {
@@ -624,6 +629,15 @@
         "phrase": {
           "participantJoined": "has joined the channel",
           "participantLeft": "has left the channel"
+        }
+      },
+      "transactionMessage": {
+        "phrase": {
+          "request": "Request",
+          "send": "Send"
+        },
+        "button": {
+          "details": "Details"
         }
       }
     },

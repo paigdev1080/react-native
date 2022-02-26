@@ -78,6 +78,7 @@ function SendCoinsNavigator() {
 
         const { amount, contact, wallet } = transactionParams
         const address = Utils.User.getWallet(contact.user, wallet.coin)?.address
+
         await WalletDeepLinking.sendPayment(wallet.coin, address ?? '', toNumber(amount))
 
         pinScreenRef.current?.reset()
