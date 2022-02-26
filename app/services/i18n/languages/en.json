@@ -615,6 +615,11 @@
       }
     },
     "listItems": {
+      "userMessage": {
+        "phrase": {
+          "edited": "edited"
+        }
+      },
       "systemMessage": {
         "phrase": {
           "participantJoined": "has joined the channel",

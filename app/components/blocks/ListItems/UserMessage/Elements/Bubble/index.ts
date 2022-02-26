@@ -20,7 +20,7 @@ const bubbleIncomingCss: styleFn = ({ incoming }: BubbleProps) =>
 const bubbleStretchCss: styleFn = ({ stretch }: BubbleProps) =>
   stretch &&
   css`
-    flex: 1;
+    width: 100%;
   `
 
 const Bubble = styled.TouchableOpacity.attrs({
