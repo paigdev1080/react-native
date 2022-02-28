@@ -33,7 +33,7 @@ type Props = StackHeaderProps & {
       }
     }
   }
-  OnGroupEdit?: (channelId: string) => void
+  OnGroupEdit?: (channelId?: string) => void
 }
 
 function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
@@ -68,7 +68,7 @@ function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
         </ActionButton>
         <Row>
           {isViewerAdmin && (
-            <ActionButton mr={5} onPress={() => OnGroupEdit(channelId)}>
+            <ActionButton mr={5} onPress={() => OnGroupEdit?.(channelId)}>
               <PencilIcon fill="text" />
             </ActionButton>
           )}

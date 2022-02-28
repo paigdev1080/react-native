@@ -27,6 +27,7 @@ import {
   DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
+  EditUserGroupScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
@@ -39,11 +40,10 @@ import {
   DeFiDetailHeader,
   GenericHeader,
   RichTextHeader,
-  UserGroupProfileHeader,
   UserProfileHeader,
   UtilityHeader,
 } from 'components/headers'
-import { GroupProfileHeader, MainHeader } from 'components/new/headers'
+import { EditHeader, GroupProfileHeader, MainHeader, TitledHeader } from 'components/new/headers'
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
@@ -230,10 +230,17 @@ function MainNavigator() {
   }, [navigation])
 
   const handleGroupEdit = useCallback(
-    (channelId: string) => {
-      // TODO: add new screen
-      return
-      navigation.navigate(Routes.ChannelNavigator, {
+    (channelId?: string) => {
+      navigation.navigate(Routes.EditUserGroup, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
+
+  const handleSaveGroup = useCallback(
+    (channelId?: string) => {
+      navigation.navigate(Routes.UserGroupProfile, {
         channelId,
       })
     },
@@ -382,6 +389,14 @@ function MainNavigator() {
               onShowMembers={handleUserGroupProfileShowMembers}
             />
           )}
+        </Stack.Screen>
+        <Stack.Screen
+          name={Routes.EditUserGroup}
+          options={{
+            header: (props) => <EditHeader {...props} />,
+          }}
+        >
+          {(props) => <EditUserGroupScreen {...props} onSave={handleSaveGroup} />}
         </Stack.Screen>
 
         <Stack.Screen
