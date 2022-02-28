@@ -43,7 +43,7 @@ import {
   UserProfileHeader,
   UtilityHeader,
 } from 'components/headers'
-import { MainHeader } from 'components/new/headers'
+import { GroupProfileHeader, MainHeader } from 'components/new/headers'
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
@@ -104,6 +104,16 @@ function MainNavigator() {
   const handleOpenConversation = useCallback(
     (channel?: Api.ChatChannel) => {
       navigation.replace(Routes.ConversationNavigator, {
+        screen: Routes.Conversation,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
+
+  const handleOpenConversationFromGroupProfile = useCallback(
+    (channel?: Api.ChatChannel) => {
+      navigation.navigate(Routes.ConversationNavigator, {
         screen: Routes.Conversation,
         params: { channelId: channel?.id },
       })
@@ -218,6 +228,17 @@ function MainNavigator() {
       screen: Routes.ChannelSearch,
     })
   }, [navigation])
+
+  const handleGroupEdit = useCallback(
+    (channelId: string) => {
+      // TODO: add new screen
+      return
+      navigation.navigate(Routes.ChannelNavigator, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
 
   // TEMP
   useEffect(() => {
@@ -348,7 +369,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.UserGroupProfile}
           options={{
-            header: (props) => <UserGroupProfileHeader {...props} />,
+            header: (props) => <GroupProfileHeader {...props} OnGroupEdit={handleGroupEdit} />,
           }}
         >
           {(props) => (
@@ -357,6 +378,7 @@ function MainNavigator() {
               onAttachmentsOpen={handleAttachmentsOpen}
               onDeleteChannel={handleUserGroupProfileDeleteChannel}
               onLeaveChannel={handleUserGroupProfileLeaveChannel}
+              onOpenConversation={handleOpenConversationFromGroupProfile}
               onShowMembers={handleUserGroupProfileShowMembers}
             />
           )}

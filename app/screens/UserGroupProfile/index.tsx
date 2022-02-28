@@ -5,6 +5,7 @@ import { Field, Form } from 'react-final-form'
 import validate from 'validate.js'
 
 import { bellIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
+import ChatIcon from 'assets/images/tabs/chat.svg'
 
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
@@ -16,6 +17,7 @@ import channelQuery from 'graphql/queries/chat/channel.graphql'
 import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
 import { ChatAttachmentKind } from 'constants/enums'
+import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
@@ -23,9 +25,11 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { AttachmentsPreview, GenericSheet } from 'components/blocks'
+import { AttachmentsPreview, FloatingButton, GenericSheet } from 'components/blocks'
 import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from 'components/ui'
 
+import Description from './Description'
+import Header from './Header'
 import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
@@ -33,6 +37,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onShowMembers: (channelId: string) => void
   onDeleteChannel: () => void
   onLeaveChannel: () => void
+  onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
 enum FormFields {
@@ -62,11 +67,17 @@ function UserGroupProfileScreen({
   onDeleteChannel,
   onLeaveChannel,
   onShowMembers,
+  onOpenConversation,
 }: Props) {
   const s = useScopedI18n('screen.userGroupProfile')
+  const c = useScopedI18n('header.conversation')
   const { viewer } = useApp()
   const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
   const channelId = route?.params?.channelId
+
+  const { data: cData } = useQuery(channelQuery, {
+    variables: { channelId },
+  })
 
   const constraints = useMemo(
     () => ({
@@ -79,10 +90,6 @@ function UserGroupProfileScreen({
     }),
     [s],
   )
-
-  const { data: cData } = useQuery(channelQuery, {
-    variables: { channelId },
-  })
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
     variables: {
@@ -99,6 +106,34 @@ function UserGroupProfileScreen({
     fetchPolicy: 'cache-and-network',
   })
   const hasAttachments = !!attachmentsData?.attachments?.entities?.length
+
+  const channel = cData?.channel
+  const muted = channel?.muted
+  const isCreator = viewer?.id === channel?.creatorId
+
+  const { description, isGroup, isBroadcast, participantsCount, avatar, name } = useMemo(
+    () => ({
+      isGroup: channel?.kind === ChatChannelKind.Group,
+      isBroadcast: channel?.kind === ChatChannelKind.Broadcast,
+      participantsCount: channel?.participantsCount,
+      description: channel?.description,
+      avatar: channel?.avatar?.medium?.url,
+      name: Utils.Chat.getConversationName(channel, viewer as any),
+    }),
+    [channel, viewer],
+  )
+
+  const subtitle = useMemo(() => {
+    if (isGroup) {
+      return c('phrase.members', { count: participantsCount })
+    }
+
+    if (isBroadcast) {
+      return c('phrase.subscribers', { count: participantsCount })
+    }
+
+    return ''
+  }, [isGroup, isBroadcast, participantsCount, c])
 
   const [updateChannel] = useMutation(updateChannelMutation)
   const [deleteChannel] = useMutation(deleteChannelMutation)
@@ -229,13 +264,15 @@ function UserGroupProfileScreen({
     [channelId, s, updateChannel],
   )
 
+  const handleChat = useCallback(async () => {
+    if (channel) {
+      onOpenConversation(channel)
+    }
+  }, [channel, onOpenConversation])
+
   if (!cData) {
     return null
   }
-
-  const muted = cData?.channel?.muted
-  const isCreator = viewer?.id === cData?.channel?.creatorId
-  const name = Utils.Chat.getConversationName(cData.channel, viewer as any)
 
   const renderSubsection = () => {
     if (!channelId) return null
@@ -263,7 +300,10 @@ function UserGroupProfileScreen({
 
   return (
     <>
-      <ScrollView py={11}>
+      <ScrollView>
+        <Header image={avatar} name={name} subtitle={subtitle} />
+        <Row height="2px" stretch />
+        <Description description={description} />
         <Text color="userProfile.section.color" mb={3} mx={6} semiBold>
           {s('phrase.activities')}
         </Text>
@@ -299,6 +339,8 @@ function UserGroupProfileScreen({
         )}
 
         {renderSubsection()}
+
+        <FloatingButton Svg={ChatIcon} iconSize={20} right={5} top="52px" onPress={handleChat} />
       </ScrollView>
 
       <GenericSheet

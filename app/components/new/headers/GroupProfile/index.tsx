@@ -1,0 +1,69 @@
+import React from 'react'
+import { useQuery } from '@apollo/client'
+import { StackActions } from '@react-navigation/native'
+import { StackHeaderProps } from '@react-navigation/stack'
+import { useDebouncedCallback } from 'use-debounce'
+
+import BackArrowIcon from 'assets/images/icons/backArrow.svg'
+import PencilIcon from 'assets/images/icons/pencil.svg'
+
+import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+
+import { useApp } from 'services/app'
+import { SafeAreaView } from 'services/safeArea'
+
+import Utils from 'utils'
+
+import { Column, Row, StatusBar } from 'components/new/ui'
+
+import { ActionButton } from './styles'
+
+type Props = StackHeaderProps & {
+  scene: {
+    route?: {
+      params?: {
+        channelId?: string
+      }
+    }
+  }
+  OnGroupEdit: (channelId?: string) => void
+}
+
+function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
+  const { viewer } = useApp()
+  const channelId = scene.route.params?.channelId
+
+  const { data: cData } = useQuery(chatChannelQuery, {
+    variables: { channelId },
+    fetchPolicy: 'cache-and-network',
+    skip: !channelId,
+  })
+
+  const isViewerAdmin = Utils.Chat.isUserAdmin(cData?.channel, viewer)
+
+  const debouncedGoBack = useDebouncedCallback(() => {
+    if (navigation.isFocused() && navigation.canGoBack()) {
+      navigation.dispatch({ ...StackActions.pop(), source: scene.route.key })
+    }
+  }, 50)
+
+  return (
+    <Column bg="primary">
+      <StatusBar />
+      <SafeAreaView top />
+
+      <Row height="56px" fullWidth justifyBetween>
+        <ActionButton ml={5} onPress={debouncedGoBack}>
+          <BackArrowIcon fill="text" />
+        </ActionButton>
+        {isViewerAdmin && (
+          <ActionButton mr={5} onPress={() => OnGroupEdit(channelId)}>
+            <PencilIcon fill="text" />
+          </ActionButton>
+        )}
+      </Row>
+    </Column>
+  )
+}
+
+export default GroupProfileHeader
