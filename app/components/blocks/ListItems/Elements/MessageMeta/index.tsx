@@ -15,7 +15,7 @@ type Props = ComponentProps<typeof Row> & {
   incoming?: boolean
 }
 
-function Meta({ message, incoming, ...rest }: Props) {
+function MessageMeta({ message, incoming, ...rest }: Props) {
   const s = useScopedI18n('block.listItems.userMessage')
 
   const readStatus = useMemo(() => {
@@ -25,12 +25,12 @@ function Meta({ message, incoming, ...rest }: Props) {
       return <DoubleTickIcon fill="accent" ml={2} />
     }
 
-    return <TickIcon fill="textClue" ml={2} />
+    return <TickIcon fill="accent" ml={2} />
   }, [incoming, message?.read])
 
   return (
     <Row {...pick(rest)} alignCenter>
-      {message?.edited && (
+      {!!message?.edited && !incoming && (
         <Text color="textClue" fontSize={0} mr={2}>
           {s('phrase.edited')}
         </Text>
@@ -41,8 +41,14 @@ function Meta({ message, incoming, ...rest }: Props) {
       </Text>
 
       {readStatus}
+
+      {!!message?.edited && incoming && (
+        <Text color="textClue" fontSize={0} ml={2}>
+          {s('phrase.edited')}
+        </Text>
+      )}
     </Row>
   )
 }
 
-export default Meta
+export default MessageMeta

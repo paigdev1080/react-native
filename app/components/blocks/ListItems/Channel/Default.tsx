@@ -71,7 +71,7 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
       return <DoubleTickIcon fill="accent" ml={4} />
     }
 
-    return <TickIcon fill="textClue" ml={4} />
+    return <TickIcon fill="accent" ml={4} />
   }, [item, incoming])
 
   if (!viewer) {

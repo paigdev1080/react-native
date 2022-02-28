@@ -10,7 +10,7 @@ import Utils from 'utils'
 import UserImage from 'components/blocks/UserImage'
 import { Column, Row } from 'components/new/ui'
 
-import { Meta } from './Elements'
+import { MessageMeta } from '../Elements'
 import {
   AnimationMessageType,
   AudioMessageType,
@@ -103,14 +103,14 @@ function UserMessageItem({
             size={32}
           />
 
-          <Meta mt={2} />
+          <MessageMeta mt={2} />
         </Column>
       )}
 
       <Column alignEnd={!incoming} alignStart={incoming} stretch>
         {content}
 
-        <Meta incoming={incoming} message={item} mt={2} />
+        <MessageMeta incoming={incoming} message={item} mt={2} />
       </Column>
     </Row>
   )
