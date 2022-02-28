@@ -1,121 +1,110 @@
-import React, { useCallback, useState } from 'react'
-import { PixelRatio } from 'react-native'
-import { useMutation } from '@apollo/client'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import isEmpty from 'lodash/isEmpty'
-
-import { pencilIcon } from 'assets/images'
-
-import updateProfileMutation from 'graphql/mutations/updateProfile.graphql'
+import PhotoAddIcon from 'assets/images/icons/photoAdd.svg'
+import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
 import { useApp } from 'services/app'
-import t, { useScopedI18n } from 'services/i18n'
-import { showError, showSuccess } from 'services/toast'
+import { useScopedI18n } from 'services/i18n'
 
 import Utils from 'utils'
 
-import Header from 'screens/EditProfile/Header'
-import { AVATAR_CONTAINER_HEIGHT } from 'screens/EditProfile/Header/styles'
+import { UserImage } from 'components/blocks'
+import { ActionSheet, HeaderButton } from 'components/new/ui'
+import { Column, Text } from 'components/ui'
 
-import { Column, Row, ScrollView, Text } from 'components/ui'
+import { ActionButton } from './styles'
 
-import StatusForm from './StatusForm'
-import { EditStatusContainer, EditStatusIcon } from './styles'
+type Props = StackScreenProps<Record<string, any | undefined>> & {
+  onStatusEdit?: () => void
+}
 
-type Props = StackScreenProps<Record<string, any | undefined>>
+enum Option {
+  EditStatus = 1,
+  EditBackground,
+}
 
-const SCROLL_VIEW_OFFSET = PixelRatio.roundToNearestPixel(AVATAR_CONTAINER_HEIGHT / 2)
+function EditProfileScreen({ onStatusEdit }: Props) {
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
 
-function EditProfileScreen(props: Props) {
-  const [statusFormVisible, setStatusFormVisible] = useState(false)
-  const [updatingProfile, setUpdatingProfile] = useState(false)
-
-  const [updateProfile] = useMutation(updateProfileMutation)
+  const navigation = useNavigation()
   const { viewer } = useApp()
   const s = useScopedI18n('screen.editProfile')
 
   const nickname = Utils.User.getNickname(viewer)
-  const storedStatus = viewer?.profile?.statusMessage || ''
 
-  const handleUpdate = useCallback(
-    async ({ statusMessage }: { statusMessage?: string }) => {
-      const variables: { statusMessage?: string } = {}
-
-      if (statusMessage) {
-        variables.statusMessage = statusMessage
-      }
-
-      if (isEmpty(variables)) {
-        return
-      }
-
-      try {
-        setUpdatingProfile(true)
-
-        await updateProfile({
-          variables,
-        })
-
-        showSuccess({
-          title: s('toastMessage.profileChanged.title'),
-          message: s('toastMessage.profileChanged.message'),
-        })
-      } catch (error: any) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
-      } finally {
-        setStatusFormVisible(false)
-        setUpdatingProfile(false)
-      }
-    },
-    [s, updateProfile],
+  const actionSheetOptions = useMemo(
+    () => [
+      {
+        id: Option.EditStatus,
+        title: 'Edit status message',
+      },
+      {
+        id: Option.EditBackground,
+        title: 'Edit background',
+      },
+    ],
+    [],
   )
 
-  return (
-    <>
-      <Header
-        onFinishUpdatingProfile={() => {
-          setStatusFormVisible(false)
-          setUpdatingProfile(false)
-        }}
-        onStartUpdatingProfile={() => {
-          setUpdatingProfile(true)
-        }}
-      />
-      <ScrollView mt={SCROLL_VIEW_OFFSET} p={6}>
-        <Column mt={4} alignCenter>
-          <Text fontSize={4} mb={2} numberOfLines={1} semiBold>
-            {nickname}
-          </Text>
+  const handleActionSheetClose = useCallback(
+    (optionId) => {
+      setActionSheetVisible(false)
+      switch (optionId) {
+        case Option.EditStatus:
+          onStatusEdit?.()
+          break
+        case Option.EditBackground:
+          break
+        default:
+          break
+      }
+    },
+    [onStatusEdit],
+  )
 
-          <Row height={24} mx={6} alignCenter>
-            <Text mr={storedStatus ? 3 : 0} numberOfLines={1}>
-              {storedStatus}
-            </Text>
-            <EditStatusContainer
-              hasStatus={!!storedStatus}
-              onPress={() => {
-                setStatusFormVisible(true)
-              }}
-            >
-              <EditStatusIcon glyph={pencilIcon} size={12} />
-            </EditStatusContainer>
-          </Row>
-        </Column>
-      </ScrollView>
-      <StatusForm
-        loading={updatingProfile}
-        status={storedStatus}
-        visible={statusFormVisible}
-        onHide={() => {
-          setStatusFormVisible(false)
-        }}
-        onSubmit={handleUpdate}
+  useEffect(() => {
+    navigation.setOptions({
+      renderAccessory: ({ tintColor }) => (
+        <HeaderButton
+          onPress={() => {
+            setActionSheetVisible(true)
+          }}
+        >
+          <ThreeDotsIcon fill={tintColor} mr={3} />
+        </HeaderButton>
+      ),
+    })
+  }, [navigation])
+
+  return (
+    <Column backgroundColor="primary" px={6} py={5} alignCenter>
+      <UserImage
+        image={viewer?.profile?.avatar?.medium?.url}
+        labelColorString={viewer?.id}
+        size={120}
       />
-    </>
+      <ActionButton mt={3}>
+        <PhotoAddIcon fill="textContrast" mb={2} />
+        <Text color="textContrast" ml={3} medium>
+          {s('button.changePhoto')}
+        </Text>
+      </ActionButton>
+      <Text fontSize={2} mt={5} numberOfLines={1} semiBold>
+        {nickname}
+      </Text>
+      {!!viewer?.profile?.statusMessage && (
+        <Text mt={3} numberOfLines={3} alignCenter>
+          {viewer.profile.statusMessage}
+        </Text>
+      )}
+      <ActionSheet
+        options={actionSheetOptions}
+        visible={actionSheetVisible}
+        onClose={handleActionSheetClose}
+      />
+    </Column>
   )
 }
 

@@ -479,6 +479,9 @@
     },
     "editProfile": {
       "title": "My Profile",
+      "button": {
+        "changePhoto": "Change"
+      },
       "toastMessage": {
         "profileChanged": {
           "title": "Success",
@@ -503,10 +506,6 @@
         "phrase": {
           "changePhoto": "Edit background",
           "uploadPhoto": "Choose from gallery"
-        },
-        "button": {
-          "changePhoto": "Change",
-          "uploadPhoto": "Upload"
         },
         "action": {
           "upload": "Upload from library",

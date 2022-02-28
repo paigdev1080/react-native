@@ -74,6 +74,7 @@ export enum Routes {
 
   EditProfileNavigator = 'EditProfileNavigator',
   EditProfile = 'EditProfile',
+  EditStatus = 'EditStatus',
 
   SendCoinsNavigator = 'SendCoinsNavigator',
   SendCoinsRoot = 'SendCoinsRoot',
