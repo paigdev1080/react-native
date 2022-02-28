@@ -2,6 +2,8 @@ import React from 'react'
 import { useQuery } from '@apollo/client'
 import { StackActions } from '@react-navigation/native'
 import { StackHeaderProps } from '@react-navigation/stack'
+import { themeGet } from '@styled-system/theme-get'
+import { useTheme } from 'styled-components'
 import { useDebouncedCallback } from 'use-debounce'
 
 import BackArrowIcon from 'assets/images/icons/backArrow.svg'
@@ -25,11 +27,19 @@ type Props = StackHeaderProps & {
         channelId?: string
       }
     }
+    descriptor: {
+      options: {
+        renderAccessory?: (data: { tintColor: string; activeTintColor: string }) => Element
+      }
+    }
   }
-  OnGroupEdit: (channelId?: string) => void
+  OnGroupEdit?: (channelId: string) => void
 }
 
 function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
+  const theme = useTheme()
+  const { options } = scene.descriptor
+
   const { viewer } = useApp()
   const channelId = scene.route.params?.channelId
 
@@ -56,11 +66,17 @@ function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
         <ActionButton ml={5} onPress={debouncedGoBack}>
           <BackArrowIcon fill="text" />
         </ActionButton>
-        {isViewerAdmin && (
-          <ActionButton mr={5} onPress={() => OnGroupEdit(channelId)}>
-            <PencilIcon fill="text" />
-          </ActionButton>
-        )}
+        <Row>
+          {isViewerAdmin && (
+            <ActionButton mr={5} onPress={() => OnGroupEdit(channelId)}>
+              <PencilIcon fill="text" />
+            </ActionButton>
+          )}
+          {options.renderAccessory?.({
+            tintColor: themeGet('colors.text')({ theme }),
+            activeTintColor: themeGet('colors.accent')({ theme }),
+          })}
+        </Row>
       </Row>
     </Column>
   )

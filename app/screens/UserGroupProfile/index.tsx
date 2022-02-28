@@ -1,11 +1,10 @@
-import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
+import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
-import { Field, Form } from 'react-final-form'
-import validate from 'validate.js'
 
-import { bellIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 import ChatIcon from 'assets/images/tabs/chat.svg'
+import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
@@ -25,27 +24,21 @@ import { showError, showSuccess } from 'services/toast'
 
 import Utils from 'utils'
 
-import { AttachmentsPreview, FloatingButton, GenericSheet } from 'components/blocks'
-import { Button, Column, Icon, Row, ScrollView, Switch, Text, TextInput } from 'components/ui'
+import { AttachmentsPreview, FloatingButton } from 'components/blocks'
+import { ActionSheet } from 'components/new/ui'
+import { Column, Row, ScrollView, Switch } from 'components/ui'
 
 import Description from './Description'
 import Header from './Header'
 import Option from './Option'
+import { ActionButton } from './styles'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onAttachmentsOpen?: (channelId: string) => void
-  onShowMembers: (channelId: string) => void
+  onShowMembers: (channelId: string, showAdmins?: boolean) => void
   onDeleteChannel: () => void
   onLeaveChannel: () => void
   onOpenConversation: (channel: Api.ChatChannel) => void
-}
-
-enum FormFields {
-  Name = 'name',
-}
-
-type FormValues = {
-  [FormFields.Name]: string
 }
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
@@ -60,6 +53,11 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
   })
 }
 
+enum Options {
+  LeaveGroup = 1,
+  DeleteGroup,
+}
+
 // TODO: add attachments section
 function UserGroupProfileScreen({
   route,
@@ -69,27 +67,18 @@ function UserGroupProfileScreen({
   onShowMembers,
   onOpenConversation,
 }: Props) {
+  const navigation = useNavigation<any>()
+
   const s = useScopedI18n('screen.userGroupProfile')
   const c = useScopedI18n('header.conversation')
   const { viewer } = useApp()
-  const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
   const channelId = route?.params?.channelId
+
+  const [actionSheetVisible, setActionSheetVisible] = useState(false)
 
   const { data: cData } = useQuery(channelQuery, {
     variables: { channelId },
   })
-
-  const constraints = useMemo(
-    () => ({
-      [FormFields.Name]: {
-        presence: {
-          allowEmpty: false,
-          message: `^${s('sheet.editName.form.error.nameRequired')}`,
-        },
-      },
-    }),
-    [s],
-  )
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
     variables: {
@@ -143,6 +132,24 @@ function UserGroupProfileScreen({
 
     return ''
   }, [isGroup, isBroadcast, participantsCount, c])
+
+  const options = useMemo(
+    () =>
+      isCreator
+        ? [
+            {
+              id: Options.DeleteGroup,
+              title: s('button.deleteConversation'),
+            },
+          ]
+        : [
+            {
+              id: Options.LeaveGroup,
+              title: s('button.leaveConversation'),
+            },
+          ],
+    [s, isCreator],
+  )
 
   const [updateChannel] = useMutation(updateChannelMutation)
   const [deleteChannel] = useMutation(deleteChannelMutation)
@@ -238,7 +245,7 @@ function UserGroupProfileScreen({
   }, [channelId, leaveChannel, onLeaveChannel])
 
   const handleShowMembers = useCallback(
-    (showAdmins: boolean) => {
+    (showAdmins?: boolean) => {
       onShowMembers(channelId, showAdmins)
     },
     [channelId, onShowMembers],
@@ -250,10 +257,6 @@ function UserGroupProfileScreen({
 
     onAttachmentsOpen?.(id)
   }, [cData, onAttachmentsOpen])
-
-  const handleChangeNamePress = useCallback(() => {
-    statusRef.current?.show()
-  }, [])
 
   const handleChangeName = useCallback(
     async (value: string) => {
@@ -282,137 +285,87 @@ function UserGroupProfileScreen({
     }
   }, [channel, onOpenConversation])
 
+  useEffect(() => {
+    navigation.setOptions({
+      renderAccessory: ({ tintColor }) => (
+        <ActionButton
+          mr={6}
+          onPress={() => {
+            setActionSheetVisible(true)
+          }}
+        >
+          <ThreeDotsIcon fill={tintColor} />
+        </ActionButton>
+      ),
+    })
+  }, [navigation])
+
+  const handleActionSheetClose = useCallback(
+    (optionId) => {
+      setActionSheetVisible(false)
+      switch (optionId) {
+        case Options.DeleteGroup:
+          handleDeleteChannel()
+          break
+        case Options.LeaveGroup:
+          handleLeaveChannel()
+          break
+        default:
+          break
+      }
+    },
+    [handleDeleteChannel, handleLeaveChannel],
+  )
+
   if (!cData) {
     return null
   }
 
-  const renderSubsection = () => {
-    if (!channelId) return null
-
-    return (
-      <>
-        <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} width="100%" />
-
-        {isCreator ? (
-          <Option
-            renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-            title={s('button.deleteConversation')}
-            onPress={handleDeleteChannel}
-          />
-        ) : (
-          <Option
-            renderIcon={() => <Icon glyph={trashBinIcon} height={20} width={14} />}
-            title={s('button.leaveConversation')}
-            onPress={handleLeaveChannel}
-          />
-        )}
-      </>
-    )
-  }
-
   return (
-    <>
-      <ScrollView>
-        <Header image={avatar} name={name} subtitle={subtitle} />
-        <Row height="2px" stretch />
-        <Description description={description} />
+    <ScrollView>
+      <Header image={avatar} name={name} subtitle={subtitle} />
+      <Row height="2px" stretch />
+      <Description description={description} />
 
-        <Column bg="primary" stretch>
-          <Option
-            renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
-            renderIcon={() => <Icon glyph={bellIcon} size={20} />}
-            title={s('button.notifications')}
-            onPress={() => handleNotificationsChange(muted)}
-          />
+      <Column bg="primary" stretch>
+        <Option
+          renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
+          title={s('button.notifications')}
+          onPress={() => handleNotificationsChange(muted)}
+        />
 
-          <Option
-            title={s('button.groupMembers')}
-            value={participantsCount}
-            onPress={handleShowMembers}
-          />
+        <Option
+          title={s('button.groupMembers')}
+          value={participantsCount}
+          onPress={handleShowMembers}
+        />
 
-          <Option
-            title={s('button.administrators')}
-            value={administratorsCount}
-            onPress={() => handleShowMembers(true)}
-          />
+        <Option
+          title={s('button.administrators')}
+          value={administratorsCount}
+          onPress={() => handleShowMembers(true)}
+        />
 
-          {/* <Option title={s('button.remotedMembers')} value="555" /> */}
-        </Column>
+        {/* <Option title={s('button.remotedMembers')} value="555" /> */}
+      </Column>
 
-        {hasAttachments && (
-          <>
-            <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
-            <AttachmentsPreview
-              channelId={channelId}
-              px={5}
-              onViewMore={handleAttachmentsViewMore}
-            />
-          </>
-        )}
+      {hasAttachments && (
+        <>
+          <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
+          <AttachmentsPreview channelId={channelId} px={5} onViewMore={handleAttachmentsViewMore} />
+        </>
+      )}
 
-        {/* {renderSubsection()} */}
+      {/* {renderSubsection()} */}
 
-        <FloatingButton Svg={ChatIcon} iconSize={20} right={5} top="52px" onPress={handleChat} />
-      </ScrollView>
-
-      <GenericSheet
-        ref={statusRef}
-        renderContent={({ hide }) => (
-          <Form
-            initialValues={{ [FormFields.Name]: name }}
-            render={({ form, submitting, handleSubmit }) => {
-              const errors = Utils.Form.getFormErrors<FormValues>(form, FormFields)
-
-              return (
-                <Column>
-                  <Field name={FormFields.Name}>
-                    {({ input: { value, onChange } }) => (
-                      <TextInput
-                        disabled={submitting}
-                        label={s('sheet.editName.form.label.nickname')}
-                        value={value}
-                        onChange={onChange}
-                      />
-                    )}
-                  </Field>
-
-                  {!!errors[FormFields.Name] && (
-                    <Text color="statusNegative" fontSize={0} mt={3}>
-                      {errors[FormFields.Name]}
-                    </Text>
-                  )}
-
-                  <Row mt={6} justifyCenter>
-                    <Button
-                      title={s('sheet.editName.button.cancel')}
-                      secondary
-                      small
-                      onPress={hide}
-                    />
-
-                    <Button
-                      disabled={submitting}
-                      ml={4}
-                      title={s('sheet.editName.button.update')}
-                      small
-                      tertiary
-                      onPress={handleSubmit}
-                    />
-                  </Row>
-                </Column>
-              )
-            }}
-            validate={(values) => validate(values, constraints)}
-            onSubmit={async (values: FormValues) => {
-              hide()
-              await handleChangeName(values[FormFields.Name])
-            }}
-          />
-        )}
-        title={s('sheet.editName.title')}
+      <FloatingButton Svg={ChatIcon} iconSize={20} right={5} top="52px" onPress={handleChat} />
+      <ActionSheet
+        options={options}
+        title="Settings"
+        visible={actionSheetVisible}
+        onClose={handleActionSheetClose}
       />
-    </>
+    </ScrollView>
   )
 }
 
