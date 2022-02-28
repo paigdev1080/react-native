@@ -162,8 +162,8 @@ function MainNavigator() {
   }, [navigation])
 
   const handleUserGroupProfileShowMembers = useCallback(
-    (channelId: string) => {
-      navigation.navigate(Routes.UserGroupMembers, { channelId })
+    (channelId: string, showAdmins?: boolean) => {
+      navigation.navigate(Routes.UserGroupMembers, { channelId, showAdmins })
     },
     [navigation],
   )

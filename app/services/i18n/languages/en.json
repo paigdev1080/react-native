@@ -367,7 +367,9 @@
         "notifications": "Notifications",
         "deleteConversation": "Delete conversation",
         "leaveConversation": "Leave conversation",
-        "groupMembers": "Group Members"
+        "groupMembers": "Group Members",
+        "administrators": "Administrators",
+        "remotedMembers": "Remoted Members"
       },
       "sheet": {
         "editName": {

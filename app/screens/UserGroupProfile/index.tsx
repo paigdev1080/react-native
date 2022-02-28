@@ -111,11 +111,20 @@ function UserGroupProfileScreen({
   const muted = channel?.muted
   const isCreator = viewer?.id === channel?.creatorId
 
-  const { description, isGroup, isBroadcast, participantsCount, avatar, name } = useMemo(
+  const {
+    description,
+    isGroup,
+    isBroadcast,
+    participantsCount,
+    administratorsCount,
+    avatar,
+    name,
+  } = useMemo(
     () => ({
       isGroup: channel?.kind === ChatChannelKind.Group,
       isBroadcast: channel?.kind === ChatChannelKind.Broadcast,
       participantsCount: channel?.participantsCount,
+      administratorsCount: channel?.participants.filter((p: Api.ChatParticipant) => p.admin).length,
       description: channel?.description,
       avatar: channel?.avatar?.medium?.url,
       name: Utils.Chat.getConversationName(channel, viewer as any),
@@ -228,9 +237,12 @@ function UserGroupProfileScreen({
     }
   }, [channelId, leaveChannel, onLeaveChannel])
 
-  const handleShowMembers = useCallback(() => {
-    onShowMembers(channelId)
-  }, [channelId, onShowMembers])
+  const handleShowMembers = useCallback(
+    (showAdmins: boolean) => {
+      onShowMembers(channelId, showAdmins)
+    },
+    [channelId, onShowMembers],
+  )
 
   const handleAttachmentsViewMore = useCallback(() => {
     const id = cData?.channel?.id
@@ -304,28 +316,29 @@ function UserGroupProfileScreen({
         <Header image={avatar} name={name} subtitle={subtitle} />
         <Row height="2px" stretch />
         <Description description={description} />
-        <Text color="userProfile.section.color" mb={3} mx={6} semiBold>
-          {s('phrase.activities')}
-        </Text>
 
-        <Option
-          renderIcon={() => <Icon glyph={peopleIcon} height={14} width={22} />}
-          title={s('button.groupMembers')}
-          onPress={handleShowMembers}
-        />
+        <Column bg="primary" stretch>
+          <Option
+            renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
+            renderIcon={() => <Icon glyph={bellIcon} size={20} />}
+            title={s('button.notifications')}
+            onPress={() => handleNotificationsChange(muted)}
+          />
 
-        <Option
-          renderIcon={() => <Icon glyph={pencilIcon} size={19} />}
-          title={s('button.changeName')}
-          onPress={handleChangeNamePress}
-        />
+          <Option
+            title={s('button.groupMembers')}
+            value={participantsCount}
+            onPress={handleShowMembers}
+          />
 
-        <Option
-          renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
-          renderIcon={() => <Icon glyph={bellIcon} size={20} />}
-          title={s('button.notifications')}
-          onPress={() => handleNotificationsChange(muted)}
-        />
+          <Option
+            title={s('button.administrators')}
+            value={administratorsCount}
+            onPress={() => handleShowMembers(true)}
+          />
+
+          {/* <Option title={s('button.remotedMembers')} value="555" /> */}
+        </Column>
 
         {hasAttachments && (
           <>
@@ -338,7 +351,7 @@ function UserGroupProfileScreen({
           </>
         )}
 
-        {renderSubsection()}
+        {/* {renderSubsection()} */}
 
         <FloatingButton Svg={ChatIcon} iconSize={20} right={5} top="52px" onPress={handleChat} />
       </ScrollView>
