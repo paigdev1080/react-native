@@ -18,6 +18,7 @@ import Utils from 'utils'
 
 import { SeparationLine, TextInput } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
+import { LoaderModal } from 'components/blocks/modals'
 import { Column, Row } from 'components/ui'
 
 import { ActionButton } from './styles'
@@ -32,27 +33,34 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 }
 
 function EditUserGroup({ onSave, route }: Props) {
+  const [loading, setLoading] = useState(false)
+  const [fileURI, setFileURI] = useState<string | undefined | null>(undefined)
+  const [pictureFile, setPictureFile] = useState<App.File | undefined | null>()
+  const [name, setName] = useState<string | undefined>(undefined)
+  const [description, setDescription] = useState<string | undefined>(undefined)
+
   const navigation = useNavigation<any>()
   const s = useScopedI18n('screen.createConversation')
   const { viewer } = useApp()
 
   const channelId = route.params?.channelId
 
-  const { data: cData } = useQuery(chatChannelQuery, {
+  const [updateChannel] = useMutation(updateChannelMutation)
+  const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
     fetchPolicy: 'cache-and-network',
     skip: !channelId,
   })
 
-  const channel = cData?.channel
-  const channelName = Utils.Chat.getConversationName(channel, viewer as any)
+  const channel = channelData?.channel
 
-  const [fileURI, setFileURI] = useState<string | undefined | null>(channel?.avatar?.medium?.url)
-  const [pictureFile, setPictureFile] = useState<App.File | undefined | null>()
-  const [name, setName] = useState<string>(channelName)
-  const [description, setDescription] = useState<string>(channel?.description)
+  useEffect(() => {
+    if (!channelData?.channel || !viewer) return
 
-  const [updateChannel] = useMutation(updateChannelMutation)
+    setName(Utils.Chat.getConversationName(channelData.channel, viewer as any))
+    setDescription(channelData?.channel?.description)
+    setFileURI(channelData?.channel?.avatar?.medium?.url)
+  }, [channelData, viewer])
 
   const handlePhotoChange = useCallback((file: App.File | null, uri?: string | null) => {
     setPictureFile(file)
@@ -60,40 +68,43 @@ function EditUserGroup({ onSave, route }: Props) {
   }, [])
 
   const save = useCallback(async () => {
-    try {
-      await updateChannel({
-        variables: {
-          channelId,
-          name,
-          description,
-          avatarUrl: fileURI,
-        },
-      })
+    if (!channel?.id) return
 
-      if (channelId && pictureFile) {
+    try {
+      setLoading(true)
+      const variables: Record<string, any> = {
+        channelId: channel.id,
+        name,
+        description,
+      }
+
+      if (pictureFile) {
         const response = await Shared.getApi().uploader.uploadPhoto({
           image: pictureFile,
           type: UploadPhotoType.ProfilePhoto,
         })
 
         if (response.url) {
-          await updateChannel({
-            variables: {
-              channelId,
-              avatarUrl: response.url,
-            },
-          })
+          variables.avatarUrl = response.url
         }
+      } else if (!fileURI) {
+        variables.avatarUrl = null
       }
 
-      onSave?.(channelId)
+      await updateChannel({
+        variables,
+      })
+
+      setLoading(false)
+      onSave?.(channel.id)
     } catch (error: any) {
+      setLoading(false)
       showError({
         title: t('common.toastMessage.error.title'),
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelId, name, description, fileURI, pictureFile, updateChannel, onSave])
+  }, [channel, name, fileURI, description, pictureFile, updateChannel, onSave])
 
   useEffect(() => {
     navigation.setOptions({
@@ -111,24 +122,23 @@ function EditUserGroup({ onSave, route }: Props) {
   }, [navigation, save])
 
   return (
-    <Column stretch>
-      <Column p={5}>
-        <Row alignCenter>
-          <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
-          <TextInput
-            ml={5}
-            placeholder={s('form.label.groupName')}
-            value={name}
-            onChangeText={setName}
-          />
-        </Row>
-        <SeparationLine my={5} />
+    <Column backgroundColor="primary" p={5}>
+      <Row alignCenter>
+        <CustomPhotoPicker previewPhoto={fileURI} size={56} onChange={handlePhotoChange} />
         <TextInput
-          placeholder={s('form.label.description')}
-          value={description}
-          onChangeText={setDescription}
+          ml={5}
+          placeholder={s('form.label.groupName')}
+          value={name}
+          onChangeText={setName}
         />
-      </Column>
+      </Row>
+      <SeparationLine my={5} />
+      <TextInput
+        placeholder={s('form.label.description')}
+        value={description}
+        onChangeText={setDescription}
+      />
+      <LoaderModal visible={loading} />
     </Column>
   )
 }

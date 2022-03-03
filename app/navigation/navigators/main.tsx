@@ -43,7 +43,7 @@ import {
   UserProfileHeader,
   UtilityHeader,
 } from 'components/headers'
-import { EditHeader, GroupProfileHeader, MainHeader, TitledHeader } from 'components/new/headers'
+import { EditHeader, GroupProfileHeader, MainHeader } from 'components/new/headers'
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
@@ -403,7 +403,7 @@ function MainNavigator() {
           name={Routes.UserGroupMembers}
           options={{
             title: t('screen.userGroupMembers.title'),
-            header: (props) => <RichTextHeader {...props} />,
+            header: (props) => <MainHeader {...props} />,
           }}
         >
           {(props) => <UserGroupMembersScreen {...props} onSearch={handleUserGroupMembersSearch} />}

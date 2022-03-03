@@ -24,6 +24,7 @@ type Props = StackHeaderProps & {
   }
 }
 
+// TODO: rewrite this
 function EditHeader({ scene, navigation }: Props) {
   const theme = useTheme()
   const { options } = scene.descriptor
@@ -40,8 +41,8 @@ function EditHeader({ scene, navigation }: Props) {
       <SafeAreaView top />
 
       <Row height="56px" fullWidth justifyBetween>
-        <ActionButton ml={5} onPress={debouncedGoBack}>
-          <CrossIcon fill="text" height={16} width={16} />
+        <ActionButton pl={5} onPress={debouncedGoBack}>
+          <CrossIcon fill="text" />
         </ActionButton>
         <Column justifyCenter>
           <Text fontSize={2} numberOfLines={1} semiBold>
