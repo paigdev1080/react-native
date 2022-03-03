@@ -9,6 +9,14 @@
         "title": "Session expired",
         "message": "Please sign in again to continue"
       }
+    },
+    "members": {
+      "one": "1 member",
+      "other": "{{count}} members"
+    },
+    "subscribers": {
+      "one": "1 subscriber",
+      "other": "{{count}} subscribers"
     }
   },
   "data": {

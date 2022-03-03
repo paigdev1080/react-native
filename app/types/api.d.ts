@@ -165,6 +165,7 @@ declare global {
       lastReadAt: string
       muted: boolean
       invitationToken?: ChatInvitationToken
+      isParticipant: boolean
 
       avatar?: {
         url: string
