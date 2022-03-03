@@ -81,8 +81,7 @@ function RequestCryptoMessageType({
     return (
       <Row mb={1} mt={3} alignCenter>
         <CurrencyContainer />
-
-        <Text color="warning" fontSize={2} semiBold>
+        <Text color="warning" fontSize={2} ml={3} semiBold>
           {numeral(amount).format('0,0.00[0000]')}
         </Text>
       </Row>
@@ -117,7 +116,7 @@ function RequestCryptoMessageType({
                 <ArrowIncoming fill="textContrast" height={6} width={6} />
               </Operation>
 
-              <Text fontSize={0} stretch>
+              <Text fontSize={0} ml={3} stretch>
                 {s('phrase.request')}
               </Text>
 

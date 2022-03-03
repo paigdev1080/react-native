@@ -20,6 +20,7 @@ import DeFiStakeScreen from './DeFiStake'
 import DeFiStakeWithdrawScreen from './DeFiStakeWithdraw'
 import DeFiSwapScreen from './DeFiSwap'
 import DeFiWalletStatusScreen from './DeFiWalletStatus'
+import EditStatusScreen from './EditStatus'
 import EditUserGroupScreen from './EditUserGroup'
 import MaintenanceScreen from './Maintenance'
 import MemoRestoreScreen from './MemoRestore'
@@ -55,13 +56,14 @@ export {
   CreateConversationScreen,
   CreateGroupScreen,
   CreateGroupMembersScreen,
-  EditUserGroupScreen,
   DeFiScreen,
   DeFiSwapScreen,
   DeFiStakeScreen,
   DeFiStakeWithdrawScreen,
   DeFiDetailScreen,
   DeFiWalletStatusScreen,
+  EditStatusScreen,
+  EditUserGroupScreen,
   MaintenanceScreen,
   MemoRestoreScreen,
   MessageAttachmentsScreen,

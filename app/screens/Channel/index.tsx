@@ -77,7 +77,7 @@ function ChannelScreen({
     sendAttachment,
   } = useChannelMessages(channelId)
 
-  const { data: cData } = useQuery(channelQuery, {
+  const { data: cData, loading: channelLoading } = useQuery(channelQuery, {
     variables: { channelId },
   })
 
@@ -294,7 +294,7 @@ function ChannelScreen({
         onURLPresent={onURLPresent}
       />
 
-      {!isParticipant && (
+      {!isParticipant && !channelLoading && (
         <Column backgroundColor="backgroundAccent">
           <SafeAreaView style={{ width: '100%' }} bottom>
             <Column px={6} py={4} borderTop>

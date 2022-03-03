@@ -1,12 +1,9 @@
-import { TouchableOpacityProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
 import { layout, LayoutProps, space, SpaceProps, styleFn } from 'styled-system'
 
 type Props = LayoutProps &
-  SpaceProps &
-  TouchableOpacityProps & {
+  SpaceProps & {
     alignStart?: boolean
-    onPress?: () => void
   }
 
 const alignStartCss: styleFn = ({ alignStart }: Props) =>

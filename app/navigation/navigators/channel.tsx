@@ -1,4 +1,5 @@
 import React, { useCallback, useRef } from 'react'
+import { Linking } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -7,6 +8,8 @@ import { ChatChannelKind } from 'constants/values'
 
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+
+import Utils from 'utils'
 
 import {
   ChannelSearchScreen,
@@ -76,6 +79,11 @@ function ChannelNavigator({ route }) {
 
   const handleConversationURLPresent = useCallback(
     (url) => {
+      if (Utils.Navigation.isUniversalLink(url)) {
+        Linking.openURL(Utils.Navigation.replaceUniversalLinkWithDeep(url)).then()
+        return
+      }
+
       navigation.navigate(Routes.ConversationWeb, { uri: url })
     },
     [navigation],

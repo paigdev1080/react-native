@@ -6,7 +6,7 @@ type InnerProps = PaddingProps
 
 export const Inner = styled.View<InnerProps>`
   background-color: ${themeGet('colors.primary')};
-  border-radius: ${themeGet('space.3')}px;
+  border-radius: 6px;
 
   ${padding}
 `
@@ -18,11 +18,9 @@ export const Operation = styled.View`
   justify-content: center;
   width: 17px;
   aspect-ratio: 1;
-  margin-right: ${themeGet('space.3')}px;
 `
 
 export const CurrencyContainer = styled.View`
   width: 17px;
   aspect-ratio: 1;
-  margin-right: ${themeGet('space.3')}px;
 `

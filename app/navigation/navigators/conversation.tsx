@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react'
+import { Linking } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -6,6 +7,8 @@ import { Routes } from 'constants/navigation'
 
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+
+import Utils from 'utils'
 
 import { ConversationScreen, MessageAttachmentsScreen, WebScreen } from 'screens'
 
@@ -61,6 +64,11 @@ function ConversationNavigator({ route }) {
 
   const handleConversationURLPresent = useCallback(
     (url) => {
+      if (Utils.Navigation.isUniversalLink(url)) {
+        Linking.openURL(Utils.Navigation.replaceUniversalLinkWithDeep(url)).then()
+        return
+      }
+
       navigation.navigate(Routes.ConversationWeb, { uri: url })
     },
     [navigation],
