@@ -8,7 +8,7 @@ import Utils from 'utils'
 
 import { FloatingButton, SeparationLine, TextInput } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
-import { Column, Row } from 'components/ui'
+import { Column, Icon, Row } from 'components/ui'
 
 type Props = {
   onFinish?: (data: App.ChannelCreateData) => void
@@ -65,8 +65,9 @@ function CreateChannelScreen({ onFinish }: Props) {
       <FloatingButton
         bottom={9}
         disabled={!name || name.length < 4}
-        icon={chevronRightIcon}
-        iconSize={16}
+        icon={({ tintColor }) => (
+          <Icon glyph={chevronRightIcon} height={16} tintColor={tintColor} width={9} />
+        )}
         right={5}
         onPress={handleFinish}
       />

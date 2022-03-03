@@ -26,7 +26,7 @@ import {
   TextInput,
 } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
-import { Column, Row } from 'components/ui'
+import { Column, Icon, Row } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   route: {
@@ -125,8 +125,9 @@ function CreateGroupScreen({ onOpenConversation, route }: Props) {
       <FloatingButton
         bottom={9}
         disabled={!name || name.length < 4}
-        icon={checkmarkIcon}
-        iconSize={16}
+        icon={({ tintColor }) => (
+          <Icon glyph={checkmarkIcon} height={12} tintColor={tintColor} width={16} />
+        )}
         right={5}
         onPress={handleCreate}
       />

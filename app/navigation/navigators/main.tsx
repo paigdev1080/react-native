@@ -27,6 +27,7 @@ import {
   DeFiStakeWithdrawScreen,
   DeFiSwapScreen,
   DeFiWalletStatusScreen,
+  EditUserGroupScreen,
   UserGroupMembersScreen,
   UserGroupProfileScreen,
   UserProfileScreen,
@@ -39,11 +40,10 @@ import {
   DeFiDetailHeader,
   GenericHeader,
   RichTextHeader,
-  UserGroupProfileHeader,
   UserProfileHeader,
   UtilityHeader,
 } from 'components/headers'
-import { MainHeader } from 'components/new/headers'
+import { EditHeader, GroupProfileHeader, MainHeader } from 'components/new/headers'
 
 import AboutNavigator from './about'
 import ChangePINNavigator from './changePIN'
@@ -111,6 +111,16 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleOpenConversationFromGroupProfile = useCallback(
+    (channel?: Api.ChatChannel) => {
+      navigation.navigate(Routes.ConversationNavigator, {
+        screen: Routes.Conversation,
+        params: { channelId: channel?.id },
+      })
+    },
+    [navigation],
+  )
+
   const handleOpenChannel = useCallback(
     (channel: Api.ChatChannel) => {
       navigation.popToTop() // TODO: hotfix for completely incorrect navigation structure
@@ -152,8 +162,8 @@ function MainNavigator() {
   }, [navigation])
 
   const handleUserGroupProfileShowMembers = useCallback(
-    (channelId: string) => {
-      navigation.navigate(Routes.UserGroupMembers, { channelId })
+    (channelId: string, showAdmins?: boolean) => {
+      navigation.navigate(Routes.UserGroupMembers, { channelId, showAdmins })
     },
     [navigation],
   )
@@ -218,6 +228,24 @@ function MainNavigator() {
       screen: Routes.ChannelSearch,
     })
   }, [navigation])
+
+  const handleGroupEdit = useCallback(
+    (channelId?: string) => {
+      navigation.navigate(Routes.EditUserGroup, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
+
+  const handleSaveGroup = useCallback(
+    (channelId?: string) => {
+      navigation.navigate(Routes.UserGroupProfile, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
 
   // TEMP
   useEffect(() => {
@@ -348,7 +376,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.UserGroupProfile}
           options={{
-            header: (props) => <UserGroupProfileHeader {...props} />,
+            header: (props) => <GroupProfileHeader {...props} onGroupEdit={handleGroupEdit} />,
           }}
         >
           {(props) => (
@@ -357,16 +385,25 @@ function MainNavigator() {
               onAttachmentsOpen={handleAttachmentsOpen}
               onDeleteChannel={handleUserGroupProfileDeleteChannel}
               onLeaveChannel={handleUserGroupProfileLeaveChannel}
+              onOpenConversation={handleOpenConversationFromGroupProfile}
               onShowMembers={handleUserGroupProfileShowMembers}
             />
           )}
+        </Stack.Screen>
+        <Stack.Screen
+          name={Routes.EditUserGroup}
+          options={{
+            header: (props) => <EditHeader {...props} />,
+          }}
+        >
+          {(props) => <EditUserGroupScreen {...props} onSave={handleSaveGroup} />}
         </Stack.Screen>
 
         <Stack.Screen
           name={Routes.UserGroupMembers}
           options={{
             title: t('screen.userGroupMembers.title'),
-            header: (props) => <RichTextHeader {...props} />,
+            header: (props) => <MainHeader {...props} />,
           }}
         >
           {(props) => <UserGroupMembersScreen {...props} onSearch={handleUserGroupMembersSearch} />}

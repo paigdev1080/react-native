@@ -3,8 +3,16 @@ import { mapToTheme } from 'styled-map'
 
 import { ThemeProps } from 'services/theme'
 
-export const BUBBLE_INACTIVE_LEFT = 0
-export const BUBBLE_ACTIVE_LEFT = 16
+const CONTENT = {
+  WIDTH: 44,
+  HEIGHT: 24,
+}
+const BUBBLE = {
+  SIZE: 16,
+  INSET: 4,
+}
+export const BUBBLE_INACTIVE_LEFT = BUBBLE.INSET
+export const BUBBLE_ACTIVE_LEFT = CONTENT.WIDTH - BUBBLE.SIZE - BUBBLE.INSET
 
 export const bubbleColor = (props: ThemeProps) =>
   mapToTheme('components.switch.bubble.bg')(props)(props)
@@ -14,16 +22,16 @@ export const contentColor = (props: ThemeProps) =>
 
 export const Content = styled.View`
   flex-direction: row;
-  width: 33px;
-  height: 14px;
-  border-radius: 7px;
+  width: ${CONTENT.WIDTH}px;
+  height: ${CONTENT.HEIGHT}px;
+  border-radius: ${CONTENT.HEIGHT / 2}px;
 `
 
 export const Bubble = styled.View`
   position: absolute;
-  top: -2px;
+  top: ${BUBBLE.INSET}px;
   left: 0;
-  width: 18px;
-  aspect-ratio: 1;
-  border-radius: 9px;
+  width: ${BUBBLE.SIZE}px;
+  height: ${BUBBLE.SIZE}px;
+  border-radius: ${BUBBLE.SIZE / 2}px;
 `

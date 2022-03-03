@@ -38,6 +38,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
     params?: {
       user?: Api.User
       channelId?: string
+      showAdmins?: boolean
     }
   }
   onSearch?: () => void
@@ -67,12 +68,15 @@ type ParticipantsData = {
 }
 
 function UserGroupMembersScreen({ route, onSearch }: Props) {
-  const [currentSection, setCurrentSection] = useState<Section>(Section.members)
   const s = useScopedI18n('screen.userGroupMembers')
   const client = useApolloClient()
   const channelId = route?.params?.channelId
   const user = route?.params?.user
   const contact = route?.params?.contact
+  const showAdmins = route?.params?.showAdmins
+  const [currentSection, setCurrentSection] = useState<Section>(
+    showAdmins ? Section.admins : Section.members,
+  )
   const { viewer } = useApp()
 
   const participantsQueryFields = useMemo(

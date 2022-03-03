@@ -3,12 +3,13 @@ import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
 import { Routes } from 'constants/navigation'
+import { ChatChannelKind } from 'constants/values'
 
 import { SafeAreaView } from 'services/safeArea'
 
 import { ChannelJoinScreen } from 'screens'
 
-import { RichTextHeader } from 'components/headers'
+import { MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -17,10 +18,18 @@ function ChannelJoinNavigator() {
 
   const handleChannelJoinChannelOpen = useCallback(
     (channel: Api.ChatChannel) => {
-      navigation.navigate(Routes.ChannelNavigator, {
-        screen: Routes.Channel,
-        params: { channelId: channel.id },
-      })
+      if (channel.kind === ChatChannelKind.Broadcast) {
+        navigation.navigate(Routes.ChannelNavigator, {
+          screen: Routes.Channel,
+          params: { channelId: channel.id },
+        })
+      }
+      if (channel.kind === ChatChannelKind.Group) {
+        navigation.navigate(Routes.ConversationNavigator, {
+          screen: Routes.Conversation,
+          params: { channelId: channel.id },
+        })
+      }
     },
     [navigation],
   )
@@ -29,7 +38,7 @@ function ChannelJoinNavigator() {
     <Stack.Navigator
       headerMode="screen"
       screenOptions={{
-        header: (props) => <RichTextHeader {...props} />,
+        header: (props) => <MainHeader {...props} />,
       }}
     >
       <Stack.Screen name={Routes.ChannelJoinRoot}>

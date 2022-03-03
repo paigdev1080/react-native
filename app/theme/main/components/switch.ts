@@ -3,14 +3,16 @@ import palette from '../palette'
 export default {
   content: {
     bg: {
-      default: palette.gray80,
-      active: '#cee5ff',
+      default: palette.cultured,
+      active: palette.brandeisBlue,
+      disabled: palette.platinum,
     },
   },
   bubble: {
     bg: {
-      default: palette.silverChalice,
-      active: palette.dodgerBlue,
+      default: palette.gray,
+      active: palette.white,
+      disabled: palette.philippineGray,
     },
   },
 }

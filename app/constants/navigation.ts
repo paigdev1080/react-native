@@ -49,6 +49,7 @@ export enum Routes {
   UserProfile = 'UserProfile',
   UserGroupProfile = 'UserGroupProfile',
   UserGroupMembers = 'UserGroupMembers',
+  EditUserGroup = 'EditUserGroup',
   Attachments = 'Attachments',
   Web = 'Web',
 

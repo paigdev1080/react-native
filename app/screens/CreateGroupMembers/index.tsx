@@ -15,7 +15,7 @@ import { CHAT_MEMBERS_LIMIT } from 'constants/values'
 import { useScopedI18n } from 'services/i18n'
 
 import { FloatingButton, SelectableContactList, SelectedContacts } from 'components/blocks'
-import { Column } from 'components/ui'
+import { Column, Icon } from 'components/ui'
 
 type Props = {
   onSelectMembers?: (members: Api.Contact[]) => void
@@ -80,8 +80,9 @@ function CreateGroupMembersScreen({ onSelectMembers }: Props) {
       {!isEmpty(selectedIds) && (
         <FloatingButton
           bottom={9}
-          icon={chevronRightIcon}
-          iconSize={16}
+          icon={({ tintColor }) => (
+            <Icon glyph={chevronRightIcon} height={16} tintColor={tintColor} width={9} />
+          )}
           right={5}
           onPress={handleCreateGroup}
         />

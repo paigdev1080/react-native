@@ -9,6 +9,14 @@
         "title": "Session expired",
         "message": "Please sign in again to continue"
       }
+    },
+    "members": {
+      "one": "1 member",
+      "other": "{{count}} members"
+    },
+    "subscribers": {
+      "one": "1 subscriber",
+      "other": "{{count}} subscribers"
     }
   },
   "data": {
@@ -193,7 +201,10 @@
     },
     "signUpDone": {
       "phrase": {
-        "thankYou": ["Thank you!", "One more step…"],
+        "thankYou": [
+          "Thank you!",
+          "One more step…"
+        ],
         "sentLink": "We've sent the verification link to your email. Please check your email box to finish the registration."
       },
       "button": {
@@ -202,7 +213,11 @@
     },
     "resetPassword": {
       "phrase": {
-        "dontWorry": ["Don’t worry,", "let’s reset", "your password…"],
+        "dontWorry": [
+          "Don’t worry,",
+          "let’s reset",
+          "your password…"
+        ],
         "enterYourEmail": "Enter your email address and click button below to change your password.",
         "iRemember": "Oh, now I remember."
       },
@@ -222,7 +237,10 @@
     },
     "resetPasswordDone": {
       "phrase": {
-        "almostDone": ["We’re", "almost done…"],
+        "almostDone": [
+          "We’re",
+          "almost done…"
+        ],
         "gotRequest": "We've got your forgot password request. Please check your email box to proceed."
       },
       "button": {
@@ -349,14 +367,17 @@
     },
     "userGroupProfile": {
       "phrase": {
-        "activities": "Activities"
+        "activities": "Activities",
+        "description": "Description"
       },
       "button": {
         "changeName": "Change Name",
         "notifications": "Notifications",
         "deleteConversation": "Delete conversation",
         "leaveConversation": "Leave conversation",
-        "groupMembers": "Group Members"
+        "groupMembers": "Group Members",
+        "administrators": "Administrators",
+        "remotedMembers": "Remoted Members"
       },
       "sheet": {
         "editName": {
