@@ -29,7 +29,10 @@ type Props = StackHeaderProps & {
     }
     descriptor: {
       options: {
-        onOptionsPress?: () => void
+        // TODO: use these callbacks, render icons in the component
+        onEdit?: () => void
+        onOptions?: () => void
+        // --
         renderAccessory?: (data: { tintColor: string; activeTintColor: string }) => Element
       }
     }
@@ -37,6 +40,7 @@ type Props = StackHeaderProps & {
   onGroupEdit?: (channelId?: string) => void
 }
 
+// TODO: rewrite it to unify accessories rendering
 function GroupProfileHeader({ scene, navigation, onGroupEdit }: Props) {
   const theme = useTheme()
   const { options } = scene.descriptor
@@ -59,7 +63,7 @@ function GroupProfileHeader({ scene, navigation, onGroupEdit }: Props) {
   }, 50)
 
   return (
-    <Column bg="primary">
+    <Column backgroundColor="primary">
       <StatusBar />
       <SafeAreaView top />
 
