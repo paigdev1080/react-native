@@ -1,9 +1,9 @@
 import styled from 'styled-components/native'
-import { margin, MarginProps } from 'styled-system'
+import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
 import Utils from 'utils'
 
-type ActionButtonProps = MarginProps
+type ActionButtonProps = MarginProps & PaddingProps
 
 export const ActionButton = styled.TouchableOpacity.attrs({
   hitSlop: Utils.Presentational.getHitSlop(12),
@@ -14,4 +14,5 @@ export const ActionButton = styled.TouchableOpacity.attrs({
   align-items: center;
 
   ${margin}
+  ${padding}
 `

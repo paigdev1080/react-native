@@ -358,7 +358,12 @@ function UserGroupProfileScreen({
 
       {/* {renderSubsection()} */}
 
-      <FloatingButton Svg={ChatIcon} iconSize={20} right={5} top="52px" onPress={handleChat} />
+      <FloatingButton
+        icon={({ tintColor }) => <ChatIcon fill={tintColor} />}
+        right={5}
+        top="52px"
+        onPress={handleChat}
+      />
       <ActionSheet
         options={options}
         title="Settings"

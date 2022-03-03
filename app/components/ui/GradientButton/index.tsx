@@ -7,7 +7,7 @@ import { Container, CONTAINER_ACTIVE_OPACITY, Content, iconTintColor } from './s
 
 type Props = MarginProps & {
   disabled?: boolean
-  icon: ({ tintColor: string }) => JSX.Element
+  icon?: ({ tintColor: string }) => JSX.Element
   secondary?: boolean
   third?: boolean
   small?: boolean
@@ -74,7 +74,7 @@ function GradientButton({
         square={square}
         third={third}
       >
-        {icon({ tintColor: iconTintColor({ disabled, theme }) })}
+        {icon && icon({ tintColor: iconTintColor({ disabled, theme }) })}
       </Content>
     </Container>
   )

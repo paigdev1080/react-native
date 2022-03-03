@@ -29,27 +29,28 @@ type Props = StackHeaderProps & {
     }
     descriptor: {
       options: {
+        onOptionsPress?: () => void
         renderAccessory?: (data: { tintColor: string; activeTintColor: string }) => Element
       }
     }
   }
-  OnGroupEdit?: (channelId?: string) => void
+  onGroupEdit?: (channelId?: string) => void
 }
 
-function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
+function GroupProfileHeader({ scene, navigation, onGroupEdit }: Props) {
   const theme = useTheme()
   const { options } = scene.descriptor
 
   const { viewer } = useApp()
   const channelId = scene.route.params?.channelId
 
-  const { data: cData } = useQuery(chatChannelQuery, {
+  const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
     fetchPolicy: 'cache-and-network',
     skip: !channelId,
   })
 
-  const isViewerAdmin = Utils.Chat.isUserAdmin(cData?.channel, viewer)
+  const isViewerAdmin = Utils.Chat.isUserAdmin(channelData?.channel, viewer)
 
   const debouncedGoBack = useDebouncedCallback(() => {
     if (navigation.isFocused() && navigation.canGoBack()) {
@@ -63,12 +64,12 @@ function GroupProfileHeader({ OnGroupEdit, scene, navigation }: Props) {
       <SafeAreaView top />
 
       <Row height="56px" fullWidth justifyBetween>
-        <ActionButton ml={5} onPress={debouncedGoBack}>
+        <ActionButton pl="20px" onPress={debouncedGoBack}>
           <BackArrowIcon fill="text" />
         </ActionButton>
         <Row>
           {isViewerAdmin && (
-            <ActionButton mr={5} onPress={() => OnGroupEdit?.(channelId)}>
+            <ActionButton mr={5} onPress={() => onGroupEdit?.(channelId)}>
               <PencilIcon fill="text" />
             </ActionButton>
           )}

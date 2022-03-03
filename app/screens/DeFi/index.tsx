@@ -11,7 +11,7 @@ import { SafeAreaView } from 'services/safeArea'
 
 import { FloatingButton } from 'components/blocks'
 import { StakeListItem } from 'components/blocks/ListItems'
-import { Column, RefreshControl } from 'components/ui'
+import { Column, Icon, RefreshControl } from 'components/ui'
 
 import DeFiScreenEmptyState from './Empty'
 // import SearchInput from './SearchInput'
@@ -80,7 +80,12 @@ function DeFiScreen({ onStake, onStakeSelect, ...rest }: Props) {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
         renderItem={renderItem}
       />
-      <FloatingButton bottom={6} icon={plusIcon} iconSize={17} right={5} onPress={onStake} />
+      <FloatingButton
+        bottom={6}
+        icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
+        right={5}
+        onPress={onStake}
+      />
     </Column>
   )
 }

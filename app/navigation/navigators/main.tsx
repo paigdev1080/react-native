@@ -376,7 +376,7 @@ function MainNavigator() {
         <Stack.Screen
           name={Routes.UserGroupProfile}
           options={{
-            header: (props) => <GroupProfileHeader {...props} OnGroupEdit={handleGroupEdit} />,
+            header: (props) => <GroupProfileHeader {...props} onGroupEdit={handleGroupEdit} />,
           }}
         >
           {(props) => (

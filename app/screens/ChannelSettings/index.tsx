@@ -29,7 +29,7 @@ import {
   SelectedContacts,
 } from 'components/blocks'
 import { LoaderModal } from 'components/blocks/modals'
-import { Column, Text } from 'components/ui'
+import { Column, Icon, Text } from 'components/ui'
 
 import { ChosenRadio, ChosenRadioCircle, NotChosenRadio, RadioButtonContainer } from './styles'
 
@@ -211,8 +211,9 @@ function ChannelSettingsScreen({ onFinish, route }: Props) {
       <FloatingButton
         bottom={4}
         disabled={!canContinue}
-        icon={chevronRightIcon}
-        iconSize={16}
+        icon={({ tintColor }) => (
+          <Icon glyph={chevronRightIcon} height={16} tintColor={tintColor} width={9} />
+        )}
         right={5}
         onPress={handleFinish}
       />

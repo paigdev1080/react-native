@@ -17,7 +17,7 @@ import { useAppBecomeActive } from 'hooks'
 
 import { ChannelDefaultItem, FloatingButton } from 'components/blocks'
 import { ActivityIndicator, HeaderButton } from 'components/new/ui'
-import { Column, FlatList } from 'components/ui'
+import { Column, FlatList, Icon } from 'components/ui'
 
 import { ItemSeparator } from './styles'
 
@@ -108,8 +108,7 @@ function ChatScreen({ onCreateConversation, onOpenConversation, onSearchChannel 
       />
       <FloatingButton
         bottom={6}
-        icon={plusIcon}
-        iconSize={17}
+        icon={({ tintColor }) => <Icon glyph={plusIcon} size={17} tintColor={tintColor} />}
         right={5}
         onPress={onCreateConversation}
       />
