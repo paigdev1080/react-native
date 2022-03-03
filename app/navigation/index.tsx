@@ -13,7 +13,11 @@ import { useSession } from 'services/store/session'
 import { useTheme } from 'services/store/ui'
 import { setRef, ToastManager } from 'services/toast'
 
-import { AudioRecorderCoordinator, ImagePickerCoordinator } from 'coordinators'
+import {
+  AudioRecorderCoordinator,
+  ImageOptionsCoordinator,
+  ImagePickerCoordinator,
+} from 'coordinators'
 
 import { ProgressScreen } from 'screens'
 
@@ -38,6 +42,7 @@ function Navigation() {
             {loading ? <ProgressScreen /> : <RootNavigator />}
 
             <AudioRecorderCoordinator />
+            <ImageOptionsCoordinator />
             <ImagePickerCoordinator />
           </NavigationContainer>
         </BottomSheetModalProvider>
