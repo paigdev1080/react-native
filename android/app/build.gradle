@@ -156,8 +156,8 @@ android {
         applicationId "com.sappchat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 116
-        versionName "1.0.25"
+        versionCode 117
+        versionName "1.0.26"
         multiDexEnabled true
 
         lintOptions {
