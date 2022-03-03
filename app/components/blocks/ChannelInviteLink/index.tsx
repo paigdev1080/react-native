@@ -43,7 +43,8 @@ function ChannelInviteLink({ channelInfo, invitationToken, ...rest }: Props) {
   }, [link])
 
   return (
-    <Column {...pick(rest)} backgroundColor="primary">
+    /* TODO: test 'fullWidth' here */
+    <Column {...pick(rest)} backgroundColor="primary" fullWidth>
       <Text medium>Invite Link</Text>
       <Content mt={3}>{!!link && <Text medium>{link}</Text>}</Content>
       <Row mt={4}>

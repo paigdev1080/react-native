@@ -35,14 +35,15 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 
 // TODO: rework this screen
 // TODO: remove property and use route params
-function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
-  const channelId = channelIdProp
+function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: Props) {
+  const channelId = channelIdProp ?? route?.params?.channelId
 
   const { viewer } = useApp()
 
   const { data: channelData } = useQuery(chatChannelQuery, {
     variables: { channelId },
     skip: !channelId,
+    fetchPolicy: 'network-only',
   })
   const [notificationEnabled, setNotificationEnabled] = useState(!channelData?.channel?.muted)
 
@@ -118,7 +119,7 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
   }, [channelId, onMembersOpen])
 
   return (
-    <Column pt={15} px={15}>
+    <Column backgroundColor="primary" px={5} py={5}>
       <Text color="#0073F7" mb={5} semiBold>
         Info
       </Text>
@@ -153,12 +154,12 @@ function ChannelInfoScreen({ channelId: channelIdProp, onMembersOpen }: Props) {
       </Row>
 
       {channelData?.channel?.creatorId === viewer?.id && (
-        <>
+        <Column>
           <SeparationLine mb={5} />
           <Row>
             <ChannelInviteLink channelInfo={channelData?.channel} />
           </Row>
-        </>
+        </Column>
       )}
     </Column>
   )
