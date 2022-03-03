@@ -1,33 +1,29 @@
+import { themeGet } from '@styled-system/theme-get'
 import styled from 'styled-components/native'
-import { layout, LayoutProps, margin, MarginProps, padding, PaddingProps } from 'styled-system'
+import { margin, MarginProps } from 'styled-system'
 
-import { getSpace, mapToTheme, ThemeProps } from 'services/theme'
+type ContentProps = MarginProps
+type ButtonContainerProps = MarginProps
 
-export const Content = styled.View`
+export const Content = styled.View<ContentProps>`
   flex-direction: row;
   align-items: center;
-  height: 46px;
-  padding: 0 ${getSpace(4)}px;
-  border: 1px solid #e6e6e6;
-  border-radius: 8px;
+  min-height: 56px;
+  padding: ${themeGet('space.5')}px ${themeGet('space.4')}px;
+  background-color: ${themeGet('colors.overlay')};
+  border-radius: ${themeGet('space.2')}px;
+
+  ${margin}
 `
 
-type ContainerProps = PaddingProps & ThemeProps
-
-const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<ContainerProps>`
-  ${padding}
-  background-color: ${mapToTheme('components.button.container.backgroundColor')};
-
-  justify-content: center;
-  align-items: center;
-  border-radius: 8px;
-`
-
-type ButtonContainer = LayoutProps & MarginProps
-export const ButtonContainer = styled(Container)<ButtonContainer>`
+export const ButtonContainer = styled.TouchableOpacity<ButtonContainerProps>`
   flex: 1;
+  align-items: center;
+  justify-content: center;
   flex-direction: row;
+  height: 40px;
+  background-color: ${themeGet('colors.accent')};
+  border-radius: ${themeGet('space.2')}px;
 
-  ${layout}
   ${margin}
 `

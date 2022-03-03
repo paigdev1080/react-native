@@ -28,7 +28,7 @@ type Props = {
 
 const ANIMATION_CONFIG = {
   duration: 150,
-  easing: Easing.bezier(0.5, 0.01, 0, 1),
+  easingFunction: Easing.bezier(0.5, 0.01, 0, 1),
 }
 
 function Switch({ value = true, onChange }: Props) {
@@ -55,11 +55,11 @@ function Switch({ value = true, onChange }: Props) {
     interpolateColor(transition.value, [0, 1], [colors.bInactive, colors.bActive]),
   )
 
-  const cStyle = useAnimatedStyle(() => ({
+  const contentStyle = useAnimatedStyle(() => ({
     backgroundColor: cColorInterpolation.value,
   }))
 
-  const bStyle = useAnimatedStyle(() => ({
+  const bubbleStyle = useAnimatedStyle(() => ({
     left: interpolate(transition.value, [0, 1], [BUBBLE_INACTIVE_LEFT, BUBBLE_ACTIVE_LEFT]),
     backgroundColor: bColorInterpolation.value,
   }))
@@ -78,8 +78,8 @@ function Switch({ value = true, onChange }: Props) {
 
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
-      <Content as={Animated.View} style={cStyle}>
-        <Bubble as={Animated.View} style={bStyle} />
+      <Content as={Animated.View} style={contentStyle}>
+        <Bubble as={Animated.View} style={bubbleStyle} />
       </Content>
     </TouchableWithoutFeedback>
   )

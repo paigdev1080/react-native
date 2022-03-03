@@ -6,23 +6,19 @@ import { Container } from './styles'
 
 type Props = {
   title: string
-  renderAccessory?: () => Element
-  value?: string
+  value?: string | number
   onPress?: () => void
 }
 
-function Option({ title, value, renderAccessory, onPress }: Props) {
+function Option({ title, value, onPress }: Props) {
   return (
     <Container px={5} onPress={onPress}>
       <Text numberOfLines={1} medium stretch>
         {title}
       </Text>
-
       <Text color="textSecondary" numberOfLines={1} medium>
         {value}
       </Text>
-
-      {renderAccessory?.()}
     </Container>
   )
 }

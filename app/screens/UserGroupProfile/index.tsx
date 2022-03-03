@@ -10,26 +10,22 @@ import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import leaveChannelMutation from 'graphql/mutations/chat/leaveChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
-import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
 import { ChatAttachmentKind } from 'constants/enums'
-import { ChatChannelKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
-import { showError, showSuccess } from 'services/toast'
+import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { AttachmentsPreview, FloatingButton } from 'components/blocks'
-import { ActionSheet } from 'components/new/ui'
-import { Column, Row, ScrollView, Switch } from 'components/ui'
+import { AttachmentsPreview, ChannelInviteLink, FloatingButton, UserImage } from 'components/blocks'
+import { ActionSheet, ScrollViewCover } from 'components/new/ui'
+import { Column, Row, ScrollView, Switch, Text } from 'components/ui'
 
-import Description from './Description'
-import Header from './Header'
 import Option from './Option'
 import { ActionButton } from './styles'
 
@@ -76,7 +72,7 @@ function UserGroupProfileScreen({
 
   const [actionSheetVisible, setActionSheetVisible] = useState(false)
 
-  const { data: cData } = useQuery(channelQuery, {
+  const { data: channelData } = useQuery(channelQuery, {
     variables: { channelId },
   })
 
@@ -96,42 +92,21 @@ function UserGroupProfileScreen({
   })
   const hasAttachments = !!attachmentsData?.attachments?.entities?.length
 
-  const channel = cData?.channel
+  const channel = channelData?.channel as Api.ChatChannel | undefined
   const muted = channel?.muted
   const isCreator = viewer?.id === channel?.creatorId
 
-  const {
-    description,
-    isGroup,
-    isBroadcast,
-    participantsCount,
-    administratorsCount,
-    avatar,
-    name,
-  } = useMemo(
-    () => ({
-      isGroup: channel?.kind === ChatChannelKind.Group,
-      isBroadcast: channel?.kind === ChatChannelKind.Broadcast,
-      participantsCount: channel?.participantsCount,
-      administratorsCount: channel?.participants.filter((p: Api.ChatParticipant) => p.admin).length,
-      description: channel?.description,
-      avatar: channel?.avatar?.medium?.url,
-      name: Utils.Chat.getConversationName(channel, viewer as any),
-    }),
+  const { administratorsCount, name } = useMemo(
+    () =>
+      channel
+        ? {
+            administratorsCount: channel.participants.filter((p: Api.ChatParticipant) => p.admin)
+              .length,
+            name: Utils.Chat.getConversationName(channel, viewer as any),
+          }
+        : {},
     [channel, viewer],
   )
-
-  const subtitle = useMemo(() => {
-    if (isGroup) {
-      return c('phrase.members', { count: participantsCount })
-    }
-
-    if (isBroadcast) {
-      return c('phrase.subscribers', { count: participantsCount })
-    }
-
-    return ''
-  }, [isGroup, isBroadcast, participantsCount, c])
 
   const options = useMemo(
     () =>
@@ -151,7 +126,6 @@ function UserGroupProfileScreen({
     [s, isCreator],
   )
 
-  const [updateChannel] = useMutation(updateChannelMutation)
   const [deleteChannel] = useMutation(deleteChannelMutation)
   const [leaveChannel] = useMutation(leaveChannelMutation)
 
@@ -174,7 +148,7 @@ function UserGroupProfileScreen({
   const handleMute = useCallback(async () => {
     try {
       await muteChannel({
-        variables: { channelId },
+        variables: { id: channelId },
         optimisticResponse: () => ({
           muteChannel: {
             __typename: 'Result',
@@ -193,7 +167,7 @@ function UserGroupProfileScreen({
   const handleUnmute = useCallback(async () => {
     try {
       await unmuteChannel({
-        variables: { channelId },
+        variables: { id: channelId },
         optimisticResponse: () => ({
           unmuteChannel: {
             __typename: 'Result',
@@ -252,32 +226,11 @@ function UserGroupProfileScreen({
   )
 
   const handleAttachmentsViewMore = useCallback(() => {
-    const id = cData?.channel?.id
+    const id = channelData?.channel?.id
     if (!id) return
 
     onAttachmentsOpen?.(id)
-  }, [cData, onAttachmentsOpen])
-
-  const handleChangeName = useCallback(
-    async (value: string) => {
-      try {
-        await updateChannel({
-          variables: { channelId, name: value },
-        })
-
-        showSuccess({
-          title: s('toastMessage.nameChanged.title'),
-          message: s('toastMessage.nameChanged.message'),
-        })
-      } catch (error: any) {
-        showError({
-          title: t('common.toastMessage.error.title'),
-          message: Utils.Error.formatMessage(error.message),
-        })
-      }
-    },
-    [channelId, s, updateChannel],
-  )
+  }, [channelData, onAttachmentsOpen])
 
   const handleChat = useCallback(async () => {
     if (channel) {
@@ -317,37 +270,58 @@ function UserGroupProfileScreen({
     [handleDeleteChannel, handleLeaveChannel],
   )
 
-  if (!cData) {
-    return null
-  }
-
   return (
     <ScrollView>
-      <Header image={avatar} name={name} subtitle={subtitle} />
+      <ScrollViewCover />
+      <Row bg="primary" height="74px" px={5} alignCenter>
+        <UserImage
+          image={channel?.avatar?.medium?.url}
+          label={channel?.name}
+          labelColorString={channel?.id}
+          size={50}
+        />
+        <Column pl={4} py={5} justifyAround stretch>
+          <Text fontSize={2} lineHeight={2} numberOfLines={1} semiBold>
+            {name}
+          </Text>
+          <Text color="textSecondary" fontSize={1} lineHeight={1} pt={1}>
+            {c('phrase.members', { count: channel?.participantsCount })}
+          </Text>
+        </Column>
+      </Row>
       <Row height="2px" stretch />
-      <Description description={description} />
+      {channel?.description ? (
+        <Column bg="primary" px={5} py={5} justifyAround stretch>
+          <Text color="userProfile.section.color" medium>
+            {s('phrase.description')}
+          </Text>
+          <Text pt={3}>{channel.description}</Text>
+        </Column>
+      ) : (
+        <Row backgroundColor="primary" height="32px" />
+      )}
 
       <Column bg="primary" stretch>
-        <Option
-          renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
-          title={s('button.notifications')}
-          onPress={() => handleNotificationsChange(muted)}
-        />
-
+        <Row height="40px" px={5} alignCenter justifyBetween>
+          <Column>
+            <Text numberOfLines={1} medium>
+              {s('button.notifications')}
+            </Text>
+          </Column>
+          <Switch value={!muted} onChange={handleNotificationsChange} />
+        </Row>
         <Option
           title={s('button.groupMembers')}
-          value={participantsCount}
+          value={channel?.participantsCount}
           onPress={handleShowMembers}
         />
-
         <Option
           title={s('button.administrators')}
           value={administratorsCount}
           onPress={() => handleShowMembers(true)}
         />
-
-        {/* <Option title={s('button.remotedMembers')} value="555" /> */}
       </Column>
+      <ChannelInviteLink channelInfo={channel} mt={3} p={5} />
 
       {hasAttachments && (
         <>
@@ -355,8 +329,6 @@ function UserGroupProfileScreen({
           <AttachmentsPreview channelId={channelId} px={5} onViewMore={handleAttachmentsViewMore} />
         </>
       )}
-
-      {/* {renderSubsection()} */}
 
       <FloatingButton
         icon={({ tintColor }) => <ChatIcon fill={tintColor} />}
