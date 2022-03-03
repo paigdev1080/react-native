@@ -43,6 +43,7 @@ type Props = StackHeaderProps & {
       }
     }
   }
+  // TODO: payload should contain just channel and userId
   onProfileOpen?: (payload: {
     isGroup: boolean
     isBroadcast?: boolean
