@@ -1,4 +1,5 @@
 import React, { useCallback, useRef } from 'react'
+import { Linking } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -7,6 +8,8 @@ import { ChatChannelKind } from 'constants/values'
 
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
+
+import Utils from 'utils'
 
 import {
   ChannelSearchScreen,
@@ -20,9 +23,9 @@ import ChannelInfoScreen from 'screens/ChannelInfo'
 import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
 import { MessageAttachmentsHeader, RichTextHeader, UtilityHeader } from 'components/headers'
-import ChannelHeader from 'components/headers/Channel'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
 import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
+import { ConversationHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -76,6 +79,11 @@ function ChannelNavigator({ route }) {
 
   const handleConversationURLPresent = useCallback(
     (url) => {
+      if (Utils.Navigation.isUniversalLink(url)) {
+        Linking.openURL(Utils.Navigation.replaceUniversalLinkWithDeep(url)).then()
+        return
+      }
+
       navigation.navigate(Routes.ConversationWeb, { uri: url })
     },
     [navigation],
@@ -84,15 +92,6 @@ function ChannelNavigator({ route }) {
   const handleMessageAttachmentsAllDeleted = useCallback(
     (message: Api.ChatMessage) => {
       navigation.navigate(Routes.Conversation, { channelId: message.channelId })
-    },
-    [navigation],
-  )
-
-  const handleChannelInfo = useCallback(
-    (channelId: string) => {
-      navigation.navigate(Routes.ChannelInfo, {
-        channelId,
-      })
     },
     [navigation],
   )
@@ -142,6 +141,15 @@ function ChannelNavigator({ route }) {
     })
   }, [navigation])
 
+  const handleHeaderProfileOpen = useCallback(
+    ({ channelId }: { channelId: string }) => {
+      navigation.navigate(Routes.ChannelInfo, {
+        channelId,
+      })
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator headerMode="screen" screenOptions={{}}>
       <Stack.Screen
@@ -149,10 +157,10 @@ function ChannelNavigator({ route }) {
         options={{
           title: t('screen.channel.title'),
           header: (props) => (
-            <ChannelHeader
-              onChannelInfo={handleChannelInfo}
+            <ConversationHeader
               {...props}
               channelId={route.params?.params?.channelId}
+              onProfileOpen={handleHeaderProfileOpen}
             />
           ),
         }}

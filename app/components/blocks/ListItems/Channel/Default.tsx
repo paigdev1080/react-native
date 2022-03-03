@@ -11,13 +11,14 @@ import { ChatChannelKind, ChatMessageSystemKind } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { arePropsEqual } from 'services/data'
+import t from 'services/i18n'
 
 import Utils from 'utils'
 
 import UserImage from 'components/blocks/UserImage'
 import { Column, Row, Text } from 'components/ui'
 
-import { Container, ContainerProps, Message, Time } from './styles'
+import { Container, ContainerProps } from './styles'
 import UnreadCounter from './UnreadCounter'
 
 type Props = ContainerProps & {
@@ -33,7 +34,6 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
 
   const participants = viewer ? Utils.Chat.getOtherParticipants(item, viewer) : []
   const name = viewer ? Utils.Chat.getConversationName(item, viewer) : ''
-  const unread = item.hasUnreadMessages
   const user = head(participants)?.user
   const incoming = item.lastMessage?.userId !== viewer?.id
   const isGroupOrChannel =
@@ -44,20 +44,13 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
 
     switch (attachment?.kind) {
       case ChatAttachmentKind.Audio:
-        return '🎤 Audio'
+        return `🎤 ${t('data.messagePreview.audio')}`
       case ChatAttachmentKind.Image:
-        return '📷 Image'
+        return `🖼️ ${t('data.messagePreview.photo')}`
       case ChatAttachmentKind.Video:
-        return '📹 Video'
-      default:
-        break
-    }
-
-    switch (item.lastMessage?.systemKind) {
-      case ChatMessageSystemKind.RequestCrypto:
-        return '💰 Request'
-      case ChatMessageSystemKind.SendCrypto:
-        return '💰 Transaction'
+        return `📹 ${t('data.messagePreview.video')}`
+      case ChatAttachmentKind.Animation:
+        return `💫 ${t('data.messagePreview.animation')}`
       default:
         break
     }
@@ -67,7 +60,7 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
 
   const metaEl = useMemo(() => {
     if (item.unreadCount > 0) {
-      return <UnreadCounter count={item.unreadCount} ml={3} />
+      return <UnreadCounter count={item.unreadCount} ml={4} />
     }
 
     if (incoming) {
@@ -75,10 +68,10 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
     }
 
     if (item.lastMessage?.read) {
-      return <DoubleTickIcon fill="chat.channelItem.readIndicator.tintColor" ml={3} />
+      return <DoubleTickIcon fill="accent" ml={4} />
     }
 
-    return <TickIcon fill="chat.channelItem.readIndicator.tintColor" ml={3} />
+    return <TickIcon fill="accent" ml={4} />
   }, [item, incoming])
 
   if (!viewer) {
@@ -103,7 +96,7 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
         />
       )}
 
-      <Column ml={5} py={4} justifyCenter stretch>
+      <Column ml={4} justifyCenter stretch>
         <Column height="50px" justifyCenter>
           <Row alignCenter justifyBetween>
             <Text fontSize={2} lineHeight={3} numberOfLines={1} semiBold stretch>
@@ -111,17 +104,17 @@ function ChannelDefaultItem({ item, onPress, ...rest }: Props) {
             </Text>
 
             {item.lastMessage ? (
-              <Time fontSize={0} ml={3} unread={unread}>
+              <Text color="textClue" fontSize={0} ml={4}>
                 {Utils.Chat.getRelativeTime(item.lastMessage)}
-              </Time>
+              </Text>
             ) : null}
           </Row>
 
           {item.lastMessage ? (
-            <Row height="22px" alignCenter justifyBetween>
-              <Message numberOfLines={1} unread={unread} medium stretch>
+            <Row height="20px" alignCenter justifyBetween>
+              <Text color="textSecondary" numberOfLines={1} stretch>
                 {messageContent}
-              </Message>
+              </Text>
 
               {metaEl}
             </Row>

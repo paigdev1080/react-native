@@ -48,7 +48,7 @@ function ParticipantItem({ item, showActions = false, onActions, ...rest }: Prop
       </Column>
 
       {showActions && (
-        <Actions onPress={onActions}>
+        <Actions ml={3} onPress={onActions}>
           <ThreeDots fill="textDescription" />
         </Actions>
       )}

@@ -40,7 +40,7 @@ export const Container = styled.TouchableOpacity.attrs({ activeOpacity: 0.7 })<
   height: ${mapToTheme('components.mainButton.container.height')};
   justify-content: center;
   align-items: center;
-  border-radius: 8px;
+  border-radius: 4px;
 
   ${padding}
   ${margin}

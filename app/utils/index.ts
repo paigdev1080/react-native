@@ -7,6 +7,7 @@ import Data from './data'
 import Error from './error'
 import Files from './files'
 import Form from './form'
+import Navigation from './navigation'
 import Presentational from './presentational'
 import Promise from './promise'
 import String from './string'
@@ -22,6 +23,7 @@ const Utils = {
   Error,
   Files,
   Form,
+  Navigation,
   Presentational,
   Promise,
   String,

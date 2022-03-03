@@ -37,10 +37,16 @@
         "singleUserGroupName": "New group with %{nickname}"
       }
     },
-    "messageKindPreview": {
-      "audio": "Voice message",
+    "messagePreview": {
+      "audio": "Voice",
       "photo": "Photo",
-      "video": "Video"
+      "video": "Video",
+      "animation": "Sticker"
+    },
+    "requestState": {
+      "pending": "Pending",
+      "declined": "Declined",
+      "accepted": "Accepted"
     }
   },
   "navigator": {
@@ -187,10 +193,7 @@
     },
     "signUpDone": {
       "phrase": {
-        "thankYou": [
-          "Thank you!",
-          "One more step…"
-        ],
+        "thankYou": ["Thank you!", "One more step…"],
         "sentLink": "We've sent the verification link to your email. Please check your email box to finish the registration."
       },
       "button": {
@@ -199,11 +202,7 @@
     },
     "resetPassword": {
       "phrase": {
-        "dontWorry": [
-          "Don’t worry,",
-          "let’s reset",
-          "your password…"
-        ],
+        "dontWorry": ["Don’t worry,", "let’s reset", "your password…"],
         "enterYourEmail": "Enter your email address and click button below to change your password.",
         "iRemember": "Oh, now I remember."
       },
@@ -223,10 +222,7 @@
     },
     "resetPasswordDone": {
       "phrase": {
-        "almostDone": [
-          "We’re",
-          "almost done…"
-        ],
+        "almostDone": ["We’re", "almost done…"],
         "gotRequest": "We've got your forgot password request. Please check your email box to proceed."
       },
       "button": {
@@ -483,6 +479,9 @@
     },
     "editProfile": {
       "title": "My Profile",
+      "button": {
+        "changePhoto": "Change"
+      },
       "toastMessage": {
         "profileChanged": {
           "title": "Success",
@@ -507,10 +506,6 @@
         "phrase": {
           "changePhoto": "Edit background",
           "uploadPhoto": "Choose from gallery"
-        },
-        "button": {
-          "changePhoto": "Change",
-          "uploadPhoto": "Upload"
         },
         "action": {
           "upload": "Upload from library",
@@ -602,6 +597,47 @@
           "demoteToMember": "Demote to member",
           "remove": "Remove"
         }
+      },
+      "message": {
+        "participantItem": {
+          "phrase": {
+            "participantJoined": "{{nickname}} has joined the channel",
+            "participantLeft": "{{nickname}} has left the channel"
+          }
+        },
+        "action": {
+          "message": {
+            "title": "Message",
+            "option": {
+              "editMessage": "Edit message",
+              "deleteMessage": "Delete message",
+              "deleteAttachment": "Delete attachment",
+              "reply": "Reply"
+            }
+          }
+        }
+      }
+    },
+    "listItems": {
+      "userMessage": {
+        "phrase": {
+          "edited": "edited"
+        }
+      },
+      "systemMessage": {
+        "phrase": {
+          "participantJoined": "has joined the channel",
+          "participantLeft": "has left the channel"
+        }
+      },
+      "transactionMessage": {
+        "phrase": {
+          "request": "Request",
+          "send": "Send"
+        },
+        "button": {
+          "details": "Details"
+        }
       }
     },
     "photoPicker": {
@@ -677,6 +713,19 @@
     }
   },
   "header": {
+    "conversation": {
+      "phrase": {
+        "online": "online",
+        "members": {
+          "one": "1 member",
+          "other": "{{count}} members"
+        },
+        "subscribers": {
+          "one": "1 subscriber",
+          "other": "{{count}} subscribers"
+        }
+      }
+    },
     "main": {
       "button": {
         "back": "Back"

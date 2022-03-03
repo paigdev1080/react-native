@@ -74,5 +74,6 @@ export default merge(
     warning: palette.mikadoYellow,
     warningLight: palette.cosmicLatte,
     warningDark: palette.chineseGold,
+    statusBar: palette.clear,
   },
 )

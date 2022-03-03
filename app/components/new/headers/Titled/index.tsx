@@ -5,8 +5,8 @@ import { useTheme } from 'styled-components'
 
 import { SafeAreaView } from 'services/safeArea'
 
-import { StatusBar } from 'components/new/ui'
-import { Column, Row, Text } from 'components/ui'
+import { Column, Row, StatusBar } from 'components/new/ui'
+import { Text } from 'components/ui'
 
 type Props = StackHeaderProps & {
   scene: {

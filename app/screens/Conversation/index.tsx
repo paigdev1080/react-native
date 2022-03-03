@@ -5,8 +5,8 @@ import { StackScreenProps } from '@react-navigation/stack'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
-import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
-import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind } from 'constants/values'
+import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
+import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind, ChatMessageContentType } from 'constants/values'
 
 import { uploadAttachments } from 'services/file'
 import { Item as GiphyItem } from 'services/giphy'
@@ -274,10 +274,10 @@ function ConversationScreen({
   return (
     <Column stretch onLayout={handleContainerLayout}>
       <MessageList
+        extended={isGroup}
         loadingMore={loadingMore}
-        messages={messages || []}
+        messages={messages}
         ref={listRef}
-        showAvatar={isGroup}
         onAttachmentPresent={handleAttachmentPresent}
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}

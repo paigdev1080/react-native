@@ -17,7 +17,7 @@ export default {
   // --       0   1   2   3   4   5   6
   fontSizes: [12, 14, 16, 24, 18, 20, 22],
   // --         0   1   2   3   4   5   6
-  lineHeights: [16, 18, 20, 28, 22, 24, 26],
+  lineHeights: [15, 17, 19, 27, 21, 23, 25],
   // NOTE: More details in the reference table
   //       https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight#common_weight_name_mapping
   // --         0    1    2

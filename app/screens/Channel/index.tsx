@@ -6,8 +6,8 @@ import joinToChannelMutation from 'graphql/mutations/chat/joinToChannel.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 
-import { AttachmentType, ChatAttachmentKind, ChatMessageContentType } from 'constants/enums'
-import { ATTACHMENT_MAX_SIZE_MB } from 'constants/values'
+import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
+import { ATTACHMENT_MAX_SIZE_MB, ChatMessageContentType } from 'constants/values'
 
 import { useApp } from 'services/app'
 import { uploadAttachments } from 'services/file'
@@ -77,7 +77,7 @@ function ChannelScreen({
     sendAttachment,
   } = useChannelMessages(channelId)
 
-  const { data: cData } = useQuery(channelQuery, {
+  const { data: cData, loading: channelLoading } = useQuery(channelQuery, {
     variables: { channelId },
   })
 
@@ -282,9 +282,9 @@ function ChannelScreen({
       <MessageList
         actionsDisabled={!isOwner}
         loadingMore={loadingMore}
-        messages={messages || []}
+        messages={messages}
         ref={listRef}
-        showAvatar
+        extended
         onAttachmentPresent={handleAttachmentPresent}
         onDeleteMessage={handleDeleteMessage}
         onEditMessage={handleEditMessage}
@@ -294,7 +294,7 @@ function ChannelScreen({
         onURLPresent={onURLPresent}
       />
 
-      {!isParticipant && (
+      {!isParticipant && !channelLoading && (
         <Column backgroundColor="backgroundAccent">
           <SafeAreaView style={{ width: '100%' }} bottom>
             <Column px={6} py={4} borderTop>

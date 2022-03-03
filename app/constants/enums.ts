@@ -1,9 +1,3 @@
-export enum RequestState {
-  pending = 'pending',
-  accepted = 'accepted',
-  declined = 'declined',
-}
-
 export enum Direction {
   both = 'both',
   incoming = 'incoming',
@@ -22,11 +16,6 @@ export enum ChatAttachmentKind {
   Image = 'image',
   Link = 'link',
   Video = 'video',
-}
-
-export enum ChatMessageContentType {
-  Attachment = 'attachment',
-  Text = 'text',
 }
 
 export enum Coin {

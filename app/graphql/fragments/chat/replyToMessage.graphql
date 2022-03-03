@@ -24,6 +24,10 @@ fragment ReplyToChatMessageFields on ChatMessage {
     ...ChatUserFields
   }
 
+  replyHeader {
+    replyToAttachmentId
+  }
+
   createdAt
   updatedAt
 }

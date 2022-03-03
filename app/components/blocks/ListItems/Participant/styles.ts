@@ -1,6 +1,5 @@
-import { themeGet } from '@styled-system/theme-get'
 import styled from 'styled-components/native'
-import { padding, PaddingProps } from 'styled-system'
+import { margin, MarginProps, padding, PaddingProps } from 'styled-system'
 
 import Utils from 'utils'
 
@@ -17,6 +16,6 @@ export const Container = styled.TouchableOpacity.attrs({
 
 export const Actions = styled.TouchableOpacity.attrs({
   hitSlop: Utils.Presentational.getHitSlop(20),
-})`
-  margin-left: ${themeGet('space.3')}px;
+})<MarginProps>`
+  ${margin}
 `

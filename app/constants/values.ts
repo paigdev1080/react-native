@@ -38,11 +38,36 @@ export enum ChatChannelVisibility {
   Public = 'public',
 }
 
+export enum ChatMessageContentType {
+  Attachment = 'attachment',
+  Text = 'text',
+}
+
+export enum ChatMessageKind {
+  User = 'user',
+  System = 'system',
+}
+
 export enum ChatMessageSystemKind {
   ParticipantJoined = 'participantJoined',
   ParticipantLeft = 'participantLeft',
   SendCrypto = 'sendCrypto',
   RequestCrypto = 'requestCrypto',
+}
+
+export enum RequestState {
+  Pending = 'pending',
+  Accepted = 'accepted',
+  Declined = 'declined',
+}
+
+export enum Coin {
+  Ethereum = 'ethereum',
+  Bitcoin = 'bitcoin',
+  Tron = 'tron',
+  CAKE = 'CAKE',
+  BNB = 'BNB',
+  BEP20USDT = 'BEP20USDT',
 }
 
 export const COIN_SYMBOLS = {

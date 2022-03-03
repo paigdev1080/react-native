@@ -1,4 +1,4 @@
-// TODO: duplicate of `Coin` from `constants/enums`
+// TODO: duplicate of `Coin` from `constants/values`
 export const COIN = {
   bitcoin: 'bitcoin',
   ethereum: 'ethereum',
@@ -23,8 +23,11 @@ export const COIN_SYMBOL = {
   [COIN.cake]: 'CAKE',
 }
 
+// INFO: More codes here https://assets.trustwallet.com/
 export const TW_COIN = {
-  bitcoin: '0',
-  ethereum: '60',
-  tron: '195',
+  [COIN.bitcoin]: '0',
+  [COIN.ethereum]: '60',
+  [COIN.tron]: '195',
+  [COIN.usdt]: '20000714_t0x55d398326f99059fF775485246999027B3197955',
+  [COIN.cake]: '20000714_t0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82',
 }

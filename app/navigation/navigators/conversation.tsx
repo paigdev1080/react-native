@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react'
+import { Linking } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 
@@ -7,9 +8,12 @@ import { Routes } from 'constants/navigation'
 import t from 'services/i18n'
 import { SafeAreaView } from 'services/safeArea'
 
+import Utils from 'utils'
+
 import { ConversationScreen, MessageAttachmentsScreen, WebScreen } from 'screens'
 
-import { ConversationHeader, MessageAttachmentsHeader } from 'components/headers'
+import { MessageAttachmentsHeader } from 'components/headers'
+import { ConversationHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -60,6 +64,11 @@ function ConversationNavigator({ route }) {
 
   const handleConversationURLPresent = useCallback(
     (url) => {
+      if (Utils.Navigation.isUniversalLink(url)) {
+        Linking.openURL(Utils.Navigation.replaceUniversalLinkWithDeep(url)).then()
+        return
+      }
+
       navigation.navigate(Routes.ConversationWeb, { uri: url })
     },
     [navigation],
@@ -72,12 +81,27 @@ function ConversationNavigator({ route }) {
     [navigation],
   )
 
+  const handleHeaderProfileOpen = useCallback(
+    ({ userId, channelId, isGroup }: { userId?: string; channelId: string; isGroup: boolean }) => {
+      if (isGroup) {
+        navigation.navigate(Routes.UserGroupProfile, { channelId })
+      } else {
+        navigation.navigate(Routes.UserProfile, { userId, channelId })
+      }
+    },
+    [navigation],
+  )
+
   return (
     <Stack.Navigator
       headerMode="float"
       screenOptions={{
         header: (props) => (
-          <ConversationHeader {...props} channelId={route.params?.params?.channelId} />
+          <ConversationHeader
+            {...props}
+            channelId={route.params?.params?.channelId}
+            onProfileOpen={handleHeaderProfileOpen}
+          />
         ),
       }}
     >
