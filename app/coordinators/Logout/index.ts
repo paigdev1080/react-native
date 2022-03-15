@@ -7,7 +7,10 @@ import EventBus from 'services/eventBus'
 import { useScopedI18n } from 'services/i18n'
 import Shared from 'services/shared'
 import { clear } from 'services/store/session'
+import { useTheme } from 'services/store/ui'
 import { useWalletConnect } from 'services/walletconnect'
+
+import { ThemeID } from 'theme'
 
 let INSTANCES_COUNT = 0
 const ACTION_HASH = {
@@ -19,6 +22,7 @@ function LogoutCoordinator() {
 
   const s = useScopedI18n('coordinator.logout')
   const { disconnect } = useWalletConnect()
+  const { setThemeId } = useTheme()
 
   const reset = useCallback(() => {
     callbackRef.current = null
@@ -27,12 +31,13 @@ function LogoutCoordinator() {
   const logout = useCallback(() => {
     clear()
     disconnect()
+    setThemeId(ThemeID.Main)
     Shared.getClient().clearStore()
 
     if (isFunction(callbackRef.current)) {
       callbackRef.current?.()
     }
-  }, [disconnect])
+  }, [disconnect, setThemeId])
 
   const start = useCallback(
     (callbackFn) => {
