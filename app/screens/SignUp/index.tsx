@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo } from 'react'
+import { ScrollView } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form, FormRenderProps } from 'react-final-form'
 import validate from 'validate.js'
@@ -166,13 +167,12 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
       py={6}
       onLayout={onLayout}
     >
-      <Text color="textTitle" fontSize={3} semiBold>
+      <Text fontSize={3} semiBold>
         {s('phrase.signUp')}
       </Text>
       <Text color="textSecondary" mt={3}>
         {s('phrase.getAnAccount')}
       </Text>
-
       <Form
         initialValues={initialValues}
         render={renderForm}

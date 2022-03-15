@@ -150,7 +150,7 @@ const TextInput = forwardRef<Ref, Props>(
           siblingAbove={siblingAbove}
           siblingBelow={siblingBelow}
         >
-          {leftAccessory && <LeftAccessory>{leftAccessory()}</LeftAccessory>}
+          {!!leftAccessory && <LeftAccessory>{leftAccessory()}</LeftAccessory>}
 
           <Stack>
             {label ? <Label active={!!(value || focused)} label={label} /> : null}
@@ -159,7 +159,7 @@ const TextInput = forwardRef<Ref, Props>(
             </Row>
           </Stack>
 
-          {rightAccessory && <RightAccessory>{rightAccessory()}</RightAccessory>}
+          {!!rightAccessory && <RightAccessory>{rightAccessory()}</RightAccessory>}
         </Inner>
 
         <FieldBottom error={error} errorHidden={errorHidden} mt={3} />

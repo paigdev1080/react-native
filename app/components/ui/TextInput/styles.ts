@@ -63,8 +63,8 @@ export const Inner = styled.View`
 
 export const Stack = styled.View`
   flex: 1;
-  margin-top: ${mapToTheme('components.textInput.stack.marginTop')};
-  margin-horizontal: ${mapToTheme('components.textInput.stack.marginHorizontal')};
+  margin: ${mapToTheme('components.textInput.stack.marginTop')}
+    ${mapToTheme('components.textInput.stack.marginHorizontal')} 0;
   overflow: visible;
 `
 
