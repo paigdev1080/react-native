@@ -2,7 +2,7 @@ import { themeGet } from '@styled-system/theme-get'
 import styled, { css } from 'styled-components/native'
 import { margin, MarginProps, styleFn } from 'styled-system'
 
-import { getColor, mapToTheme, ThemeProps } from 'services/theme'
+import { mapToTheme, ThemeProps } from 'services/theme'
 
 export type ContainerProps = MarginProps
 
@@ -81,7 +81,7 @@ type TextInputProps = ThemeProps & {
 export const Input = styled.TextInput.attrs((props: TextInputProps) => ({
   editable: !props.disabled,
   selectionColor: mapToTheme('components.textInput.input.selectionColor')(props),
-  underlineColorAndroid: getColor('clear')(props),
+  underlineColorAndroid: 'transparent',
 }))<TextInputProps>`
   flex: 1;
   padding: 0;
