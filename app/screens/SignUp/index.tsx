@@ -146,7 +146,7 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
             </Field>
           </Column>
 
-          <Column>
+          <Column mt={6}>
             <Button title={upperCase(s('button.signUp'))} onPress={handleSubmit} />
             <Row mt={6} justifyCenter>
               <Text numberOfLines={1}>{s('phrase.alreadyHaveAccount')}</Text>
