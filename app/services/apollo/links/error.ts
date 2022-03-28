@@ -7,7 +7,10 @@ import forEach from 'lodash/forEach'
 export default function createErrorLink() {
   return onError(({ response, graphQLErrors, networkError, operation }) => {
     if (networkError)
-      console.error(`[Network error]: Operation: ${operation?.operationName}, ${networkError}`)
+      console.error(`[Network error]: Operation: ${operation?.operationName}`, {
+        networkError,
+        graphQLErrors,
+      })
 
     if (graphQLErrors) {
       forEach(graphQLErrors, ({ message, path, ...rest }) => {
