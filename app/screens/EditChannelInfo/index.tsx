@@ -11,7 +11,7 @@ import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
-import { ChatChannelVisibility } from 'constants/values'
+import { CHANNEL_NAME_MIN_LENGTH, ChatChannelVisibility } from 'constants/values'
 
 import { UploadPhotoType } from 'services/api/handlers/uploader'
 import t, { useScopedI18n } from 'services/i18n'
@@ -161,6 +161,15 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
             pr={5}
             width={40}
             onPress={async () => {
+              if (name && name.length < CHANNEL_NAME_MIN_LENGTH) {
+                // TODO: temp solution, cause we don't have properly setup form here
+                showError({
+                  title: t('common.toastMessage.error.title'),
+                  message: `Channel name should contain at least ${CHANNEL_NAME_MIN_LENGTH} characters`,
+                })
+                return
+              }
+
               try {
                 await updateChannel({
                   variables: { channelId, name, description, visibility },

@@ -8,6 +8,8 @@ import CheckmarkIcon from 'assets/images/checkmark.svg'
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 
+import { CHANNEL_NAME_MIN_LENGTH } from 'constants/values'
+
 import { UploadPhotoType } from 'services/api/handlers/uploader'
 import { useApp } from 'services/app'
 import t, { useScopedI18n } from 'services/i18n'
@@ -69,6 +71,15 @@ function EditUserGroup({ onSave, route }: Props) {
 
   const save = useCallback(async () => {
     if (!channel?.id) return
+
+    if (name && name.length < CHANNEL_NAME_MIN_LENGTH) {
+      // TODO: temp solution, cause we don't have properly setup form here
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: `Channel name should contain at least ${CHANNEL_NAME_MIN_LENGTH} characters`,
+      })
+      return
+    }
 
     try {
       setLoading(true)
