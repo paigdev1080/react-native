@@ -40,7 +40,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
   const id = cache.identify({
     __typename: 'ChatChannel',
-    channelId,
+    id: channelId,
   })
 
   cache.modify({
@@ -74,6 +74,7 @@ function UserGroupProfileScreen({
 
   const { data: channelData } = useQuery(channelQuery, {
     variables: { channelId },
+    skip: !channelId,
   })
 
   const { data: attachmentsData } = useQuery(attachmentsQuery, {
@@ -184,7 +185,10 @@ function UserGroupProfileScreen({
   }, [channelId, unmuteChannel])
 
   const handleNotificationsChange = useCallback(
-    (nextValue) => (nextValue ? handleUnmute() : handleMute()),
+    (nextValue) => {
+      const callback = nextValue ? handleUnmute : handleMute
+      callback().then()
+    },
     [handleMute, handleUnmute],
   )
 
