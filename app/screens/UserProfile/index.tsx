@@ -186,7 +186,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
   const handleMute = useCallback(async () => {
     try {
       await muteChannel({
-        variables: { channelId },
+        variables: { id: channelId },
         optimisticResponse: () => ({
           muteChannel: {
             __typename: 'Result',
@@ -205,7 +205,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
   const handleUnmute = useCallback(async () => {
     try {
       await unmuteChannel({
-        variables: { channelId },
+        variables: { id: channelId },
         optimisticResponse: () => ({
           unmuteChannel: {
             __typename: 'Result',
