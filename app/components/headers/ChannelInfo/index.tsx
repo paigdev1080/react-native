@@ -217,7 +217,7 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
       <SafeAreaView top>
         <Row height="56px" mx={5} alignCenter>
           <BackButton disabled={!previous} position="absolute" onPress={debouncedGoBack}>
-            {!!previous && <BackArrowIcon fill="text" mr={4} />}
+            {!!previous && <BackArrowIcon fill="textContrast" mr={4} />}
           </BackButton>
 
           <Row position="absolute" right={0}>
