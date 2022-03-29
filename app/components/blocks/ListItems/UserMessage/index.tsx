@@ -65,7 +65,9 @@ function UserMessageItem({
             message={item}
             onAttachmentLongPress={onMessageActions}
             onAttachmentPress={onAttachmentPresent}
-            onLongPress={onMessageActions}
+            onLongPress={() => {
+              onMessageActions?.(attachment)
+            }}
           />
         )
       case ChatAttachmentKind.Animation:
@@ -74,7 +76,9 @@ function UserMessageItem({
             extended={extended}
             incoming={incoming}
             message={item}
-            onLongPress={onMessageActions}
+            onLongPress={() => {
+              onMessageActions?.(attachment)
+            }}
           />
         )
       case ChatAttachmentKind.Audio:
@@ -83,7 +87,9 @@ function UserMessageItem({
             extended={extended}
             incoming={incoming}
             message={item}
-            onLongPress={onMessageActions}
+            onLongPress={() => {
+              onMessageActions?.(attachment)
+            }}
           />
         )
       default:

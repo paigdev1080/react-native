@@ -57,9 +57,11 @@ function MessageReplyPreview({ attachment, borderTop, message, onCancel }: Props
           <Text color="genericControlSecondary" numberOfLines={1}>
             {Utils.User.getNickname(message.user)}
           </Text>
-          <Text color="textSecondary" fontSize={0} numberOfLines={1}>
-            {contentDescription}
-          </Text>
+          {!!contentDescription && (
+            <Text color="textSecondary" fontSize={0} numberOfLines={1}>
+              {contentDescription}
+            </Text>
+          )}
         </Column>
       </Row>
 
