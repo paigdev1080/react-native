@@ -1,3 +1,5 @@
+import { FunctionComponent } from 'react'
+import { ViewProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
 import {
   color,
@@ -29,7 +31,8 @@ interface BorderRadiusProps<
   borderBottomRadius?: ResponsiveValue<TVal, ThemeType> | undefined
 }
 
-export type Props = BorderRadiusProps &
+export type Props = ViewProps &
+  BorderRadiusProps &
   ColorProps &
   LayoutProps &
   SpaceProps &
@@ -169,11 +172,11 @@ const Element = styled.View<Props>`
   ${stretchCss}
 `
 
-const Column = styled(Element)<Props>`
+const Column: FunctionComponent<Props> = styled(Element)<Props>`
   flex-direction: column;
 `
 
-const Row = styled(Element)<Props>`
+const Row: FunctionComponent<Props> = styled(Element)<Props>`
   flex-direction: row;
 `
 
