@@ -1,4 +1,5 @@
+import ChannelLinkQRCodeModal from './ChannelLinkQRCode'
 import LoaderModal from './Loader'
 import SystemFeeModal from './SystemFee'
 
-export { LoaderModal, SystemFeeModal }
+export { ChannelLinkQRCodeModal, LoaderModal, SystemFeeModal }

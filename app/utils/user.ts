@@ -1,6 +1,6 @@
 import find from 'lodash/find'
 
-function getNickname(user?: Api.User | Api.ChatUser | Api.Viewer): string | undefined {
+function getNickname(user?: Api.User | Api.ChatUser | Api.Viewer | null): string | undefined {
   return user?.contact?.nickname || user?.profile?.nickname || user?.login
 }
 

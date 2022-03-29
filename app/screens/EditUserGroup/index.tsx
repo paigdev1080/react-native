@@ -28,10 +28,10 @@ import { ActionButton } from './styles'
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   route: {
     params?: {
-      channelId?: number
+      channelId?: string
     }
   }
-  onSave?: (channelId?: number) => void
+  onSave?: (channelId?: string) => void
 }
 
 function EditUserGroup({ onSave, route }: Props) {
