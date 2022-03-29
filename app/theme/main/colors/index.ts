@@ -65,6 +65,7 @@ export default merge(
     backgroundDisabled: palette.platinum,
     overlay: palette.cultured,
     divider: palette.antiFlashWhite,
+    dividerSecondary: palette.solitude,
     success: palette.mountainMeadow,
     successLight: palette.honeydew,
     successDark: palette.green,

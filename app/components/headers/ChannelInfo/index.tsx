@@ -6,6 +6,7 @@ import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce'
 
 import { editIcon } from 'assets/images'
+import BackArrowIcon from 'assets/images/icons/backArrow.svg'
 import ThreeDotsIcon from 'assets/images/threeDots.svg'
 
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
@@ -26,7 +27,7 @@ import { UserImage } from 'components/blocks'
 import { ActionSheet } from 'components/new/ui'
 import { Column, HeaderButton, Icon, Row, StatusBar, Text } from 'components/ui'
 
-import { BackButton, ButtonContainer, ChevronIcon, Container, Details } from './styles'
+import { BackButton, ButtonContainer, Container, Details } from './styles'
 
 type Props = StackHeaderProps & {
   channelId?: string
@@ -214,37 +215,29 @@ function ChannelInfoHeader({ channelId: channelIdProp, scene, previous, navigati
     <Container>
       <StatusBar barStyle="light-content" />
       <SafeAreaView top>
-        <Column height={42} pt={2} px={5} justifyCenter>
-          <Row height={40} alignCenter>
-            <BackButton
-              disabled={!previous}
-              left={0}
-              position="absolute"
-              top={4}
-              onPress={debouncedGoBack}
-            >
-              {!!previous && <ChevronIcon mr={4} />}
-            </BackButton>
+        <Row height="56px" mx={5} alignCenter>
+          <BackButton disabled={!previous} position="absolute" onPress={debouncedGoBack}>
+            {!!previous && <BackArrowIcon fill="text" mr={4} />}
+          </BackButton>
 
-            <Row position="absolute" right={0}>
-              {isCreator && (
-                <ButtonContainer>
-                  <HeaderButton onPress={handleEditChannelInfo}>
-                    <Icon glyph={editIcon} size={18} tintColor="header.actionIcon.tintColor" />
-                  </HeaderButton>
-                </ButtonContainer>
-              )}
-
+          <Row position="absolute" right={0}>
+            {isCreator && (
               <ButtonContainer>
-                <HeaderButton onPress={() => setActionSheetVisible(true)}>
-                  <ThreeDotsIcon fill="header.actionIcon.tintColor" />
+                <HeaderButton onPress={handleEditChannelInfo}>
+                  <Icon glyph={editIcon} size={18} tintColor="header.actionIcon.tintColor" />
                 </HeaderButton>
               </ButtonContainer>
-            </Row>
-          </Row>
-        </Column>
+            )}
 
-        <Row mb={6} px={5} alignCenter>
+            <ButtonContainer>
+              <HeaderButton onPress={() => setActionSheetVisible(true)}>
+                <ThreeDotsIcon fill="header.actionIcon.tintColor" />
+              </HeaderButton>
+            </ButtonContainer>
+          </Row>
+        </Row>
+
+        <Row height="74px" px={5} alignCenter>
           <UserImage
             image={avatar.image}
             label={name}

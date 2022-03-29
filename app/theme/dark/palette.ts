@@ -25,6 +25,7 @@ export default {
   mikadoYellow: '#ffc107',
   pineTree: '#2d3027',
   chineseGold: '#c79100',
+  bluewood: '#2a394a',
 
   // Legacy
   flamingo75: '#f37456',

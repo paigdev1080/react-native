@@ -4,10 +4,14 @@ import { useMutation, useQuery } from '@apollo/client'
 import { useNavigation } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 
+import CheckmarkIcon from 'assets/images/checkmark.svg'
+
 import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
 import updateChannelMutation from 'graphql/mutations/chat/updateChannel.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
 import ChatChannelUpdater from 'graphql/updaters/chatChannel'
+
+import { ChatChannelVisibility } from 'constants/values'
 
 import { UploadPhotoType } from 'services/api/handlers/uploader'
 import t, { useScopedI18n } from 'services/i18n'
@@ -20,7 +24,7 @@ import { SeparationLine, TextInput } from 'components/blocks'
 import CustomPhotoPicker from 'components/blocks/CustomPhotoPicker'
 import CustomSetNewPhoto from 'components/blocks/CustomSetNewPhoto'
 import { LoaderModal } from 'components/blocks/modals'
-import { Column, Row, Text } from 'components/ui'
+import { Column, HeaderButton, RadioButton, Row, Text } from 'components/ui'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onChannelDelete?: () => void
@@ -30,6 +34,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
 function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
   const [loading, setLoading] = useState(false)
   const [name, setName] = useState<string | undefined>(undefined)
+  const [visibility, setVisibility] = useState<ChatChannelVisibility | undefined>(undefined)
   const [description, setDescription] = useState<string | undefined>(undefined)
   const [fileURI, setFileURI] = useState<string | null | undefined>(undefined)
 
@@ -143,32 +148,43 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
 
     setName(channelData.channel?.name)
     setDescription(channelData.channel?.description)
+    setVisibility(channelData.channel?.visibility)
   }, [channelData])
 
   useEffect(() => {
     navigation.setOptions({
-      onDone: async () => {
-        if (!channelId) return
+      renderAccessory: () => {
+        if (!channelId) return null
 
-        try {
-          await updateChannel({
-            variables: { channelId, name, description },
-          })
+        return (
+          <HeaderButton
+            pr={5}
+            width={40}
+            onPress={async () => {
+              try {
+                await updateChannel({
+                  variables: { channelId, name, description, visibility },
+                })
 
-          // TODO: use proper translation keys
-          showSuccess({
-            title: t('header.userGroupProfile.toastMessage.channelChanged.title'),
-            message: t('header.userGroupProfile.toastMessage.channelChanged.message'),
-          })
-        } catch (error: any) {
-          showError({
-            title: t('common.toastMessage.error.title'),
-            message: Utils.Error.formatMessage(error.message),
-          })
-        }
+                // TODO: use proper translation keys
+                showSuccess({
+                  title: t('header.userGroupProfile.toastMessage.channelChanged.title'),
+                  message: t('header.userGroupProfile.toastMessage.channelChanged.message'),
+                })
+              } catch (error: any) {
+                showError({
+                  title: t('common.toastMessage.error.title'),
+                  message: Utils.Error.formatMessage(error.message),
+                })
+              }
+            }}
+          >
+            <CheckmarkIcon fill="text" height={14} width={18} />
+          </HeaderButton>
+        )
       },
     })
-  }, [channelId, description, name, navigation, updateChannel])
+  }, [channelId, description, name, visibility, navigation, updateChannel])
 
   return (
     <Column stretch>
@@ -198,6 +214,25 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
           onChangeText={setDescription}
         />
       </Row>
+      <SeparationLine m={5} />
+      <Column px={5}>
+        <Text medium>Channel Type</Text>
+        <RadioButton
+          mt={1}
+          selected={visibility === ChatChannelVisibility.Private}
+          title="Private Channel"
+          onPress={() => {
+            setVisibility(ChatChannelVisibility.Private)
+          }}
+        />
+        <RadioButton
+          selected={visibility === ChatChannelVisibility.Public}
+          title="Public Channel"
+          onPress={() => {
+            setVisibility(ChatChannelVisibility.Public)
+          }}
+        />
+      </Column>
       <Row
         bottom={7}
         mx={5}

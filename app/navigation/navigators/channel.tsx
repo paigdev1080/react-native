@@ -25,7 +25,7 @@ import EditChannelInfoScreen from 'screens/EditChannelInfo'
 import { MessageAttachmentsHeader, RichTextHeader, UtilityHeader } from 'components/headers'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
 import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
-import { ConversationHeader } from 'components/new/headers'
+import { ConversationHeader, MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -195,7 +195,8 @@ function ChannelNavigator({ route }) {
       <Stack.Screen
         name={Routes.EditChannelInfo}
         options={{
-          header: (props) => <EditChannelInfoHeader {...props} />,
+          header: (props) => <MainHeader {...props} />,
+          title: 'Channel settings',
         }}
       >
         {(props) => <EditChannelInfoScreen {...props} onChannelDelete={handleChannelDelete} />}

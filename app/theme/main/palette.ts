@@ -24,6 +24,7 @@ export default {
   mikadoYellow: '#ffc107',
   cosmicLatte: '#fff9e6',
   chineseGold: '#c79100',
+  solitude: '#ebedf0',
 
   // Legacy
   flamingo75: '#f37456',

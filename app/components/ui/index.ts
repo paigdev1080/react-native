@@ -19,6 +19,8 @@ import Pill from './Pill'
 import PinInput from './PinInput'
 import Popup from './Popup'
 import ProgressBar from './ProgressBar'
+import Radio from './Radio'
+import RadioButton from './RadioButton'
 import Slider from './Slider'
 import Switch from './Switch'
 import TransactionStatusImage from './TransactionStatusImage'
@@ -45,6 +47,8 @@ export {
   PinInput,
   Popup,
   ProgressBar,
+  Radio,
+  RadioButton,
   Slider,
   Switch,
   TransactionStatusImage,

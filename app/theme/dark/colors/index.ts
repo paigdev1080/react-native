@@ -47,6 +47,7 @@ export default merge(
     backgroundDisabled: palette.gainsBoro,
     overlay: palette.yankeesBlue3,
     divider: palette.darkGunmetal2,
+    dividerSecondary: palette.bluewood,
     success: palette.mountainMeadow,
     successLight: palette.mediumJungleGreen,
     successDark: palette.green,

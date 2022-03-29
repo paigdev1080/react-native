@@ -1,5 +1,8 @@
+import { FunctionComponent } from 'react'
 import styled, { css } from 'styled-components/native'
 import {
+  BackgroundColorProps,
+  color,
   margin,
   MarginProps,
   padding,
@@ -9,7 +12,8 @@ import {
   WidthProps,
 } from 'styled-system'
 
-type Props = MarginProps &
+type Props = BackgroundColorProps &
+  MarginProps &
   PaddingProps &
   WidthProps & {
     left?: boolean
@@ -22,13 +26,14 @@ const headerButtonLeftCss: styleFn = ({ left }) =>
     align-items: flex-start;
   `
 
-const HeaderButton = styled.TouchableOpacity.attrs({
+const HeaderButton: FunctionComponent<Props> = styled.TouchableOpacity.attrs({
   activeOpacity: 0.7,
 })<Props>`
   align-items: flex-end;
   justify-content: center;
   height: 36px;
 
+  ${color}
   ${margin}
   ${padding}
   ${width}
