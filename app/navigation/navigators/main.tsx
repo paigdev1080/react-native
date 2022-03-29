@@ -250,9 +250,9 @@ function MainNavigator() {
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    //   navigation.navigate(Routes.DeFiStake, {
-    //     screen: Routes.DeFi,
-    //     // params: { channelId: 'b5811b16-57e9-49e6-bb68-172fda8fa544' },
+    //   navigation.navigate(Routes.ChannelNavigator, {
+    //     screen: Routes.ChannelInfo,
+    //     params: { channelId: '1c21d9a8-a09b-4d66-b513-c9be4711488e' },
     //   })
     // }, 250)
   }, [navigation])

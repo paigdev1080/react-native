@@ -8,7 +8,7 @@ export default function createErrorLink() {
   return onError(({ response, graphQLErrors, networkError, operation }) => {
     if (networkError)
       console.error(`[Network error]: Operation: ${operation?.operationName}`, {
-        networkError,
+        networkError: JSON.stringify(networkError),
         graphQLErrors,
       })
 

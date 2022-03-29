@@ -156,9 +156,7 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
       {channelData?.channel?.creatorId === viewer?.id && (
         <Column>
           <SeparationLine mb={5} />
-          <Row>
-            <ChannelInviteLink channelInfo={channelData?.channel} />
-          </Row>
+          <ChannelInviteLink channelInfo={channelData?.channel} />
         </Column>
       )}
     </Column>
