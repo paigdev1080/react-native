@@ -3,7 +3,7 @@
 
 query ChatAttachments(
   $channelId: ID!
-  $limit: Int!
+  $limit: Int
   $cursor: String
   $kind: ChatAttachmentKind
   $kinds: [ChatAttachmentKind!]

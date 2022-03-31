@@ -249,12 +249,12 @@ function MainNavigator() {
 
   // TEMP
   useEffect(() => {
-    // setTimeout(() => {
-    //   navigation.navigate(Routes.ChannelNavigator, {
-    //     screen: Routes.ChannelInfo,
-    //     params: { channelId: '1c21d9a8-a09b-4d66-b513-c9be4711488e' },
-    //   })
-    // }, 250)
+    setTimeout(() => {
+      navigation.navigate(Routes.ChannelNavigator, {
+        screen: Routes.ChannelInfo,
+        params: { channelId: '1c21d9a8-a09b-4d66-b513-c9be4711488e' },
+      })
+    }, 250)
   }, [navigation])
   // --
 

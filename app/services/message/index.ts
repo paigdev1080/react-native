@@ -135,8 +135,20 @@ function useChannelMessages(channelId?: string) {
 
   const createMessageCallback = useCallback(
     async (content?: string, contentType?: ChatMessageContentType, replyToId?: string) => {
+      // TODO: temp duplicate
+      let attachments: any[] | undefined
+      const firstLink = Utils.String.getFirstLink(content)
+      if (firstLink) {
+        attachments = [
+          {
+            kind: ChatAttachmentKind.Link,
+            url: firstLink,
+          },
+        ]
+      }
+      // --
       await createMessage({
-        variables: { channelId, content, contentType, replyToId },
+        variables: { channelId, content, contentType, replyToId, attachments },
       })
     },
     [channelId, createMessage],

@@ -14,7 +14,8 @@ import { showError } from 'services/toast'
 import Utils from 'utils'
 
 import { ChannelInviteLink, SeparationLine } from 'components/blocks'
-import { Column, Row, Switch, Text } from 'components/ui'
+import { ChannelAttachmentList } from 'components/new/blocks'
+import { Column, FlatList, Row, Switch, Text } from 'components/ui'
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
   const id = cache.identify({
@@ -118,48 +119,65 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
     onMembersOpen?.(channelId)
   }, [channelId, onMembersOpen])
 
-  return (
-    <Column backgroundColor="primary" px={5} py={5}>
-      <Text color="#0073F7" mb={5} semiBold>
-        Info
-      </Text>
-      <Row mb={5} justifyBetween>
-        <Text fontSize={2} semiBold>
-          Notification
-        </Text>
-        <Switch value={notificationEnabled} onChange={handleNotificationsChange} />
-      </Row>
-
-      <TouchableOpacity
-        activeOpacity={0.8}
-        disabled={channelData?.channel?.creatorId !== viewer?.id}
-        onPress={handleMembersOpen}
-      >
-        <Row mb={5} justifyBetween>
-          <Text fontSize={2} semiBold>
-            Channel member
+  const renderListHeader = useCallback(
+    () => (
+      <>
+        <Column backgroundColor="primary" px={5} py={5}>
+          <Text color="accent" mb={5} semiBold>
+            Info
           </Text>
-          <Text color="textSecondary">{(channelData?.channel?.participants?.length || 1) - 1}</Text>
-        </Row>
-      </TouchableOpacity>
+          <Row mb={5} justifyBetween>
+            <Text fontSize={2} semiBold>
+              Notification
+            </Text>
+            <Switch value={notificationEnabled} onChange={handleNotificationsChange} />
+          </Row>
 
-      <Row mb={16} justifyBetween>
-        <Text fontSize={2} semiBold>
-          Channel type
-        </Text>
-        {/* TODO: temp */}
-        <Text color="textSecondary">
-          {channelData?.channel?.visibility === 'private' ? 'Private' : 'Public'}
-        </Text>
-      </Row>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            disabled={channelData?.channel?.creatorId !== viewer?.id}
+            onPress={handleMembersOpen}
+          >
+            <Row mb={5} justifyBetween>
+              <Text fontSize={2} semiBold>
+                Channel member
+              </Text>
+              <Text color="textSecondary">
+                {(channelData?.channel?.participants?.length || 1) - 1}
+              </Text>
+            </Row>
+          </TouchableOpacity>
 
-      {channelData?.channel?.creatorId === viewer?.id && (
-        <Column>
-          <SeparationLine mb={5} />
-          <ChannelInviteLink channelInfo={channelData?.channel} />
+          <Row mb={16} justifyBetween>
+            <Text fontSize={2} semiBold>
+              Channel type
+            </Text>
+            {/* TODO: temp */}
+            <Text color="textSecondary">
+              {channelData?.channel?.visibility === 'private' ? 'Private' : 'Public'}
+            </Text>
+          </Row>
+
+          {channelData?.channel?.creatorId === viewer?.id && (
+            <Column>
+              <SeparationLine mb={5} />
+              <ChannelInviteLink channelInfo={channelData?.channel} />
+            </Column>
+          )}
         </Column>
-      )}
-    </Column>
+        <ChannelAttachmentList channelId={channelId} mt={3} />
+      </>
+    ),
+    [
+      channelData,
+      channelId,
+      notificationEnabled,
+      viewer,
+      handleNotificationsChange,
+      handleMembersOpen,
+    ],
   )
+
+  return <FlatList ListHeaderComponent={renderListHeader} data={[]} renderItem={() => null} />
 }
 export default ChannelInfoScreen
