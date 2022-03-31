@@ -3,7 +3,7 @@ import { useQuery } from '@apollo/client'
 import { MarginProps, PaddingProps } from 'styled-system'
 import { v4 } from 'uuid'
 
-import attachmentsQuery from 'graphql/queries/chat/attachments.graphql'
+import chatAttachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
@@ -55,8 +55,12 @@ function ChannelAttachmentList({ channelId, onItemPress, ...rest }: Props) {
     }
   }, [currentSection])
 
-  const { data } = useQuery(attachmentsQuery, {
-    variables: { channelId, kinds: ATTACHMENT_KINDS[currentSection] },
+  const { data } = useQuery(chatAttachmentsQuery, {
+    variables: {
+      channelId,
+      kinds: ATTACHMENT_KINDS[currentSection],
+      limit: 1000, // TODO: add pagination
+    },
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })

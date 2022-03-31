@@ -1,4 +1,5 @@
 import { FunctionComponent } from 'react'
+import { TouchableOpacityProps } from 'react-native'
 import styled, { css } from 'styled-components/native'
 import {
   BackgroundColorProps,
@@ -12,7 +13,8 @@ import {
   WidthProps,
 } from 'styled-system'
 
-type Props = BackgroundColorProps &
+type Props = TouchableOpacityProps &
+  BackgroundColorProps &
   MarginProps &
   PaddingProps &
   WidthProps & {

@@ -5,7 +5,10 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
+import chatAttachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+
+import { ChatAttachmentKind } from 'constants/enums'
 
 import { useApp } from 'services/app'
 import t from 'services/i18n'
@@ -15,6 +18,7 @@ import Utils from 'utils'
 
 import { ChannelInviteLink, SeparationLine } from 'components/blocks'
 import { ChannelAttachmentList } from 'components/new/blocks'
+import { ScrollViewCover } from 'components/new/ui'
 import { Column, FlatList, Row, Switch, Text } from 'components/ui'
 
 const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean) => {
@@ -47,6 +51,15 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
     fetchPolicy: 'network-only',
   })
   const [notificationEnabled, setNotificationEnabled] = useState(!channelData?.channel?.muted)
+
+  const { data: channelAttachmentsData } = useQuery(chatAttachmentsQuery, {
+    variables: {
+      channelId,
+      limit: 1,
+      kinds: [ChatAttachmentKind.Animation, ChatAttachmentKind.Image, ChatAttachmentKind.Video],
+    },
+    skip: !channelId,
+  })
 
   const [muteChannel] = useMutation(muteChannelMutation, {
     update: (cache, { data }) => {
@@ -122,6 +135,7 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
   const renderListHeader = useCallback(
     () => (
       <>
+        <ScrollViewCover />
         <Column backgroundColor="primary" px={5} py={5}>
           <Text color="accent" mb={5} semiBold>
             Info
@@ -165,11 +179,14 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
             </Column>
           )}
         </Column>
-        <ChannelAttachmentList channelId={channelId} mt={3} />
+        {!!channelAttachmentsData?.attachments?.totalCount && (
+          <ChannelAttachmentList channelId={channelId} mt={3} />
+        )}
       </>
     ),
     [
       channelData,
+      channelAttachmentsData,
       channelId,
       notificationEnabled,
       viewer,

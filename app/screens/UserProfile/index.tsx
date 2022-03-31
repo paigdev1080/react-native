@@ -107,7 +107,7 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })
-  const hasAttachments = !!attachmentsData?.attachments?.entities?.length
+  const hasAttachments = !!attachmentsData?.attachments?.totalCount
 
   const constraints = useMemo(
     () => ({
