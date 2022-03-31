@@ -22,9 +22,10 @@ import { showError } from 'services/toast'
 
 import Utils from 'utils'
 
-import { AttachmentsPreview, ChannelInviteLink, FloatingButton, UserImage } from 'components/blocks'
+import { ChannelInviteLink, FloatingButton, UserImage } from 'components/blocks'
+import { ChannelAttachmentList } from 'components/new/blocks'
 import { ActionSheet, ScrollViewCover } from 'components/new/ui'
-import { Column, Row, ScrollView, Switch, Text } from 'components/ui'
+import { Column, FlatList, Row, ScrollView, Switch, Text } from 'components/ui'
 
 import Option from './Option'
 import { ActionButton } from './styles'
@@ -81,17 +82,12 @@ function UserGroupProfileScreen({
     variables: {
       channelId,
       limit: 1,
-      kinds: [
-        ChatAttachmentKind.Animation,
-        ChatAttachmentKind.Image,
-        ChatAttachmentKind.Link,
-        ChatAttachmentKind.Video,
-      ],
+      kinds: [ChatAttachmentKind.Animation, ChatAttachmentKind.Image, ChatAttachmentKind.Video],
     },
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })
-  const hasAttachments = !!attachmentsData?.attachments?.entities?.length
+  const hasAttachments = !!attachmentsData?.attachments?.totalCount
 
   const channel = channelData?.channel as Api.ChatChannel | undefined
   const muted = channel?.muted
@@ -274,8 +270,8 @@ function UserGroupProfileScreen({
     [handleDeleteChannel, handleLeaveChannel],
   )
 
-  return (
-    <ScrollView>
+  const renderListHeader = () => (
+    <>
       <ScrollViewCover />
       <Row bg="primary" height="74px" px={5} alignCenter>
         <UserImage
@@ -327,26 +323,26 @@ function UserGroupProfileScreen({
       </Column>
       <ChannelInviteLink channelInfo={channel} mt={3} p={5} />
 
-      {hasAttachments && (
-        <>
-          <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
-          <AttachmentsPreview channelId={channelId} px={5} onViewMore={handleAttachmentsViewMore} />
-        </>
-      )}
-
       <FloatingButton
         icon={({ tintColor }) => <ChatIcon fill={tintColor} />}
         right={5}
         top="52px"
         onPress={handleChat}
       />
+      {hasAttachments && <ChannelAttachmentList channelId={channelId} />}
+    </>
+  )
+
+  return (
+    <>
+      <FlatList ListHeaderComponent={renderListHeader} data={[]} renderItem={() => null} />
       <ActionSheet
         options={options}
         title="Settings"
         visible={actionSheetVisible}
         onClose={handleActionSheetClose}
       />
-    </ScrollView>
+    </>
   )
 }
 

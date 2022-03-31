@@ -41,12 +41,12 @@ function AttachmentsPreview({ channelId, itemsCount, onViewMore, ...rest }: Prop
   const processedData = useMemo(() => {
     if (!itemsCount) return undefined
 
-    const count = data?.attachments?.count ?? 0
+    const count = data?.attachments?.totalCount ?? 0
     const hasMore = count > itemsCount
     const presentCount = itemsCount - (hasMore ? 1 : 0)
 
     return {
-      list: slice(data?.attachments?.entities ?? [], 0, presentCount),
+      list: slice(data?.attachments?.rows ?? [], 0, presentCount),
       hasMore,
       moreCount: count - presentCount,
     }

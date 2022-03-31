@@ -13,7 +13,7 @@ import Utils from 'utils'
 import { ConversationScreen, MessageAttachmentsScreen, WebScreen } from 'screens'
 
 import { MessageAttachmentsHeader } from 'components/headers'
-import { ConversationHeader } from 'components/new/headers'
+import { ConversationHeader, MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
 
@@ -141,7 +141,10 @@ function ConversationNavigator({ route }) {
         )}
       </Stack.Screen>
 
-      <Stack.Screen name={Routes.ConversationWeb}>
+      <Stack.Screen
+        name={Routes.ConversationWeb}
+        options={{ header: (props) => <MainHeader {...props} /> }}
+      >
         {(props) => (
           <SafeAreaView bottom>
             <WebScreen {...props} />

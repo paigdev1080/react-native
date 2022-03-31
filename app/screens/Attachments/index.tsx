@@ -58,13 +58,12 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
       { label: s('section.photo'), value: Section.Photo },
       { label: s('section.video'), value: Section.Video },
       { label: s('section.gif'), value: Section.GIF },
-      { label: s('section.links'), value: Section.Links },
     ],
     [s],
   )
 
   const listData = useMemo(
-    () => prepareListData(data?.attachments?.entities ?? [], isGroupedSection(section)),
+    () => prepareListData(data?.attachments?.rows ?? [], isGroupedSection(section)),
     [data, section],
   )
 
@@ -188,11 +187,6 @@ function AttachmentsScreen({ route, onURLPresent }: Props) {
       ),
     })
   }, [loading, navigation, s, selecting])
-
-  // const renderSectionHeader = useCallback(
-  //   ({ section: listSection }) => <SectionHeader title={listSection.title} />,
-  //   [],
-  // )
 
   return (
     <Column stretch>

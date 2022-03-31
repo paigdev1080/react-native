@@ -248,7 +248,10 @@ function ChannelNavigator({ route }) {
         )}
       </Stack.Screen>
 
-      <Stack.Screen name={Routes.ConversationWeb}>
+      <Stack.Screen
+        name={Routes.ConversationWeb}
+        options={{ header: (props) => <MainHeader {...props} /> }}
+      >
         {(props) => (
           <SafeAreaView bottom>
             <WebScreen {...props} />
