@@ -3,7 +3,9 @@ import { pick } from '@styled-system/props'
 
 import { useAttachmentContent } from 'services/data'
 
-import { Container } from '../../Elements'
+import { Column } from 'components/new/ui'
+
+import { Container, UploadControl } from '../../Elements'
 import { Image } from './styles'
 
 type Props = ComponentProps<typeof Container> & {
@@ -11,9 +13,18 @@ type Props = ComponentProps<typeof Container> & {
   ratio: number
   onLongPress?: () => void
   onPress?: () => void
+  onUploadCancel?: () => void
 }
 
-function ImageCellType({ attachment, ratio, stretch, onPress, onLongPress, ...rest }: Props) {
+function ImageCellType({
+  attachment,
+  ratio,
+  stretch,
+  onPress,
+  onLongPress,
+  onUploadCancel,
+  ...rest
+}: Props) {
   const filename = useAttachmentContent(attachment)
 
   return (
@@ -25,6 +36,11 @@ function ImageCellType({ attachment, ratio, stretch, onPress, onLongPress, ...re
       onPress={() => onPress?.()}
     >
       <Image source={{ uri: filename }} />
+      {attachment.isUpload && (
+        <Column absoluteFill alignCenter justifyCenter>
+          <UploadControl attachment={attachment} onPress={onUploadCancel} />
+        </Column>
+      )}
     </Container>
   )
 }

@@ -20,7 +20,7 @@ function Cell({ attachment, ...rest }: Props) {
   }, [attachment])
 
   if (attachment.kind === ChatAttachmentKind.Image) {
-    return <ImageCellType {...rest} attachment={attachment} />
+    return <ImageCellType {...rest} attachment={attachment} onUploadCancel={handleUploadCancel} />
   }
 
   if (attachment.kind === ChatAttachmentKind.Video) {

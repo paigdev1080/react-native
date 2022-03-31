@@ -161,7 +161,7 @@ function EditChannelInfoScreen({ route, onChannelDelete }: Props) {
             pr={5}
             width={40}
             onPress={async () => {
-              if (name && name.length < CHANNEL_NAME_MIN_LENGTH) {
+              if (!name || name.length < CHANNEL_NAME_MIN_LENGTH) {
                 // TODO: temp solution, cause we don't have properly setup form here
                 showError({
                   title: t('common.toastMessage.error.title'),
