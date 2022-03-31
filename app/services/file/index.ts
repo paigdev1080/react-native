@@ -132,12 +132,13 @@ async function uploadAttachments(
 
     const fileContent = await FS.readFile(actualURI, 'base64')
     await axios.put(signedUploadUrl, decode(fileContent), {
-      onUploadProgress: (event) =>
+      onUploadProgress: (event) => {
         onProgress?.({
           uri,
           loaded: event.loaded,
           total: event.total,
-        }),
+        })
+      },
       cancelToken: cancelTokenSource.token,
     })
 
