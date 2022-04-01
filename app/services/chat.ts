@@ -12,7 +12,6 @@ import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreate
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
 import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
 import unreadCounterUpdatedSubscription from 'graphql/subscriptions/chat/unreadCounterUpdated.graphql'
-import ChatChannelUpdater from 'graphql/updaters/chatChannel'
 
 import { CHANNELS_QUERY_LIMIT, ChatMessageSystemKind } from 'constants/values'
 
@@ -111,10 +110,12 @@ function ChatManager() {
   })
 
   useSubscription(channelDeletedSubscription, {
-    onSubscriptionData: async ({ subscriptionData }) => {
+    onSubscriptionData: async ({ client, subscriptionData }) => {
       const channelId = subscriptionData.data?.channelDeleted?.id
       if (channelId) {
-        ChatChannelUpdater.evict(channelId)
+        client.cache.evict({
+          id: `ChatChannel:${channelId}`,
+        })
       }
     },
   })
