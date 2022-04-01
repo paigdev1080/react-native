@@ -36,6 +36,9 @@
       "user": {
         "alreadyInvited": "You have already sent invitation to this user"
       },
+      "participant": {
+        "expelledFromChannel": "You're expelled from channel and can't re-join it"
+      },
       "trustWallet": {
         "noTransactionResponse": "There's something wrong with TrustWallet. Check your balance please"
       }
@@ -616,7 +619,8 @@
         "action": {
           "promoteToAdmin": "Promote to admin",
           "demoteToMember": "Demote to member",
-          "remove": "Remove"
+          "remove": "Remove",
+          "expel": "Remove and block"
         }
       },
       "message": {

@@ -3,6 +3,7 @@ import AboutAppScreen from './AboutApp'
 import AppGuideScreen from './AppGuide'
 import AttachmentsScreen from './Attachments'
 import BlockedScreen from './Blocked'
+import ChannelExpelledUsersScreen from './ChannelExpelledUsers'
 import ChannelJoinScreen from './ChannelJoin'
 import ChannelSearchScreen from './ChannelSearch'
 import ChannelSettingsScreen from './ChannelSettings'
@@ -45,6 +46,7 @@ export {
   AppGuideScreen,
   AttachmentsScreen,
   BlockedScreen,
+  ChannelExpelledUsersScreen,
   ChannelJoinScreen,
   ChannelSearchScreen,
   ChannelSettingsScreen,

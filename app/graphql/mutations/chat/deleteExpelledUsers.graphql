@@ -1,0 +1,5 @@
+mutation ChatDeleteExpelledUsers($channelId: ID!, $userIds: [ID!]!) {
+  deleteExpelledUsers(channelId: $channelId, userIds: $userIds) {
+    ok
+  }
+}

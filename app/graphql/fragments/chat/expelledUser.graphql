@@ -1,0 +1,16 @@
+#import "./channel.graphql"
+#import "./user.graphql"
+
+fragment ChatExpelledUserFields on ChatExpelledUser {
+  id
+  userId
+  reason
+
+  channel {
+    ...ChatChannelFields
+  }
+
+  user {
+    ...ChatUserFields
+  }
+}

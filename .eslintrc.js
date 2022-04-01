@@ -93,6 +93,7 @@ module.exports = {
     'no-plusplus': 'off',
     'no-shadow': 'off',
     'no-use-before-define': 'off',
+    'lines-between-class-members': 'off',
     // -- Simple import sort
     'simple-import-sort/imports': [
       'warn',

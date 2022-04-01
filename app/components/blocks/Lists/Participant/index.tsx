@@ -10,13 +10,14 @@ import { FlatList } from 'components/ui'
 
 import { ItemSeparator } from './styles'
 
-type Props = ComponentProps<typeof FlatList> & {
+type Props = Partial<ComponentProps<typeof FlatList>> & {
   creatorId?: string
   hasMore?: boolean
   isViewerAdmin?: boolean
   loadingMore?: boolean
   participants?: Api.ChatParticipant[]
   onParticipantAccessChange?: (participant: Api.ChatParticipant, admin: boolean) => void
+  onParticipantExpel?: (participant: Api.ChatParticipant) => void
   onParticipantRemove?: (participant: Api.ChatParticipant) => void
   onLoadMore?: () => void
 }
@@ -25,12 +26,14 @@ enum ActionSheetOptionId {
   PromoteToAdmin = 'PromoteToAdmin',
   DemoteToMember = 'DemoteToMember',
   Remove = 'Remove',
+  Expel = 'Expel',
 }
 interface Option {
   id: ActionSheetOptionId
   title: string
 }
 
+// TODO: this list does absolutely nothing except for props propagation
 function ParticipantList({
   participants = [],
   creatorId,
@@ -38,6 +41,7 @@ function ParticipantList({
   hasMore = false,
   loadingMore = false,
   onParticipantAccessChange,
+  onParticipantExpel,
   onParticipantRemove,
   onLoadMore,
   ...rest
@@ -69,6 +73,10 @@ function ParticipantList({
         id: ActionSheetOptionId.Remove,
         title: s('action.remove'),
       })
+      result.push({
+        id: ActionSheetOptionId.Expel,
+        title: s('action.expel'),
+      })
     }
 
     return result
@@ -90,11 +98,14 @@ function ParticipantList({
         case ActionSheetOptionId.Remove:
           onParticipantRemove?.(currentParticipant)
           break
+        case ActionSheetOptionId.Expel:
+          onParticipantExpel?.(currentParticipant)
+          break
         default:
           break
       }
     },
-    [currentParticipant, onParticipantAccessChange, onParticipantRemove],
+    [currentParticipant, onParticipantAccessChange, onParticipantExpel, onParticipantRemove],
   )
 
   const handleItemActions = useCallback((item: Api.ChatParticipant) => {

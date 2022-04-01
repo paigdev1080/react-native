@@ -32,6 +32,7 @@ export enum Routes {
   ChannelMembers = 'ChannelMembers',
   ChannelSearch = 'ChannelSearch',
   ChannelUserSearch = 'ChannelUserSearch',
+  ChannelExpelledUsers = 'ChannelExpelledUsers',
 
   CreateGroup = 'CreateGroup',
   CreateGroupMembers = 'CreateGroupMembers',

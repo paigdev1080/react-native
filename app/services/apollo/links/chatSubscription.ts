@@ -13,9 +13,7 @@ import { selectAccessToken } from 'services/store/session'
 
 class ChatSubscriptionLink extends ApolloLink {
   client
-
   token
-
   socket
 
   constructor() {
