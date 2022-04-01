@@ -1,0 +1,22 @@
+#import "graphql/fragments/chat/cursor.graphql"
+#import "graphql/fragments/chat/expelledUser.graphql"
+
+query ChatExpelledUsers(
+  $channelId: ID!
+  $limit: Int
+  $cursor: String
+) {
+  expelledUsers(
+    channelId: $channelId
+    limit: $limit
+    cursor: $cursor
+  ) {
+    cursor {
+      ...ChatCursorFields
+    }
+    rows {
+      ...ChatExpelledUserFields
+    }
+    totalCount
+  }
+}

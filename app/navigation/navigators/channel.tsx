@@ -19,12 +19,12 @@ import {
   WebScreen,
 } from 'screens'
 import ChannelScreen from 'screens/Channel'
+import ChannelExpelledUsers from 'screens/ChannelExpelledUsers'
 import ChannelInfoScreen from 'screens/ChannelInfo'
 import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
 import { MessageAttachmentsHeader, RichTextHeader, UtilityHeader } from 'components/headers'
 import ChannelInfoHeader from 'components/headers/ChannelInfo'
-import EditChannelInfoHeader from 'components/headers/EditChannelInfo'
 import { ConversationHeader, MainHeader } from 'components/new/headers'
 
 const Stack = createStackNavigator()
@@ -108,6 +108,13 @@ function ChannelNavigator({ route }) {
     navigation.navigate(Routes.ChannelUserSearch)
   }, [navigation])
 
+  const handleChannelExpelledUsersOpen = useCallback(
+    (channelId) => {
+      navigation.navigate(Routes.ChannelExpelledUsers, { channelId })
+    },
+    [navigation],
+  )
+
   const handleChannelSearchPick = useCallback(
     (channel: Api.ChatChannel) => {
       if (channel.kind === ChatChannelKind.Broadcast) {
@@ -187,6 +194,7 @@ function ChannelNavigator({ route }) {
           <ChannelInfoScreen
             {...props}
             channelId={route.params?.channelId}
+            onExpelledUsersOpen={handleChannelExpelledUsersOpen}
             onMembersOpen={handleChannelMembersOpen}
           />
         )}
@@ -210,6 +218,16 @@ function ChannelNavigator({ route }) {
         }}
       >
         {(props) => <UserGroupMembersScreen {...props} onSearch={handleChannelMembersSearch} />}
+      </Stack.Screen>
+
+      <Stack.Screen
+        name={Routes.ChannelExpelledUsers}
+        options={{
+          header: (props) => <MainHeader {...props} />,
+          title: 'Removed members',
+        }}
+      >
+        {(props) => <ChannelExpelledUsers {...props} />}
       </Stack.Screen>
 
       <Stack.Screen

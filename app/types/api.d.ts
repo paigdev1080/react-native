@@ -210,6 +210,15 @@ declare global {
       user: ChatUser
     }
 
+    type ChatExpelledUser = {
+      __typename: 'ChatExpelledUser'
+      id: string
+      userId: string
+      reason?: string
+      channel?: ChatChannel
+      user?: ChatUser
+    }
+
     type ChatContact = {
       __typename: 'Contact'
       id: string

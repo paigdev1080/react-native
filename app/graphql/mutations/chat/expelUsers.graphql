@@ -1,0 +1,13 @@
+mutation ChatExpelUsers(
+  $channelId: ID!
+  $userIds: [ID!]!
+  $reason: String
+) {
+  expelUsers(
+    channelId: $channelId
+    userIds: $userIds
+    reason: $reason
+  ) {
+    ok
+  }
+}

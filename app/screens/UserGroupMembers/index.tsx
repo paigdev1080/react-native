@@ -10,8 +10,10 @@ import { plusIcon } from 'assets/images'
 
 import createParticipantsMutation from 'graphql/mutations/chat/createParticipants.graphql'
 import deleteParticipantsMutation from 'graphql/mutations/chat/deleteParticipants.graphql'
+import expelUsersMutation from 'graphql/mutations/chat/expelUsers.graphql'
 import setAdminAccessMutation from 'graphql/mutations/chat/setAdminAccess.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
+import expelledUsersQuery from 'graphql/queries/chat/expelledUsers.graphql'
 import participantsQuery from 'graphql/queries/chat/participants.graphql'
 
 import { ChatParticipantRole } from 'constants/enums'
@@ -111,6 +113,9 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
   const [setAdminAccess] = useMutation(setAdminAccessMutation)
   const [createParticipants] = useMutation(createParticipantsMutation)
   const [deleteParticipants] = useMutation(deleteParticipantsMutation)
+  const [expelUsers] = useMutation(expelUsersMutation, {
+    refetchQueries: [{ query: expelledUsersQuery, variables: { channelId, limit: 1 } }],
+  })
 
   const loadingMore = networkStatus === NetworkStatus.fetchMore
   const hasMore = !!data?.participants?.cursor?.next
@@ -165,6 +170,23 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
       }
     },
     [channelId, deleteParticipants, refetch],
+  )
+
+  const handleParticipantExpel = useCallback(
+    async (participant: Api.ChatParticipant) => {
+      try {
+        await expelUsers({
+          variables: { channelId, userIds: [participant.user.id] },
+        })
+        await refetch()
+      } catch (error: any) {
+        showError({
+          title: t('common.toastMessage.error.title'),
+          message: Utils.Error.formatMessage(error.message),
+        })
+      }
+    },
+    [channelId, expelUsers, refetch],
   )
 
   const handleParticipantAccessChange = useCallback(
@@ -228,6 +250,7 @@ function UserGroupMembersScreen({ route, onSearch }: Props) {
         participants={data?.participants?.rows}
         onLoadMore={handleLoadMore}
         onParticipantAccessChange={handleParticipantAccessChange}
+        onParticipantExpel={handleParticipantExpel}
         onParticipantRemove={handleParticipantRemove}
       />
 

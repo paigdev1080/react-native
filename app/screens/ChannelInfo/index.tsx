@@ -7,6 +7,7 @@ import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import chatAttachmentsQuery from 'graphql/queries/chat/attachments.graphql'
 import chatChannelQuery from 'graphql/queries/chat/channel.graphql'
+import chatExpelledUsersQuery from 'graphql/queries/chat/expelledUsers.graphql'
 
 import { ChatAttachmentKind } from 'constants/enums'
 
@@ -35,12 +36,19 @@ const toggleMuted = (cache: ApolloCache<any>, channelId: string, muted: boolean)
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   channelId: string
+  onExpelledUsersOpen?: (channelId: string) => void
   onMembersOpen?: (channelId: string) => void
 }
 
 // TODO: rework this screen
 // TODO: remove property and use route params
-function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: Props) {
+// TODO: localize
+function ChannelInfoScreen({
+  route,
+  channelId: channelIdProp,
+  onExpelledUsersOpen,
+  onMembersOpen,
+}: Props) {
   const channelId = channelIdProp ?? route?.params?.channelId
 
   const { viewer } = useApp()
@@ -57,6 +65,13 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
       channelId,
       limit: 1,
       kinds: [ChatAttachmentKind.Animation, ChatAttachmentKind.Image, ChatAttachmentKind.Video],
+    },
+    skip: !channelId,
+  })
+  const { data: expelledUsersData } = useQuery(chatExpelledUsersQuery, {
+    variables: {
+      channelId,
+      limit: 1,
     },
     skip: !channelId,
   })
@@ -132,6 +147,11 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
     onMembersOpen?.(channelId)
   }, [channelId, onMembersOpen])
 
+  const handleExpelledUsersOpen = useCallback(() => {
+    if (!channelId) return
+    onExpelledUsersOpen?.(channelId)
+  }, [channelId, onExpelledUsersOpen])
+
   const renderListHeader = useCallback(
     () => (
       <>
@@ -162,7 +182,7 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
             </Row>
           </TouchableOpacity>
 
-          <Row mb={16} justifyBetween>
+          <Row mb={5} justifyBetween>
             <Text fontSize={2} semiBold>
               Channel type
             </Text>
@@ -171,6 +191,21 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
               {channelData?.channel?.visibility === 'private' ? 'Private' : 'Public'}
             </Text>
           </Row>
+
+          {!!expelledUsersData?.expelledUsers?.totalCount && (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              disabled={channelData?.channel?.creatorId !== viewer?.id}
+              onPress={handleExpelledUsersOpen}
+            >
+              <Row mb={5} justifyBetween>
+                <Text fontSize={2} semiBold>
+                  Removed users
+                </Text>
+                <Text color="textSecondary">{expelledUsersData?.expelledUsers?.totalCount}</Text>
+              </Row>
+            </TouchableOpacity>
+          )}
 
           {channelData?.channel?.creatorId === viewer?.id && (
             <Column>
@@ -187,10 +222,12 @@ function ChannelInfoScreen({ route, channelId: channelIdProp, onMembersOpen }: P
     [
       channelData,
       channelAttachmentsData,
+      expelledUsersData,
       channelId,
       notificationEnabled,
       viewer,
       handleNotificationsChange,
+      handleExpelledUsersOpen,
       handleMembersOpen,
     ],
   )
