@@ -92,6 +92,10 @@ function ConversationNavigator({ route }) {
     [navigation],
   )
 
+  const handleConversationClose = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator)
+  }, [navigation])
+
   return (
     <Stack.Navigator
       headerMode="float"
@@ -117,6 +121,7 @@ function ConversationNavigator({ route }) {
             onMessageAttachmentsPresent={handleConversationMessageAttachmentsPresent}
             onRequestCoins={handleConversationRequestCoins}
             onSendCoins={handleConversationSendCoins}
+            onShouldClose={handleConversationClose}
             onSystemMessageAction={handleConversationSystemMessageAction}
             onURLPresent={handleConversationURLPresent}
           />

@@ -1,10 +1,12 @@
 import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
-import { useMutation, useQuery } from '@apollo/client'
+import { Alert } from 'react-native'
+import { useMutation, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import joinToChannelMutation from 'graphql/mutations/chat/joinToChannel.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
+import chatChannelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 
 import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
 import { ATTACHMENT_MAX_SIZE_MB, ChatMessageContentType } from 'constants/values'
@@ -36,6 +38,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onMessageAttachmentsPresent?: (message: Api.ChatMessage, attachment?: Api.ChatAttachment) => void
   onRequestCoins?: (channelId: string) => void
   onSendCoins?: (channelId: string) => void
+  onShouldClose?: () => void
   onSystemMessageAction?: (message: Api.ChatMessage) => void
   onURLPresent?: (url: string) => void
 }
@@ -50,6 +53,7 @@ function ChannelScreen({
   onMessageAttachmentsPresent,
   onRequestCoins,
   onSendCoins,
+  onShouldClose,
   onSystemMessageAction,
   onURLPresent,
 }: Props) {
@@ -93,6 +97,16 @@ function ChannelScreen({
 
   const [readMessages] = useMutation(readMessagesMutation, {
     variables: { channelId },
+  })
+
+  const handleCloseChannel = useCallback(() => {
+    Alert.alert('Oops', 'You have been deleted from the channel', [{ text: 'Ok' }])
+    onShouldClose?.()
+  }, [onShouldClose])
+
+  useSubscription(chatChannelDeletedSubscription, {
+    variables: { channelId },
+    onSubscriptionData: handleCloseChannel,
   })
 
   useEffect(() => {

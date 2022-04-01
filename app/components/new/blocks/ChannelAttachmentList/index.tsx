@@ -55,7 +55,7 @@ function ChannelAttachmentList({ channelId, onItemPress, ...rest }: Props) {
     }
   }, [currentSection])
 
-  const { data } = useQuery(chatAttachmentsQuery, {
+  const { data, loading } = useQuery(chatAttachmentsQuery, {
     variables: {
       channelId,
       kinds: ATTACHMENT_KINDS[currentSection],
@@ -103,7 +103,7 @@ function ChannelAttachmentList({ channelId, onItemPress, ...rest }: Props) {
       <Column backgroundColor="primary" px={5}>
         <FlatList
           {...listProps}
-          ListEmptyComponent={ListEmptyComponent}
+          ListEmptyComponent={!loading ? ListEmptyComponent : null}
           data={data?.attachments?.rows}
           py={3}
           renderItem={renderItem}

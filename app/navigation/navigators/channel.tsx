@@ -12,6 +12,7 @@ import { SafeAreaView } from 'services/safeArea'
 import Utils from 'utils'
 
 import {
+  ChannelExpelledUsersScreen,
   ChannelSearchScreen,
   MessageAttachmentsScreen,
   UserGroupMembersScreen,
@@ -19,7 +20,6 @@ import {
   WebScreen,
 } from 'screens'
 import ChannelScreen from 'screens/Channel'
-import ChannelExpelledUsers from 'screens/ChannelExpelledUsers'
 import ChannelInfoScreen from 'screens/ChannelInfo'
 import EditChannelInfoScreen from 'screens/EditChannelInfo'
 
@@ -157,6 +157,10 @@ function ChannelNavigator({ route }) {
     [navigation],
   )
 
+  const handleChannelClose = useCallback(() => {
+    navigation.navigate(Routes.ChatNavigator)
+  }, [navigation])
+
   return (
     <Stack.Navigator headerMode="screen" screenOptions={{}}>
       <Stack.Screen
@@ -178,6 +182,7 @@ function ChannelNavigator({ route }) {
             onMessageAttachmentsPresent={handleConversationMessageAttachmentsPresent}
             onRequestCoins={handleConversationRequestCoins}
             onSendCoins={handleConversationSendCoins}
+            onShouldClose={handleChannelClose}
             onSystemMessageAction={handleConversationSystemMessageAction}
             onURLPresent={handleConversationURLPresent}
           />
@@ -227,7 +232,7 @@ function ChannelNavigator({ route }) {
           title: 'Removed members',
         }}
       >
-        {(props) => <ChannelExpelledUsers {...props} />}
+        {(props) => <ChannelExpelledUsersScreen {...props} />}
       </Stack.Screen>
 
       <Stack.Screen
