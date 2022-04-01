@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react'
 import { useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
-import chatCreateParticipants from 'graphql/mutations/chat/createParticipants.graphql'
+import chatCreateParticipantsMutation from 'graphql/mutations/chat/createParticipants.graphql'
 import chatDeleteExpelledUsersMutation from 'graphql/mutations/chat/deleteExpelledUsers.graphql'
 import chatExpelledUsersQuery from 'graphql/queries/chat/expelledUsers.graphql'
 
@@ -30,6 +30,7 @@ function ChannelExpelledUsersScreen({ route }: Props) {
     skip: !channelId,
     fetchPolicy: 'cache-and-network',
   })
+  const [createParticipants] = useMutation(chatCreateParticipantsMutation)
   const [deleteExpelledUsers] = useMutation(chatDeleteExpelledUsersMutation, {
     refetchQueries: [{ query: chatExpelledUsersQuery, variables: { channelId, limit: 1 } }],
   })
@@ -60,6 +61,9 @@ function ChannelExpelledUsersScreen({ route }: Props) {
           userIds: [currentUser.id],
         },
       })
+      await createParticipants({
+        variables: { channelId, participants: [{ userId: currentUser.id }] },
+      })
       await refetch()
     } catch (error: any) {
       showError({
@@ -67,7 +71,7 @@ function ChannelExpelledUsersScreen({ route }: Props) {
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelId, currentUser, deleteExpelledUsers, refetch])
+  }, [channelId, currentUser, createParticipants, deleteExpelledUsers, refetch])
 
   const handleActionSheetClose = useCallback(
     async (option) => {
