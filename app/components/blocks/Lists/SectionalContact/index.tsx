@@ -12,7 +12,7 @@ import { FlatList } from 'components/ui'
 import SectionItem from './SectionItem'
 import { ItemSeparator } from './styles'
 
-type Props = ComponentProps<typeof FlatList> & {
+type Props = Partial<ComponentProps<typeof FlatList>> & {
   contacts?: Api.Contact[]
   onContactPress?: (contact: Api.Contact) => void
 }
