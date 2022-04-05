@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo } from 'react'
-import { ScrollView } from 'react-native'
 import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form, FormRenderProps } from 'react-final-form'
 import validate from 'validate.js'
@@ -8,7 +7,7 @@ import upperCase from 'lodash/upperCase'
 
 import { lockIcon, personIcon } from 'assets/images'
 
-import { PIN_LENGTH } from 'constants/values'
+import { LOGIN_MIN_LENGTH, LOGIN_REGEX, PIN_LENGTH } from 'constants/values'
 
 import { useScopedI18n } from 'services/i18n'
 
@@ -62,6 +61,10 @@ function SignUpScreen({ onFinish, onSignIn, route }: Props) {
         presence: {
           allowEmpty: false,
           message: `^${s('form.error.loginRequired')}`,
+        },
+        format: {
+          pattern: LOGIN_REGEX,
+          message: `^${s('form.error.loginRegex', { minLength: LOGIN_MIN_LENGTH })}`,
         },
       },
       [FormFields.PIN]: {

@@ -9,6 +9,9 @@ export const PASSWORD_MIN_NUMBER_COUNT = 1
 export const PASSWORD_MIN_CHARACTER_COUNT = 1
 export const PASSWORD_MIN_UPPERCASE_LETTER_COUNT = 1
 
+export const LOGIN_MIN_LENGTH = 3
+export const LOGIN_REGEX = new RegExp(`^[a-z\\d.]{${LOGIN_MIN_LENGTH},64}$`, 'i')
+
 export const PIN_LENGTH = 6
 
 export const CHANNEL_NAME_MIN_LENGTH = 4

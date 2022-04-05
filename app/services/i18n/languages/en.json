@@ -188,6 +188,7 @@
         },
         "error": {
           "loginRequired": "Login is required",
+          "loginRegex": "Login can only contain letters and digits and should be at least %{minLength} characters long",
           "pinRequired": "PIN is required",
           "pinIncorrectLength": "PIN should contain {{pinLength}} digits",
           "confirmPINRequired": "PIN confirmation is required",
