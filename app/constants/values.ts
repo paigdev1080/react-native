@@ -14,6 +14,8 @@ export const LOGIN_REGEX = new RegExp(`^[a-z\\d.]{${LOGIN_MIN_LENGTH},64}$`, 'i'
 
 export const PIN_LENGTH = 6
 
+export const USER_NICKNAME_MIN_LENGTH = 3
+
 export const CHANNEL_NAME_MIN_LENGTH = 4
 export const CHANNELS_QUERY_LIMIT = 20
 

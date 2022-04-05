@@ -17,7 +17,7 @@ import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
 import { ChatAttachmentKind } from 'constants/enums'
-import { ChatChannelKind } from 'constants/values'
+import { ChatChannelKind, USER_NICKNAME_MIN_LENGTH } from 'constants/values'
 
 import t, { useScopedI18n } from 'services/i18n'
 import { showError, showSuccess } from 'services/toast'
@@ -115,6 +115,12 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
         presence: {
           allowEmpty: false,
           message: `^${s('sheet.editNickname.form.error.nicknameRequired')}`,
+        },
+        length: {
+          minimum: USER_NICKNAME_MIN_LENGTH,
+          message: `^${s('sheet.editNickname.form.error.nicknameLength', {
+            minLength: USER_NICKNAME_MIN_LENGTH,
+          })}`,
         },
       },
     }),

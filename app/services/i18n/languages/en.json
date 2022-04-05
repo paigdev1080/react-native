@@ -359,7 +359,8 @@
               "nickname": "Current Nickname"
             },
             "error": {
-              "nicknameRequired": "Nickname is required"
+              "nicknameRequired": "Nickname is required",
+              "nicknameLength": "Nickname should be at least %{minLength} characters long"
             }
           },
           "button": {
