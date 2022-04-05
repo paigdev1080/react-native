@@ -24,6 +24,7 @@ type Props = StackScreenProps<Record<string, any | undefined>, string> & {
       referrer?: string
     }
   }
+  // TODO: this `referrer` approach should not exist
   onPick?: (data: { user: Api.User } | { contact: Api.Contact }, referrer?: string) => void
 }
 

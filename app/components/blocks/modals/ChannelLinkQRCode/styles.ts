@@ -38,7 +38,7 @@ export const ActionButton = styled(Button)`
 `
 
 export const CancelButton = styled(Button)`
-  background-color: ${themeGet('colors.backgroundSecondary')};
+  background-color: ${themeGet('colors.overlay')};
 `
 
 export default Styles
