@@ -8,6 +8,7 @@ import requestQuery from 'graphql/queries/request.graphql'
 import channelCreatedSubscription from 'graphql/subscriptions/chat/channelCreated.graphql'
 import channelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
 import channelUpdatedSubscription from 'graphql/subscriptions/chat/channelUpdated.graphql'
+import channelUserExpelledSubscription from 'graphql/subscriptions/chat/channelUserExpelled.graphql'
 import messageCreatedSubscription from 'graphql/subscriptions/chat/messageCreated.graphql'
 import messageDeletedSubscription from 'graphql/subscriptions/chat/messageDeleted.graphql'
 import messageUpdatedSubscription from 'graphql/subscriptions/chat/messageUpdated.graphql'
@@ -112,6 +113,17 @@ function ChatManager() {
   useSubscription(channelDeletedSubscription, {
     onSubscriptionData: async ({ client, subscriptionData }) => {
       const channelId = subscriptionData.data?.channelDeleted?.id
+      if (channelId) {
+        client.cache.evict({
+          id: `ChatChannel:${channelId}`,
+        })
+      }
+    },
+  })
+
+  useSubscription(channelUserExpelledSubscription, {
+    onSubscriptionData: async ({ client, subscriptionData }) => {
+      const channelId = subscriptionData.data?.channelUserExpelled?.id
       if (channelId) {
         client.cache.evict({
           id: `ChatChannel:${channelId}`,

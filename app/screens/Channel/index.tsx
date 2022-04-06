@@ -6,7 +6,7 @@ import { StackScreenProps } from '@react-navigation/stack'
 import joinToChannelMutation from 'graphql/mutations/chat/joinToChannel.graphql'
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
-import chatChannelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
+import chatChannelUserExpelled from 'graphql/subscriptions/chat/channelUserExpelled.graphql'
 
 import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
 import { ATTACHMENT_MAX_SIZE_MB, ChatMessageContentType } from 'constants/values'
@@ -104,7 +104,7 @@ function ChannelScreen({
     onShouldClose?.()
   }, [onShouldClose])
 
-  useSubscription(chatChannelDeletedSubscription, {
+  useSubscription(chatChannelUserExpelled, {
     variables: { channelId },
     onSubscriptionData: handleCloseChannel,
   })

@@ -111,6 +111,14 @@ function MainNavigator() {
     [navigation],
   )
 
+  const handleUserProfileChannelDelete = useCallback(
+    (channelId) => {
+      console.log({ channelId })
+      navigation.navigate(Routes.ChatNavigator)
+    },
+    [navigation],
+  )
+
   const handleOpenConversationFromGroupProfile = useCallback(
     (channel?: Api.ChatChannel) => {
       navigation.navigate(Routes.ConversationNavigator, {
@@ -250,10 +258,11 @@ function MainNavigator() {
   // TEMP
   useEffect(() => {
     // setTimeout(() => {
-    //   navigation.navigate(Routes.ChannelNavigator, {
-    //     screen: Routes.Channel,
-    //     params: { channelId: '1c21d9a8-a09b-4d66-b513-c9be4711488e' },
-    //   })
+    // navigation.replace(Routes.UserProfile, { userId: '1404a0f0-3939-47ca-b2ce-282cbb342c91' })
+    // navigation.navigate(Routes.ChannelNavigator, {
+    //   screen: Routes.Channel,
+    //   params: { channelId: '1c21d9a8-a09b-4d66-b513-c9be4711488e' },
+    // })
     // }, 250)
   }, [navigation])
   // --
@@ -302,6 +311,7 @@ function MainNavigator() {
             <UserProfileScreen
               {...props}
               onAttachmentsOpen={handleAttachmentsOpen}
+              onChannelDelete={handleUserProfileChannelDelete}
               onOpenConversation={handleOpenConversation}
             />
           )}
