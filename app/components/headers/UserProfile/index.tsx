@@ -6,6 +6,7 @@ import { StackHeaderProps } from '@react-navigation/stack'
 import { useDebouncedCallback } from 'use-debounce'
 
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+import directChannelQuery from 'graphql/queries/chat/directChannel.graphql'
 import userQuery from 'graphql/queries/user.graphql'
 
 import { Routes } from 'constants/navigation'
@@ -51,6 +52,7 @@ function UserProfileHeader({ scene, previous, navigation }: Props) {
   })
 
   const [createChannel] = useMutation(createChannelMutation, {
+    refetchQueries: [{ query: directChannelQuery, variables: { userId } }],
     onCompleted: (data) => {
       openConversation(data.createChannel.id)
     },

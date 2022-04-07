@@ -8,7 +8,7 @@ import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'asset
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
-import deleteChannelMutation from 'graphql/mutations/chat/deleteChannel.graphql'
+import deleteDirectChannelMutation from 'graphql/mutations/chat/deleteDirectChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import setContactNicknameMutation from 'graphql/mutations/setContactNickname.graphql'
@@ -174,7 +174,7 @@ function UserProfileScreen({
     },
   })
 
-  const [deleteChannel] = useMutation(deleteChannelMutation)
+  const [deleteDirectChannel] = useMutation(deleteDirectChannelMutation)
 
   const handleBlock = useCallback(async () => {
     try {
@@ -294,7 +294,7 @@ function UserProfileScreen({
     if (!channelId) return
 
     try {
-      await deleteChannel({ variables: { id: channelId } })
+      await deleteDirectChannel({ variables: { id: channelId } })
       onChannelDelete?.(String(channelId))
     } catch (error: any) {
       showError({
@@ -302,7 +302,7 @@ function UserProfileScreen({
         message: Utils.Error.formatMessage(error.message),
       })
     }
-  }, [channelId, deleteChannel, onChannelDelete])
+  }, [channelId, deleteDirectChannel, onChannelDelete])
 
   if (!userData || !channelData) {
     return null
@@ -327,12 +327,14 @@ function UserProfileScreen({
           onPress={handleChangeNicknamePress}
         />
 
-        <Option
-          renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
-          renderIcon={() => <Icon glyph={bellIcon} size={20} />}
-          title={s('button.notifications')}
-          onPress={() => handleNotificationsChange(muted)}
-        />
+        {!!channelId && (
+          <Option
+            renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
+            renderIcon={() => <Icon glyph={bellIcon} size={20} />}
+            title={s('button.notifications')}
+            onPress={() => handleNotificationsChange(muted)}
+          />
+        )}
 
         <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
 
@@ -347,11 +349,13 @@ function UserProfileScreen({
           </>
         )}
 
-        <Option
-          renderIcon={() => <Icon glyph={trashBinIcon} height={18} width={14} />}
-          title={s('button.deleteConversation')}
-          onPress={handleDeleteChannel}
-        />
+        {!!channelId && (
+          <Option
+            renderIcon={() => <Icon glyph={trashBinIcon} height={18} width={14} />}
+            title={s('button.deleteConversation')}
+            onPress={handleDeleteChannel}
+          />
+        )}
 
         <Option
           renderIcon={() => <Icon glyph={blockIcon} size={20} />}

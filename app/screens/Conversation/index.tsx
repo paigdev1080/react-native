@@ -5,7 +5,8 @@ import { StackScreenProps } from '@react-navigation/stack'
 
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
-import chatChannelUserExpelled from 'graphql/subscriptions/chat/channelUserExpelled.graphql'
+import chatChannelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
+import chatChannelUserExpelledSubscription from 'graphql/subscriptions/chat/channelUserExpelled.graphql'
 
 import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
 import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind, ChatMessageContentType } from 'constants/values'
@@ -99,14 +100,22 @@ function ConversationScreen({
     variables: { channelId },
   })
 
-  const handleCloseChannel = useCallback(() => {
-    Alert.alert('Oops', 'You have been deleted from the channel', [{ text: 'Ok' }])
-    onShouldClose?.()
-  }, [onShouldClose])
+  const handleCloseChannel = useCallback(
+    (alertMessage: string) => {
+      Alert.alert('Oops', alertMessage, [{ text: 'Ok' }])
+      onShouldClose?.()
+    },
+    [onShouldClose],
+  )
 
-  useSubscription(chatChannelUserExpelled, {
+  useSubscription(chatChannelUserExpelledSubscription, {
     variables: { channelId },
-    onSubscriptionData: handleCloseChannel,
+    onSubscriptionData: () => handleCloseChannel('You have been deleted from the channel'),
+  })
+
+  useSubscription(chatChannelDeletedSubscription, {
+    variables: { channelId },
+    onSubscriptionData: () => handleCloseChannel('Channel have been deleted'),
   })
 
   useEffect(() => {

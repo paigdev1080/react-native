@@ -8,7 +8,7 @@ import { FlatList } from 'components/ui'
 
 import { ItemSeparator } from './styles'
 
-type Props = ComponentProps<typeof FlatList> & {
+type Props = Partial<ComponentProps<typeof FlatList>> & {
   contacts?: Api.Contact[]
   selectable?: boolean
   selectedIds?: string[]

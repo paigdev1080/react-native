@@ -113,7 +113,6 @@ function MainNavigator() {
 
   const handleUserProfileChannelDelete = useCallback(
     (channelId) => {
-      console.log({ channelId })
       navigation.navigate(Routes.ChatNavigator)
     },
     [navigation],

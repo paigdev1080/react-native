@@ -37,11 +37,7 @@ function CreateConversationScreen({
   const s = useScopedI18n('screen.createConversation')
   const navigation = useNavigation()
 
-  const [createChannel] = useMutation(createChannelMutation, {
-    onCompleted: (data) => {
-      onOpenConversation?.(data.createChannel)
-    },
-  })
+  const [createChannel] = useMutation(createChannelMutation)
 
   const { data } = useQuery(contactsQuery, {
     variables: { limit: 10, sort: { column: 'login', order: 'asc' } },
@@ -51,13 +47,16 @@ function CreateConversationScreen({
   const openConversation = useCallback(
     async (usersIds) => {
       try {
-        await createChannel({
+        const result = await createChannel({
           variables: {
             kind: ChatChannelKind.Direct,
             name: null,
             participants: map(usersIds, (userId) => ({ userId })),
           },
         })
+        if (result?.data?.createChannel) {
+          onOpenConversation?.(result.data.createChannel as Api.ChatChannel)
+        }
       } catch (error: any) {
         showError({
           title: t('common.toastMessage.error.title'),
@@ -65,7 +64,7 @@ function CreateConversationScreen({
         })
       }
     },
-    [createChannel],
+    [createChannel, onOpenConversation],
   )
 
   const handleContactPress = useCallback(

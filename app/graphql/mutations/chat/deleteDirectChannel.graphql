@@ -1,0 +1,5 @@
+mutation ChatDeleteDirectChannel($id: ID!) {
+  deleteDirectChannel(id: $id) {
+    ok
+  }
+}
