@@ -1,5 +1,4 @@
 import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert } from 'react-native'
 import { useMutation, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -16,7 +15,7 @@ import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
 import { useChannelMessages } from 'services/message'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
-import { showError } from 'services/toast'
+import { showError, showInfo } from 'services/toast'
 
 import Utils from 'utils'
 
@@ -101,8 +100,8 @@ function ConversationScreen({
   })
 
   const handleCloseChannel = useCallback(
-    (alertMessage: string) => {
-      Alert.alert('Oops', alertMessage, [{ text: 'Ok' }])
+    (message: string) => {
+      showInfo({ message })
       onShouldClose?.()
     },
     [onShouldClose],

@@ -1,4 +1,5 @@
 import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
+import { Alert } from 'react-native'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form } from 'react-final-form'
@@ -294,8 +295,21 @@ function UserProfileScreen({
     if (!channelId) return
 
     try {
-      await deleteDirectChannel({ variables: { id: channelId } })
-      onChannelDelete?.(String(channelId))
+      Alert.alert(
+        'Are you sure?',
+        'Do you want to delete conversation. This action is irreversible',
+        [
+          {
+            text: 'Delete',
+            style: 'destructive',
+            onPress: async () => {
+              await deleteDirectChannel({ variables: { id: channelId } })
+              onChannelDelete?.(String(channelId))
+            },
+          },
+          { text: 'Cancel', style: 'cancel' },
+        ],
+      )
     } catch (error: any) {
       showError({
         title: t('common.toastMessage.error.title'),

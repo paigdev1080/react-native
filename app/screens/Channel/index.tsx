@@ -1,5 +1,4 @@
 import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert } from 'react-native'
 import { useMutation, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
@@ -17,7 +16,7 @@ import { Item as GiphyItem } from 'services/giphy'
 import t, { useScopedI18n } from 'services/i18n'
 import { useChannelMessages } from 'services/message'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
-import { showError } from 'services/toast'
+import { showError, showInfo } from 'services/toast'
 
 import Utils from 'utils'
 
@@ -100,7 +99,7 @@ function ChannelScreen({
   })
 
   const handleCloseChannel = useCallback(() => {
-    Alert.alert('Oops', 'You have been deleted from the channel', [{ text: 'Ok' }])
+    showInfo({ message: 'You have been removed from the channel' })
     onShouldClose?.()
   }, [onShouldClose])
 

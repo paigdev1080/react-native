@@ -34,6 +34,12 @@ function SystemMessageItem({ item, ...rest }: Props) {
             <Value medium>{nickname}</Value> {s('phrase.participantLeft')}
           </Value>
         )
+      case ChatMessageSystemKind.ParticipantExpelled:
+        return (
+          <Value>
+            <Value medium>{nickname}</Value> {s('phrase.participantExpelled')}
+          </Value>
+        )
       default:
         return <Value>{item.content}</Value>
     }
