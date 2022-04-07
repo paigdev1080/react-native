@@ -57,6 +57,7 @@ export enum ChatMessageKind {
 export enum ChatMessageSystemKind {
   ParticipantJoined = 'participantJoined',
   ParticipantLeft = 'participantLeft',
+  ParticipantExpelled = 'participantExpelled',
   SendCrypto = 'sendCrypto',
   RequestCrypto = 'requestCrypto',
 }

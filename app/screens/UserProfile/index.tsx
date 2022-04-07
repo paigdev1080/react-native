@@ -1,13 +1,15 @@
 import React, { ElementRef, useCallback, useMemo, useRef } from 'react'
+import { Alert } from 'react-native'
 import { ApolloCache, useMutation, useQuery } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 import { Field, Form } from 'react-final-form'
 import validate from 'validate.js'
 
-import { bellIcon, blockIcon, pencilIcon, peopleIcon } from 'assets/images'
+import { bellIcon, blockIcon, pencilIcon, peopleIcon, trashBinIcon } from 'assets/images'
 
 import blockContactMutation from 'graphql/mutations/blockContact.graphql'
 import createChannelMutation from 'graphql/mutations/chat/createChannel.graphql'
+import deleteDirectChannelMutation from 'graphql/mutations/chat/deleteDirectChannel.graphql'
 import muteChannelMutation from 'graphql/mutations/chat/muteChannel.graphql'
 import unmuteChannelMutation from 'graphql/mutations/chat/unmuteChannel.graphql'
 import setContactNicknameMutation from 'graphql/mutations/setContactNickname.graphql'
@@ -31,6 +33,7 @@ import Option from './Option'
 
 type Props = StackScreenProps<Record<string, any | undefined>, string> & {
   onAttachmentsOpen?: (channelId: string) => void
+  onChannelDelete?: (channelId: string) => void
   onOpenConversation: (channel: Api.ChatChannel) => void
 }
 
@@ -72,7 +75,12 @@ const updateNickname = (cache: ApolloCache<any>, contact: Api.Contact) => {
 }
 
 // TODO: add ability to delete conversation with user. there's no fitting mutation on backend atm
-function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Props) {
+function UserProfileScreen({
+  route,
+  onAttachmentsOpen,
+  onChannelDelete,
+  onOpenConversation,
+}: Props) {
   const s = useScopedI18n('screen.userProfile')
   const userId = route?.params?.userId
   const statusRef = useRef<ElementRef<typeof GenericSheet>>(null)
@@ -166,6 +174,8 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
       updateNickname(cache, data.setContactNickname)
     },
   })
+
+  const [deleteDirectChannel] = useMutation(deleteDirectChannelMutation)
 
   const handleBlock = useCallback(async () => {
     try {
@@ -281,6 +291,33 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
     onAttachmentsOpen?.(id)
   }, [channelData, onAttachmentsOpen])
 
+  const handleDeleteChannel = useCallback(async () => {
+    if (!channelId) return
+
+    try {
+      Alert.alert(
+        'Are you sure?',
+        'Do you want to delete conversation. This action is irreversible',
+        [
+          {
+            text: 'Delete',
+            style: 'destructive',
+            onPress: async () => {
+              await deleteDirectChannel({ variables: { id: channelId } })
+              onChannelDelete?.(String(channelId))
+            },
+          },
+          { text: 'Cancel', style: 'cancel' },
+        ],
+      )
+    } catch (error: any) {
+      showError({
+        title: t('common.toastMessage.error.title'),
+        message: Utils.Error.formatMessage(error.message),
+      })
+    }
+  }, [channelId, deleteDirectChannel, onChannelDelete])
+
   if (!userData || !channelData) {
     return null
   }
@@ -304,12 +341,14 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
           onPress={handleChangeNicknamePress}
         />
 
-        <Option
-          renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
-          renderIcon={() => <Icon glyph={bellIcon} size={20} />}
-          title={s('button.notifications')}
-          onPress={() => handleNotificationsChange(muted)}
-        />
+        {!!channelId && (
+          <Option
+            renderAccessory={() => <Switch value={!muted} onChange={handleNotificationsChange} />}
+            renderIcon={() => <Icon glyph={bellIcon} size={20} />}
+            title={s('button.notifications')}
+            onPress={() => handleNotificationsChange(muted)}
+          />
+        )}
 
         <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
 
@@ -322,6 +361,14 @@ function UserProfileScreen({ route, onAttachmentsOpen, onOpenConversation }: Pro
             />
             <Column backgroundColor="userProfile.separator.bg" height={1} mx={5} my={3} />
           </>
+        )}
+
+        {!!channelId && (
+          <Option
+            renderIcon={() => <Icon glyph={trashBinIcon} height={18} width={14} />}
+            title={s('button.deleteConversation')}
+            onPress={handleDeleteChannel}
+          />
         )}
 
         <Option

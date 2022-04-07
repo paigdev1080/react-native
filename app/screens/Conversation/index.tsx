@@ -1,11 +1,11 @@
 import React, { ElementRef, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert } from 'react-native'
 import { useMutation, useQuery, useSubscription } from '@apollo/client'
 import { StackScreenProps } from '@react-navigation/stack'
 
 import readMessagesMutation from 'graphql/mutations/chat/readMessages.graphql'
 import channelQuery from 'graphql/queries/chat/channel.graphql'
 import chatChannelDeletedSubscription from 'graphql/subscriptions/chat/channelDeleted.graphql'
+import chatChannelUserExpelledSubscription from 'graphql/subscriptions/chat/channelUserExpelled.graphql'
 
 import { AttachmentType, ChatAttachmentKind } from 'constants/enums'
 import { ATTACHMENT_MAX_SIZE_MB, ChatChannelKind, ChatMessageContentType } from 'constants/values'
@@ -15,7 +15,7 @@ import { Item as GiphyItem } from 'services/giphy'
 import t from 'services/i18n'
 import { useChannelMessages } from 'services/message'
 import { SafeAreaView, useSafeAreaInsets } from 'services/safeArea'
-import { showError } from 'services/toast'
+import { showError, showInfo } from 'services/toast'
 
 import Utils from 'utils'
 
@@ -99,14 +99,22 @@ function ConversationScreen({
     variables: { channelId },
   })
 
-  const handleCloseChannel = useCallback(() => {
-    Alert.alert('Oops', 'You have been deleted from the channel', [{ text: 'Ok' }])
-    onShouldClose?.()
-  }, [onShouldClose])
+  const handleCloseChannel = useCallback(
+    (message: string) => {
+      showInfo({ message })
+      onShouldClose?.()
+    },
+    [onShouldClose],
+  )
+
+  useSubscription(chatChannelUserExpelledSubscription, {
+    variables: { channelId },
+    onSubscriptionData: () => handleCloseChannel('You have been deleted from the channel'),
+  })
 
   useSubscription(chatChannelDeletedSubscription, {
     variables: { channelId },
-    onSubscriptionData: handleCloseChannel,
+    onSubscriptionData: () => handleCloseChannel('Channel have been deleted'),
   })
 
   useEffect(() => {

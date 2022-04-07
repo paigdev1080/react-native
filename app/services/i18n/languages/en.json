@@ -654,7 +654,8 @@
       "systemMessage": {
         "phrase": {
           "participantJoined": "has joined the channel",
-          "participantLeft": "has left the channel"
+          "participantLeft": "has left the channel",
+          "participantExpelled": "has been expelled from the channel"
         }
       },
       "transactionMessage": {
@@ -686,7 +687,8 @@
       "participantItem": {
         "phrase": {
           "participantJoined": "{{nickname}} has joined the channel",
-          "participantLeft": "{{nickname}} has left the channel"
+          "participantLeft": "{{nickname}} has left the channel",
+          "participantExpelled": "{{nickname}} has been expelled from the channel"
         }
       },
       "action": {
