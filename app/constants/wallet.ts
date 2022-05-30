@@ -5,6 +5,7 @@ export const COIN = {
   tron: 'tron',
   usdt: 'BEP20USDT',
   cake: 'CAKE',
+  bnb: 'BNB',
 }
 
 export const COIN_NAME = {
@@ -13,6 +14,7 @@ export const COIN_NAME = {
   [COIN.tron]: 'Tron',
   [COIN.usdt]: 'Tether',
   [COIN.cake]: 'Cake',
+  [COIN.bnb]: 'BNB',
 }
 
 export const COIN_SYMBOL = {
@@ -21,6 +23,7 @@ export const COIN_SYMBOL = {
   [COIN.tron]: 'TRX',
   [COIN.usdt]: 'USDT',
   [COIN.cake]: 'CAKE',
+  [COIN.bnb]: 'BNB',
 }
 
 // INFO: More codes here https://assets.trustwallet.com/
@@ -30,4 +33,5 @@ export const TW_COIN = {
   [COIN.tron]: '195',
   [COIN.usdt]: '20000714_t0x55d398326f99059fF775485246999027B3197955',
   [COIN.cake]: '20000714_t0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82',
+  [COIN.bnb]: '20000714',
 }
